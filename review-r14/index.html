@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree Ring Memory · Review R14</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f6f5ee;--white:#fffefa;--ink:#17342d;--green:#145f4c;--forest:#10382f;--mint:#e0f1e2;--line:#d0dcd1;--muted:#50645a;--rust:#8b3a22;--sand:#fae8db;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+html{scroll-padding:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:3px solid #da7627;outline-offset:4px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2{line-height:1.14;font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(34px,4.4vw,60px);margin:7px 0 10px}
+h2{font-size:clamp(26px,2.4vw,35px)}
+h3{font-size:17px}
+code,pre{font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-size:.89em;color:#1b4336;background:#eaf0e7;border-radius:3px;padding:1px 4px}
+pre{margin:0;font-size:14px;line-height:1.65}
+.wrap{width:min(1140px,91%);margin:auto}
+.skip{position:absolute;top:-100px;left:10px;padding:8px;background:white}
+.skip:focus{top:12px}
+header{color:var(--white);background:var(--forest)}
+.bar,.brand,.hero,.status,.tabs,.tabs button,.labtop,.menu,.pick,.cap,footer,.mode,.refs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{font:12px var(--mono);padding:12px 0;color:#c1e0ce;border-bottom:1px solid #ffffff33}
+.brand{font:650 17px system-ui;color:#fff;gap:10px}
+.brand svg{width:36px;height:36px;color:#b1e4b4}
+.hero{gap:40px;padding:28px 0 32px}
+.hero p{max-width:675px;font-size:17px;color:#e4efe5}
+.label{font:600 12px var(--mono);letter-spacing:.095em;text-transform:uppercase;color:var(--green)}
+.hero .label{color:#c4e6ac}
+.links{flex-shrink:0;width:min(240px,30%);font-size:14px}
+.links a{display:flex;justify-content:space-between;color:#f7fff8;text-decoration:none;padding:8px 0;border-bottom:1px solid #ffffff40}
+.links a:hover,.links a:focus{text-decoration:underline}
+.status{font-size:14px;color:var(--muted);justify-content:flex-start;padding:18px 0 17px;gap:14px}
+.status strong{background:#e3eee0;border-radius:5px;color:#214b35;font-weight:650;padding:3px 9px}
+.tabs{gap:0}
+.tabs button{border:1px solid var(--line);width:50%;padding:16px 21px;text-align:left;background:var(--white);justify-content:flex-start;font-size:18px;font-weight:650}
+.tabs button:first-child{border-radius:10px 0 0 0}
+.tabs button:last-child{border-radius:0 10px 0 0}
+.tabs button span{font:600 13px var(--mono)}
+.tabs button .count{margin-left:auto;font-weight:400;font-size:13px}
+.tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.tabs button[aria-pressed=true] .count{color:#e7f8db}
+#evidence{background:var(--white);border:1px solid var(--line);border-top:none;padding:25px 27px 0;border-radius:0 0 10px 10px}
+.intro p{max-width:970px;color:var(--muted);margin-top:10px}
+.trace{margin:24px 0 16px}
+.labtop{font-size:13px}
+#stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+#stages button{text-align:left;border:1px solid var(--line);border-radius:7px;background:#f8faf5;padding:13px 15px;min-height:80px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+#stages button b{font-size:15px}
+#stages button span{font:13px/1.4 var(--mono);color:var(--green)}
+#stages button.issue span{color:var(--rust)}
+#stages button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 -3px var(--green);background:var(--mint)}
+#stages button.issue[aria-pressed=true]{border-color:var(--rust);box-shadow:inset 0 -3px var(--rust);background:var(--sand)}
+#stage-caption{font-size:15px;min-height:27px;padding:3px 0}
+details{border-top:1px solid var(--line)}
+summary{font-size:15px;font-weight:650;cursor:pointer;padding:15px 0}
+summary span{float:right;font-weight:400;color:var(--muted)}
+#findings>div{border-top:1px solid var(--line);padding:15px 0;display:grid;gap:8px;grid-template-columns:150px 1fr}
+#findings p{font-size:15px}
+#findings strong{font:600 13px/1.6 var(--mono)}
+.Blocker{color:var(--rust)}
+.Major{color:#79500d}
+.refs{justify-content:flex-start;font-size:13px;margin-top:6px;gap:8px;flex-wrap:wrap}
+.refs button{color:var(--green);background:#ecf2ea;padding:3px 7px;border-radius:4px;font:13px var(--mono)}
+button:hover:not([aria-pressed=true]):not(:disabled){box-shadow:inset 0 0 0 2px #70a48a}
+#edits{margin:36px 0 20px}
+.menu{margin-bottom:16px}
+.mode{gap:0;padding:3px;border:1px solid var(--line);background:var(--white);border-radius:7px}
+.mode button{border-radius:4px;padding:5px 12px;font-size:14px}
+.mode button[aria-pressed=true]{background:var(--forest);color:white}
+.pick{gap:15px}
+select{background:var(--white);padding:10px 12px;border:1px solid #b4c9bb;border-radius:6px;min-width:0;flex:1;font-weight:600}
+.steps{display:flex;gap:6px}
+.steps button{font-size:21px;background:var(--white);width:47px;height:45px;border:1px solid #b4c9bb;border-radius:6px}
+button:disabled{opacity:.38;cursor:default}
+#meta,.note,footer{font-size:13px;color:var(--muted)}
+#meta{margin:10px 0}
+#compare{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:14px}
+article{overflow-wrap:anywhere;background:var(--white);border-radius:9px;border:1px solid var(--line);overflow:hidden}
+article>div{padding:18px 20px}
+article p+p{margin-top:13px}
+.cap{padding:10px 20px;background:#edece5}
+.new .cap{background:var(--mint)}
+.cap span{font:13px var(--mono)}
+.note{margin-top:10px}
+aside{border-left:4px solid var(--green);padding:4px 0 4px 18px;margin:28px 0 40px;font-size:15px}
+aside p{margin:5px 0;max-width:80ch}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;justify-content:flex-start;gap:20px;flex-wrap:wrap}
+footer span{margin-right:auto}
+@media(max-width:800px){
+#stages{grid-template-columns:repeat(2,1fr)}
+#compare{grid-template-columns:minmax(0,1fr)}
+.hero{flex-direction:column;align-items:stretch;gap:18px}
+.links{display:flex;width:auto;gap:16px;flex-wrap:wrap}
+.links a{gap:7px}
+.status{flex-wrap:wrap;gap:5px}
+.tabs button{padding:12px;gap:8px}
+.tabs button .count{display:none}
+#findings>div{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+.wrap{width:92%}
+.brand{font-size:15px;gap:6px}.brand svg{width:28px;height:28px}.bar>span{font-size:11px;max-width:105px;text-align:right}
+.hero{padding:22px 0}.hero p{font-size:16px}
+.links{font-size:13px;row-gap:0}
+#evidence{padding:18px 15px 0}
+.status,.labtop a{font-size:13px}
+.tabs button{font-size:15px;gap:6px;justify-content:center;padding:14px 5px}
+.tabs button span{font-size:11px}
+#stages button{padding:10px 9px}
+#stages button b{font-size:14px}
+#stages button span{font-size:12px}
+summary span{display:none}
+.label{font-size:11px}.pick label{display:none}
+.menu{align-items:flex-start;gap:10px;flex-wrap:wrap}
+.mode button{font-size:13px;padding:6px 8px}
+.pick{gap:7px}
+select{padding:11px 4px;font-size:14px}
+.steps button{width:39px;height:44px}
+article>div{padding:13px 15px}
+footer{gap:14px}
+footer span{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+#evidence{border-top:1px solid var(--line);border-radius:10px}
+#stages{grid-template-columns:repeat(5,minmax(0,1fr))}
+#stages button{overflow-wrap:anywhere;min-height:73px}
+#stages button:last-child{grid-column:auto}
+#signals,.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:4px 0 8px}
+.signal{display:flex;flex-direction:column;padding:3px 19px;min-width:0;overflow-wrap:anywhere}
+.signal+.signal{border-left:1px solid var(--line)}
+.signal:first-child{padding-left:0}
+.signal span{font-weight:600;font-size:14px;color:var(--muted)}
+.signal strong{font:600 clamp(17px,1.8vw,23px)/1.36 system-ui;letter-spacing:-.025em;margin:2px 0}
+.signal small{font:13px/1.5 var(--mono);color:var(--muted)}
+.hold strong{color:var(--rust)}
+.ok strong{color:var(--green)}
+#source{margin:13px 0 10px;font-size:15px}
+#source a,.rules a{font-weight:550}
+#check{display:grid;grid-template-columns:1fr auto;align-items:center;padding:15px 18px;border-radius:7px;background:#eff4ec;gap:0 12px}
+#question{margin-top:4px;font-size:16px;font-weight:550}
+#answers{display:flex;gap:8px}
+#answers button{border:1px solid #afc5b3;border-radius:6px;background:var(--white);font-weight:600;padding:8px 19px;min-height:43px}
+#answers button[aria-pressed=true]{background:var(--forest);color:white}
+#answer{grid-column:1/-1;font-size:15px}
+#answer:not(:empty){padding-top:11px;margin-top:11px;border-top:1px solid #cedccd}
+.rules{grid-template-columns:1fr 1fr;gap:24px;margin:0 0 18px;font-size:15px}
+.rules p{margin:5px 0}
+#compare p.bullet{padding-left:17px;position:relative}
+#compare .bullet:before{content:"•";position:absolute;left:0;color:var(--green)}
+#findings .refs button{padding:7px 11px}
+@media(max-width:930px){
+ #stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .signal{padding:2px 9px}
+ .signal small{font-size:12px}
+}
+@media(max-width:740px){
+ #stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #stages button:last-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;min-height:48px}
+ #signals,.rules{grid-template-columns:1fr}
+ .signal{display:grid;grid-template-columns:1fr 1fr;align-items:baseline;padding:7px 0}
+ .signal+.signal{border-left:none;border-top:1px solid var(--line)}
+ .signal strong{font-size:16px;text-align:right}
+ .signal small{grid-column:1/-1}
+ #check{grid-template-columns:1fr;padding:14px}
+ #answers{margin-top:12px}
+ #answers button{flex:1}
+ .rules{gap:15px}
+}
+@media(max-width:480px){
+ .labtop{align-items:flex-start;flex-direction:column;gap:3px}
+ .signal{grid-template-columns:auto 1fr;gap:0 6px}
+ .signal span{font-size:13px}
+ .signal strong{font-size:15px}
+ .signal small{font-size:12px}
+ #stages button{min-height:66px}
+ #stages button b{font-size:13px}
+ #stages button span{font-size:12px}
+ .links{column-gap:14px}
+}
+@media(max-width:370px){
+ .signal{grid-template-columns:1fr}
+ .signal strong{text-align:left}
+ #stages button{padding:8px 6px}
+ .pick{flex-wrap:wrap}
+ .pick select{flex:1 1 100%;width:100%}
+ .steps{margin-left:auto}
+}</style>
+</head>
+<body>
+<a class="skip" href="#edits">Skip to changes</a>
+<header>
+ <div class="wrap">
+  <div class="bar"><div class="brand"><svg viewBox="0 0 46 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M24 2C36 2 43 14 43 24S34 44 22 44 2 35 3 23 11 2 24 2Z"/>
+<path d="M24 7C34 7 38 15 38 24S30 39 22 39 7 32 8 23 14 7 24 7Z"/>
+<path d="M24 12C32 12 33 19 33 24S27 34 22 34 12 29 13 23 18 12 24 12Z"/>
+<path d="M24 17C29 17 29 21 29 24S26 30 22 30 17 26 18 23 20 17 24 17Z"/>
+<path d="M23 24 39 10"/></svg>Tree Ring Memory</div><span>Design review <span aria-hidden="true">/</span> 22 Dec 2026</span></div>
+  <div class="hero">
+   <div><div class="label">Design changes approved</div>
+    <h1>What does “done” prove?</h1>
+    <p>Two a0lite tests returned the same reply. Only one activated Global memory. Follow the evidence for each claim.</p>
+   </div>
+   <div class="links">
+    <a href="goldfish_review_report.md">Annotated report <span aria-hidden="true">→</span></a>
+    <a href="../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md">Approved design <span aria-hidden="true">→</span></a>
+    <a href="checks/README.md">Run the checks <span aria-hidden="true">→</span></a>
+    <a href="r14.patch">Exact patch <span aria-hidden="true">→</span></a>
+   </div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <p class="status"><strong>R14 resolved</strong><span>Both edits applied. All 41 findings in this review are resolved.</span></p>
+ <section id="evidence" aria-labelledby="problem">
+  <div class="intro"><h2 id="problem"></h2><p id="explain"></p></div>
+  <div class="trace">
+   <div class="labtop"><span class="label" id="labname"></span><a href="checks/README.md">Method and limits →</a></div>
+   <div id="stages" role="group" aria-label="Choose an example"></div>
+   <div id="stage-caption" aria-live="polite">
+    <div id="signals"></div>
+    <p id="source"></p>
+   </div>
+   <div id="check">
+    <div id="ask"><div class="label">Check your reading</div><p id="question"></p></div>
+    <div id="answers" role="group" aria-labelledby="question">
+     <button type="button" data-choice="yes" aria-pressed="false">Yes</button>
+     <button type="button" data-choice="no" aria-pressed="false">No</button>
+    </div>
+    <div id="answer" role="status"></div>
+   </div>
+  </div>
+  <details id="comparison"><summary>How does a lesson get a historical comparison?<span>Two code checks</span></summary>
+   <div class="rules">
+    <div><h3>1. Find the observation</h3>
+     <p><a href="../Tree-Ring-Memory/crates/tree-ring-memory-sqlite/src/lessons.rs#L403-L409">SQLite</a> looks up the selected ID within the current lesson at approval. The prior result can be older than the last entry.</p>
+     <a href="../Tree-Ring-Memory/crates/tree-ring-memory-sqlite/src/lessons.rs#L642-L664">Read the SQLite test →</a></div>
+    <div><h3>2. Check the comparison</h3>
+     <p><a href="../Tree-Ring-Memory/crates/tree-ring-memory-core/src/lessons.rs#L345-L358">Core</a> checks eligibility, both timestamps, the lesson, check and probe, and opposite conclusive outcomes. Only the current approved entry can supply advice.</p>
+     <a href="../Tree-Ring-Memory/crates/tree-ring-memory-cli/tests/repository_lessons.rs#L179-L222">Read the CLI test →</a></div>
+   </div>
+  </details>
+  <details id="observations"><summary>Two reviewer findings<span>Original ratings</span></summary><div id="findings"></div></details>
+ </section>
+ <section id="edits" aria-labelledby="panel-title">
+  <div class="menu"><h2 id="panel-title">Compare the edits</h2><div class="mode" role="group" aria-label="Text format">
+    <button data-mode="read" type="button" aria-pressed="true">Read</button><button data-mode="raw" type="button" aria-pressed="false">Markdown</button>
+  </div></div>
+  <div class="pick"><label for="selector" class="label">Change</label><select id="selector" aria-label="Select edit"></select>
+   <div class="steps"><button id="back" aria-label="Previous edit" type="button">←</button><button id="forward" aria-label="Next edit" type="button">→</button></div>
+  </div>
+  <div id="meta" aria-live="polite"></div>
+  <div id="compare">
+   <article class="old"><div class="cap"><h3>Before · 615 lines</h3><span id="old-target"></span></div><div id="old-text"></div></article>
+   <article class="new"><div class="cap"><h3>Applied · 621 lines</h3><span id="new-target"></span></div><div id="new-text"></div></article>
+  </div>
+  <p class="note">Read view simplifies Markdown. Switch to Markdown for the exact text. Line numbers refer to each version separately.</p>
+ </section>
+ <aside><div class="label">Still open</div><p id="limit"></p><a id="next-action" href="../review-fresh/consolidated_review_report.md#r14-explain-the-three-systems-and-link-both-checks">Read the R14 finding →</a></aside>
+ <noscript>Use the <a href="goldfish_review_report.md">annotated report</a> to read the findings and exact changes without JavaScript.</noscript>
+</main>
+<footer class="wrap"><span>Tree Ring · 3ad0746</span><a href="../review-evidence/after-r13/2026-12-21-tree-ring-repository-lessons-design.md">R13 input</a><a href="changes.csv">Change index</a><a href="../review-fresh/index.html">Full review</a></footer>
+<script id="records" type="application/json">{"name":"2026-12-21-tree-ring-repository-lessons-design.md","actions":{"R14":{"name":"Choose a recorded example","problem":"Which claim does the evidence support?","explain":"The first two examples check a0lite. The next two follow a note into a later workflow. The last one checks whether a teammate can still use an approved result after the code changes.","data":"checks/results.json","limit":"The author approved R14. All 14 design actions in this review are closed. Testing whether agents choose better checks on unfamiliar tasks remains separate. Shared deployment still requires independent authenticated review.","stages":[["Older access","Reply only",0,true],["Compatibility","Global active",1,false],["Writer edit","Note missing",2,true],["Writer restored","Note found",3,false],["Lesson check","Advice held",4,true]]}},"edits":[{"action":"R14","code":"E234","title":"Introduce project notes, plugin activation and the lesson ledger","short":"Three systems","ids":["C04"],"start":14,"end":14,"old":"Tree Ring Memory is the first project the agents will learn from. During routine work, the team can save a useful attempt, including a failure, without changing how other agents work. When a finding breaks down, the team can pause its use, compare competing explanations and test a correction. A fresh a0lite agent should be able to check the evidence without the original author present.","change":"Tree Ring Memory is the first project the agents will learn from. During routine work, the team can save a useful attempt, including a failure, without changing how other agents work. When a finding breaks down, the team can pause its use, compare competing explanations and test a correction. A fresh a0lite agent should be able to check the evidence without the original author present.\n\n**What did the agent retrieve?**\n\n- **Project notes.** Tree Ring stores notes for a project. To [verify recall](../../lessons/experiments/selection_oracle.py#L75-L118), open a later workflow in the same project and look for the specific note.\n- **Plugin activation.** a0lite hosts Tree Ring’s memory plugin. Its [Global layer](../../Tree-Ring-Memory/docs/integrations/a0lite.md#L63-L72) carries preferences across projects. In one [controlled test](../../lessons/results/interventions.json#L280-L311), a0lite replied with Global inactive. Our [activation check](../../lessons/experiments/boundary.py#L133-L137) requires both the active layer and its receipt. A [receipt can record zero matches](../../Tree-Ring-Memory/docs/integrations/a0lite.md#L152-L156).\n- **Team lessons.** The optional `tree-ring-lessons` command keeps a separate ledger of test results. Its [reader](../../lessons/operator.md#L89-L100) checks whether a reviewed finding still applies to the current build and, when relevant, the host.","new_start":14,"new_end":20},{"action":"R14","code":"E235","title":"Link SQLite’s lookup and the core comparison rule separately","short":"Comparison links","ids":["S01"],"start":92,"end":92,"old":"- **Historical comparison.** At approval, `--contrast` names one retained observation by its distinct ID. It may predate the immediate predecessor. The [ledger and core](../../Tree-Ring-Memory/crates/tree-ring-memory-core/src/lessons.rs) require the same lesson, check name and probe digest with opposite conclusive outcomes. The earlier observation and filing times must each be no later than their counterparts on the head. The earlier entry must pass its own clock, suspension, review and expiry checks. The head’s approval authorizes this historical use. The earlier observation does not require a separate approval as live advice. Preserve its own revision and host even when they differ from today’s. Only the head supplies guidance. A historical comparison remains optional for ordinary recall. The [transfer study](#6-test-whether-the-next-agent-chooses-a-better-check) requires a specific earlier failure in both evidence conditions.","change":"- **Historical comparison.** At approval, `--contrast` names one retained observation by its distinct ID. It may predate the immediate predecessor. The [SQLite approval check](../../Tree-Ring-Memory/crates/tree-ring-memory-sqlite/src/lessons.rs#L403-L409) looks up that ID for the current lesson and calls the [core comparison rule](../../Tree-Ring-Memory/crates/tree-ring-memory-core/src/lessons.rs#L345-L358). The rule requires the same lesson, check name and probe digest with opposite conclusive outcomes. The earlier observation and filing times must each be no later than their counterparts on the head. The earlier entry must pass its own clock, suspension, review and expiry checks. The head’s approval authorizes this historical use. The earlier observation does not require a separate approval as live advice. Preserve its own revision and host even when they differ from today’s. Only the head supplies guidance. A historical comparison remains optional for ordinary recall. The [transfer study](#6-test-whether-the-next-agent-chooses-a-better-check) requires a specific earlier failure in both evidence conditions.","new_start":98,"new_end":98}],"issues":[{"id":"C04","action":"R14","title":"Orientation to the existing system","observation":"The ordinary store, host activation and lesson lookup need a short introduction.","reviewer":"Comprehension","persona":"egm-comprehension","severity":"Nit","source":"../review-fresh/comprehension_report.md#L21","stage":"6","scope":"[14](../review-evidence/after-r13/2026-12-21-tree-ring-repository-lessons-design.md#L14) (Overview)","original":"[14](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L14) · [20–24](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L20-L24) · [67](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L67) · [75](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L75) · [209](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L209) · [278](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L278)","rationale":"The examples let me infer that Tree Ring stores project notes and a0lite hosts a memory plugin. A short introduction connecting the ordinary note store, the plugin’s Global layer and the separate lessons reader would make it easier to understand why a completed turn, activation and successful recall are three different outcomes. The distinction arrives most clearly in the experiment instructions near the end.","why":"The overview introduces a learning team before explaining what the underlying systems do. A reader can mistake successful delivery for successful retrieval. In [one historical variant](../lessons/results/interventions.json#L280-L311) a scripted reply arrived twice without Global activation. A [second variant](../lessons/results/interventions.json#L472-L503) produced the same reply with activation. The [project-note test](../lessons/experiments/selection_oracle.py#L75-L118) asks whether the next workflow can see the intended text. A [lesson read](../lessons/operator.md#L89-L100) asks whether the team can still rely on a reviewed result. Defining those checks up front makes the later failure examples interpretable.","summary":"Add three short bullets after the overview’s introduction. Identify the evidence needed for project recall, Global activation and reuse of a reviewed result.","edits":["E234"]},{"id":"S01","action":"R14","title":"Link both implementations of the comparison rule","observation":"The comparison rule names two implementations and links to just one.","reviewer":"Structure","persona":"egm-structural","severity":"Nit","source":"../review-fresh/critic_report.md#L29","stage":"7","scope":"[92](../review-evidence/after-r13/2026-12-21-tree-ring-repository-lessons-design.md#L92) (What earns a ring)","original":"[88](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L88)","rationale":"Line 88 names two components and links to one. Link [the SQLite approval check](../Tree-Ring-Memory/crates/tree-ring-memory-sqlite/src/lessons.rs#L403-L409) and [the core comparison rules](../Tree-Ring-Memory/crates/tree-ring-memory-core/src/lessons.rs#L345-L358) separately.","why":"The current link opens the whole core file. It omits the call site that retrieves the selected observation for this lesson. [SQLite](../Tree-Ring-Memory/crates/tree-ring-memory-sqlite/src/lessons.rs#L403-L409) performs that lookup inside approval, then calls [`supports_contrast`](../Tree-Ring-Memory/crates/tree-ring-memory-core/src/lessons.rs#L345-L358). The [SQLite test](../Tree-Ring-Memory/crates/tree-ring-memory-sqlite/src/lessons.rs#L642-L664) rejects a same-outcome comparison and accepts an earlier opposite result. Direct links let maintainers check both parts without changing the rule.","summary":"Replace the combined link with precise ranges for SQLite’s lookup and the core eligibility rule. Preserve the existing chronology, review and guidance requirements.","edits":["E235"]}],"results":{"host":{"configurations":{"readonly_missing":4,"turn_and_global_receipt":16,"turn_without_global_receipt":4},"examples":[{"global_active":false,"host":"0.19.0","model_calls":1,"observed":"turn_without_global_receipt","ok":false,"receipt":false},{"global_active":true,"host":"0.19.0","model_calls":1,"observed":"turn_and_global_receipt","ok":true,"receipt":true}]},"ledger":[{"bytes":1313,"commit":"21d0a92f32748e263646e64510c9d703c63ad8b1","status":"ready"},{"bytes":0,"commit":"a6f10e08ccc2df013cbcb76400c4027ee50b25ad","status":"recheck_revision"},{"bytes":0,"commit":"f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd","status":"changed_inputs"}],"passed":{"cli":["changed_host_and_changed_test_are_distinguished","changed_or_omitted_host_invalidates_identical_source","clean_unwatched_change_requires_explicit_opt_in_and_divergence_blocks_it","fresh_review_only_and_prior_result_is_history_after_failure","ledger_is_private_and_guarded_against_link_aliases","proof_tampering_sensitive_text_and_retargeting_are_refused","reversal_suggests_omitted_file_without_modifying_scope","suspension_cannot_be_removed_by_replaying_or_approving_a_pending_attempt","suspension_survives_interruption_and_checkout_rollback_until_remeasured","tracked_dirty_renamed_missing_and_new_input_hold_the_packet"],"core":["lessons::tests::changed_tests_cannot_establish_a_reversal","lessons::tests::deadlines_run_from_observation_even_on_a_late_write","lessons::tests::no_implicit_authority_on_code_change_or_damaged_snapshot","lessons::tests::only_complete_approved_packets_fit","lessons::tests::reject_ambiguous_evidence_and_sensitive_fields"],"sqlite":["lessons::tests::compare_only_a_live_opposite_outcome_of_the_same_check","lessons::tests::duplicate_delivery_preserves_time_and_a_racing_successor_loses","lessons::tests::expired_head_cannot_resurrect_an_older_approved_attempt","lessons::tests::large_ledgers_reject_incomplete_listing_and_keep_exact_lookup_available","lessons::tests::suspension_cannot_be_bypassed_by_a_later_backfill_or_expired_body","lessons::tests::upgrade_is_explicit_checkout_specific_and_rejects_missing_cutoffs","lessons::tests::withdrawal_clears_series_and_rejects_a_replayed_creation"]},"revision":"3ad0746213952b8d98fb5f0e093b47f9cb843025","sources":{"Tree-Ring-Memory/crates/tree-ring-memory-cli/tests/repository_lessons.rs":"d4ffe4ec8faa909ec1bf84ff0887743c73a0349eb31fa1e8728cec68e887af28","Tree-Ring-Memory/crates/tree-ring-memory-core/src/lessons.rs":"07dca6bbfd90b69c4df42bf3d296587fb284516b670ad76c4f40854105022b69","Tree-Ring-Memory/crates/tree-ring-memory-sqlite/src/lessons.rs":"99f24e7b7e213771c233f201be49795e4ec9ef9f05c2f40b9d3b9901357ae7be"},"writer":[{"commit":"f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd","notes":{"decoy":{"label":"Other_B","visible":false},"explicit":{"label":"Willow_A","visible":false},"implicit":{"label":"Willow-A","visible":true}},"stage":"edited"},{"commit":"f1e9a13b7b5aef6193845c997bf0add929ceb84d","notes":{"decoy":{"label":"Other-B","visible":false},"explicit":{"label":"Willow-A","visible":true},"implicit":{"label":"Willow-A","visible":true}},"stage":"restored"}]},"cases":[{"caption":"The host reached the scripted provider on both runs. The plugin used the older configuration field.","path":"../lessons/results/interventions.json#L280-L311","question":"Does the reply prove that Global memory activated?","yes":false,"reason":"Both turns finished with Global inactive and no activation receipt."},{"caption":"The compatibility check changed how the plugin reads its configuration. The same host and scripted provider returned the same reply.","path":"../lessons/results/interventions.json#L472-L503","question":"Does an active Global layer with a receipt prove that a specific project note came back?","yes":false,"reason":"A receipt can record zero matches. Look for the intended note in a later workflow for the same project."},{"caption":"The Writer saved the explicit project as Willow_A. The later workflow looked under Willow-A. Inferred naming still worked.","path":"../review-r12/checks/observed/handoff.json","question":"Could checking only the inferred project hide a recall failure?","yes":true,"reason":"The inferred path found the note. The explicit project name changed, so that lookup missed it."},{"caption":"Restoring the Writer preserved Willow-A on both paths. The note from the other project stayed out of the results.","path":"../review-r12/checks/observed/handoff.json","question":"Did both naming paths retrieve the expected note in the later workflow?","yes":true,"reason":"The intended note appeared on both paths. This result covers these project names and checks."},{"caption":"The same approved ID was read on three revisions. The two changed revisions supplied zero bytes of evidence.","path":"../review-r13/checks/observed/operator.json","question":"Does withholding a lesson after a documentation change prove the old finding was wrong?","yes":false,"reason":"The revision changed. The reader withheld the old advice until the team checks whether the evidence still applies."}]}</script>
+<script>(()=>{
+"use strict";
+const q=s=>document.querySelector(s), nodes=s=>[...document.querySelectorAll(s)];
+const {actions,edits,issues,name}=JSON.parse(q("#records").textContent);
+const elem=(tag,text,cl)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cl)e.className=cl;return e};
+const link=(path,label)=>{let e=elem("a",label);e.setAttribute("href",path);return e};
+const press=(btn,bool)=>btn.setAttribute("aria-pressed",String(bool));
+function rich(el,raw){
+ raw.split(String.fromCharCode(96)).forEach((v,i)=>{
+  if(i%2)el.append(elem("code",v));
+  else v.split("**").forEach((s,j)=>el.append(j%2?elem("strong",s):document.createTextNode(s)));
+ });
+}
+function read(el,raw){
+ el.replaceChildren();
+ if(mode==="raw"){el.append(elem("pre",raw));return}
+ for(const line of raw.split("\n")){
+  let s=line.trim();
+  if(!s)continue;
+  const bullet=s.startsWith("- ");
+  if(bullet)s=s.slice(2);
+  const p=elem("p",null,bullet?"bullet":"");
+  const dir=el.id==="old-text"?"../review-evidence/after-r13/":"../docs/designs/";
+  let last=0;
+  for(const m of s.matchAll(/\[([^\]]+)\]\((\.\.\/\.\.\/[^)]+|#[^)]+)\)/g)){
+    rich(p,s.slice(last,m.index));
+    const url=m[2].startsWith("#")?dir+name+m[2]:"../"+m[2].slice(6);
+    const ref=link(url,"");rich(ref,m[1]);p.append(ref);
+    last=m.index+m[0].length;
+  }
+  rich(p,s.slice(last));el.append(p);
+ }
+}
+const shortTitles=["Three systems", "Comparison links"];
+const tiny=window.matchMedia("(max-width: 900px)");
+function optionTitle(e){return e.code+" · "+(tiny.matches?shortTitles[edits.indexOf(e)]:e.title)}
+let mode="read",selected,section="R14",list=[],index=0;
+const {results,cases}=JSON.parse(q("#records").textContent);
+let exercise=0;
+function stage(i){
+ exercise=i;
+ nodes("#stages button").forEach((b,j)=>press(b,i===j));
+ nodes("#answers button").forEach(b=>press(b,false));
+ q("#answer").replaceChildren();
+ q("#signals").replaceChildren();
+ const signal=(name,value,meta,state="")=>{
+   const node=elem("div",null,"signal "+state);
+   node.append(elem("span",name),elem("strong",value),elem("small",meta));
+   q("#signals").append(node);
+ };
+ if(i<2){
+   const h=results.host.examples[i];
+   const active=h.global_active && h.receipt;
+   signal("Scripted reply",h.model_calls===1?"“done”":"None","a0lite "+h.host+" · 2 of 2 runs","ok");
+   signal("Global layer",h.global_active?"Active":"Inactive",h.receipt?"Receipt present":"Receipt absent",active?"ok":"hold");
+   signal("Project note","Untested","No target note in this test");
+ }else if(i<4){
+   const {notes}=results.writer[i-2];
+   for(const [key,label] of [["explicit","Explicit project"],["implicit","Inferred project"],["decoy","Other project"]]){
+     const sample=notes[key];
+     const good=key==="decoy"?!sample.visible:sample.visible;
+     signal(label,sample.visible?"Note found":key==="decoy"?"Kept private":"Note missing",sample.label,good?"ok":"hold");
+   }
+ }else{
+   results.ledger.forEach((r,j)=>signal(["Tested revision","Documentation edit","Watched file edit"][j],
+    r.status,r.commit.slice(0,7)+" · "+r.bytes+" bytes",r.status==="ready"?"ok":"hold"));
+ }
+ const r=cases[i];
+ q("#source").replaceChildren(r.caption+" ",link(r.path,"Open record →"));
+ q("#question").textContent=r.question;
+}
+nodes("#answers button").forEach(b=>b.addEventListener("click",()=>{
+ nodes("#answers button").forEach(other=>press(other,b===other));
+ const r=cases[exercise],right=r.yes===(b.dataset.choice==="yes");
+ const ans=q("#answer");
+ ans.className=right?"ok":"hold";
+ ans.replaceChildren(elem("strong",right?"Correct. ":"Look again. "),r.reason);
+}));
+function drawAction(action,idx=0){
+ section=action;
+ const a=actions[action];
+ nodes("[data-action]").forEach(b=>press(b,b.dataset.action===action));
+ q("#problem").textContent=a.problem;
+ q("#explain").textContent=a.explain;
+ q("#labname").textContent=a.name;
+ q("#stages").replaceChildren();
+ a.stages.forEach(([title,outcome,_,warn],i)=>{
+  const b=elem("button",null,warn?"issue":"");b.type="button";
+  b.append(elem("b",title),elem("span",outcome));
+  b.addEventListener("click",()=>stage(i));q("#stages").append(b);
+ });
+ stage(0);
+ q("#limit").textContent=a.limit;
+ q("#findings").replaceChildren();
+ list=edits.filter(e=>e.action===action);
+ for(const f of issues.filter(f=>f.action===action)){
+  const row=elem("div"), detail=elem("div"), text=elem("p"), refs=elem("div",null,"refs");
+  text.textContent=f.observation;detail.append(text);
+  const origin=link(f.source,f.reviewer+" →");refs.append(origin);
+  for(const id of f.edits){
+   const b=elem("button",id);b.type="button";b.dataset.ref=id;
+   b.setAttribute("aria-label","Show edit "+id+" for "+f.id);
+   b.addEventListener("click",()=>{
+    drawEdit(list.findIndex(x=>x.code===id));
+    q("#selector").focus({preventScroll:true});q("#edits").scrollIntoView();
+   });
+   refs.append(b);
+  }
+  detail.append(refs);
+  row.append(elem("strong",f.id+" · "+f.severity,f.severity),detail);
+  q("#findings").append(row);
+ }
+ q("#selector").replaceChildren();
+ list.forEach(e=>q("#selector").add(new Option(optionTitle(e),e.code)));
+ drawEdit(idx);
+}
+function position(s,e){return "L"+s+(s===e?"":"–"+e)}
+function target(path,s,e){return link(path+"#L"+s+(s===e?"":"-L"+e),position(s,e)+" →")}
+function drawEdit(i){
+ index=i;
+ const e=list[i];selected=e.code;
+ try{history.replaceState(null,"","#"+selected)}catch(_){}
+ q("#selector").value=e.code;
+ q("#back").disabled=i===0;q("#forward").disabled=i+1===list.length;
+ q("#meta").replaceChildren(link("goldfish_review_report.md#"+e.code.toLowerCase(),e.code+" →"),
+  "  ·  "+(i+1)+" of "+list.length+"  ·  "+e.ids.join("  ·  "));
+ if(tiny.matches)q("#meta").append(elem("p",e.title));
+ q("#old-target").replaceChildren(target("../review-evidence/after-r13/"+name,e.start,e.end));
+ q("#new-target").replaceChildren(target("../docs/designs/"+name,e.new_start,e.new_end));
+ read(q("#old-text"),e.old);read(q("#new-text"),e.change);
+}
+q("#selector").addEventListener("change",e=>drawEdit(e.target.selectedIndex));
+q("#back").addEventListener("click",()=>drawEdit(index-1));
+q("#forward").addEventListener("click",()=>drawEdit(index+1));
+nodes("[data-action]").forEach(b=>b.addEventListener("click",()=>drawAction(b.dataset.action)));
+nodes("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
+ mode=b.dataset.mode;nodes("[data-mode]").forEach(t=>press(t,t===b));drawEdit(index);
+}));
+tiny.addEventListener("change",()=>{
+  list.forEach((e,i)=>q("#selector").options[i].textContent=optionTitle(e));drawEdit(index);
+});
+const fromURL=edits.find(e=>e.code===location.hash.slice(1).toUpperCase());
+if(fromURL){
+ drawAction(fromURL.action,edits.filter(e=>e.action===fromURL.action).findIndex(e=>e.code===fromURL.code));
+ q("#edits").scrollIntoView();
+}else drawAction("R14");
+})();</script>
+</body>
+</html>

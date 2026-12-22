@@ -1,6 +1,6 @@
 # R13 · What can the next agent use?
 
-**Resolved on 22 December 2026.** The author approved [all 14 edits](changes.csv) covering six [R13 findings](../review-fresh/consolidated_review_report.md#r13-distinguish-filing-approval-and-model-access). The [approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md#file-and-approve-one-observation) separates filing, review and evidence delivery. The [R12 input](../review-evidence/after-r12/2026-12-21-tree-ring-repository-lessons-design.md) and [pre-approval files](before-approval.zip) preserve the decision history.
+**Resolved on 22 December 2026.** The author approved [all 14 edits](changes.csv) covering six [R13 findings](../review-fresh/consolidated_review_report.md#r13-distinguish-filing-approval-and-model-access). The [approved R13 copy](../review-evidence/after-r13/2026-12-21-tree-ring-repository-lessons-design.md#file-and-approve-one-observation) separates filing, review and evidence delivery. The [R12 input](../review-evidence/after-r12/2026-12-21-tree-ring-repository-lessons-design.md) and [pre-approval files](before-approval.zip) preserve the decision history.
 
 [Compare the traces](index.html) · [Read the annotated report](goldfish_review_report.md) · [Read the applied design](design/2026-12-21-tree-ring-repository-lessons-design.md) · [Inspect the patch](r13.patch)
 
@@ -21,4 +21,4 @@ python3 -I -B review-r13/verify_packet.py
 
 With Python alone, [verify the R13 evidence](checks/README.md#check-the-saved-evidence). For a fresh test with both a0lite versions and the local model, follow the [replay instructions](checks/README.md#repeat-with-new-measurements). The [saved records](checks/observed/operator.json) contain only public fixtures. A successful replay does not authorize a deployment.
 
-The [remaining review action](../review-fresh/consolidated_review_report.md#r14-explain-the-three-systems-and-link-both-checks) covers two Nit findings. Transfer to new tasks remains unmeasured.
+R13 left two Nit findings open. The [R14 decision](../review-r14/README.md) closed both. Transfer to new tasks remains unmeasured.

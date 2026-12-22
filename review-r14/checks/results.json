@@ -1,0 +1,118 @@
+{
+  "host": {
+    "configurations": {
+      "readonly_missing": 4,
+      "turn_and_global_receipt": 16,
+      "turn_without_global_receipt": 4
+    },
+    "examples": [
+      {
+        "global_active": false,
+        "host": "0.19.0",
+        "model_calls": 1,
+        "observed": "turn_without_global_receipt",
+        "ok": false,
+        "receipt": false
+      },
+      {
+        "global_active": true,
+        "host": "0.19.0",
+        "model_calls": 1,
+        "observed": "turn_and_global_receipt",
+        "ok": true,
+        "receipt": true
+      }
+    ]
+  },
+  "ledger": [
+    {
+      "bytes": 1313,
+      "commit": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "status": "ready"
+    },
+    {
+      "bytes": 0,
+      "commit": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+      "status": "recheck_revision"
+    },
+    {
+      "bytes": 0,
+      "commit": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+      "status": "changed_inputs"
+    }
+  ],
+  "passed": {
+    "cli": [
+      "changed_host_and_changed_test_are_distinguished",
+      "changed_or_omitted_host_invalidates_identical_source",
+      "clean_unwatched_change_requires_explicit_opt_in_and_divergence_blocks_it",
+      "fresh_review_only_and_prior_result_is_history_after_failure",
+      "ledger_is_private_and_guarded_against_link_aliases",
+      "proof_tampering_sensitive_text_and_retargeting_are_refused",
+      "reversal_suggests_omitted_file_without_modifying_scope",
+      "suspension_cannot_be_removed_by_replaying_or_approving_a_pending_attempt",
+      "suspension_survives_interruption_and_checkout_rollback_until_remeasured",
+      "tracked_dirty_renamed_missing_and_new_input_hold_the_packet"
+    ],
+    "core": [
+      "lessons::tests::changed_tests_cannot_establish_a_reversal",
+      "lessons::tests::deadlines_run_from_observation_even_on_a_late_write",
+      "lessons::tests::no_implicit_authority_on_code_change_or_damaged_snapshot",
+      "lessons::tests::only_complete_approved_packets_fit",
+      "lessons::tests::reject_ambiguous_evidence_and_sensitive_fields"
+    ],
+    "sqlite": [
+      "lessons::tests::compare_only_a_live_opposite_outcome_of_the_same_check",
+      "lessons::tests::duplicate_delivery_preserves_time_and_a_racing_successor_loses",
+      "lessons::tests::expired_head_cannot_resurrect_an_older_approved_attempt",
+      "lessons::tests::large_ledgers_reject_incomplete_listing_and_keep_exact_lookup_available",
+      "lessons::tests::suspension_cannot_be_bypassed_by_a_later_backfill_or_expired_body",
+      "lessons::tests::upgrade_is_explicit_checkout_specific_and_rejects_missing_cutoffs",
+      "lessons::tests::withdrawal_clears_series_and_rejects_a_replayed_creation"
+    ]
+  },
+  "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+  "sources": {
+    "Tree-Ring-Memory/crates/tree-ring-memory-cli/tests/repository_lessons.rs": "d4ffe4ec8faa909ec1bf84ff0887743c73a0349eb31fa1e8728cec68e887af28",
+    "Tree-Ring-Memory/crates/tree-ring-memory-core/src/lessons.rs": "07dca6bbfd90b69c4df42bf3d296587fb284516b670ad76c4f40854105022b69",
+    "Tree-Ring-Memory/crates/tree-ring-memory-sqlite/src/lessons.rs": "99f24e7b7e213771c233f201be49795e4ec9ef9f05c2f40b9d3b9901357ae7be"
+  },
+  "writer": [
+    {
+      "commit": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+      "notes": {
+        "decoy": {
+          "label": "Other_B",
+          "visible": false
+        },
+        "explicit": {
+          "label": "Willow_A",
+          "visible": false
+        },
+        "implicit": {
+          "label": "Willow-A",
+          "visible": true
+        }
+      },
+      "stage": "edited"
+    },
+    {
+      "commit": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+      "notes": {
+        "decoy": {
+          "label": "Other-B",
+          "visible": false
+        },
+        "explicit": {
+          "label": "Willow-A",
+          "visible": true
+        },
+        "implicit": {
+          "label": "Willow-A",
+          "visible": true
+        }
+      },
+      "stage": "restored"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Edit,Action,Findings,Before first,Before last,Applied first,Applied last,Change
+E234,R14,C04,14,14,14,20,"Introduce project notes, plugin activation and the lesson ledger"
+E235,R14,S01,92,92,98,98,Link SQLite’s lookup and the core comparison rule separately

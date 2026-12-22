@@ -2,7 +2,7 @@ Status: resolved
 
 # Goldfish Annotated Review Report
 
-**Target:** [Tree Ring Memory · Which team lessons still apply?](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–615 after application)
+**Target:** [Tree Ring Memory · Which team lessons still apply?](../review-evidence/after-r13/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–615 after application)
 
 **R13 resolved on 22 December 2026** · All 14 edits accepted and applied
 
@@ -348,4 +348,4 @@ Before [541](../review-evidence/after-r12/2026-12-21-tree-ring-repository-lesson
 
 ## Remaining scope
 
-The [fresh review](../review-fresh/consolidated_review_report.md#priorities) has 39 of 41 findings resolved. Only [R14](../review-fresh/consolidated_review_report.md#r14-explain-the-three-systems-and-link-both-checks) remains, with two Nit findings about orientation and source links. One trusted operator controls the local pilot. Shared deployment requires independent authenticated review.
+At R13, 39 of the [41 findings](../review-fresh/consolidated_review_report.md#priorities) were resolved. [R14](../review-r14/README.md) subsequently closed the two remaining findings. One trusted operator controls the local pilot. Shared deployment requires independent authenticated review.
