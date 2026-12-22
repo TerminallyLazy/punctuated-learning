@@ -7,3 +7,6 @@
 # Keep research snapshots and generated viewers out of the runtime language mix.
 evidence/** linguist-vendored
 docs/learning-lab.html linguist-generated
+docs/figures/*.svg linguist-generated
+docs/figures/*.csv linguist-generated
+*.png binary

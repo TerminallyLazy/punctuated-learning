@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 675" width="360" height="675" role="img" aria-labelledby="title desc">
+<title id="title">Sixteen decisions. Two policy changes.</title>
+<desc id="desc">In a replay of controlled Tree Ring writer changes, the worker had no extra rules on W01–W07 and one on W08–W16. The learner froze proposals after W04 and W11. Operator approval after W07 and W16 activated the rules. The second rule had no further new cases.</desc>
+<rect x="0" y="0" width="360" height="675" fill="#fcf9f0"/>
+<rect x="16" y="17" width="10" height="10" fill="#ff6336"/>
+<text x="35" y="27" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#0b3033" font-weight="700" text-anchor="start" letter-spacing="1">PUNCTUATED LEARNING</text>
+<text x="344" y="27" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#0b3033" font-weight="400" text-anchor="end" letter-spacing="0">01 / TREE RING</text>
+<text x="16" y="60" font-family="Georgia, 'Liberation Serif', 'Times New Roman', serif" font-size="29" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="-0.5">Sixteen decisions.</text>
+<text x="16" y="95" font-family="Georgia, 'Liberation Serif', 'Times New Roman', serif" font-size="29" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="-0.5">Two policy changes.</text>
+<text x="16" y="123" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="0">The worker kept its policy during shadow tests.</text>
+<text x="16" y="142" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="0">Each approval added one rule.</text>
+<circle cx="23" cy="174" r="5" fill="#006858" stroke="#006858" stroke-width="2.5"/>
+<text x="37" y="179" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Teaching case</text>
+<circle cx="149" cy="174" r="5" fill="#fcf9f0" stroke="#006858" stroke-width="2.5"/>
+<text x="163" y="179" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Shadow test</text>
+<rect x="256" y="168" width="12" height="12" fill="#c4431d"/>
+<text x="276" y="179" font-family="Arial, 'Liberation Sans', sans-serif" font-size="12.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Approval</text>
+<text x="16" y="218" font-family="Arial, 'Liberation Sans', sans-serif" font-size="16" fill="#0b3033" font-weight="700" text-anchor="start" letter-spacing="0">Supplied names</text>
+<text x="344" y="218" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#405d5d" font-weight="400" text-anchor="end" letter-spacing="0">LEARNED RULES</text>
+<text x="22" y="327" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" fill="#0b3033" font-weight="700" text-anchor="middle" letter-spacing="0">0</text>
+<rect x="30" y="322" width="240" height="1" fill="#c8d3ca"/>
+<text x="22" y="257" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" fill="#0b3033" font-weight="700" text-anchor="middle" letter-spacing="0">1</text>
+<rect x="30" y="252" width="240" height="1" fill="#c8d3ca"/>
+<path d="M30 322H62" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46" cy="322" r="5" fill="#006858" stroke="#006858" stroke-width="2.5"/>
+<text x="46" y="353" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">01</text>
+<path d="M62 322H94" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="78" cy="322" r="5" fill="#006858" stroke="#006858" stroke-width="2.5"/>
+<text x="78" y="353" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">02</text>
+<path d="M94 322H126" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="110" cy="322" r="5" fill="#006858" stroke="#006858" stroke-width="2.5"/>
+<text x="110" y="353" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">03</text>
+<path d="M126 322H158" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="142" cy="322" r="5" fill="#006858" stroke="#006858" stroke-width="2.5"/>
+<text x="142" y="353" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">04</text>
+<path d="M158 322H190" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="174" cy="322" r="5" fill="#fcf9f0" stroke="#006858" stroke-width="2.5"/>
+<text x="174" y="353" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">05</text>
+<path d="M190 322H222" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="206" cy="322" r="5" fill="#fcf9f0" stroke="#006858" stroke-width="2.5"/>
+<text x="206" y="353" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">06</text>
+<path d="M222 322H254" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="238" cy="322" r="5" fill="#fcf9f0" stroke="#006858" stroke-width="2.5"/>
+<path d="M254 322V252" fill="none" stroke="#c4431d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M254 252H270" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="248" y="246" width="12" height="12" fill="#c4431d"/>
+<text x="238" y="353" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">07</text>
+<text x="16" y="391" font-family="Arial, 'Liberation Sans', sans-serif" font-size="16" fill="#0b3033" font-weight="700" text-anchor="start" letter-spacing="0">Project isolation</text>
+<text x="344" y="391" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#405d5d" font-weight="400" text-anchor="end" letter-spacing="0">LEARNED RULES</text>
+<text x="22" y="500" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" fill="#0b3033" font-weight="700" text-anchor="middle" letter-spacing="0">1</text>
+<rect x="30" y="495" width="304" height="1" fill="#c8d3ca"/>
+<text x="22" y="430" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" fill="#0b3033" font-weight="700" text-anchor="middle" letter-spacing="0">2</text>
+<rect x="30" y="425" width="304" height="1" fill="#c8d3ca"/>
+<path d="M30 495H62" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46" cy="495" r="5" fill="#006858" stroke="#006858" stroke-width="2.5"/>
+<text x="46" y="526" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">08</text>
+<path d="M62 495H94" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="78" cy="495" r="5" fill="#006858" stroke="#006858" stroke-width="2.5"/>
+<text x="78" y="526" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">09</text>
+<path d="M94 495H126" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="110" cy="495" r="5" fill="#006858" stroke="#006858" stroke-width="2.5"/>
+<text x="110" y="526" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">10</text>
+<path d="M126 495H158" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="142" cy="495" r="5" fill="#006858" stroke="#006858" stroke-width="2.5"/>
+<text x="142" y="526" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">11</text>
+<path d="M158 495H190" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="174" cy="495" r="5" fill="#fcf9f0" stroke="#006858" stroke-width="2.5"/>
+<text x="174" y="526" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">12</text>
+<path d="M190 495H222" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="206" cy="495" r="5" fill="#fcf9f0" stroke="#006858" stroke-width="2.5"/>
+<text x="206" y="526" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">13</text>
+<path d="M222 495H254" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="238" cy="495" r="5" fill="#fcf9f0" stroke="#006858" stroke-width="2.5"/>
+<text x="238" y="526" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">14</text>
+<path d="M254 495H286" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="270" cy="495" r="5" fill="#fcf9f0" stroke="#006858" stroke-width="2.5"/>
+<text x="270" y="526" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">15</text>
+<path d="M286 495H318" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="302" cy="495" r="5" fill="#fcf9f0" stroke="#006858" stroke-width="2.5"/>
+<path d="M318 495V425" fill="none" stroke="#c4431d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M318 425H334" fill="none" stroke="#006858" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="312" y="419" width="12" height="12" fill="#c4431d"/>
+<text x="302" y="526" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#405d5d" font-weight="400" text-anchor="middle" letter-spacing="0">16</text>
+<rect x="16" y="548" width="328" height="1" fill="#c8d3ca"/>
+<text x="16" y="573" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0b3033" font-weight="700" text-anchor="start" letter-spacing="0">Controlled writer edits, in case order.</text>
+<text x="16" y="596" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="0">Proposals froze after W04 and W11. The second</text>
+<text x="16" y="615" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="0">release came after the final new case.</text>
+<text x="16" y="652" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="0">Source   writer.csv  /  sandbox replay</text>
+</svg>

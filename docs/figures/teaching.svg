@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 667" width="960" height="667" role="img" aria-labelledby="title desc">
+<title id="title">Each role missed more than half its cases</title>
+<desc id="desc">All roles saw the same 16 teaching cases. Builder chose correctly 3 times and used 1,899 input plus output tokens. Challenger chose correctly 6 times and used 1,931 input plus output tokens. Solo chose correctly 7 times and used 1,819 input plus output tokens. Retry chose correctly 4 times and used 1,995 input plus output tokens. Both methods took 32 turns. Feedback alone needed no teaching calls.</desc>
+<rect x="0" y="0" width="960" height="667" fill="#0b3033"/>
+<rect x="36" y="25" width="10" height="10" fill="#ff6336"/>
+<text x="55" y="35" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#fcf9f0" font-weight="700" text-anchor="start" letter-spacing="1">PUNCTUATED LEARNING</text>
+<text x="924" y="35" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#fcf9f0" font-weight="400" text-anchor="end" letter-spacing="0">03 / TEACHING</text>
+<text x="36" y="89" font-family="Georgia, 'Liberation Serif', 'Times New Roman', serif" font-size="44" fill="#fcf9f0" font-weight="400" text-anchor="start" letter-spacing="-1">Each role missed more than half its cases</text>
+<text x="36" y="121" font-family="Arial, 'Liberation Sans', sans-serif" font-size="17" fill="#d7efe5" font-weight="400" text-anchor="start" letter-spacing="0">Each role saw the same 16 teaching cases. Only later cases counted in the final scores.</text>
+<rect x="36" y="154" width="888" height="1" fill="#537072"/>
+<text x="36" y="195" font-family="Arial, 'Liberation Sans', sans-serif" font-size="25" fill="#fcf9f0" font-weight="700" text-anchor="start" letter-spacing="0">Team</text>
+<text x="456" y="195" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" fill="#d7efe5" font-weight="400" text-anchor="end" letter-spacing="0">32 calls  /  3,830 tokens</text>
+<text x="36" y="220" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" fill="#cae1db" font-weight="400" text-anchor="start" letter-spacing="0">Correct choices out of 16</text>
+<text x="36" y="255" font-family="Arial, 'Liberation Sans', sans-serif" font-size="17" fill="#fcf9f0" font-weight="700" text-anchor="start" letter-spacing="0">Builder</text>
+<text x="456" y="255" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="18" fill="#fcf9f0" font-weight="700" text-anchor="end" letter-spacing="0">3/16</text>
+<rect x="36.0" y="264" width="23.4375" height="22" fill="#79e2c5"/>
+<rect x="62.4375" y="264" width="23.4375" height="22" fill="#79e2c5"/>
+<rect x="88.875" y="264" width="23.4375" height="22" fill="#79e2c5"/>
+<rect x="115.3125" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="141.75" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="168.1875" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="194.625" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="221.0625" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="247.5" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="273.9375" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="300.375" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="326.8125" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="353.25" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="379.6875" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="406.125" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="432.5625" y="264" width="23.4375" height="22" fill="#406264"/>
+<text x="36" y="304" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#cae1db" font-weight="400" text-anchor="start" letter-spacing="0">1,899 tokens</text>
+<text x="36" y="347" font-family="Arial, 'Liberation Sans', sans-serif" font-size="17" fill="#fcf9f0" font-weight="700" text-anchor="start" letter-spacing="0">Challenger</text>
+<text x="456" y="347" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="18" fill="#fcf9f0" font-weight="700" text-anchor="end" letter-spacing="0">6/16</text>
+<rect x="36.0" y="356" width="23.4375" height="22" fill="#79e2c5"/>
+<rect x="62.4375" y="356" width="23.4375" height="22" fill="#79e2c5"/>
+<rect x="88.875" y="356" width="23.4375" height="22" fill="#79e2c5"/>
+<rect x="115.3125" y="356" width="23.4375" height="22" fill="#79e2c5"/>
+<rect x="141.75" y="356" width="23.4375" height="22" fill="#79e2c5"/>
+<rect x="168.1875" y="356" width="23.4375" height="22" fill="#79e2c5"/>
+<rect x="194.625" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="221.0625" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="247.5" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="273.9375" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="300.375" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="326.8125" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="353.25" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="379.6875" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="406.125" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="432.5625" y="356" width="23.4375" height="22" fill="#406264"/>
+<text x="36" y="396" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#cae1db" font-weight="400" text-anchor="start" letter-spacing="0">1,931 tokens</text>
+<text x="504" y="195" font-family="Arial, 'Liberation Sans', sans-serif" font-size="25" fill="#fcf9f0" font-weight="700" text-anchor="start" letter-spacing="0">Solo</text>
+<text x="924" y="195" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" fill="#d7efe5" font-weight="400" text-anchor="end" letter-spacing="0">32 calls  /  3,814 tokens</text>
+<text x="504" y="220" font-family="Arial, 'Liberation Sans', sans-serif" font-size="15" fill="#cae1db" font-weight="400" text-anchor="start" letter-spacing="0">Correct choices out of 16</text>
+<text x="504" y="255" font-family="Arial, 'Liberation Sans', sans-serif" font-size="17" fill="#fcf9f0" font-weight="700" text-anchor="start" letter-spacing="0">First pass</text>
+<text x="924" y="255" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="18" fill="#fcf9f0" font-weight="700" text-anchor="end" letter-spacing="0">7/16</text>
+<rect x="504.0" y="264" width="23.4375" height="22" fill="#ff9368"/>
+<rect x="530.4375" y="264" width="23.4375" height="22" fill="#ff9368"/>
+<rect x="556.875" y="264" width="23.4375" height="22" fill="#ff9368"/>
+<rect x="583.3125" y="264" width="23.4375" height="22" fill="#ff9368"/>
+<rect x="609.75" y="264" width="23.4375" height="22" fill="#ff9368"/>
+<rect x="636.1875" y="264" width="23.4375" height="22" fill="#ff9368"/>
+<rect x="662.625" y="264" width="23.4375" height="22" fill="#ff9368"/>
+<rect x="689.0625" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="715.5" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="741.9375" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="768.375" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="794.8125" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="821.25" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="847.6875" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="874.125" y="264" width="23.4375" height="22" fill="#406264"/>
+<rect x="900.5625" y="264" width="23.4375" height="22" fill="#406264"/>
+<text x="504" y="304" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#cae1db" font-weight="400" text-anchor="start" letter-spacing="0">1,819 tokens</text>
+<text x="504" y="347" font-family="Arial, 'Liberation Sans', sans-serif" font-size="17" fill="#fcf9f0" font-weight="700" text-anchor="start" letter-spacing="0">Retry</text>
+<text x="924" y="347" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="18" fill="#fcf9f0" font-weight="700" text-anchor="end" letter-spacing="0">4/16</text>
+<rect x="504.0" y="356" width="23.4375" height="22" fill="#ff9368"/>
+<rect x="530.4375" y="356" width="23.4375" height="22" fill="#ff9368"/>
+<rect x="556.875" y="356" width="23.4375" height="22" fill="#ff9368"/>
+<rect x="583.3125" y="356" width="23.4375" height="22" fill="#ff9368"/>
+<rect x="609.75" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="636.1875" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="662.625" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="689.0625" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="715.5" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="741.9375" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="768.375" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="794.8125" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="821.25" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="847.6875" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="874.125" y="356" width="23.4375" height="22" fill="#406264"/>
+<rect x="900.5625" y="356" width="23.4375" height="22" fill="#406264"/>
+<text x="504" y="396" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#cae1db" font-weight="400" text-anchor="start" letter-spacing="0">1,995 tokens</text>
+<rect x="36" y="447" width="888" height="1" fill="#537072"/>
+<text x="36" y="495" font-family="Georgia, 'Liberation Serif', 'Times New Roman', serif" font-size="31" fill="#fcf9f0" font-weight="400" text-anchor="start" letter-spacing="0">What the learner kept</text>
+<text x="36" y="530" font-family="Arial, 'Liberation Sans', sans-serif" font-size="17" fill="#d7efe5" font-weight="400" text-anchor="start" letter-spacing="0">One verified example can support a rule. The learner checks where the action works</text>
+<text x="36" y="555" font-family="Arial, 'Liberation Sans', sans-serif" font-size="17" fill="#d7efe5" font-weight="400" text-anchor="start" letter-spacing="0">and which earlier successes it must keep. Feedback alone tied both methods on later</text>
+<text x="36" y="580" font-family="Arial, 'Liberation Sans', sans-serif" font-size="17" fill="#d7efe5" font-weight="400" text-anchor="start" letter-spacing="0">cases with zero teaching calls.</text>
+<text x="36" y="633" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#d7efe5" font-weight="400" text-anchor="start" letter-spacing="0">Tokens include input and output. One local model played all four roles.</text>
+<text x="924" y="633" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#d7efe5" font-weight="400" text-anchor="end" letter-spacing="0">Source   docs/figures/teaching.csv</text>
+</svg>

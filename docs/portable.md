@@ -40,7 +40,7 @@ Unzip the package to inspect the sources and try a complete example. From the ex
 python3 examples/without_git.py
 ~~~
 
-Look for the quoted city in the output. The worker learns when to choose a CSV reader. It still uses the literal parser for a feed where quotation marks must be preserved. Open [the offline walkthrough](learning-lab.html) to inspect the separate Tree Ring and AnTT exercises.
+Look for the quoted city in the output. The worker learns when to choose a CSV reader. It still uses the literal parser for a feed where quotation marks must be preserved. Open [the offline walkthrough](learning-lab.html) to inspect the separate Tree Ring, AnTT and Python coding exercises. Expand a chart to save its source CSV.
 
 When you have a decision to measure, prepare a [configuration](https://github.com/TerminallyLazy/punctuated-learning/blob/main/docs/bring-your-own-task.md). Use `python3 punctuated.zip --state "$STATE" configure decision.json` from the folder with the ZIP. The measured pilot starts with zero training cases. Your earlier notes keep their original expiration dates and remain searchable through `recall import --notes`. Report fresh outcomes with `predict` and `feedback`. The default release check requires a separate [AnTT installation](https://github.com/TerminallyLazy/punctuated-learning/blob/main/docs/reproduce.md).
 

@@ -68,4 +68,4 @@ The runtime, configured dependencies and evidence are part of the approval. If a
 
 In 0.2.0 a worker could still dispatch the parent action when a withdrawn shadow case made `status` report `withheld`. Version 0.2.1 uses one evidence check for status, live recommendations, observations and predictions. The worker suppresses a result if it sees the hold when the action returns. Historical inspection remains possible while the relevant evidence is retained. An action that already ran may have had effects. Keep handlers pure or read-only.
 
-This is a single-operator experiment. Independent authenticated review remains a prerequisite for shared deployment.
+This is a single-operator experiment. Independent authenticated review remains a prerequisite for shared deployment. See the [state graph and hardening tests](state-management.md).

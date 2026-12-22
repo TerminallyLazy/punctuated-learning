@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1084" width="360" height="1084" role="img" aria-labelledby="title desc">
+<title id="title">Review alone leaves the old rule in charge</title>
+<desc id="desc">Two local, controlled parser runs. Each step reopens the pilot and checks dispatch. release, init to observing, held. release, configure to stasis, literal. release, third miss to burst, literal. release, freeze to shadow, literal. release, review to shadow, literal. release, approve to stasis, csv. release, contract change to withheld, held. release, rollback to withheld, held. release, stop to withheld, held. release, reset to stasis, literal. dismiss, init to observing, held. dismiss, configure to stasis, literal. dismiss, third miss to burst, literal. dismiss, freeze to shadow, literal. dismiss, review to shadow, literal. dismiss, withdraw validation to withheld, held. dismiss, stale approval refused to withheld, held. dismiss, dismiss to stasis, literal. dismiss, stop to withheld, held. dismiss, reset to stasis, literal.</desc>
+<rect x="0" y="0" width="360" height="1084" fill="#fcf9f0"/>
+<rect x="16" y="17" width="10" height="10" fill="#ff6336"/>
+<text x="35" y="27" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#0b3033" font-weight="700" text-anchor="start" letter-spacing="1">PUNCTUATED LEARNING</text>
+<text x="344" y="27" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#0b3033" font-weight="400" text-anchor="end" letter-spacing="0">04 / STATE TRACE</text>
+<text x="16" y="60" font-family="Georgia, 'Liberation Serif', 'Times New Roman', serif" font-size="28" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="-0.6">Review alone leaves the</text>
+<text x="16" y="94" font-family="Georgia, 'Liberation Serif', 'Times New Roman', serif" font-size="28" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="-0.6">old rule in charge</text>
+<text x="16" y="121" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="0">Two parser runs. After every step we reopened</text>
+<text x="16" y="140" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="0">the store and tested the same quoted row.</text>
+<text x="38" y="174" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="1">EVENT</text>
+<text x="164" y="174" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="1">PHASE</text>
+<text x="340" y="174" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#405d5d" font-weight="400" text-anchor="end" letter-spacing="1">ACTION</text>
+<path d="M21 204v136" fill="none" stroke="#78958b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="16" y="199" width="10" height="10" fill="#a23317"/>
+<text x="38" y="209" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Start notes</text>
+<text x="164" y="209" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">observing</text>
+<text x="340" y="209" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#a23317" font-weight="700" text-anchor="end" letter-spacing="0">Held</text>
+<circle cx="21" cy="238" r="5.5" fill="#006858"/>
+<text x="38" y="243" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Set up parsers</text>
+<text x="164" y="243" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">stasis</text>
+<text x="340" y="243" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#006858" font-weight="700" text-anchor="end" letter-spacing="0">Literal</text>
+<circle cx="21" cy="272" r="5.5" fill="#006858"/>
+<text x="38" y="277" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Third miss</text>
+<text x="164" y="277" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">burst</text>
+<text x="340" y="277" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#006858" font-weight="700" text-anchor="end" letter-spacing="0">Literal</text>
+<circle cx="21" cy="306" r="5.5" fill="#006858"/>
+<text x="38" y="311" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Freeze proposal</text>
+<text x="164" y="311" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">shadow</text>
+<text x="340" y="311" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#006858" font-weight="700" text-anchor="end" letter-spacing="0">Literal</text>
+<rect x="30" y="326" width="314" height="28" fill="#d7efe5"/>
+<circle cx="21" cy="340" r="5.5" fill="#006858"/>
+<text x="38" y="345" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Review passes</text>
+<text x="164" y="345" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">shadow</text>
+<text x="340" y="345" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#006858" font-weight="700" text-anchor="end" letter-spacing="0">Literal</text>
+<rect x="16" y="379" width="328" height="38" fill="#0b3033"/>
+<text x="28" y="404" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="16" fill="#ff9368" font-weight="700" text-anchor="start" letter-spacing="0">A</text>
+<text x="53" y="404" font-family="Arial, 'Liberation Sans', sans-serif" font-size="16" fill="#fcf9f0" font-weight="700" text-anchor="start" letter-spacing="0">Approve the rule</text>
+<text x="334" y="403" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#d7efe5" font-weight="400" text-anchor="end" letter-spacing="0">from shadow</text>
+<text x="38" y="444" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="1">EVENT</text>
+<text x="164" y="444" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="1">PHASE</text>
+<text x="340" y="444" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#405d5d" font-weight="400" text-anchor="end" letter-spacing="1">ACTION</text>
+<path d="M21 474v136" fill="none" stroke="#78958b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="30" y="460" width="314" height="28" fill="#d7efe5"/>
+<circle cx="21" cy="474" r="5.5" fill="#006858"/>
+<text x="38" y="479" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Approve</text>
+<text x="164" y="479" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">stasis</text>
+<text x="340" y="479" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#006858" font-weight="700" text-anchor="end" letter-spacing="0">CSV</text>
+<rect x="16" y="503" width="10" height="10" fill="#a23317"/>
+<text x="38" y="513" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Format changes</text>
+<text x="164" y="513" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">withheld</text>
+<text x="340" y="513" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#a23317" font-weight="700" text-anchor="end" letter-spacing="0">Held</text>
+<rect x="16" y="537" width="10" height="10" fill="#a23317"/>
+<text x="38" y="547" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Roll back</text>
+<text x="164" y="547" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">withheld</text>
+<text x="340" y="547" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#a23317" font-weight="700" text-anchor="end" letter-spacing="0">Held</text>
+<rect x="16" y="571" width="10" height="10" fill="#a23317"/>
+<text x="38" y="581" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Stop</text>
+<text x="164" y="581" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">withheld</text>
+<text x="340" y="581" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#a23317" font-weight="700" text-anchor="end" letter-spacing="0">Held</text>
+<circle cx="21" cy="610" r="5.5" fill="#006858"/>
+<text x="38" y="615" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Reset</text>
+<text x="164" y="615" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">stasis</text>
+<text x="340" y="615" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#006858" font-weight="700" text-anchor="end" letter-spacing="0">Literal</text>
+<rect x="16" y="657" width="328" height="38" fill="#0b3033"/>
+<text x="28" y="682" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="16" fill="#ff9368" font-weight="700" text-anchor="start" letter-spacing="0">B</text>
+<text x="53" y="682" font-family="Arial, 'Liberation Sans', sans-serif" font-size="16" fill="#fcf9f0" font-weight="700" text-anchor="start" letter-spacing="0">Withdraw evidence</text>
+<text x="334" y="681" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#d7efe5" font-weight="400" text-anchor="end" letter-spacing="0">from shadow</text>
+<text x="38" y="722" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="1">EVENT</text>
+<text x="164" y="722" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="1">PHASE</text>
+<text x="340" y="722" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#405d5d" font-weight="400" text-anchor="end" letter-spacing="1">ACTION</text>
+<path d="M21 752v136" fill="none" stroke="#78958b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="16" y="747" width="10" height="10" fill="#a23317"/>
+<text x="38" y="757" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Withdraw a case</text>
+<text x="164" y="757" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">withheld</text>
+<text x="340" y="757" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#a23317" font-weight="700" text-anchor="end" letter-spacing="0">Held</text>
+<rect x="16" y="781" width="10" height="10" fill="#a23317"/>
+<text x="38" y="791" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Approval refused</text>
+<text x="164" y="791" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">withheld</text>
+<text x="340" y="791" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#a23317" font-weight="700" text-anchor="end" letter-spacing="0">Held</text>
+<rect x="30" y="806" width="314" height="28" fill="#d7efe5"/>
+<circle cx="21" cy="820" r="5.5" fill="#006858"/>
+<text x="38" y="825" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Dismiss proposal</text>
+<text x="164" y="825" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">stasis</text>
+<text x="340" y="825" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#006858" font-weight="700" text-anchor="end" letter-spacing="0">Literal</text>
+<rect x="16" y="849" width="10" height="10" fill="#a23317"/>
+<text x="38" y="859" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Stop</text>
+<text x="164" y="859" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">withheld</text>
+<text x="340" y="859" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#a23317" font-weight="700" text-anchor="end" letter-spacing="0">Held</text>
+<circle cx="21" cy="888" r="5.5" fill="#006858"/>
+<text x="38" y="893" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Reset</text>
+<text x="164" y="893" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">stasis</text>
+<text x="340" y="893" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#006858" font-weight="700" text-anchor="end" letter-spacing="0">Literal</text>
+<rect x="16" y="929" width="328" height="1" fill="#c8d3ca"/>
+<text x="16" y="956" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="700" text-anchor="start" letter-spacing="0">A · Rollback could not fix the changed format.</text>
+<text x="16" y="979" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="700" text-anchor="start" letter-spacing="0">B · Dismissal left a valid parent rule in place.</text>
+<text x="16" y="1002" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">A reset starts a new epoch with empty training.</text>
+<text x="16" y="1025" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13.5" fill="#0b3033" font-weight="400" text-anchor="start" letter-spacing="0">Held means the worker dispatched no action.</text>
+<text x="16" y="1062" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#405d5d" font-weight="400" text-anchor="start" letter-spacing="0">Source   transitions.csv  /  fixed teachers</text>
+</svg>

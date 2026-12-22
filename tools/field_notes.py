@@ -1,25 +1,17 @@
 """Build one self-contained, keyboard-readable field notebook from the public runs."""
 from html import escape as h
 import argparse
+from base64 import b64encode
 from pathlib import Path
 import sys
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from punctuated.contracts import read_json  # noqa: E402
-from punctuated.demo import exercise, sample  # noqa: E402
-from punctuated.learning import choose  # noqa: E402
+from tools.field_data import LABELS, POLICIES, ROLES, reports  # noqa: E402
 from examples.antt.measure import GOALS, fixture  # noqa: E402
 
 BASE = "https://github.com/TerminallyLazy/punctuated-learning"
-LABELS = [
-    ("tree_ring", 0, "Supplied project names", "Test the exact name when a caller supplies it.",
-     "Changing the saved label can hide a note from the next workflow. The directory check can still pass."),
-    ("tree_ring", 1, "Destination precedence", "Check isolation when destinations compete.",
-     "A writer that always prefers the current folder can leak a note from another project. This round starts with the first rule already active."),
-    ("antt", 0, "Equality under a map", "Reverse the proof when the endpoints switch.",
-     "AnTT checked the goal and both proof terms. Each accepted proof also passed a fresh kernel check. The input signals explicitly encode endpoint order."),
-]
 
 
 def cell(choice, targets):
@@ -35,16 +27,38 @@ def marks(values, highlight=False):
         f'<span aria-hidden="true" class="strip">{dots}</span></td>')
 
 
+def visuals():
+    """The walkthrough includes offline CSV downloads and two sizes per graphic."""
+    root = ROOT / "docs/figures"
+
+    def uri(path, mime):
+        return f"data:{mime};base64," + b64encode(path.read_bytes()).decode("ascii")
+
+    for i, (stem, csv, title) in enumerate((
+        ("policy", "writer", "When did the Tree Ring policy change?"),
+        ("first-choices", "choices", "Where did the five policies disagree?"),
+        ("teaching", "teaching", "What did each role contribute?"),
+        ("state", "transitions", "When does a worker withhold its action?"),
+    ), 1):
+        path = root / f"{stem}.svg"
+        alt = ElementTree.parse(path).findtext("{http://www.w3.org/2000/svg}desc")
+        yield f"""
+<details class="figure" id="figure-{i}">
+ <summary>{h(title)}</summary>
+ <picture>
+  <source media="(max-width: 720px)" srcset="{uri(root / (stem+'-mobile.svg'), 'image/svg+xml')}">
+  <img width="960" src="{uri(path, 'image/svg+xml')}" alt="{h(alt)}">
+ </picture>
+ <a download="{csv}.csv" href="{uri(root / (csv+'.csv'), 'text/csv')}">Save the data · {csv}.csv</a>
+</details>"""
+
+
 def section(data, index, label, caption, desc, serial):
     batch = data["rounds"][index]
-    earlier, rule = data["rules"][:index], batch["rule"]
-    cfg, stats = data["config"], batch["comparison"]
-    source = read_json(ROOT / "examples" / data["name"] / "measurements.json")
-    by_id = {v["id"]: v for v in source["cases"]}
+    rule, stats = batch["rule"], batch["comparison"]
     summaries, names = [], []
     evidence = []
-    roles = ("builder", "challenger", "solo", "retry")
-    totals = {k: [] for k in ("parent", "candidate", "solo", "feedback", "copy")}
+    totals = {k: [] for k in POLICIES}
     for stage, cases in (("Teaching", batch["train"]), ("Validation", batch["validation"])):
         training = stage == "Teaching"
         for trial in cases:
@@ -53,25 +67,28 @@ def section(data, index, label, caption, desc, serial):
             allowed = [k for k, ok in trial["outcomes"].items() if ok]
             assert len(allowed) == 1
             target = allowed[0]
-            parent = choose(cfg, earlier, t)
-            new = choose(cfg, earlier + [rule], t)
             if training:
                 votes = batch["teaching"]["session"]["answers"][key]
-                answers = [(role.title(), votes[role]["choice"]) for role in roles]
+                answers = [(role.title(), votes[role]["choice"]) for role in ROLES]
             else:
                 names.append(key)
-                totals["parent"].append(parent == target)
-                for k in ("candidate", "solo", "feedback", "copy"):
-                    totals[k].append(key in stats[k]["wins"] + stats[k]["preserved"])
-                assert totals["candidate"][-1] == (new == target)
-                answers = [("Previous", parent), ("Learned", new), ("Copy everywhere", rule["action"])]
-            obs = by_id[key]
+                choices = batch["choices"][key]
+                for tag in POLICIES:
+                    totals[tag].append(choices[tag] == target)
+                titles = ("Previous", "Team", "Solo retry", "Feedback only", "Copy everywhere")
+                answers = [(title, choices[tag]) for title, tag in zip(titles, POLICIES, strict=True)]
+            obs = trial["observation"]
             if "repeats" in obs:
                 seen = obs["repeats"][0]
                 assert seen == obs["repeats"][1]
                 detail = "Both runs agreed. " + " · ".join(
                     f"{name} stored {v['label']!s}, note " + ("visible" if v["visible"] else "hidden")
                     for name, v in seen.items())
+            elif "runs" in obs:
+                detail = (f"Only {target} detected the change in both runs. "
+                          "All three tests passed twice on the original and twice after restoration.")
+                if key == "c08":
+                    detail += " The changed reader discarded non-ASCII characters in Málaga."
             else:
                 n = int(key[1:])
                 _, _, terms = fixture(n, *GOALS[n - 1])
@@ -90,7 +107,7 @@ def section(data, index, label, caption, desc, serial):
         assert sum(totals[k]) == stats[k]["correct"]
     assert sum(totals["parent"]) == stats["candidate"]["parent"]
     score = "".join(marks(v, k == "candidate") for k, v in totals.items())
-    heading = "Tree Ring" if data["name"] == "tree_ring" else "AnTT"
+    heading = {"tree_ring": "Tree Ring", "antt": "AnTT", "coding": "Python"}[data["name"]]
     summaries.append(f'<tr><th scope="row"><a href="#round-{serial}">{h(label)}</a><small>{heading} · {len(names)} cases</small></th>{score}</tr>')
     proof = batch["certificate"]
     timing = "  ·  ".join(f'{key.title()} {c["calls"]} calls / {c["input"]+c["output"]:,} tokens'
@@ -128,11 +145,12 @@ def section(data, index, label, caption, desc, serial):
 
 
 def build():
-    reports = {k: exercise(sample(k)) for k in ("tree_ring", "antt")}
-    rows, sections = zip(*(section(reports[k], j, title, caption, note, n)
+    datasets = reports()
+    rows, sections = zip(*(section(datasets[k], j, title, caption, note, n)
                            for n, (k, j, title, caption, note) in enumerate(LABELS, 1)), strict=True)
     template = (ROOT / "tools/field_notes.template.html").read_text()
-    return template.replace("%%ROWS%%", "".join(rows)).replace("%%SECTIONS%%", "".join(sections)).replace("%%URL%%", BASE)
+    return (template.replace("%%ROWS%%", "".join(rows)).replace("%%FIGURES%%", "".join(visuals()))
+            .replace("%%SECTIONS%%", "".join(sections)).replace("%%URL%%", BASE))
 
 
 if __name__ == "__main__":

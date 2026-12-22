@@ -1,0 +1,21 @@
+route,step,before,after,policy,quoted_input
+release,init,start,observing,notes,held
+release,configure,observing,stasis,parent,literal
+release,third miss,stasis,burst,parent,literal
+release,freeze,burst,shadow,parent,literal
+release,review,shadow,shadow,parent,literal
+release,approve,shadow,stasis,learned,csv
+release,contract change,stasis,withheld,learned,held
+release,rollback,withheld,withheld,parent,held
+release,stop,withheld,withheld,parent,held
+release,reset,withheld,stasis,new epoch,literal
+dismiss,init,start,observing,notes,held
+dismiss,configure,observing,stasis,parent,literal
+dismiss,third miss,stasis,burst,parent,literal
+dismiss,freeze,burst,shadow,parent,literal
+dismiss,review,shadow,shadow,parent,literal
+dismiss,withdraw validation,shadow,withheld,parent,held
+dismiss,stale approval refused,withheld,withheld,parent,held
+dismiss,dismiss,withheld,stasis,parent,literal
+dismiss,stop,stasis,withheld,parent,held
+dismiss,reset,withheld,stasis,new epoch,literal

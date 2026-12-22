@@ -1,10 +1,12 @@
-# Punctuated Learning
+<p align="center"><img src="docs/figures/mark.png" width="116" height="116" alt=""></p>
+
+<h1 align="center">Punctuated Learning</h1>
 
 **A self-improving agent that learns when to change its first choice.** It can learn which regression test to run first, which parser to use or how to route a task. You supply the available actions and a way to check the result.
 
 Most of the time the agent keeps the same policy. Repeated mistakes open a **team learning opportunity**. A builder and a challenger suggest alternatives. The learner tests a proposed rule on later work while the old policy stays active. An operator reviews the evidence before the new policy can take over. This is how the project implements **punctuated equilibrium**.
 
-[Run the ZIP](https://raw.githubusercontent.com/TerminallyLazy/punctuated-learning/main/downloads/punctuated.zip) · [Read the loop](punctuated/loop.py) · [Connect a coding agent](docs/coding-agents.md) · [Use your own data](docs/bring-your-own-task.md) · [See the evidence](evidence/README.md)
+[Run the ZIP](https://raw.githubusercontent.com/TerminallyLazy/punctuated-learning/main/downloads/punctuated.zip) · [Read the loop](punctuated/loop.py) · [Connect a coding agent](docs/coding-agents.md) · [Use your own data](docs/bring-your-own-task.md) · [Results](docs/results.md) · [State graph](docs/state-management.md)
 
 ## Try it
 
@@ -26,7 +28,12 @@ This exercise uses fixed teacher proposals and a temporary operator. It destroys
 | Remember attempts, failures and hypotheses | [Capture notes](docs/portable.md) · [Find dated evidence](punctuated/memory.py) |
 | Explore the first workload | [Tree Ring Memory design](evidence/docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) · [Review decisions and remaining work](evidence/README.md#can-the-team-run-the-transfer-study) |
 
-**Current limit.** The learned worker improved on its earlier choices in controlled exercises. Solo learning and feedback alone tied it. We have yet to establish a team advantage on unfamiliar tasks.
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/figures/policy-mobile.svg">
+  <img src="docs/figures/policy.svg" width="960" alt="In the Tree Ring replay the worker used the default policy through W07 and one learned rule through W16. The second approved rule came after the final new task.">
+</picture>
+
+**Current limit.** The worker gained two correct first choices in each of four controlled rounds. Solo retry and feedback alone matched the team on every later case. We have yet to establish a team advantage on unfamiliar tasks. [Compare outcomes and costs](docs/results.md).
 
 ## Start with an observation
 
@@ -45,9 +52,14 @@ Two distinct failure reports with the same tag raise a question to investigate. 
 
 ## Explore every decision
 
-[![Correct first choices for the previous, learned, solo, feedback-only and copy-everywhere policies in three exercises. Full figures follow.](docs/learning-lab.png)](docs/learning-lab.html)
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/figures/first-choices-mobile.svg">
+  <img src="docs/figures/first-choices.svg" width="960" alt="All five policies on 16 later cases. The team tied solo retry and feedback alone. All missed the Unicode fault. The text table follows.">
+</picture>
 
-**[Download the offline walkthrough](https://raw.githubusercontent.com/TerminallyLazy/punctuated-learning/main/docs/learning-lab.html)** or open `docs/learning-lab.html` from the clone. Select any of the 24 cases to compare what the agents proposed with the actual observation. Expand a kernel receipt to inspect the generated AnTT proof.
+**[Download the offline walkthrough](https://raw.githubusercontent.com/TerminallyLazy/punctuated-learning/main/docs/learning-lab.html)** or open `docs/learning-lab.html` from the clone. Inspect the 16 teaching cases and 16 later cases. Each round includes an AnTT receipt. The four charts include downloadable CSV files.
+
+[Preview the walkthrough](docs/learning-lab.png) · [Read the measurement notes](docs/results.md) · [See the state transitions](docs/state-management.md) · [Share the timeline](docs/figures/share.png)
 
 ## What changed in the Tree Ring worker?
 
@@ -61,6 +73,7 @@ Tree Ring Memory was the first workload. We built 16 controlled changes to its w
 | Tree Ring · project names supplied by the caller | 1/3 | **3/3** | 3/3 | 3/3 | 2/3 |
 | Tree Ring · conflicting project destinations | 3/5 | **5/5** | 5/5 | 5/5 | 2/5 |
 | AnTT · equality goals with new functions and binders | 2/4 | **4/4** | 4/4 | 4/4 | 2/4 |
+| Python · JSON reader changes | 1/4 | **3/4** | 3/4 | 3/4 | 2/4 |
 
 </details>
 

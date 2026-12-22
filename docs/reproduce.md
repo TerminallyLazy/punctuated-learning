@@ -13,7 +13,7 @@ python3 -m unittest discover -s tests -v
 
 The demo runs from an installed package, too. It replays the saved cards and choices, reconstructs the candidate, recomputes the shadow choices and matches the generated release proposition to its saved digest. Its temporary review is a simulation. The default operator workflow requires live proofs. The optional kernel test skips if the prover binaries are absent.
 
-The [portable version](portable.md) contains the same modules and case records. Rebuild the offline walkthrough with `python3 -B tools/field_notes.py` and then the ZIP with `python3 -B tools/portable.py`. Run `python3 -B tools/portable.py --check` to compare it byte for byte. These commands use only the Python standard library.
+The [portable version](portable.md) contains the same modules and case records. Rebuild the [charts, tables and traces](results.md) with `python3 -B tools/figures.py`, the offline walkthrough with `python3 -B tools/field_notes.py` and then the ZIP with `python3 -B tools/portable.py`. Run `python3 -B tools/verify.py --pilot-only` to compare the artifacts byte for byte and test the pilot. These commands use only the Python standard library. A separate optional test runs when the AnTT executables are available.
 
 ## Fresh kernel checks
 

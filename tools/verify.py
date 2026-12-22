@@ -50,10 +50,11 @@ def main():
     parser.add_argument("--pilot-only", action="store_true", help="Skip the historical archive checks")
     args = parser.parse_args()
     require(__debug__ and not sys.flags.optimize, "Use Python with assertions enabled.")
-    for command in (["tools/portable.py", "--check"], ["tools/field_notes.py", "--check"],
+    for command in (["tools/figures.py", "--check"], ["tools/field_notes.py", "--check"],
+                    ["tools/portable.py", "--check"],
                     ["-m", "unittest", "discover", "-s", "tests", "-v"]):
         subprocess.run([sys.executable, "-B", *command], cwd=PROJECT, check=True)
-    print("Agent tests, walkthrough and portable application passed.", flush=True)
+    print("Agent tests, figures, walkthrough and portable application passed.", flush=True)
     if args.pilot_only:
         return
     require((PROJECT / ".git").exists(), "Use a Git clone to verify the original source tree.")
