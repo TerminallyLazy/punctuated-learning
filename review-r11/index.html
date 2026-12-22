@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree Ring Memory · Review R11</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f6f5ee;--white:#fffefa;--ink:#17342d;--green:#145f4c;--forest:#10382f;--mint:#e0f1e2;--line:#d0dcd1;--muted:#50645a;--rust:#8b3a22;--sand:#fae8db;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+html{scroll-padding:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:3px solid #da7627;outline-offset:4px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2{line-height:1.14;font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(34px,4.4vw,60px);margin:7px 0 10px}
+h2{font-size:clamp(26px,2.4vw,35px)}
+h3{font-size:17px}
+code,pre{font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-size:.89em;color:#1b4336;background:#eaf0e7;border-radius:3px;padding:1px 4px}
+pre{margin:0;font-size:14px;line-height:1.65}
+.wrap{width:min(1140px,91%);margin:auto}
+.skip{position:absolute;top:-100px;left:10px;padding:8px;background:white}
+.skip:focus{top:12px}
+header{color:var(--white);background:var(--forest)}
+.bar,.brand,.hero,.status,.tabs,.tabs button,.labtop,.menu,.pick,.cap,footer,.mode,.refs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{font:12px var(--mono);padding:12px 0;color:#c1e0ce;border-bottom:1px solid #ffffff33}
+.brand{font:650 17px system-ui;color:#fff;gap:10px}
+.brand svg{width:36px;height:36px;color:#b1e4b4}
+.hero{gap:40px;padding:28px 0 32px}
+.hero p{max-width:675px;font-size:17px;color:#e4efe5}
+.label{font:600 12px var(--mono);letter-spacing:.095em;text-transform:uppercase;color:var(--green)}
+.hero .label{color:#c4e6ac}
+.links{flex-shrink:0;width:min(240px,30%);font-size:14px}
+.links a{display:flex;justify-content:space-between;color:#f7fff8;text-decoration:none;padding:8px 0;border-bottom:1px solid #ffffff40}
+.links a:hover,.links a:focus{text-decoration:underline}
+.status{font-size:14px;color:var(--muted);justify-content:flex-start;padding:18px 0 17px;gap:14px}
+.status strong{background:#e3eee0;border-radius:5px;color:#214b35;font-weight:650;padding:3px 9px}
+.tabs{gap:0}
+.tabs button{border:1px solid var(--line);width:50%;padding:16px 21px;text-align:left;background:var(--white);justify-content:flex-start;font-size:18px;font-weight:650}
+.tabs button:first-child{border-radius:10px 0 0 0}
+.tabs button:last-child{border-radius:0 10px 0 0}
+.tabs button span{font:600 13px var(--mono)}
+.tabs button .count{margin-left:auto;font-weight:400;font-size:13px}
+.tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.tabs button[aria-pressed=true] .count{color:#e7f8db}
+#evidence{background:var(--white);border:1px solid var(--line);border-top:none;padding:25px 27px 0;border-radius:0 0 10px 10px}
+.intro p{max-width:970px;color:var(--muted);margin-top:10px}
+.trace{margin:24px 0 16px}
+.labtop{font-size:13px}
+#stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+#stages button{text-align:left;border:1px solid var(--line);border-radius:7px;background:#f8faf5;padding:13px 15px;min-height:80px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+#stages button b{font-size:15px}
+#stages button span{font:13px/1.4 var(--mono);color:var(--green)}
+#stages button.issue span{color:var(--rust)}
+#stages button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 -3px var(--green);background:var(--mint)}
+#stages button.issue[aria-pressed=true]{border-color:var(--rust);box-shadow:inset 0 -3px var(--rust);background:var(--sand)}
+#stage-caption{font-size:15px;min-height:27px;padding:3px 0}
+details{border-top:1px solid var(--line)}
+summary{font-size:15px;font-weight:650;cursor:pointer;padding:15px 0}
+summary span{float:right;font-weight:400;color:var(--muted)}
+#findings>div{border-top:1px solid var(--line);padding:15px 0;display:grid;gap:8px;grid-template-columns:150px 1fr}
+#findings p{font-size:15px}
+#findings strong{font:600 13px/1.6 var(--mono)}
+.Blocker{color:var(--rust)}
+.Major{color:#79500d}
+.refs{justify-content:flex-start;font-size:13px;margin-top:6px;gap:8px;flex-wrap:wrap}
+.refs button{color:var(--green);background:#ecf2ea;padding:3px 7px;border-radius:4px;font:13px var(--mono)}
+button:hover:not([aria-pressed=true]):not(:disabled){box-shadow:inset 0 0 0 2px #70a48a}
+#edits{margin:36px 0 20px}
+.menu{margin-bottom:16px}
+.mode{gap:0;padding:3px;border:1px solid var(--line);background:var(--white);border-radius:7px}
+.mode button{border-radius:4px;padding:5px 12px;font-size:14px}
+.mode button[aria-pressed=true]{background:var(--forest);color:white}
+.pick{gap:15px}
+select{background:var(--white);padding:10px 12px;border:1px solid #b4c9bb;border-radius:6px;min-width:0;flex:1;font-weight:600}
+.steps{display:flex;gap:6px}
+.steps button{font-size:21px;background:var(--white);width:47px;height:45px;border:1px solid #b4c9bb;border-radius:6px}
+button:disabled{opacity:.38;cursor:default}
+#meta,.note,footer{font-size:13px;color:var(--muted)}
+#meta{margin:10px 0}
+#compare{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:14px}
+article{overflow-wrap:anywhere;background:var(--white);border-radius:9px;border:1px solid var(--line);overflow:hidden}
+article>div{padding:18px 20px}
+article p+p{margin-top:13px}
+.cap{padding:10px 20px;background:#edece5}
+.new .cap{background:var(--mint)}
+.cap span{font:13px var(--mono)}
+.note{margin-top:10px}
+aside{border-left:4px solid var(--green);padding:4px 0 4px 18px;margin:28px 0 40px;font-size:15px}
+aside p{margin:5px 0;max-width:80ch}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;justify-content:flex-start;gap:20px;flex-wrap:wrap}
+footer span{margin-right:auto}
+@media(max-width:800px){
+#stages{grid-template-columns:repeat(2,1fr)}
+#compare{grid-template-columns:minmax(0,1fr)}
+.hero{flex-direction:column;align-items:stretch;gap:18px}
+.links{display:flex;width:auto;gap:16px;flex-wrap:wrap}
+.links a{gap:7px}
+.status{flex-wrap:wrap;gap:5px}
+.tabs button{padding:12px;gap:8px}
+.tabs button .count{display:none}
+#findings>div{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+.wrap{width:92%}
+.brand{font-size:15px;gap:6px}.brand svg{width:28px;height:28px}.bar>span{font-size:11px;max-width:105px;text-align:right}
+.hero{padding:22px 0}.hero p{font-size:16px}
+.links{font-size:13px;row-gap:0}
+#evidence{padding:18px 15px 0}
+.status,.labtop a{font-size:13px}
+.tabs button{font-size:15px;gap:6px;justify-content:center;padding:14px 5px}
+.tabs button span{font-size:11px}
+#stages button{padding:10px 9px}
+#stages button b{font-size:14px}
+#stages button span{font-size:12px}
+summary span{display:none}
+.label{font-size:11px}.pick label{display:none}
+.menu{align-items:flex-start;gap:10px;flex-wrap:wrap}
+.mode button{font-size:13px;padding:6px 8px}
+.pick{gap:7px}
+select{padding:11px 4px;font-size:14px}
+.steps button{width:39px;height:44px}
+article>div{padding:13px 15px}
+footer{gap:14px}
+footer span{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+#evidence{border-top:1px solid var(--line);border-radius:10px}
+#stages{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:18px}
+#stages button{min-height:71px;padding:10px 13px}
+#records-grid{display:grid;grid-template-columns:6rem repeat(9,minmax(0,1fr));gap:5px;align-items:center;text-align:center}
+#records-grid strong{text-align:left;font-size:14px;font-weight:600}
+#records-grid span{font:13px var(--mono);color:var(--muted)}
+#records-grid b,.legend b{border-radius:4px;font:600 15px/1.85 var(--mono)}
+.kept{background:#e2f0e4;color:#10604a}
+.empty{background:#f0f0ea;color:#54665c}
+.hold{background:#dfeaf3;color:#274d69}
+.loose{color:#fffefa;background:#a34020}
+.legend{display:flex;gap:14px;color:var(--muted);font-size:13px;flex-wrap:wrap;margin:12px 0 18px}
+.legend b{display:inline-block;min-width:20px;font-size:12px;line-height:1.6;text-align:center}
+#numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:13px;color:var(--muted)}
+#numbers strong{display:block;font-size:clamp(19px,2vw,26px);color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+#numbers #result{color:var(--rust)}.eligible #numbers #result{color:var(--green)}
+#outcome{background:#f6f6f0;border-left:3px solid var(--rust);padding:14px 18px;font-size:15px}
+#outcome.eligible{border-left-color:var(--green)}
+#caption{margin-top:6px}
+#stage-caption{font-size:14px;color:var(--muted);margin:9px 0 0}
+#allocation{font-size:15px}
+#reconcile{font-size:15px;padding-bottom:0}
+#scope{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 11px}
+#scope button{color:var(--green);background:#eef3eb;border-radius:5px;padding:8px 11px;font-size:14px}
+#scope button[aria-pressed="true"]{background:var(--forest);color:white}
+#study-view table{border-collapse:collapse;width:100%;margin:8px 0 13px;font-variant-numeric:tabular-nums}
+#study-view th,#study-view td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+#study-view th{background:#edf1e9;font-size:13px;color:var(--muted)}
+#study-view tr>:last-child{text-align:right}
+#conclusion{font-weight:600;color:var(--green);margin:7px 0 17px}
+@media(max-width:560px){
+#study-view,#study-view th{font-size:13px}
+#study-view th,#study-view td{padding:6px 4px}
+#scope button{font-size:13px;padding:8px}
+}
+.allocation-picker{display:flex;max-width:460px;gap:12px;align-items:center;margin:17px 0}
+#bars{display:grid;gap:9px}
+.line{display:grid;grid-template-columns:100px 1fr 120px;align-items:center;gap:18px}
+.line span:last-child{font:14px var(--mono);text-align:right}
+.amount{height:12px;background:#e2ebe1;position:relative}
+.amount:after{content:"";position:absolute;background:var(--ink);width:2px;height:20px;top:-4px;left:var(--cap)}
+.amount div{background:var(--green);height:100%}
+.excess .amount div{background:var(--rust)}
+#cap-result{font-weight:600;color:var(--green);margin:17px 0}
+.excess span,#cap-result.blocked{color:var(--rust)}
+@media(max-width:925px){
+#stages button{padding:9px}#stages button b{font-size:14px}
+}
+@media(max-width:790px){
+#stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+#stages button:last-child{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;min-height:44px}
+#stages button{min-height:60px;gap:1px}
+#numbers{grid-template-columns:1fr 1fr;gap:6px}
+#records-grid{grid-template-columns:4.6rem repeat(9,minmax(0,1fr));gap:3px}
+}
+@media(max-width:560px){
+#records-grid{grid-template-columns:3.7rem repeat(9,minmax(0,1fr));gap:2px}
+#records-grid strong,#records-grid span{font-size:12px}
+#records-grid b{font-size:13px;line-height:2.2}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:12px}
+#outcome{padding:12px 11px}.allocation-picker{align-items:stretch;flex-direction:column;gap:6px}
+.line{grid-template-columns:1fr auto;gap:7px}.amount{grid-column:1/-1;grid-row:2}
+#bars{gap:15px}#stages button b{font-size:13px}.labtop a{flex-shrink:0}
+#stages{gap:5px}#stages button{padding:7px}
+}
+@media(max-width:370px){
+#stages button{padding:7px 5px}#stages button b{font-size:12px}
+.legend{font-size:11px}#numbers{font-size:12px}.labtop a{flex-shrink:1}
+}</style>
+</head>
+<body>
+<a class="skip" href="#edits">Skip to changes</a>
+<header>
+ <div class="wrap">
+  <div class="bar"><div class="brand"><svg viewBox="0 0 46 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M24 2C36 2 43 14 43 24S34 44 22 44 2 35 3 23 11 2 24 2Z"/>
+<path d="M24 7C34 7 38 15 38 24S30 39 22 39 7 32 8 23 14 7 24 7Z"/>
+<path d="M24 12C32 12 33 19 33 24S27 34 22 34 12 29 13 23 18 12 24 12Z"/>
+<path d="M24 17C29 17 29 21 29 24S26 30 22 30 17 26 18 23 20 17 24 17Z"/>
+<path d="M23 24 39 10"/></svg>Tree Ring Memory</div><span>Design review <span aria-hidden="true">/</span> 22 Dec 2026</span></div>
+  <div class="hero">
+   <div><div class="label">Design changes approved</div>
+    <h1>The missing ninth decision</h1>
+    <p>Two workers left eight decisions each. One had already spent 408 more tokens and received 828 more bytes of evidence. What should the team remember when a run stops?</p>
+   </div>
+   <div class="links">
+    <a href="goldfish_review_report.md">Annotated report <span aria-hidden="true">→</span></a>
+    <a href="../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md">Approved design <span aria-hidden="true">→</span></a>
+    <a href="r11.patch">Exact patch <span aria-hidden="true">→</span></a>
+   </div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <p class="status"><strong>R11 resolved</strong><span>16 edits applied across one Major finding and one Nit. The transfer study remains open.</span></p>
+ <section id="evidence" aria-labelledby="problem">
+  <div class="intro"><h2 id="problem"></h2><p id="explain"></p></div>
+  <div class="trace">
+   <div class="labtop"><span class="label" id="labname"></span><a href="checks/README.md">Method and limits →</a></div>
+   <div id="stages" role="group" aria-label="Choose where the worker stopped"></div>
+   <div id="records-grid" role="img"></div>
+   <div class="legend">
+    <span><b class="kept">✓</b> Matched</span>
+    <span><b class="hold">H</b> Recorded hold</span>
+    <span><b class="loose">!</b> Unmatched</span>
+    <span><b class="empty">–</b> Absent</span>
+   </div>
+   <div id="outcome" aria-live="polite" aria-atomic="true">
+    <div id="numbers">
+     <div>Model calls<strong id="calls"></strong></div>
+     <div>Tokens<strong id="tokens"></strong></div>
+     <div>Evidence bytes<strong id="bytes"></strong></div>
+     <div>Paired result<strong id="result"></strong></div>
+    </div>
+    <p id="caption"></p>
+   </div>
+   <div id="stage-caption"></div>
+  </div>
+  <details id="reconcile">
+   <summary>Which attempts count?<span>All five controls or interruptions only</span></summary>
+   <div id="scope" role="group" aria-label="Choose controls to include">
+     <button type="button" data-study="study" aria-pressed="true">All controls</button>
+     <button type="button" data-study="only_interrupted" aria-pressed="false">Interruptions only</button>
+   </div>
+   <div id="study-view" aria-live="polite">
+    <p id="tally"></p>
+    <table><thead><tr><th scope="col">Last step</th><th scope="col">Outcome</th><th scope="col">Runs</th></tr></thead><tbody id="stops"></tbody></table>
+    <p id="counts"></p>
+    <p id="conclusion"></p>
+   </div>
+  </details>
+  <details id="allocation">
+   <summary>Try a different token limit<span>Completed control only</span></summary>
+   <p>Each group spent a different amount on the same decision task. Change the simulated allocation to check whether all three can still be compared. This exercise leaves the recorded results intact.</p>
+   <div class="allocation-picker"><label for="cap">Allocation</label><select id="cap">
+    <option value="common">1,224 for each group</option>
+    <option value="lower">1,223 for each group</option>
+    <option value="unequal">1,300 for no evidence only</option>
+   </select></div>
+   <div id="bars"></div>
+   <p id="cap-result" role="status"></p>
+  </details>
+  <details id="observations"><summary>Two reviewer findings<span>Original ratings</span></summary><div id="findings"></div></details>
+ </section>
+ <section id="edits" aria-labelledby="panel-title">
+  <div class="menu"><h2 id="panel-title">Compare the edits</h2><div class="mode" role="group" aria-label="Text format">
+    <button data-mode="read" type="button" aria-pressed="true">Read</button><button data-mode="raw" type="button" aria-pressed="false">Markdown</button>
+  </div></div>
+  <div class="pick"><label for="selector" class="label">Change</label><select id="selector" aria-label="Select edit"></select>
+   <div class="steps"><button id="back" aria-label="Previous edit" type="button">←</button><button id="forward" aria-label="Next edit" type="button">→</button></div>
+  </div>
+  <div id="meta" aria-live="polite"></div>
+  <div id="compare">
+   <article class="old"><div class="cap"><h3>Before · 522 lines</h3><span id="old-target"></span></div><div id="old-text"></div></article>
+   <article class="new"><div class="cap"><h3>Applied · 540 lines</h3><span id="new-target"></span></div><div id="new-text"></div></article>
+  </div>
+  <p class="note">Read view simplifies Markdown. Switch to Markdown for the exact text. Line numbers refer to each version separately.</p>
+ </section>
+ <aside><div class="label">Still open</div><p id="limit"></p><a id="next-action" href="../review-fresh/index.html#R12">R12 · Amended runner and handoff →</a></aside>
+ <noscript>Use the <a href="goldfish_review_report.md">annotated report</a> to read the findings and exact changes without JavaScript.</noscript>
+</main>
+<footer class="wrap"><span>Local pilot · 3ad0746</span><a href="../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md">Approved design</a><a href="changes.csv">Change index</a><a href="../review-fresh/index.html">Full review</a></footer>
+<script id="records" type="application/json">{"name":"2026-12-21-tree-ring-repository-lessons-design.md","actions":{"R11":{"name":"Decision phase · 9 planned turns","problem":"Which records survived?","explain":"Follow the meter, the decision log and the timing log through four local runs and one simulated stop before a case existed. Turn six is a deliberate hold. It fills a slot without calling the model.","data":"checks/results.json","limit":"The author approved R11. Ten findings remain across R12–R14. These controls use a familiar Tree Ring edit and simulated study preparation. They cannot show a learning benefit. Shared deployment requires independent authenticated review.","stages":[["Before a case","Simulated",0,true],["Before turn 9","7 calls",1,true],["After usage","8 calls",2,true],["Between writes","9 decisions",3,true],["Complete","2 builds",4,false]]}},"edits":[{"action":"R11","code":"E190","title":"Show the work that stopped before a comparison","short":"Study aim","ids":["M02"],"start":136,"end":136,"old":"3. Remove the teacher. Give fresh a0lite readers the same unfamiliar proposal with a team lesson, a solo lesson or no record. Both lessons show the same results and procedure. Only an explanation supported for that edit may differ. Compare first choices against independent measurements, [one proposal at a time](#how-to-score-a-proposal). Report holds, stale disclosures, time and costs separately. The transfer test remains open.","change":"3. Remove the teacher. Give fresh a0lite readers the same unfamiliar proposal with a team lesson, a solo lesson or no record. Both lessons show the same results and procedure. Only an explanation supported for that edit may differ. Compare first choices against independent measurements, [one proposal at a time](#how-to-score-a-proposal). Account for [every enrolled round](#how-to-report-an-interrupted-round), including attempts that ended before a proposal existed. Report holds, stale disclosures, time and costs separately. The transfer test remains open.","new_start":136,"new_end":136},{"action":"R11","code":"E191","title":"Explain how to enroll and reconcile the study","short":"Operator guide","ids":["M02"],"start":300,"end":300,"old":"| `lesson-transfer/README.md` | Document the operator’s freeze sequence, private and blinded inputs, numerical budgets, identities, checks, study exclusion log and reproducible commands. Include separate historical and amended acceptance instructions. |","change":"| `lesson-transfer/README.md` | Document the operator’s freeze sequence, private and blinded inputs, numerical budgets, identities, checks, study register and reproducible commands. Show how to close an interruption, recover a lost acknowledgement and reconcile the exclusion log against every registered run. Include separate historical and amended acceptance instructions. |","new_start":300,"new_end":300},{"action":"R11","code":"E192","title":"Keep the complete scorer separate from interruption reporting","short":"Reporting tool","ids":["M02"],"start":304,"end":304,"old":"| `lesson-transfer/score.py` | Recheck the operator’s frozen digests, reject contaminated or incomplete records, reconstruct the sent bytes and mapped test for each released choice, derive failing tests from raw repeats and report costs, holds and paired results by proposal. Derive delivery order independently of the outcomes. Keep every confirmed exposure visible even if no score can be reported. Reuse [the existing scoring logic](../../lessons/experiments/score_selection.py) only where it accepts the new inputs. |","change":"| `lesson-transfer/score.py` | Recheck the operator’s frozen digests, reject contaminated or incomplete records, reconstruct the sent bytes and mapped test for each released choice, derive failing tests from raw repeats and report costs, holds and paired results by proposal. Derive delivery order independently of the outcomes. Run only with the required measured inputs. Keep every confirmed exposure visible, including on exclusion. Reuse [the existing scoring logic](../../lessons/experiments/score_selection.py) only where it accepts the new inputs. |\n| `lesson-transfer/report.py` | New operator command. Register each run at plan closure, retain charges and receipts as work proceeds and [record its outcome once](#how-to-report-an-interrupted-round). Reconcile all registered plans against independently verified scores and interruptions. The interruption path needs no future files and cannot build, measure or score. |","new_start":304,"new_end":305},{"action":"R11","code":"E193","title":"Require missing work, valid holds and budget boundaries in the record tests","short":"Regression tests","ids":["M02","T04"],"start":306,"end":306,"old":"| `lesson-transfer/test_records.py` | Run [both readers](../../review-r07/checks/README.md) against the same complete Writer example. Require identical costs, failures and scores. Reject an altered seal, duplicate decoded key, malformed row, wrong predecessor and repeated charge. Test a lost meter with and without an independently enforced limit, a failure after known usage, a fractional shared cost, a cap met exactly and the same cap lowered by one. Require all three conditions to leave the comparison together when compliance cannot be proved. Keep the version 1 example intact. Also run the [decision checks](../../review-r09/checks/README.md) and repeat both suites against the implemented study tools with their respective versions. |","change":"| `lesson-transfer/test_records.py` | Run [both readers](../../review-r07/checks/README.md) against the same complete Writer example. Require identical costs, failures and scores. Reject an altered seal, duplicate decoded key, malformed row, wrong predecessor and repeated charge. Test a lost meter with and without an independently enforced limit, a failure after known usage, a fractional shared cost, a cap met exactly and the same cap lowered by one. Require all three conditions to leave the comparison together when compliance cannot be proved. Keep the version 1 example intact. Also run the [decision checks](../../review-r09/checks/README.md) and repeat both suites against the implemented study tools with their respective versions. Exercise the [interruption controls](../../review-r11/checks/README.md#what-the-workers-left-behind) with the operator commands. Distinguish a missing decision from a recorded hold. Retain unequal actual spending under identical caps. Test conflicting closures and missing runs. |","new_start":307,"new_end":307},{"action":"R11","code":"E194","title":"Close a failed preparation even if no proposal exists","short":"Early stop","ids":["M02"],"start":324,"end":324,"old":"3. **Approve two comparisons.** While still on B, `teach` runs every assertion twice more for approval. Require two fresh passes per assertion. Use that measurement for both current drafts. Keep E’s failure and identity separate. Preserve any hold, missing control, failed setup or budget overrun and stop the round. The operator follows the [filing sequence](#filing-the-teaching-pair) below for both conditions. Require two approved B heads, each with its designated E comparison. Freeze both packets and verify the common facts. Without both pairs, stop before naming a proposal. Only then select the next eligible unfamiliar Tree Ring proposal in that family on B. Exclude teaching edits and known replays. Record exclusions before scoring. Commit privately to the target before choices. Give all conditions the same description and menu. Only the two evidence conditions receive reviewed fields. A change to the planned base ends the round and requires fresh measurements, approval and a new plan.","change":"3. **Approve two comparisons.** While still on B, `teach` runs every assertion twice more for approval. Require two fresh passes per assertion. Use that measurement for both current drafts. Keep E’s failure and identity separate. For a hold during preparation, missing control, failed setup, overrun or unproved compliance, [close the interruption](#how-to-report-an-interrupted-round) with the incurred costs. Leave the proposal ID null before case closure. The operator follows the [filing sequence](#filing-the-teaching-pair) below for both conditions. Require two approved B heads, each with its designated E comparison. Freeze both packets and verify the common facts. Without both pairs, stop before naming a proposal. Only then select the next eligible unfamiliar Tree Ring proposal in that family on B. Exclude teaching edits and known replays. Record exclusions before scoring. Commit privately to the target before choices. Give all conditions the same description and menu. Only the two evidence conditions receive reviewed fields. A change to the planned base ends the round and requires fresh measurements, approval and a new plan.","new_start":325,"new_end":325},{"action":"R11","code":"E195","title":"Check both files and the open run before a candidate build","short":"Build gate","ids":["M02"],"start":340,"end":340,"old":"5. **Measure independently.** After the operator seals all nine decisions, run `measure.py candidate`. Run each menu test twice on the base and twice on the candidate, regardless of the selections. Keep both results, finish times and evidence per assertion. Finish remaining safe controls after a failure. Stop if unsafe. Keep every confirmed failure visible for safety review even if another control is unresolved. Classify the proposal under [the scoring rule](#how-to-score-a-proposal) below.","change":"5. **Measure independently.** Run `measure.py candidate` only while the registered round remains open and the operator has verified and sealed all nine matching decision and delivery rows. A missing member or row stops the round before any candidate build. Run each menu test twice on the base and twice on the candidate, regardless of the selections. Keep both results, finish times and evidence per assertion. Finish remaining safe controls after a failure. Stop if unsafe. Keep every confirmed failure visible for safety review even if another control is unresolved. Classify the proposal under [the scoring rule](#how-to-score-a-proposal) below.","new_start":341,"new_end":341},{"action":"R11","code":"E196","title":"Keep interrupted rounds outside the comparison denominator","short":"Two counts","ids":["M02","T04"],"start":351,"end":351,"old":"6. **Compare by proposal.** Compare team with solo first. Show each against no record on the same proposals. Publish every status, exclusion and cost, including null and adverse results. Keep equivalent lessons. Both conditions receive the same observations. This tests the incremental value of their interpretations and leaves discovery of better evidence untested. A gain confined to one menu order cannot justify changing practice.","change":"6. **Compare by proposal.** Compare team with solo first. Show each against no record on the same proposals. Reconcile every enrolled round first. Report interruptions and costs even if there is no paired result. Compare only eligible detectable proposals, using the same denominator for all three pairs. Report every status, exclusion, null and adverse result under the study’s access rules. Keep equivalent lessons. Both conditions receive the same observations. This tests the incremental value of their interpretations and leaves discovery of better evidence untested. A gain confined to one menu order cannot justify changing practice.","new_start":352,"new_end":352},{"action":"R11","code":"E197","title":"Compare allocations and limits without requiring identical spending","short":"Fair costs","ids":["M02","T04"],"start":422,"end":422,"old":"First verify the frozen inputs, equal allocations and nine distinct decision slots. A missing, duplicate, late or contaminated row invalidates the comparison. Block candidate builds and paired scoring for a wrong or unverifiable rendering after dispatch, an altered log or a choice that fails reconstruction. Preserve the reason and cost. A refusal before sending has no exposure. Check every cap using measured amounts and the [upper limit for each unknown](#when-a-count-is-missing). Actual spending may differ. If any allocation differs, any limit is exceeded or compliance cannot be proved, record the reason and exclude the **whole proposal** from paired results. Keep all recorded attempts and costs. A documented hold in its assigned slot is valid. Never drop just the condition that missed.","change":"First verify the frozen inputs, equal allocations and nine distinct decision slots. A missing, duplicate, late or contaminated row invalidates the comparison. Block candidate builds and paired scoring for a wrong or unverifiable rendering after dispatch, an altered log or a choice that fails reconstruction. Preserve the reason and cost. A refusal before sending has no exposure. Check every cap using measured amounts and the [upper limit for each unknown](#when-a-count-is-missing). Keep a valid comparison when actual costs differ within identical allocations. For example, 888, 1,224 and 408 tokens all fit a common 1,224-token cap. A common cap of 1,223 excludes all three on the same evidence. If assigned limits differ, a limit is exceeded or compliance cannot be proved, record the reason and exclude the **whole proposal** from paired results. Keep all recorded attempts and costs. A documented hold in its assigned slot is valid. Never drop just the condition that missed.","new_start":423,"new_end":423},{"action":"R11","code":"E198","title":"Preserve an operation whose worker never wrote a decision","short":"Meter recovery","ids":["M02"],"start":443,"end":443,"old":"Give every operation one charge ID. Count failed, withheld and suppressed attempts, including work before a block. Track input and output tokens, calls, assertion executions, elapsed milliseconds and operator milliseconds separately. A completed failing test still costs one execution. Charge operator attention within its own limit. Keep personal and shared totals separate.","change":"Before each operation reserve its unique charge ID under the registered run. Keep independent receipts for the work, including dispatch, exposure and model entry as they occur. Match later file entries to the same charge. Count it once even after a crash. Keep unknowns explicit. Never infer a free operation from a missing decision. Count failed, withheld and suppressed attempts, including work before a block. Track input and output tokens, calls, assertion executions, elapsed milliseconds and operator milliseconds separately. A completed failing test still costs one execution. Charge operator attention within its own limit. Keep personal and shared totals separate.","new_start":444,"new_end":444},{"action":"R11","code":"E199","title":"Allocate only the shared work actually incurred","short":"Shared work","ids":["M02","T04"],"start":450,"end":450,"old":"For each cap, let `n` be the number of conditions. Compare `n × private + shared ≤ n × cap` using exact integers. Combine input and output for the token limit. Charge 12 teaching executions per preparation condition and four measurement executions per use condition. Check `2 × pass ≤ prediction pool` for each pass and each resource as well. Count each pass once in preparation. No rounding down, transfers or free retries.","change":"For each cap, let `n` be the number of conditions. Compare `n × private + shared ≤ n × cap` using exact integers. Combine input and output for the token limit. A full round charges 12 teaching executions per preparation condition and four measurement executions per use condition. If a round stops, allocate only the shared work incurred. Keep the original two or three participants in the calculation. Check `2 × pass ≤ prediction pool` for each pass and each resource as well. Count each pass once in preparation. No rounding down, transfers or free retries.","new_start":451,"new_end":451},{"action":"R11","code":"E200","title":"Route an excluded round to exactly one outcome","short":"Budget stop","ids":["M02","T04"],"start":456,"end":456,"old":"Use `exact` for known costs within limits and `bounded` when every worst case fits. A missing proof gives `unbounded`. A measured amount or proven maximum above the remaining allocation gives `over`. The last two exclude all conditions. Stop before the next phase if already known. Keep the reason and all available evidence.","change":"Use `exact` for known costs within limits and `bounded` when every worst case fits. A missing proof gives `unbounded`. A measured amount or proven maximum above the remaining allocation gives `over`. The last two exclude all conditions. Stop before the next phase if already known. Keep the reason and all available evidence. An interruption before a verified final score goes in the exclusion log. A completed score with a null comparison remains one scored round. Never count both.","new_start":457,"new_end":457},{"action":"R11","code":"E201","title":"Define an interruption record and reconcile the two reporting paths","short":"One outcome","ids":["M02"],"start":460,"end":460,"old":"#### Round files and commands","change":"#### How to report an interrupted round\n\nThe operator registers each run at plan closure, before the first prediction. Retain the run ID and plan digest independently. Before each action check that the run is still open. A run can stop before there is a proposal, and a paid call can outlive the worker writing its decision.\n\nUse the [operator rules](../../review-r11/checks/contract.md) and [interruption schema](../../review-r11/checks/interruption.schema.json). Keep one private entry per run in the study register. Use `report.py` through the trusted operator configuration. `STUDY` identifies the register and independent roster. `RUN` is the registered ID. The commands below have no authority to deliver advice.\n\n| Operator action | Required result |\n|---|---|\n| `report.py enroll --study STUDY --run RUN` | Match the independent `01-plan` anchor, original plan digest and registered limits. Refuse reuse. Resolve a missing registration before predictions. |\n| `report.py interrupt --study STUDY --run RUN --reason CODE` | Close admission to further work. Settle any in-flight work and verify the longest complete seal sequence against the operator’s anchors. Record one exclusion with the run, last completed step and seal, reason, recovery evidence digest, verified slots, exposure, charges and costs. Use a null proposal before `04-case`. Require no later file. Never call the scorer or invent a score. |\n| `report.py complete --study STUDY --run RUN` | Verify `07-score` and its predecessors. Record a reference to that seal and score. A complete but excluded result retains its original reason and null comparisons. |\n| `report.py summary --study STUDY --out REPORT` | Reconcile the independent roster against the two kinds of terminal entry. Reject missing, duplicate, altered or conflicting records. Report interruptions by stage and reason, charged work, exposures, safety findings and verified results. With no eligible proposal, report no estimate. |\n\nCommit one outcome atomically. An identical retry returns the original receipt. A conflicting retry stops reporting. Count **enrolled rounds = interrupted rounds + verified scores**. Keep incomplete work and unresolved incidents visible. A recorded hold occupies one verified slot. A missing row never does. Neither a late decision nor recovery of a partial log may reopen a closed run.\n\n#### Round files and commands","new_start":461,"new_end":476},{"action":"R11","code":"E202","title":"Keep the register outside the seven study seals","short":"Custody","ids":["M02"],"start":470,"end":470,"old":"Close the seven stages below in order. The operator creates `NN-name.seal.json` once per stage. List only that stage’s new files, in order, with their original digests and closure times. Record the seal’s own closure time and the preceding seal file’s digest in `previous`, null only at `01-plan`. Keep each expected seal digest and time in a separate operator-held `NN-name.json` anchor before dependent work. Recheck the entire prefix against these originals. Never revise a seal to add a later result. A file’s new self-reported hash cannot replace an expected digest.","change":"Close the seven stages below in order. The operator’s register references those seals. It grants no permission to skip a stage. Pin the reporter and interruption schema with the plan’s dependencies. Include the register, roster, charge and safety receipts, recovery evidence and copies in the private retention schedule. The operator creates `NN-name.seal.json` once per stage. List only that stage’s new files, in order, with their original digests and closure times. Record the seal’s own closure time and the preceding seal file’s digest in `previous`, null only at `01-plan`. Keep each expected seal digest and time in a separate operator-held `NN-name.json` anchor before dependent work. Recheck the entire prefix against these originals. Never revise a seal to add a later result. A file’s new self-reported hash cannot replace an expected digest.","new_start":486,"new_end":486},{"action":"R11","code":"E203","title":"Separate skipped candidates from interrupted runs","short":"Case history","ids":["M02"],"start":479,"end":479,"old":"| `04-case` · Before a decision | The operator closes `input.json` with run and opaque proposal IDs, the plan and lessons digests, neutral description, key, menu and order. Keep `case.json` private. Bind the input digest, proposal ID, full base and candidate commits and trees, excluded proposal IDs with reasons, freeze time and shared case setup. Freeze after input closure. Seal input then case without giving the private seal to the decider. Never include target identity, code, expected results, teaching dialogue or commands in the blinded input. |","change":"| `04-case` · Before a decision | The operator closes `input.json` with run and opaque proposal IDs, the plan and lessons digests, neutral description, key, menu and order. Keep `case.json` private. Bind the input digest, proposal ID, full base and candidate commits and trees, excluded proposal IDs with reasons, freeze time and shared case setup. Keep reasons for skipped candidates even if no case closes. A skipped ID copied to a case or result never counts as a separate run. Freeze after input closure. Seal input then case without giving the private seal to the decider. Never include target identity, code, expected results, teaching dialogue or commands in the blinded input. |","new_start":495,"new_end":495},{"action":"R11","code":"E204","title":"Record a completed score without creating a second exclusion","short":"Score closure","ids":["M02"],"start":482,"end":482,"old":"| `07-score` · Scoring | `score.py --case CASE --seal 06-measured.seal.json --decisions DECISIONS --measurements MEASUREMENTS --out SCORE` independently verifies the chain, subjects and chronology. Independently verify both decision seal members. Recompute outcomes from raw repeats and costs from unique charges. Derive the delivery table directly from both logs for the report. Keep `score.json` timing fields for measurement durations. Write `score.json` with `prior` set to the measurement seal digest. Bind case, decisions and measurements. Include the nine statuses, exclusions, confirmed failures, proposal status, catches, comparisons, timing, costs and budget decision. On exclusion keep the reason and null paired results. The operator closes the score, creates `07-score.seal.json` and verifies the final chain before reporting. |","change":"| `07-score` · Scoring | `score.py --case CASE --seal 06-measured.seal.json --decisions DECISIONS --measurements MEASUREMENTS --out SCORE` independently verifies the chain, subjects and chronology. Independently verify both decision seal members. Recompute outcomes from raw repeats and costs from unique charges. Derive the delivery table directly from both logs for the report. Keep `score.json` timing fields for measurement durations. Write `score.json` with `prior` set to the measurement seal digest. Bind case, decisions and measurements. Include the nine statuses, exclusions, confirmed failures, proposal status, catches, comparisons, timing, costs and budget decision. On exclusion keep the reason and null paired results. The operator closes the score, creates `07-score.seal.json`, verifies the final chain and records the [score reference](#how-to-report-an-interrupted-round). A valid final score precludes an interruption entry for this run. |","new_start":498,"new_end":498},{"action":"R11","code":"E205","title":"Verify the missing ninth turn, a torn pair and a valid unequal-cost result","short":"Acceptance","ids":["M02","T04"],"start":512,"end":512,"old":"| Future decisions | Run `lesson-transfer/test_transfer.py` first. Add multiple detectors, a one-order improvement, D, malformed output, suppression, matched and unmatched holds, and a known failure beside an unresolved check. Recompute [the archived selections](../../lessons/results/selection_summary.json) under their original labels as a separate scoring check. Revised versus absent evidence gained two and lost two catches by rotation. All three conditions caught 0/6 proposals across every order, giving zero proposal gains and losses. These fixtures cannot establish a learning benefit. |","change":"| Interrupted rounds | Repeat the [reporting controls](../../review-r11/checks/README.md) with the study tools. Exceed a prediction limit before a case exists. Stop after eight decisions, after the ninth call but before its decision, and between that decision and its timing row. Require four exclusions with their actual costs, no candidate builds and no score files. Preserve the extra receipt only where established. Retry closure after a lost acknowledgement. Reject a different outcome for the same run. |\n| Valid hold and unequal costs | Complete all nine pairs with one recorded hold. Require an otherwise eligible comparison to remain in the report under equal caps despite different actual costs. The hold earns no catch for that condition. Repeat with a one-token overrun, unequal allocations and a lost count without a proven ceiling. Each must exclude all conditions. With only interruptions report no estimate. |\n| Future decisions | Run `lesson-transfer/test_transfer.py` first. Add multiple detectors, a one-order improvement, D, malformed output, suppression, matched and unmatched holds, and a known failure beside an unresolved check. Recompute [the archived selections](../../lessons/results/selection_summary.json) under their original labels as a separate scoring check. Revised versus absent evidence gained two and lost two catches by rotation. All three conditions caught 0/6 proposals across every order, giving zero proposal gains and losses. These fixtures cannot establish a learning benefit. |","new_start":528,"new_end":530}],"issues":[{"id":"M02","action":"R11","title":"Interrupted rounds need a way to appear in the report","observation":"Early overruns and incomplete logs have no reporting path through a scorer requiring measurements.","reviewer":"Architecture recheck","persona":"egm-zoom-out","severity":"Major","source":"../review-fresh/intermediate_zoom_out_report.md#L13","stage":"8","scope":"[136](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L136) (When the team interrupts routine work) · [300–306](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L300-L306) (6. Test whether the next agent chooses a better check) · [322–325](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L322-L325) (6. Test whether the next agent chooses a better check) · [335–340](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L335-L340) (6. Test whether the next agent chooses a better check) · [351](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L351) (6. Test whether the next agent chooses a better check) · [422](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L422) (How to score a proposal) · [441–456](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L441-L456) (How to count the work) · [460–484](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L460-L484) (Round files and commands) · [512](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L512) (7. Verify and roll back)","original":"[264](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L264) · [283](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L283) · [297](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L297) · [301](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L301) · [329–333](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L329-L333)","rationale":"Lines 264, 283, 297, 301 and 329–333 require both strict checks and disclosure of incomplete rounds. Eight decisions cannot open the measurement gate. A preparation overrun can stop the round before a case exists. Neither path can supply the complete inputs that the proposed scorer and [archived](../lessons/experiments/selection_oracle.py#L164-L170) [functions](../lessons/experiments/score_selection.py#L40-L56) require.\n\nUse the exclusion log to close an interrupted round. Record the run ID, last completed stage, reason and known costs. Include it once in the overall report and exclude it from paired scores. Test early overrun and an eight-row log. Neither should create a measurement or trigger a candidate build.","why":"The [fifth stage](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L480-L482) requires nine verified pairs, and the scorer requires candidate measurements. The [older reader](../review-r07/checks/read.py#L160-L190) opens a complete chain. The [delivery reader](../review-r10/checks/ordering.py#L179-L200) also requires nine rows in each file. Those checks should stay strict. Two [abrupt exits](checks/README.md#what-the-workers-left-behind) left eight pairs but different measured costs. One additional call consumed 408 tokens and delivered 828 evidence bytes. A third exit left a ninth decision without its timing record. Counting choices alone would both lose costs and authorize a premature build. A register with independent receipts preserves the missing work and lets the operator reconcile every enrolled plan before reporting.","summary":"Enroll at plan closure. Preserve usage independently of completed decisions. Record one interruption or one verified score reference per run. Reconcile the roster before estimating any paired result.","edits":["E190","E191","E192","E193","E194","E195","E196","E197","E198","E199","E200","E201","E202","E203","E204","E205"]},{"id":"T04","action":"R11","title":"Do not exclude unequal spending within caps","observation":"The exclusion instruction can be read as excluding unequal spending within equal caps.","reviewer":"Plan style","persona":"egm-style","severity":"Nit","source":"../review-fresh/implementation_readiness_report.md#L73","stage":"9","scope":"[306](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L306) (6. Test whether the next agent chooses a better check) · [351](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L351) (6. Test whether the next agent chooses a better check) · [422–433](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L422-L433) (How to score a proposal) · [443–456](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L443-L456) (How to count the work) · [512](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L512) (7. Verify and roll back)","original":"[301](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L301)","rationale":"Line 301 places an exclusion instruction next to the permission to spend different amounts. Attach the instruction to invalid rows or unequal allocations. Retain valid comparisons where actual costs differ within identical caps.","why":"The [original sentence](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L301) left the referent of “omit it” unclear. [R07 edit E140](../review-r07/goldfish_review_report.md#e140) already repaired that wording. The [current rule](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#L422) allows different spending. Preserve it when introducing the interruption path. In the [complete control](checks/README.md#equal-limits-and-unequal-spending), team spent 888 tokens, solo 1,224 and no record 408. The hold would rule out a team catch even if its other two choices were correct. All arms remained eligible under a common 1,224-token limit. At 1,223 the solo cost alone exceeded the cap, so the entire comparison was excluded. A worked example and regression tests make the distinction checkable without changing the rule.","summary":"Keep distinct actual costs when the same limits apply and compliance is verified. Add a worked boundary, a valid hold and tests for unequal allocations, a one-token excess and unproved compliance.","edits":["E193","E196","E197","E199","E200","E205"]}],"cases":[{"arms":[],"budget":"over","builds":0,"bytes":0,"catches":null,"checks":0,"decision_calls":0,"decision_tokens":0,"decisions":0,"holds":0,"paired_rows":0,"physical":{"calls":{"actual":1,"known":1,"upper":1},"elapsed_ms":{"actual":10,"known":10,"upper":10},"input_tokens":{"actual":46,"known":46,"upper":46},"operator_ms":{"actual":1,"known":1,"upper":1},"output_tokens":{"actual":5,"known":5,"upper":5},"tests":{"actual":0,"known":0,"upper":0}},"reason":"budget_over","run":"r11-early","statuses":[],"through":"plan","tokens_by_arm":{"none":0,"solo":0,"team":0},"turns_started":0,"unknown_bytes":0},{"arms":["team","solo","none","solo","none","team","none","team"],"budget":"exact","builds":0,"bytes":3718,"catches":null,"checks":0,"decision_calls":7,"decision_tokens":2112,"decisions":8,"holds":1,"paired_rows":8,"physical":{"calls":{"actual":11,"known":11,"upper":11},"elapsed_ms":{"actual":33905,"known":33905,"upper":33905},"input_tokens":{"actual":2285,"known":2285,"upper":2285},"operator_ms":{"actual":33,"known":33,"upper":33},"output_tokens":{"actual":27,"known":27,"upper":27},"tests":{"actual":24,"known":24,"upper":24}},"reason":"missing_decision","run":"r11-before_ninth","statuses":["abstain","selected","abstain","abstain","selected","withheld","selected","abstain"],"through":"case","tokens_by_arm":{"none":408,"solo":816,"team":888},"turns_started":8,"unknown_bytes":0},{"arms":["team","solo","none","solo","none","team","none","team"],"budget":"exact","builds":0,"bytes":4546,"catches":null,"checks":0,"decision_calls":8,"decision_tokens":2520,"decisions":8,"holds":1,"paired_rows":8,"physical":{"calls":{"actual":12,"known":12,"upper":12},"elapsed_ms":{"actual":38894,"known":38894,"upper":38894},"input_tokens":{"actual":2692,"known":2692,"upper":2692},"operator_ms":{"actual":33,"known":33,"upper":33},"output_tokens":{"actual":28,"known":28,"upper":28},"tests":{"actual":24,"known":24,"upper":24}},"reason":"missing_decision","run":"r11-after_usage","statuses":["abstain","selected","abstain","abstain","selected","withheld","selected","abstain"],"through":"case","tokens_by_arm":{"none":408,"solo":1224,"team":888},"turns_started":9,"unknown_bytes":0},{"arms":["team","solo","none","solo","none","team","none","team"],"budget":"exact","builds":0,"bytes":4546,"catches":null,"checks":0,"decision_calls":8,"decision_tokens":2520,"decisions":9,"holds":1,"paired_rows":8,"physical":{"calls":{"actual":12,"known":12,"upper":12},"elapsed_ms":{"actual":39201,"known":39201,"upper":39201},"input_tokens":{"actual":2692,"known":2692,"upper":2692},"operator_ms":{"actual":33,"known":33,"upper":33},"output_tokens":{"actual":28,"known":28,"upper":28},"tests":{"actual":24,"known":24,"upper":24}},"reason":"missing_timing","run":"r11-split_log","statuses":["abstain","selected","abstain","abstain","selected","withheld","selected","abstain"],"through":"case","tokens_by_arm":{"none":408,"solo":1224,"team":888},"turns_started":9,"unknown_bytes":0},{"arms":["team","solo","none","solo","none","team","none","team","solo"],"budget":"exact","builds":2,"bytes":4546,"catches":{"none":false,"solo":false,"team":false},"checks":12,"decision_calls":8,"decision_tokens":2520,"decisions":9,"holds":1,"paired_rows":9,"physical":{"calls":{"actual":12,"known":12,"upper":12},"elapsed_ms":{"actual":62224,"known":62224,"upper":62224},"input_tokens":{"actual":2692,"known":2692,"upper":2692},"operator_ms":{"actual":33,"known":33,"upper":33},"output_tokens":{"actual":28,"known":28,"upper":28},"tests":{"actual":36,"known":36,"upper":36}},"reason":null,"run":"r11-complete","statuses":["abstain","selected","abstain","abstain","selected","withheld","selected","abstain","selected"],"through":"score","tokens_by_arm":{"none":408,"solo":1224,"team":888},"turns_started":9,"unknown_bytes":0}],"results":{"cases":[{"arms":[],"budget":"over","builds":0,"bytes":0,"catches":null,"checks":0,"decision_calls":0,"decision_tokens":0,"decisions":0,"holds":0,"paired_rows":0,"physical":{"calls":{"actual":1,"known":1,"upper":1},"elapsed_ms":{"actual":10,"known":10,"upper":10},"input_tokens":{"actual":46,"known":46,"upper":46},"operator_ms":{"actual":1,"known":1,"upper":1},"output_tokens":{"actual":5,"known":5,"upper":5},"tests":{"actual":0,"known":0,"upper":0}},"reason":"budget_over","run":"r11-early","statuses":[],"through":"plan","tokens_by_arm":{"none":0,"solo":0,"team":0},"turns_started":0,"unknown_bytes":0},{"arms":["team","solo","none","solo","none","team","none","team"],"budget":"exact","builds":0,"bytes":3718,"catches":null,"checks":0,"decision_calls":7,"decision_tokens":2112,"decisions":8,"holds":1,"paired_rows":8,"physical":{"calls":{"actual":11,"known":11,"upper":11},"elapsed_ms":{"actual":33905,"known":33905,"upper":33905},"input_tokens":{"actual":2285,"known":2285,"upper":2285},"operator_ms":{"actual":33,"known":33,"upper":33},"output_tokens":{"actual":27,"known":27,"upper":27},"tests":{"actual":24,"known":24,"upper":24}},"reason":"missing_decision","run":"r11-before_ninth","statuses":["abstain","selected","abstain","abstain","selected","withheld","selected","abstain"],"through":"case","tokens_by_arm":{"none":408,"solo":816,"team":888},"turns_started":8,"unknown_bytes":0},{"arms":["team","solo","none","solo","none","team","none","team"],"budget":"exact","builds":0,"bytes":4546,"catches":null,"checks":0,"decision_calls":8,"decision_tokens":2520,"decisions":8,"holds":1,"paired_rows":8,"physical":{"calls":{"actual":12,"known":12,"upper":12},"elapsed_ms":{"actual":38894,"known":38894,"upper":38894},"input_tokens":{"actual":2692,"known":2692,"upper":2692},"operator_ms":{"actual":33,"known":33,"upper":33},"output_tokens":{"actual":28,"known":28,"upper":28},"tests":{"actual":24,"known":24,"upper":24}},"reason":"missing_decision","run":"r11-after_usage","statuses":["abstain","selected","abstain","abstain","selected","withheld","selected","abstain"],"through":"case","tokens_by_arm":{"none":408,"solo":1224,"team":888},"turns_started":9,"unknown_bytes":0},{"arms":["team","solo","none","solo","none","team","none","team"],"budget":"exact","builds":0,"bytes":4546,"catches":null,"checks":0,"decision_calls":8,"decision_tokens":2520,"decisions":9,"holds":1,"paired_rows":8,"physical":{"calls":{"actual":12,"known":12,"upper":12},"elapsed_ms":{"actual":39201,"known":39201,"upper":39201},"input_tokens":{"actual":2692,"known":2692,"upper":2692},"operator_ms":{"actual":33,"known":33,"upper":33},"output_tokens":{"actual":28,"known":28,"upper":28},"tests":{"actual":24,"known":24,"upper":24}},"reason":"missing_timing","run":"r11-split_log","statuses":["abstain","selected","abstain","abstain","selected","withheld","selected","abstain"],"through":"case","tokens_by_arm":{"none":408,"solo":1224,"team":888},"turns_started":9,"unknown_bytes":0},{"arms":["team","solo","none","solo","none","team","none","team","solo"],"budget":"exact","builds":2,"bytes":4546,"catches":{"none":false,"solo":false,"team":false},"checks":12,"decision_calls":8,"decision_tokens":2520,"decisions":9,"holds":1,"paired_rows":9,"physical":{"calls":{"actual":12,"known":12,"upper":12},"elapsed_ms":{"actual":62224,"known":62224,"upper":62224},"input_tokens":{"actual":2692,"known":2692,"upper":2692},"operator_ms":{"actual":33,"known":33,"upper":33},"output_tokens":{"actual":28,"known":28,"upper":28},"tests":{"actual":36,"known":36,"upper":36}},"reason":null,"run":"r11-complete","statuses":["abstain","selected","abstain","abstain","selected","withheld","selected","abstain","selected"],"through":"score","tokens_by_arm":{"none":408,"solo":1224,"team":888},"turns_started":9,"unknown_bytes":0}],"concurrent":{"closed":1,"replay":7},"cost_checks":{"common_cap":1224,"extra_shared_token":"over","one_less":1223,"unequal_allocation":"excluded","unknown_input":{"actual":null,"known":814,"upper":1221},"with_guard":"bounded","without_guard":"unbounded"},"only_interrupted":{"catches":null,"comparisons":{"solo_none":null,"team_none":null,"team_solo":null},"interrupted":4,"interruptions":[{"last":"plan","reason":"budget_over","runs":1},{"last":"case","reason":"missing_decision","runs":2},{"last":"case","reason":"missing_timing","runs":1}],"known_evidence_bytes":12810,"paired":0,"physical":{"calls":{"actual":36,"known":36,"upper":36},"elapsed_ms":{"actual":112010,"known":112010,"upper":112010},"input_tokens":{"actual":7715,"known":7715,"upper":7715},"operator_ms":{"actual":100,"known":100,"upper":100},"output_tokens":{"actual":88,"known":88,"upper":88},"tests":{"actual":72,"known":72,"upper":72}},"registered":4,"score_statuses":{},"scored":0,"scores_without_comparison":0,"stale_deliveries":0,"uncertain_orders":0,"unknown_byte_counts":0,"unpaired_receipts":2},"ordered_cuts":{"complete":1,"missing_decision":210,"missing_timing":9},"rejections":{"contradictory_costs":168,"forbidden_field_or_value":48,"meter_mismatch":27,"missing_field":56,"original_pin":18,"repeated_or_wrong_slot":24,"rewritten_pin":18,"syntax":28},"schema":"dec6370e4d1aadaa2db8e5d5cdcbd7e5e90c1a27a87dfc7e934843e207522050","study":{"catches":{"none":0,"solo":0,"team":0},"comparisons":{"solo_none":{"gain":0,"loss":0,"tie":1},"team_none":{"gain":0,"loss":0,"tie":1},"team_solo":{"gain":0,"loss":0,"tie":1}},"interrupted":4,"interruptions":[{"last":"plan","reason":"budget_over","runs":1},{"last":"case","reason":"missing_decision","runs":2},{"last":"case","reason":"missing_timing","runs":1}],"known_evidence_bytes":17356,"paired":1,"physical":{"calls":{"actual":48,"known":48,"upper":48},"elapsed_ms":{"actual":174234,"known":174234,"upper":174234},"input_tokens":{"actual":10407,"known":10407,"upper":10407},"operator_ms":{"actual":133,"known":133,"upper":133},"output_tokens":{"actual":116,"known":116,"upper":116},"tests":{"actual":108,"known":108,"upper":108}},"registered":5,"score_statuses":{"detectable":1},"scored":1,"scores_without_comparison":0,"stale_deliveries":0,"uncertain_orders":0,"unknown_byte_counts":0,"unpaired_receipts":2}},"details":["A simulated prediction used 51 tokens against a limit of 50. Preparation stopped before a proposal existed. The decision phase never started. The register still counts the attempt and the 51 tokens.","The worker exited before turn nine began. Eight decisions have matching timing rows. The team hold in turn six accounts for the difference between eight decisions and seven calls.","The meter recorded the ninth call before the worker exited. The decision and timing files look just like those from the earlier stop. Keep the additional cost and exposure. The missing decision blocks both builds.","The worker wrote decision nine and stopped before saving its timing. Only eight pairs can be verified. A decision alone cannot authorize the builds.","All nine decisions have matching timing rows. Two builds and 12 Writer checks confirmed a failure of the explicit project name. No group chose that check in all three orders. Each scored zero on one familiar edit."]}</script>
+<script>(()=>{
+"use strict";
+const q=s=>document.querySelector(s), nodes=s=>[...document.querySelectorAll(s)];
+const {actions,edits,issues,name}=JSON.parse(q("#records").textContent);
+const elem=(tag,text,cl)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cl)e.className=cl;return e};
+const link=(path,label)=>{let e=elem("a",label);e.setAttribute("href",path);return e};
+const press=(btn,bool)=>btn.setAttribute("aria-pressed",String(bool));
+function rich(el,raw){
+ raw.split(String.fromCharCode(96)).forEach((v,i)=>{
+  if(i%2)el.append(elem("code",v));
+  else v.split("**").forEach((s,j)=>el.append(j%2?elem("strong",s):document.createTextNode(s)));
+ });
+}
+function read(el,raw){
+ el.replaceChildren();
+ if(mode==="raw"){el.append(elem("pre",raw));return}
+ for(const line of raw.split("\n")){
+  let s=line.trim().replace(/\[([^\]]+)\]\([^\)]+\)/g,"$1");
+  if(!s||/^\|[-:| ]+\|$/.test(s))continue;
+  if(s.startsWith("|"))s=s.slice(1,-1).split("|").map(x=>x.trim()).join("  ·  ");
+  const p=elem("p");rich(p,s);el.append(p);
+ }
+}
+const shortTitles=["Study aim", "Operator guide", "Reporting tool", "Regression tests", "Early stop", "Build gate", "Two counts", "Fair costs", "Meter recovery", "Shared work", "Budget stop", "One outcome", "Custody", "Case history", "Score closure", "Acceptance"];
+const tiny=window.matchMedia("(max-width: 900px)");
+function optionTitle(e){return e.code+" · "+(tiny.matches?shortTitles[edits.indexOf(e)]:e.title)}
+let mode="read",selected,section="R11",list=[],index=0;
+const {cases,results,details}=JSON.parse(q("#records").textContent);
+const fmt=n=>n.toLocaleString("en-US");
+function stage(i){
+ const c=cases[i], box=q("#records-grid"), a=actions[section];
+ nodes("#stages button").forEach((b,j)=>press(b,i===j));
+ box.replaceChildren(elem("strong","Turn"));
+ for(let n=1;n<=9;n++)box.append(elem("span",String(n)));
+ const rows=[["Meter",c.turns_started],["Decision",c.decisions],["Timing",c.paired_rows]];
+ for(const [label,n] of rows){
+  box.append(elem("strong",label));
+  for(let j=0;j<9;j++){
+    const [s,cl]=j>=n?["–","empty"]:j>=c.paired_rows?["!","loose"]:c.statuses[j]==="withheld"?["H","hold"]:["✓","kept"];
+    box.append(elem("b",s,cl));
+  }
+ }
+ box.setAttribute("aria-label",a.stages[i][0]+". "+c.turns_started+" meter rows, "+c.decisions+" decision rows and "+c.paired_rows+" verified pairs. "+(c.holds?"Turn six is a deliberate hold.":"No decision phase."));
+ q("#calls").textContent=fmt(c.decision_calls);
+ q("#tokens").textContent=fmt(c.decision_tokens);
+ q("#bytes").textContent=fmt(c.bytes);
+ q("#result").textContent=c.catches===null?"No score":fmt(Object.values(c.catches).filter(Boolean).length)+" catches";
+ q("#outcome").classList.toggle("eligible",c.catches!==null);
+ q("#caption").textContent=details[i];
+ const study=results.study;
+ q("#stage-caption").replaceChildren(elem("strong","Across all controls")," · "+study.registered+" registered · "+study.interrupted+" interrupted · "+study.paired+" paired. ",link(a.data,"View results →"));
+}
+function showCap(){
+ const choice=q("#cap").value, {common_cap,one_less}=results.cost_checks;
+ const caps=[common_cap,common_cap,common_cap];
+ if(choice==="lower")caps.fill(one_less);
+ if(choice==="unequal")caps[2]=1300;
+ const target=q("#bars");
+ target.replaceChildren();
+ let over=false;
+ for(const [i,[k,label]] of [["team","Team"],["solo","Solo"],["none","No evidence"]].entries()){
+  const used=cases[4].tokens_by_arm[k], limit=caps[i];
+  const row=elem("div",null,"line"), track=elem("div",null,"amount"), fill=elem("div");
+  fill.style.width=(100*used/1300)+"%";
+  track.style.setProperty("--cap",(100*limit/1300)+"%");
+  track.append(fill); track.setAttribute("aria-hidden","true");
+  row.append(elem("span",label),track,elem("span",fmt(used)+" / "+fmt(limit)));
+  row.classList.toggle("excess",used>limit);
+  over=over||used>limit;
+  target.append(row);
+ }
+ const unequal=new Set(caps).size!==1;
+ const p=q("#cap-result");
+ p.classList.toggle("blocked",unequal||over);
+ p.textContent=unequal?"Exclude all three. No group exceeded its allowance, but one had a higher limit.":over?"Exclude all three. Solo exceeded the common limit by one token.":"Keep the comparison. All three had the same limit and stayed within it. Solo used the full allowance.";
+}
+q("#cap").addEventListener("change",showCap);
+showCap();
+function report(group){
+ const s=results[group], body=q("#stops");
+ const reasons={budget_over:"Prediction over budget",missing_decision:"Missing decision",missing_timing:"Missing timing row"};
+ nodes("[data-study]").forEach(b=>press(b,b.dataset.study===group));
+ q("#tally").textContent=s.registered+" registered = "+s.interrupted+" interrupted + "+s.scored+" scored";
+ body.replaceChildren();
+ function entry(last,what,count){
+   const row=elem("tr");
+   row.append(elem("td",last),elem("td",what),elem("td",String(count)));
+   body.append(row);
+ }
+ for(const item of s.interruptions) entry(item.last==="plan"?"Plan":"Case",reasons[item.reason],item.runs);
+ if(s.scored)entry("Score","Eligible comparison",s.paired);
+ q("#counts").textContent=fmt(s.known_evidence_bytes)+" evidence bytes across these runs. "+s.unpaired_receipts+" receipts had no verified decision and timing pair.";
+ q("#conclusion").textContent=s.paired?"One eligible comparison. No group chose the failing check in all three orders.":"No estimate. The interrupted runs contribute costs and evidence, with no paired results.";
+}
+nodes("[data-study]").forEach(b=>b.addEventListener("click",()=>report(b.dataset.study)));
+report("study");
+function drawAction(action,idx=0){
+ section=action;
+ const a=actions[action];
+ nodes("[data-action]").forEach(b=>press(b,b.dataset.action===action));
+ q("#problem").textContent=a.problem;
+ q("#explain").textContent=a.explain;
+ q("#labname").textContent=a.name;
+ q("#stages").replaceChildren();
+ a.stages.forEach(([title,outcome,_,warn],i)=>{
+  const b=elem("button",null,warn?"issue":"");b.type="button";
+  b.append(elem("b",title),elem("span",outcome));
+  b.addEventListener("click",()=>stage(i));q("#stages").append(b);
+ });
+ stage(2);
+ q("#limit").textContent=a.limit;
+ q("#findings").replaceChildren();
+ list=edits.filter(e=>e.action===action);
+ for(const f of issues.filter(f=>f.action===action)){
+  const row=elem("div"), detail=elem("div"), text=elem("p"), refs=elem("div",null,"refs");
+  text.textContent=f.observation;detail.append(text);
+  const origin=link(f.source,f.reviewer+" →");refs.append(origin);
+  for(const id of f.edits){
+   const b=elem("button",id);b.type="button";b.dataset.ref=id;
+   b.setAttribute("aria-label","Show edit "+id+" for "+f.id);
+   b.addEventListener("click",()=>{
+    drawEdit(list.findIndex(x=>x.code===id));
+    q("#selector").focus({preventScroll:true});q("#edits").scrollIntoView();
+   });
+   refs.append(b);
+  }
+  detail.append(refs);
+  row.append(elem("strong",f.id+" · "+f.severity,f.severity),detail);
+  q("#findings").append(row);
+ }
+ q("#selector").replaceChildren();
+ list.forEach(e=>q("#selector").add(new Option(optionTitle(e),e.code)));
+ drawEdit(idx);
+}
+function position(s,e){return "L"+s+(s===e?"":"–"+e)}
+function target(path,s,e){return link(path+"#L"+s+(s===e?"":"-L"+e),position(s,e)+" →")}
+function drawEdit(i){
+ index=i;
+ const e=list[i];selected=e.code;
+ try{history.replaceState(null,"","#"+selected)}catch(_){}
+ q("#selector").value=e.code;
+ q("#back").disabled=i===0;q("#forward").disabled=i+1===list.length;
+ q("#meta").replaceChildren(link("goldfish_review_report.md#"+e.code.toLowerCase(),e.code+" →"),
+  "  ·  "+(i+1)+" of "+list.length+"  ·  "+e.ids.join("  ·  "));
+ if(tiny.matches)q("#meta").append(elem("p",e.title));
+ q("#old-target").replaceChildren(target("../review-evidence/after-r10/"+name,e.start,e.end));
+ q("#new-target").replaceChildren(target("../docs/designs/"+name,e.new_start,e.new_end));
+ read(q("#old-text"),e.old);read(q("#new-text"),e.change);
+}
+q("#selector").addEventListener("change",e=>drawEdit(e.target.selectedIndex));
+q("#back").addEventListener("click",()=>drawEdit(index-1));
+q("#forward").addEventListener("click",()=>drawEdit(index+1));
+nodes("[data-action]").forEach(b=>b.addEventListener("click",()=>drawAction(b.dataset.action)));
+nodes("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
+ mode=b.dataset.mode;nodes("[data-mode]").forEach(t=>press(t,t===b));drawEdit(index);
+}));
+tiny.addEventListener("change",()=>{
+  list.forEach((e,i)=>q("#selector").options[i].textContent=optionTitle(e));drawEdit(index);
+});
+const fromURL=edits.find(e=>e.code===location.hash.slice(1).toUpperCase());
+if(fromURL){
+ drawAction(fromURL.action,edits.filter(e=>e.action===fromURL.action).findIndex(e=>e.code===fromURL.code));
+ q("#edits").scrollIntoView();
+}else drawAction("R11");
+})();</script>
+</body>
+</html>

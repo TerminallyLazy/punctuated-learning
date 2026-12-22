@@ -1,0 +1,17 @@
+Edit,Action,Findings,Before first,Before last,Applied first,Applied last,Change
+E190,R11,M02,136,136,136,136,Show the work that stopped before a comparison
+E191,R11,M02,300,300,300,300,Explain how to enroll and reconcile the study
+E192,R11,M02,304,304,304,305,Keep the complete scorer separate from interruption reporting
+E193,R11,M02 T04,306,306,307,307,"Require missing work, valid holds and budget boundaries in the record tests"
+E194,R11,M02,324,324,325,325,Close a failed preparation even if no proposal exists
+E195,R11,M02,340,340,341,341,Check both files and the open run before a candidate build
+E196,R11,M02 T04,351,351,352,352,Keep interrupted rounds outside the comparison denominator
+E197,R11,M02 T04,422,422,423,423,Compare allocations and limits without requiring identical spending
+E198,R11,M02,443,443,444,444,Preserve an operation whose worker never wrote a decision
+E199,R11,M02 T04,450,450,451,451,Allocate only the shared work actually incurred
+E200,R11,M02 T04,456,456,457,457,Route an excluded round to exactly one outcome
+E201,R11,M02,460,460,461,476,Define an interruption record and reconcile the two reporting paths
+E202,R11,M02,470,470,486,486,Keep the register outside the seven study seals
+E203,R11,M02,479,479,495,495,Separate skipped candidates from interrupted runs
+E204,R11,M02,482,482,498,498,Record a completed score without creating a second exclusion
+E205,R11,M02 T04,512,512,528,530,"Verify the missing ninth turn, a torn pair and a valid unequal-cost result"

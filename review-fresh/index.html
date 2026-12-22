@@ -138,8 +138,8 @@ footer p.frame{font-size:13px;margin-top:8px}
  <div class="brand"><div><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 3C31 1 43 10 44 22Q46 39 28 44C15 47 5 38 4 26C2 13 9 5 21 3Z"/><path d="M21 9C30 7 38 14 38 24C37 35 31 38 23 38C15 38 9 32 10 22Q11 11 21 9Z"/><path d="M18 16C26 11 33 19 32 25Q31 34 23 32C14 31 12 21 18 16Z"/><path d="M22 20Q27 19 27 24Q27 28 23 27Q19 26 22 20Z"/><path d="M29 21L46 12"/></svg>Tree Ring Memory</div><span class="stamp">Design review <i> / </i> 21 Dec 2026</span></div>
  <div class="intro"><div><div class="kicker">Independent Goldfish review · 362-line snapshot</div>
  <h1>Hold the transfer study.</h1>
- <p>The author accepted R01–R10 on 22 December, resolving 29 findings. Four actions covering 12 findings remain open. The review below preserves the original wording and ratings.</p></div>
- <div class="stats"><div><b>10</b>reviewers</div><div><b>41</b>findings</div><div><b>29</b>resolved</div></div></div>
+ <p>The author accepted R01–R11 on 22 December, resolving 31 findings. Three actions covering 10 findings remain open. The review below preserves the original wording and ratings.</p></div>
+ <div class="stats"><div><b>10</b>reviewers</div><div><b>41</b>findings</div><div><b>31</b>resolved</div></div></div>
 </div>
 </header>
 <nav aria-label="Review sections"><div class="frame">
@@ -157,8 +157,8 @@ footer p.frame{font-size:13px;margin-top:8px}
   <div class="search"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="search" placeholder="Try “receipt” or K02" autocomplete="off"></div>
   <div id="filter" aria-label="Filter by action status or original priority" role="group">
     <button data-level="All" aria-pressed="true">All 14</button>
-    <button data-level="Open" aria-pressed="false">Open 4</button>
-    <button data-level="Resolved" aria-pressed="false">Resolved 10</button>
+    <button data-level="Open" aria-pressed="false">Open 3</button>
+    <button data-level="Resolved" aria-pressed="false">Resolved 11</button>
     <button data-level="Blocker" aria-pressed="false">Blocker 2</button>
     <button data-level="Major" aria-pressed="false">Major 11</button>
     <button data-level="Nit" aria-pressed="false">Nit 1</button>
@@ -188,7 +188,7 @@ footer p.frame{font-size:13px;margin-top:8px}
 <section id="edits" hidden><div class="wide">
 <div class="kicker">First review · Applied on 21 Dec 2026</div>
 <h2>Four edits for A13 and A14</h2>
-<p>These four edits took the design from 360 to 362 lines. This viewer preserves that version. The author subsequently accepted R01–R10.</p>
+<p>These four edits took the design from 360 to 362 lines. This viewer preserves that version. The author subsequently accepted R01–R11.</p>
 <div class="pair important"><div><b>A13 · Cleanup</b><p>Preview a count. The check returned 2, 2, 2 and 0, and the IDs survived.</p></div><div><b>A14 · Review and build</b><p>Identify the governing review rule and the one CLI feature that forwards two dependency features.</p></div></div>
 <div id="patch"></div>
 <p class="note"><a href="../review-minor/goldfish_review_report.md">Annotated findings</a> · <a href="../review-minor/tree-ring-minor.patch">Patch</a> · <a href="../review-minor/checks/README.md">Reproduction</a></p>
@@ -217,7 +217,7 @@ function link(to,text){
  n.setAttribute("href",to);
  return n;
 }
-let level="All",chosen="R11",visible=actions,viewer="review";
+let level="All",chosen="R12",visible=actions,viewer="review";
 for(const name of new Set(findings.map(f=>f.reviewer)))$("#reviewer").add(new Option(name,name));
 function tag(level){return element("span","tag "+level,level);}
 function showPanel(screen){
@@ -225,7 +225,7 @@ function showPanel(screen){
  all("main>section").forEach(el=>{el.hidden=el.id!==screen});
  all("[data-screen]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.screen===screen));
 }
-const resolved=new Set(["R01","R02","R03","R04","R05","R06","R07","R08","R09","R10"]);
+const resolved=new Set(["R01","R02","R03","R04","R05","R06","R07","R08","R09","R10","R11"]);
 const state=a=>resolved.has(a.id)?"Resolved":"Open";
 function filter(a){
  const person=$("#reviewer").value;
@@ -246,7 +246,7 @@ function choose(id,shift=false){
 }
 function reset(){
  level="All";$("#search").value="";$("#reviewer").value="";
- chosen="R11";render();
+ chosen="R12";render();
 }
 function render(){
  visible=actions.filter(filter);

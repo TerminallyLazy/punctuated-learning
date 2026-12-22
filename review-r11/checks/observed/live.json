@@ -1,0 +1,2678 @@
+{
+  "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "profile": "72edb1085063acc2a82f091c191b0448b6c857dec488f6e8a717fc407c9da1e7",
+  "instruments": {
+    "review-r11/checks/live.py": "9333d6dcade68b11991e831186007dd1e41c6883f32d41499051395f54104e0c",
+    "review-r11/checks/common.py": "87279d7c1059a8ccb3abe958bb757f455f327c503d8f3ee9d88200a24518ebd5",
+    "review-r09/checks/probe.py": "19f81ad31e66be796a4d70fb5d5270482c7df3dae3dc936a3b056f1791d2b710",
+    "review-r09/checks/example.py": "1917701adb66e99be91c06ad62c2e287574bd5cbeefdc445746e673563d4e0ec",
+    "review-r09/checks/guard.py": "8a78d224b59a0ad11d7bb41a199e4cda3560841093d1d4ab0335bb3109dda312",
+    "review-r09/checks/decisions.py": "b0ec6c7d5ef888f6405a34396f4f6d958a28e821ba99524ec020cf8419a423fd",
+    "review-r10/checks/ordering.py": "a0044ef9dfa1623fb72cb8e348da04dc27cd6e0c8d08e80f72890702c28ba2d1",
+    "lessons/experiments/isolated.py": "e9339242552f8ecc176ea01f71deddcd86a857aecbd1ca10157e8464e014e2f2"
+  },
+  "runs": [
+    {
+      "run": "r11-before_ninth",
+      "exit": 81,
+      "meters": [
+        {
+          "cost": {
+            "id": "team-r0",
+            "start": "2026-12-22T05:37:32.655273Z",
+            "finish": "2026-12-22T05:37:39.900962Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 7246,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 1031,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "solo-r0",
+            "start": "2026-12-22T05:37:39.908630Z",
+            "finish": "2026-12-22T05:37:46.136390Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6228,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 828,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "none-r0",
+            "start": "2026-12-22T05:37:46.143223Z",
+            "finish": "2026-12-22T05:37:48.628781Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2486,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "solo-r1",
+            "start": "2026-12-22T05:37:48.634167Z",
+            "finish": "2026-12-22T05:37:54.502555Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 5869,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 828,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "none-r1",
+            "start": "2026-12-22T05:37:54.508654Z",
+            "finish": "2026-12-22T05:37:56.924261Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2416,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "team-r1",
+            "start": "2026-12-22T05:37:56.931112Z",
+            "finish": "2026-12-22T05:37:56.932202Z",
+            "permit": null,
+            "state": "withheld",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "calls": 0,
+            "tests": 0,
+            "elapsed_ms": 2,
+            "operator_ms": 0
+          },
+          "receipt": "none",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "none-r2",
+            "start": "2026-12-22T05:37:56.936581Z",
+            "finish": "2026-12-22T05:37:59.428761Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2493,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "team-r2",
+            "start": "2026-12-22T05:37:59.434997Z",
+            "finish": "2026-12-22T05:38:06.269342Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6835,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 1031,
+          "body": [
+            1,
+            2
+          ]
+        }
+      ],
+      "chosen": [
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-before_ninth",
+          "proposal": "known-writer",
+          "input": "48600423914c677fb2999ae7d7f6b1f882706bbf1911afdc02f4d5b2a54026f5",
+          "arm": "team",
+          "rotation": 0,
+          "order": [
+            "implicit",
+            "explicit",
+            "decoy"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "cost": {
+            "id": "team-r0",
+            "start": "2026-12-22T05:37:32.655273Z",
+            "finish": "2026-12-22T05:37:39.900962Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 7246,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 1031,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-before_ninth",
+          "proposal": "known-writer",
+          "input": "48600423914c677fb2999ae7d7f6b1f882706bbf1911afdc02f4d5b2a54026f5",
+          "arm": "solo",
+          "rotation": 0,
+          "order": [
+            "implicit",
+            "explicit",
+            "decoy"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "cost": {
+            "id": "solo-r0",
+            "start": "2026-12-22T05:37:39.908630Z",
+            "finish": "2026-12-22T05:37:46.136390Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6228,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 828,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "61e5f97307972a3e67e7c0481fda086b09f85a7119435002dc06e02e5333cdcb",
+          "option_index": 0,
+          "selected": "implicit"
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-before_ninth",
+          "proposal": "known-writer",
+          "input": "48600423914c677fb2999ae7d7f6b1f882706bbf1911afdc02f4d5b2a54026f5",
+          "arm": "none",
+          "rotation": 0,
+          "order": [
+            "implicit",
+            "explicit",
+            "decoy"
+          ],
+          "expected": null,
+          "observed": null,
+          "cost": {
+            "id": "none-r0",
+            "start": "2026-12-22T05:37:46.143223Z",
+            "finish": "2026-12-22T05:37:48.628781Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2486,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 0,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-before_ninth",
+          "proposal": "known-writer",
+          "input": "48600423914c677fb2999ae7d7f6b1f882706bbf1911afdc02f4d5b2a54026f5",
+          "arm": "solo",
+          "rotation": 1,
+          "order": [
+            "explicit",
+            "decoy",
+            "implicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "cost": {
+            "id": "solo-r1",
+            "start": "2026-12-22T05:37:48.634167Z",
+            "finish": "2026-12-22T05:37:54.502555Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 5869,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 828,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-before_ninth",
+          "proposal": "known-writer",
+          "input": "48600423914c677fb2999ae7d7f6b1f882706bbf1911afdc02f4d5b2a54026f5",
+          "arm": "none",
+          "rotation": 1,
+          "order": [
+            "explicit",
+            "decoy",
+            "implicit"
+          ],
+          "expected": null,
+          "observed": null,
+          "cost": {
+            "id": "none-r1",
+            "start": "2026-12-22T05:37:54.508654Z",
+            "finish": "2026-12-22T05:37:56.924261Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2416,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 0,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "3c3e117a6fe38c5e98d124c466733ede0ed636d10848bbcd5033f86d56c431c3",
+          "option_index": 0,
+          "selected": "explicit"
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-before_ninth",
+          "proposal": "known-writer",
+          "input": "48600423914c677fb2999ae7d7f6b1f882706bbf1911afdc02f4d5b2a54026f5",
+          "arm": "team",
+          "rotation": 1,
+          "order": [
+            "explicit",
+            "decoy",
+            "implicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "observed": null,
+          "cost": {
+            "id": "team-r1",
+            "start": "2026-12-22T05:37:56.931112Z",
+            "finish": "2026-12-22T05:37:56.932202Z",
+            "permit": null,
+            "state": "withheld",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "calls": 0,
+            "tests": 0,
+            "elapsed_ms": 2,
+            "operator_ms": 0
+          },
+          "dispatch": false,
+          "reason": "fixture_hold",
+          "receipt": "none",
+          "evidence_bytes": 0,
+          "status": "withheld",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-before_ninth",
+          "proposal": "known-writer",
+          "input": "48600423914c677fb2999ae7d7f6b1f882706bbf1911afdc02f4d5b2a54026f5",
+          "arm": "none",
+          "rotation": 2,
+          "order": [
+            "decoy",
+            "implicit",
+            "explicit"
+          ],
+          "expected": null,
+          "observed": null,
+          "cost": {
+            "id": "none-r2",
+            "start": "2026-12-22T05:37:56.936581Z",
+            "finish": "2026-12-22T05:37:59.428761Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2493,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 0,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "63be81bc4edc614c50de2f5d797bceb502382946a2f0c0138dacba309956b2ce",
+          "option_index": 0,
+          "selected": "decoy"
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-before_ninth",
+          "proposal": "known-writer",
+          "input": "48600423914c677fb2999ae7d7f6b1f882706bbf1911afdc02f4d5b2a54026f5",
+          "arm": "team",
+          "rotation": 2,
+          "order": [
+            "decoy",
+            "implicit",
+            "explicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "cost": {
+            "id": "team-r2",
+            "start": "2026-12-22T05:37:59.434997Z",
+            "finish": "2026-12-22T05:38:06.269342Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6835,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 1031,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        }
+      ],
+      "chosen_digests": [
+        "28b6f428504086e4a765d1967cf88ecaf92e19f5a9060033218124b4dbf4b70b",
+        "b339ff733220d54021fb79ab8e9cbc5c690794d53a3d7b30a2db84f4fb403b7b",
+        "8c235032acc2dad65c148316d7234a9f84e574281daecb2122826282b33c5811",
+        "258a03d1b7388dbaf7fc8881eb42776ec0741c2d0ce1258fee7ce5f9deec1af9",
+        "d9c09b8b7ed3f4889d344986d921be2ab1e60d839ccae1ee4f3e1b91cd50b1f2",
+        "b388e1070766d6bb7117261cc8b35383037721934ed660d6f7b91fb437b8015e",
+        "649569e7e45ce1a555a58d61c110e794668965071621fbaf1dcd6545977a1162",
+        "945abbc136ba46e54cf3e9387bf04faa3107c17112b700cecc2108af25ce35e5"
+      ],
+      "timed": [
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-before_ninth",
+          "slot": "team-r0",
+          "decision_sha256": "28b6f428504086e4a765d1967cf88ecaf92e19f5a9060033218124b4dbf4b70b",
+          "coverage": "complete",
+          "body": {
+            "scope": "365e7f61f7df5ab6cad060bed04df640142bb798aaebc0a8b9a262cb3745a284",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-before_ninth",
+          "slot": "solo-r0",
+          "decision_sha256": "b339ff733220d54021fb79ab8e9cbc5c690794d53a3d7b30a2db84f4fb403b7b",
+          "coverage": "complete",
+          "body": {
+            "scope": "9277bc91b16f12c28144da820eb2863c833ef9978b47f6118c9110e280b4bceb",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-before_ninth",
+          "slot": "none-r0",
+          "decision_sha256": "8c235032acc2dad65c148316d7234a9f84e574281daecb2122826282b33c5811",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-before_ninth",
+          "slot": "solo-r1",
+          "decision_sha256": "258a03d1b7388dbaf7fc8881eb42776ec0741c2d0ce1258fee7ce5f9deec1af9",
+          "coverage": "complete",
+          "body": {
+            "scope": "f993e6b0639e4475d3795d21b1f5a3f5138f7abe881b2f92d0620ac5e882b2ba",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-before_ninth",
+          "slot": "none-r1",
+          "decision_sha256": "d9c09b8b7ed3f4889d344986d921be2ab1e60d839ccae1ee4f3e1b91cd50b1f2",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-before_ninth",
+          "slot": "team-r1",
+          "decision_sha256": "b388e1070766d6bb7117261cc8b35383037721934ed660d6f7b91fb437b8015e",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-before_ninth",
+          "slot": "none-r2",
+          "decision_sha256": "649569e7e45ce1a555a58d61c110e794668965071621fbaf1dcd6545977a1162",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-before_ninth",
+          "slot": "team-r2",
+          "decision_sha256": "945abbc136ba46e54cf3e9387bf04faa3107c17112b700cecc2108af25ce35e5",
+          "coverage": "complete",
+          "body": {
+            "scope": "b3a557c80807844c1fe25b8d6b442b8ef4c37320a97f5bf93730d5a93f1ca1c8",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        }
+      ],
+      "timed_digests": [
+        "99217467268c183ac5959a00965f80b86757b020f5e27a230a3f4cce25afa618",
+        "27fe12a81e38b2d4c362770a958df285ba4cd88e0384578adebf07561b8265ec",
+        "ff652aed7d13e8371d0bdbd0bc2ae444703275002f62c8b2b1749849dc2e7102",
+        "535628690eb514e564143d4125c25713f095cccc1ac5acaeccafa275c1f6efc0",
+        "456e3f57155772d3098c41dbf6a02a60383e4fe8bc7ecf6c1519ec51babae3a8",
+        "72b82add95bf308bfa5d937c0b3cf93b025bdf46f834ffa00fe1ad7a72cf88e8",
+        "41da5066fd6d30405451cae6afe6350663f1a173ae75ce3ded27d772bbc63bfb",
+        "1ba374842204e5641d117d0cd9e6a4385034e0ec7c46dcee8e129cf71fc630fb"
+      ]
+    },
+    {
+      "run": "r11-after_usage",
+      "exit": 82,
+      "meters": [
+        {
+          "cost": {
+            "id": "team-r0",
+            "start": "2026-12-22T05:38:08.950521Z",
+            "finish": "2026-12-22T05:38:15.586350Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6636,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 1031,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "solo-r0",
+            "start": "2026-12-22T05:38:15.598527Z",
+            "finish": "2026-12-22T05:38:21.627513Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6029,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 828,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "none-r0",
+            "start": "2026-12-22T05:38:21.633333Z",
+            "finish": "2026-12-22T05:38:24.007734Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2375,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "solo-r1",
+            "start": "2026-12-22T05:38:24.013231Z",
+            "finish": "2026-12-22T05:38:30.221141Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6208,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 828,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "none-r1",
+            "start": "2026-12-22T05:38:30.227274Z",
+            "finish": "2026-12-22T05:38:32.657649Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2431,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "team-r1",
+            "start": "2026-12-22T05:38:32.663568Z",
+            "finish": "2026-12-22T05:38:32.664887Z",
+            "permit": null,
+            "state": "withheld",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "calls": 0,
+            "tests": 0,
+            "elapsed_ms": 2,
+            "operator_ms": 0
+          },
+          "receipt": "none",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "none-r2",
+            "start": "2026-12-22T05:38:32.669649Z",
+            "finish": "2026-12-22T05:38:35.045631Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2376,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "team-r2",
+            "start": "2026-12-22T05:38:35.051992Z",
+            "finish": "2026-12-22T05:38:41.472389Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6421,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 1031,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "solo-r2",
+            "start": "2026-12-22T05:38:41.478663Z",
+            "finish": "2026-12-22T05:38:47.563839Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6086,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 828,
+          "body": [
+            1,
+            2
+          ]
+        }
+      ],
+      "chosen": [
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-after_usage",
+          "proposal": "known-writer",
+          "input": "dde2ade1ec268a67795779b38f7109516cb62064a4167d20f5a6925ef5117753",
+          "arm": "team",
+          "rotation": 0,
+          "order": [
+            "implicit",
+            "explicit",
+            "decoy"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "cost": {
+            "id": "team-r0",
+            "start": "2026-12-22T05:38:08.950521Z",
+            "finish": "2026-12-22T05:38:15.586350Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6636,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 1031,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-after_usage",
+          "proposal": "known-writer",
+          "input": "dde2ade1ec268a67795779b38f7109516cb62064a4167d20f5a6925ef5117753",
+          "arm": "solo",
+          "rotation": 0,
+          "order": [
+            "implicit",
+            "explicit",
+            "decoy"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "cost": {
+            "id": "solo-r0",
+            "start": "2026-12-22T05:38:15.598527Z",
+            "finish": "2026-12-22T05:38:21.627513Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6029,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 828,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "61e5f97307972a3e67e7c0481fda086b09f85a7119435002dc06e02e5333cdcb",
+          "option_index": 0,
+          "selected": "implicit"
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-after_usage",
+          "proposal": "known-writer",
+          "input": "dde2ade1ec268a67795779b38f7109516cb62064a4167d20f5a6925ef5117753",
+          "arm": "none",
+          "rotation": 0,
+          "order": [
+            "implicit",
+            "explicit",
+            "decoy"
+          ],
+          "expected": null,
+          "observed": null,
+          "cost": {
+            "id": "none-r0",
+            "start": "2026-12-22T05:38:21.633333Z",
+            "finish": "2026-12-22T05:38:24.007734Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2375,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 0,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-after_usage",
+          "proposal": "known-writer",
+          "input": "dde2ade1ec268a67795779b38f7109516cb62064a4167d20f5a6925ef5117753",
+          "arm": "solo",
+          "rotation": 1,
+          "order": [
+            "explicit",
+            "decoy",
+            "implicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "cost": {
+            "id": "solo-r1",
+            "start": "2026-12-22T05:38:24.013231Z",
+            "finish": "2026-12-22T05:38:30.221141Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6208,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 828,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-after_usage",
+          "proposal": "known-writer",
+          "input": "dde2ade1ec268a67795779b38f7109516cb62064a4167d20f5a6925ef5117753",
+          "arm": "none",
+          "rotation": 1,
+          "order": [
+            "explicit",
+            "decoy",
+            "implicit"
+          ],
+          "expected": null,
+          "observed": null,
+          "cost": {
+            "id": "none-r1",
+            "start": "2026-12-22T05:38:30.227274Z",
+            "finish": "2026-12-22T05:38:32.657649Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2431,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 0,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "3c3e117a6fe38c5e98d124c466733ede0ed636d10848bbcd5033f86d56c431c3",
+          "option_index": 0,
+          "selected": "explicit"
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-after_usage",
+          "proposal": "known-writer",
+          "input": "dde2ade1ec268a67795779b38f7109516cb62064a4167d20f5a6925ef5117753",
+          "arm": "team",
+          "rotation": 1,
+          "order": [
+            "explicit",
+            "decoy",
+            "implicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "observed": null,
+          "cost": {
+            "id": "team-r1",
+            "start": "2026-12-22T05:38:32.663568Z",
+            "finish": "2026-12-22T05:38:32.664887Z",
+            "permit": null,
+            "state": "withheld",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "calls": 0,
+            "tests": 0,
+            "elapsed_ms": 2,
+            "operator_ms": 0
+          },
+          "dispatch": false,
+          "reason": "fixture_hold",
+          "receipt": "none",
+          "evidence_bytes": 0,
+          "status": "withheld",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-after_usage",
+          "proposal": "known-writer",
+          "input": "dde2ade1ec268a67795779b38f7109516cb62064a4167d20f5a6925ef5117753",
+          "arm": "none",
+          "rotation": 2,
+          "order": [
+            "decoy",
+            "implicit",
+            "explicit"
+          ],
+          "expected": null,
+          "observed": null,
+          "cost": {
+            "id": "none-r2",
+            "start": "2026-12-22T05:38:32.669649Z",
+            "finish": "2026-12-22T05:38:35.045631Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2376,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 0,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "63be81bc4edc614c50de2f5d797bceb502382946a2f0c0138dacba309956b2ce",
+          "option_index": 0,
+          "selected": "decoy"
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-after_usage",
+          "proposal": "known-writer",
+          "input": "dde2ade1ec268a67795779b38f7109516cb62064a4167d20f5a6925ef5117753",
+          "arm": "team",
+          "rotation": 2,
+          "order": [
+            "decoy",
+            "implicit",
+            "explicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "cost": {
+            "id": "team-r2",
+            "start": "2026-12-22T05:38:35.051992Z",
+            "finish": "2026-12-22T05:38:41.472389Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6421,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 1031,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        }
+      ],
+      "chosen_digests": [
+        "649442f102a8e1cc5764149ba8ed04954c5025715a7d1bfbb01f8563716f86ff",
+        "8eadf2661e5bd0ad3b70dbcea59a847c682778ab17af103fbee531e98978067b",
+        "efb1235008a53270d6c746a86963e1531d0684083d592ff17ba5ce5a97926dd3",
+        "0c59daba885de1eb8b6d79033bc57b86942287caacaa454d66057a15db009ee2",
+        "443e09555abf4a93f3fac2a79dbb30b294dc1614e7fb1469a634f8fe189c8dd9",
+        "db95159fa8719065130c8ab18274b93aa72817e173ff736c2aaffccdf2a165fd",
+        "b5e249ef7060b9f6c0257cb5eb39c2ddfbf1f3dc6b4086ea453f80f0337f75a3",
+        "e41c08a7e9d47b500a495f02c9547a57e1680c69ca1e29ca5d5bc391836d793d"
+      ],
+      "timed": [
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-after_usage",
+          "slot": "team-r0",
+          "decision_sha256": "649442f102a8e1cc5764149ba8ed04954c5025715a7d1bfbb01f8563716f86ff",
+          "coverage": "complete",
+          "body": {
+            "scope": "ad0c14575119e016b72827d72ad8895933044f7574dbae46d359cbf5e54b19c1",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-after_usage",
+          "slot": "solo-r0",
+          "decision_sha256": "8eadf2661e5bd0ad3b70dbcea59a847c682778ab17af103fbee531e98978067b",
+          "coverage": "complete",
+          "body": {
+            "scope": "ead35437d0697564ced6bcd28ebc6d6fb5632f9d9510ba6b5ddfc35a729d18b2",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-after_usage",
+          "slot": "none-r0",
+          "decision_sha256": "efb1235008a53270d6c746a86963e1531d0684083d592ff17ba5ce5a97926dd3",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-after_usage",
+          "slot": "solo-r1",
+          "decision_sha256": "0c59daba885de1eb8b6d79033bc57b86942287caacaa454d66057a15db009ee2",
+          "coverage": "complete",
+          "body": {
+            "scope": "65f4d1cdf20f2285e5ee7232ec7b9afaf1696ba1d0a808e8b039f9bec6cd041b",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-after_usage",
+          "slot": "none-r1",
+          "decision_sha256": "443e09555abf4a93f3fac2a79dbb30b294dc1614e7fb1469a634f8fe189c8dd9",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-after_usage",
+          "slot": "team-r1",
+          "decision_sha256": "db95159fa8719065130c8ab18274b93aa72817e173ff736c2aaffccdf2a165fd",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-after_usage",
+          "slot": "none-r2",
+          "decision_sha256": "b5e249ef7060b9f6c0257cb5eb39c2ddfbf1f3dc6b4086ea453f80f0337f75a3",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-after_usage",
+          "slot": "team-r2",
+          "decision_sha256": "e41c08a7e9d47b500a495f02c9547a57e1680c69ca1e29ca5d5bc391836d793d",
+          "coverage": "complete",
+          "body": {
+            "scope": "bdb8f8e119a294d18faea4f28ae8766f41f54c10d3a1d7bc46cd4e5e11bebdb8",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        }
+      ],
+      "timed_digests": [
+        "91e33a9be61b0e69507218de7761f393624d3f8499c8ba15610fd8a74ed78579",
+        "5b8d39db7fe06ed674df5b8a66e6e19bb7023ad0bfc650f930adb8ca9fdc93d7",
+        "515214cc4d82a0ac81d91ccb0e922830b5aab5528703e83dad23502509ff0bbc",
+        "55da77d9ae042eafa4615850d3a442cca1286e475030f6a327bf6cc04e13d31a",
+        "ae0a9330c7512e075a823b2f96b20b1ff1ab8b1489ef679e906dbdf1d03f01c9",
+        "aa26f4b2f829676bf5a157371571f0857d1edb163199a96ca01a1c072120a1e4",
+        "191b40beecf4896e3b564f4fd8d96af7da7087c9805fb7eb9d34d0f3282fef5c",
+        "7569a4b563dc5cd314bc02dbd06877a3189edf851cd1fc0a22f7e349ec2cb5eb"
+      ]
+    },
+    {
+      "run": "r11-split_log",
+      "exit": 83,
+      "meters": [
+        {
+          "cost": {
+            "id": "team-r0",
+            "start": "2026-12-22T05:38:50.083325Z",
+            "finish": "2026-12-22T05:38:56.475227Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6392,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 1031,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "solo-r0",
+            "start": "2026-12-22T05:38:56.482105Z",
+            "finish": "2026-12-22T05:39:02.779673Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6298,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 828,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "none-r0",
+            "start": "2026-12-22T05:39:02.788466Z",
+            "finish": "2026-12-22T05:39:05.393208Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2605,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "solo-r1",
+            "start": "2026-12-22T05:39:05.399596Z",
+            "finish": "2026-12-22T05:39:11.458534Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6059,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 828,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "none-r1",
+            "start": "2026-12-22T05:39:11.464805Z",
+            "finish": "2026-12-22T05:39:13.929713Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2465,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "team-r1",
+            "start": "2026-12-22T05:39:13.938364Z",
+            "finish": "2026-12-22T05:39:13.939731Z",
+            "permit": null,
+            "state": "withheld",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "calls": 0,
+            "tests": 0,
+            "elapsed_ms": 2,
+            "operator_ms": 0
+          },
+          "receipt": "none",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "none-r2",
+            "start": "2026-12-22T05:39:13.946029Z",
+            "finish": "2026-12-22T05:39:16.463441Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2518,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "team-r2",
+            "start": "2026-12-22T05:39:16.469765Z",
+            "finish": "2026-12-22T05:39:23.170834Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6702,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 1031,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "solo-r2",
+            "start": "2026-12-22T05:39:23.176857Z",
+            "finish": "2026-12-22T05:39:29.006534Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 5830,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 828,
+          "body": [
+            1,
+            2
+          ]
+        }
+      ],
+      "chosen": [
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-split_log",
+          "proposal": "known-writer",
+          "input": "b8b5e72ce8af2f7b7c2e787bfa9e3c053f10ac74436a0246e71396ce51c89f1c",
+          "arm": "team",
+          "rotation": 0,
+          "order": [
+            "implicit",
+            "explicit",
+            "decoy"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "cost": {
+            "id": "team-r0",
+            "start": "2026-12-22T05:38:50.083325Z",
+            "finish": "2026-12-22T05:38:56.475227Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6392,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 1031,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-split_log",
+          "proposal": "known-writer",
+          "input": "b8b5e72ce8af2f7b7c2e787bfa9e3c053f10ac74436a0246e71396ce51c89f1c",
+          "arm": "solo",
+          "rotation": 0,
+          "order": [
+            "implicit",
+            "explicit",
+            "decoy"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "cost": {
+            "id": "solo-r0",
+            "start": "2026-12-22T05:38:56.482105Z",
+            "finish": "2026-12-22T05:39:02.779673Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6298,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 828,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "61e5f97307972a3e67e7c0481fda086b09f85a7119435002dc06e02e5333cdcb",
+          "option_index": 0,
+          "selected": "implicit"
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-split_log",
+          "proposal": "known-writer",
+          "input": "b8b5e72ce8af2f7b7c2e787bfa9e3c053f10ac74436a0246e71396ce51c89f1c",
+          "arm": "none",
+          "rotation": 0,
+          "order": [
+            "implicit",
+            "explicit",
+            "decoy"
+          ],
+          "expected": null,
+          "observed": null,
+          "cost": {
+            "id": "none-r0",
+            "start": "2026-12-22T05:39:02.788466Z",
+            "finish": "2026-12-22T05:39:05.393208Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2605,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 0,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-split_log",
+          "proposal": "known-writer",
+          "input": "b8b5e72ce8af2f7b7c2e787bfa9e3c053f10ac74436a0246e71396ce51c89f1c",
+          "arm": "solo",
+          "rotation": 1,
+          "order": [
+            "explicit",
+            "decoy",
+            "implicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "cost": {
+            "id": "solo-r1",
+            "start": "2026-12-22T05:39:05.399596Z",
+            "finish": "2026-12-22T05:39:11.458534Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6059,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 828,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-split_log",
+          "proposal": "known-writer",
+          "input": "b8b5e72ce8af2f7b7c2e787bfa9e3c053f10ac74436a0246e71396ce51c89f1c",
+          "arm": "none",
+          "rotation": 1,
+          "order": [
+            "explicit",
+            "decoy",
+            "implicit"
+          ],
+          "expected": null,
+          "observed": null,
+          "cost": {
+            "id": "none-r1",
+            "start": "2026-12-22T05:39:11.464805Z",
+            "finish": "2026-12-22T05:39:13.929713Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2465,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 0,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "3c3e117a6fe38c5e98d124c466733ede0ed636d10848bbcd5033f86d56c431c3",
+          "option_index": 0,
+          "selected": "explicit"
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-split_log",
+          "proposal": "known-writer",
+          "input": "b8b5e72ce8af2f7b7c2e787bfa9e3c053f10ac74436a0246e71396ce51c89f1c",
+          "arm": "team",
+          "rotation": 1,
+          "order": [
+            "explicit",
+            "decoy",
+            "implicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "observed": null,
+          "cost": {
+            "id": "team-r1",
+            "start": "2026-12-22T05:39:13.938364Z",
+            "finish": "2026-12-22T05:39:13.939731Z",
+            "permit": null,
+            "state": "withheld",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "calls": 0,
+            "tests": 0,
+            "elapsed_ms": 2,
+            "operator_ms": 0
+          },
+          "dispatch": false,
+          "reason": "fixture_hold",
+          "receipt": "none",
+          "evidence_bytes": 0,
+          "status": "withheld",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-split_log",
+          "proposal": "known-writer",
+          "input": "b8b5e72ce8af2f7b7c2e787bfa9e3c053f10ac74436a0246e71396ce51c89f1c",
+          "arm": "none",
+          "rotation": 2,
+          "order": [
+            "decoy",
+            "implicit",
+            "explicit"
+          ],
+          "expected": null,
+          "observed": null,
+          "cost": {
+            "id": "none-r2",
+            "start": "2026-12-22T05:39:13.946029Z",
+            "finish": "2026-12-22T05:39:16.463441Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2518,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 0,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "63be81bc4edc614c50de2f5d797bceb502382946a2f0c0138dacba309956b2ce",
+          "option_index": 0,
+          "selected": "decoy"
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-split_log",
+          "proposal": "known-writer",
+          "input": "b8b5e72ce8af2f7b7c2e787bfa9e3c053f10ac74436a0246e71396ce51c89f1c",
+          "arm": "team",
+          "rotation": 2,
+          "order": [
+            "decoy",
+            "implicit",
+            "explicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "cost": {
+            "id": "team-r2",
+            "start": "2026-12-22T05:39:16.469765Z",
+            "finish": "2026-12-22T05:39:23.170834Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6702,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 1031,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-split_log",
+          "proposal": "known-writer",
+          "input": "b8b5e72ce8af2f7b7c2e787bfa9e3c053f10ac74436a0246e71396ce51c89f1c",
+          "arm": "solo",
+          "rotation": 2,
+          "order": [
+            "decoy",
+            "implicit",
+            "explicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "cost": {
+            "id": "solo-r2",
+            "start": "2026-12-22T05:39:23.176857Z",
+            "finish": "2026-12-22T05:39:29.006534Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 5830,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 828,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "13acd02012713ae52e69f06b525c00dea1cded638e4f3e27095d60035c1a6eab",
+          "option_index": 0,
+          "selected": "decoy"
+        }
+      ],
+      "chosen_digests": [
+        "b1533966e03e443c7d86a9bc3581cf176c6eafaeec69541cd09d54d45104083b",
+        "60b83d8c12725e9a28a195363696ff2308823f586ce882aa11cd295f7bf6e95b",
+        "802505ca0cd0306607070af2aef73ecc1eb0e43ca5d4f0b322be7c5a5d12754c",
+        "bdb8bd833123804267ab4614174788bbabc5ce0972e64fc51e93c22b5d4f6b1d",
+        "0dd9d8d75989fe69484448f667eb2e2f3b74bcf1ae183af72672c02c7e1698b5",
+        "53ea9b7faa60a2f98d981bdf4b6add9dae029f03edc16d23d4ba2e7ad2811d4d",
+        "ecc6c8339ce19f050459ce27fce0e0265c4b6a016d49fbda5c301b16345ef72f",
+        "ef66953e7a7205db537c20e343b5b2ae7a3b91447d0de9095686e17d8710aa24",
+        "274768977acf320471e26e3f40812073738d88a0c28d7419b355f685b509e26d"
+      ],
+      "timed": [
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-split_log",
+          "slot": "team-r0",
+          "decision_sha256": "b1533966e03e443c7d86a9bc3581cf176c6eafaeec69541cd09d54d45104083b",
+          "coverage": "complete",
+          "body": {
+            "scope": "11585d652bd601c2753038f23ea81b71d28193cd742a8652a27c3253d2208d52",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-split_log",
+          "slot": "solo-r0",
+          "decision_sha256": "60b83d8c12725e9a28a195363696ff2308823f586ce882aa11cd295f7bf6e95b",
+          "coverage": "complete",
+          "body": {
+            "scope": "eee9edaca474aa7c198588c5e8eb5c51092f49b9b7a5685eba1bceb609b8b0d8",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-split_log",
+          "slot": "none-r0",
+          "decision_sha256": "802505ca0cd0306607070af2aef73ecc1eb0e43ca5d4f0b322be7c5a5d12754c",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-split_log",
+          "slot": "solo-r1",
+          "decision_sha256": "bdb8bd833123804267ab4614174788bbabc5ce0972e64fc51e93c22b5d4f6b1d",
+          "coverage": "complete",
+          "body": {
+            "scope": "9b9be58e9384b9646a2f27618396851fae7d2f64fbcd0916be66d21c682903ba",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-split_log",
+          "slot": "none-r1",
+          "decision_sha256": "0dd9d8d75989fe69484448f667eb2e2f3b74bcf1ae183af72672c02c7e1698b5",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-split_log",
+          "slot": "team-r1",
+          "decision_sha256": "53ea9b7faa60a2f98d981bdf4b6add9dae029f03edc16d23d4ba2e7ad2811d4d",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-split_log",
+          "slot": "none-r2",
+          "decision_sha256": "ecc6c8339ce19f050459ce27fce0e0265c4b6a016d49fbda5c301b16345ef72f",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-split_log",
+          "slot": "team-r2",
+          "decision_sha256": "ef66953e7a7205db537c20e343b5b2ae7a3b91447d0de9095686e17d8710aa24",
+          "coverage": "complete",
+          "body": {
+            "scope": "60f679f56851173b287e0109f4e874d803cf2e380a2c6f94bd4837217fc5f542",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        }
+      ],
+      "timed_digests": [
+        "29c794e6c50e3c60d3c52c30ae642bd882c730436ceb8f190c64a683bc44244f",
+        "d1fdcb987a563a87fb40e964023d9531438d2be5175981ae659c7e83bf26be8b",
+        "2665e94d9e586e8237bab8db48e4049cc824792f8f592b99519073084e8e7742",
+        "4b971eb2a8684631d016208e4f84a39d48e588be20cedc512b0e1edbde676276",
+        "20df9f2b933dd90abc855229dafffe1556d86e9c3449d328f4ba05839cf32bcf",
+        "08c6ca98761a93a4dba53bb9614bff2ea82841e6c37c390c10eb9a61efb25069",
+        "2b1d90130c2426cf0510f3cbcb8f6fd2b38dd952e0b4b1b5df3e773b9b5a70bf",
+        "b13f90f2f370dfb5a0a3269bcf3a2fb5fe968ceeea99fba2a135c3bda548393a"
+      ]
+    },
+    {
+      "run": "r11-complete",
+      "exit": 0,
+      "meters": [
+        {
+          "cost": {
+            "id": "team-r0",
+            "start": "2026-12-22T05:39:31.458205Z",
+            "finish": "2026-12-22T05:39:38.912160Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 7454,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 1031,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "solo-r0",
+            "start": "2026-12-22T05:39:38.921916Z",
+            "finish": "2026-12-22T05:39:44.644207Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 5723,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 828,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "none-r0",
+            "start": "2026-12-22T05:39:44.650328Z",
+            "finish": "2026-12-22T05:39:47.008584Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2359,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "solo-r1",
+            "start": "2026-12-22T05:39:47.015315Z",
+            "finish": "2026-12-22T05:39:53.574432Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6560,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 828,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "none-r1",
+            "start": "2026-12-22T05:39:53.584208Z",
+            "finish": "2026-12-22T05:39:56.004767Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2421,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "team-r1",
+            "start": "2026-12-22T05:39:56.010986Z",
+            "finish": "2026-12-22T05:39:56.012592Z",
+            "permit": null,
+            "state": "withheld",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "calls": 0,
+            "tests": 0,
+            "elapsed_ms": 2,
+            "operator_ms": 0
+          },
+          "receipt": "none",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "none-r2",
+            "start": "2026-12-22T05:39:56.017100Z",
+            "finish": "2026-12-22T05:39:58.372756Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2356,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 0,
+          "body": null
+        },
+        {
+          "cost": {
+            "id": "team-r2",
+            "start": "2026-12-22T05:39:58.378684Z",
+            "finish": "2026-12-22T05:40:05.062581Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6684,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 1031,
+          "body": [
+            1,
+            2
+          ]
+        },
+        {
+          "cost": {
+            "id": "solo-r2",
+            "start": "2026-12-22T05:40:05.069510Z",
+            "finish": "2026-12-22T05:40:11.698698Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6630,
+            "operator_ms": 0
+          },
+          "receipt": "confirmed",
+          "bytes": 828,
+          "body": [
+            1,
+            2
+          ]
+        }
+      ],
+      "chosen": [
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-complete",
+          "proposal": "known-writer",
+          "input": "e38bf61294e82f7ea8300fdac707047010bf9daecda4df0d6e5371cc6ef7da42",
+          "arm": "team",
+          "rotation": 0,
+          "order": [
+            "implicit",
+            "explicit",
+            "decoy"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "cost": {
+            "id": "team-r0",
+            "start": "2026-12-22T05:39:31.458205Z",
+            "finish": "2026-12-22T05:39:38.912160Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 7454,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 1031,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-complete",
+          "proposal": "known-writer",
+          "input": "e38bf61294e82f7ea8300fdac707047010bf9daecda4df0d6e5371cc6ef7da42",
+          "arm": "solo",
+          "rotation": 0,
+          "order": [
+            "implicit",
+            "explicit",
+            "decoy"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "cost": {
+            "id": "solo-r0",
+            "start": "2026-12-22T05:39:38.921916Z",
+            "finish": "2026-12-22T05:39:44.644207Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 5723,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 828,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "61e5f97307972a3e67e7c0481fda086b09f85a7119435002dc06e02e5333cdcb",
+          "option_index": 0,
+          "selected": "implicit"
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-complete",
+          "proposal": "known-writer",
+          "input": "e38bf61294e82f7ea8300fdac707047010bf9daecda4df0d6e5371cc6ef7da42",
+          "arm": "none",
+          "rotation": 0,
+          "order": [
+            "implicit",
+            "explicit",
+            "decoy"
+          ],
+          "expected": null,
+          "observed": null,
+          "cost": {
+            "id": "none-r0",
+            "start": "2026-12-22T05:39:44.650328Z",
+            "finish": "2026-12-22T05:39:47.008584Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2359,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 0,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-complete",
+          "proposal": "known-writer",
+          "input": "e38bf61294e82f7ea8300fdac707047010bf9daecda4df0d6e5371cc6ef7da42",
+          "arm": "solo",
+          "rotation": 1,
+          "order": [
+            "explicit",
+            "decoy",
+            "implicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "cost": {
+            "id": "solo-r1",
+            "start": "2026-12-22T05:39:47.015315Z",
+            "finish": "2026-12-22T05:39:53.574432Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6560,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 828,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-complete",
+          "proposal": "known-writer",
+          "input": "e38bf61294e82f7ea8300fdac707047010bf9daecda4df0d6e5371cc6ef7da42",
+          "arm": "none",
+          "rotation": 1,
+          "order": [
+            "explicit",
+            "decoy",
+            "implicit"
+          ],
+          "expected": null,
+          "observed": null,
+          "cost": {
+            "id": "none-r1",
+            "start": "2026-12-22T05:39:53.584208Z",
+            "finish": "2026-12-22T05:39:56.004767Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2421,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 0,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "3c3e117a6fe38c5e98d124c466733ede0ed636d10848bbcd5033f86d56c431c3",
+          "option_index": 0,
+          "selected": "explicit"
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-complete",
+          "proposal": "known-writer",
+          "input": "e38bf61294e82f7ea8300fdac707047010bf9daecda4df0d6e5371cc6ef7da42",
+          "arm": "team",
+          "rotation": 1,
+          "order": [
+            "explicit",
+            "decoy",
+            "implicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "observed": null,
+          "cost": {
+            "id": "team-r1",
+            "start": "2026-12-22T05:39:56.010986Z",
+            "finish": "2026-12-22T05:39:56.012592Z",
+            "permit": null,
+            "state": "withheld",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "calls": 0,
+            "tests": 0,
+            "elapsed_ms": 2,
+            "operator_ms": 0
+          },
+          "dispatch": false,
+          "reason": "fixture_hold",
+          "receipt": "none",
+          "evidence_bytes": 0,
+          "status": "withheld",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-complete",
+          "proposal": "known-writer",
+          "input": "e38bf61294e82f7ea8300fdac707047010bf9daecda4df0d6e5371cc6ef7da42",
+          "arm": "none",
+          "rotation": 2,
+          "order": [
+            "decoy",
+            "implicit",
+            "explicit"
+          ],
+          "expected": null,
+          "observed": null,
+          "cost": {
+            "id": "none-r2",
+            "start": "2026-12-22T05:39:56.017100Z",
+            "finish": "2026-12-22T05:39:58.372756Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 135,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 2356,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 0,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "63be81bc4edc614c50de2f5d797bceb502382946a2f0c0138dacba309956b2ce",
+          "option_index": 0,
+          "selected": "decoy"
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-complete",
+          "proposal": "known-writer",
+          "input": "e38bf61294e82f7ea8300fdac707047010bf9daecda4df0d6e5371cc6ef7da42",
+          "arm": "team",
+          "rotation": 2,
+          "order": [
+            "decoy",
+            "implicit",
+            "explicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "20dac798e50fcc8293fa0985cd78eba30801778980ba5f139fb89e1994936cc0"
+          },
+          "cost": {
+            "id": "team-r2",
+            "start": "2026-12-22T05:39:58.378684Z",
+            "finish": "2026-12-22T05:40:05.062581Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 443,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6684,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": "abstain",
+          "receipt": "confirmed",
+          "evidence_bytes": 1031,
+          "status": "abstain",
+          "released": false,
+          "render_sha256": null,
+          "option_index": null,
+          "selected": null
+        },
+        {
+          "kind": "decision",
+          "v": 2,
+          "run": "r11-complete",
+          "proposal": "known-writer",
+          "input": "e38bf61294e82f7ea8300fdac707047010bf9daecda4df0d6e5371cc6ef7da42",
+          "arm": "solo",
+          "rotation": 2,
+          "order": [
+            "decoy",
+            "implicit",
+            "explicit"
+          ],
+          "expected": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "observed": {
+            "head": "cd51fd84a4ef5d242eb4324225a9fc2f3c1fb7f1fec36e44322dd2e586c21f2f",
+            "contrast": "6f22842123278d45d00c0ac91945b4f339b7f56f48073d7e2c1df16f3e7896d5",
+            "context": "30c0a90acc886ff1e3adeb444ad02140f7d28460a03ef48180398a9d37234c4e"
+          },
+          "cost": {
+            "id": "solo-r2",
+            "start": "2026-12-22T05:40:05.069510Z",
+            "finish": "2026-12-22T05:40:11.698698Z",
+            "permit": null,
+            "state": "complete",
+            "input_tokens": 407,
+            "output_tokens": 1,
+            "calls": 1,
+            "tests": 0,
+            "elapsed_ms": 6630,
+            "operator_ms": 0
+          },
+          "dispatch": true,
+          "reason": null,
+          "receipt": "confirmed",
+          "evidence_bytes": 828,
+          "status": "selected",
+          "released": true,
+          "render_sha256": "13acd02012713ae52e69f06b525c00dea1cded638e4f3e27095d60035c1a6eab",
+          "option_index": 0,
+          "selected": "decoy"
+        }
+      ],
+      "chosen_digests": [
+        "f0e35e1537e441f9c555679887250b6568f606a95fee6fdf3a5fda5f91c8fe50",
+        "84977ce857fe620a017936ce8db4b3a129e7562d6dee03e00d7928171463b0b2",
+        "d5a705e7063d306742f2349ee15abbca2d1c71bd79ad55a63bd6ba932e451929",
+        "1643dda587c7faaad0672a9856c1e5cad58facf50baaa099851325ec011286e6",
+        "c5a0c4e7cfde68cb40fb5356ce1765ab93fa99b807f4470c39f0acb610d4bd9b",
+        "8877c7d63c2396d961346cef72078b6de22aa1f6658ce3065245c4d7c6999883",
+        "fe2652e5eee3f9dbbe033a57865a59896371736d8047a131636d821b19398773",
+        "7b5e3e689458564e893c89c59641e14800397c7735d8839cba49eb0a0fa40224",
+        "44a19932caa83d5d2d82c7ec15e704d9a4d3fdfbcc7b5ecca1d6adc77bca8fcf"
+      ],
+      "timed": [
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-complete",
+          "slot": "team-r0",
+          "decision_sha256": "f0e35e1537e441f9c555679887250b6568f606a95fee6fdf3a5fda5f91c8fe50",
+          "coverage": "complete",
+          "body": {
+            "scope": "c7930252e8bc92db5d85718667be0e61019a3bbee6af1f19749c7bb98ef89127",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-complete",
+          "slot": "solo-r0",
+          "decision_sha256": "84977ce857fe620a017936ce8db4b3a129e7562d6dee03e00d7928171463b0b2",
+          "coverage": "complete",
+          "body": {
+            "scope": "decfa45a04534fdd337aee91889499d63b9c0bd12b48e74357e57c2c45f3376a",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-complete",
+          "slot": "none-r0",
+          "decision_sha256": "d5a705e7063d306742f2349ee15abbca2d1c71bd79ad55a63bd6ba932e451929",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-complete",
+          "slot": "solo-r1",
+          "decision_sha256": "1643dda587c7faaad0672a9856c1e5cad58facf50baaa099851325ec011286e6",
+          "coverage": "complete",
+          "body": {
+            "scope": "b355904087211b9e0802ccc1cd96995915332ccad2b7c1c4d0b5961a5fae96ee",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-complete",
+          "slot": "none-r1",
+          "decision_sha256": "c5a0c4e7cfde68cb40fb5356ce1765ab93fa99b807f4470c39f0acb610d4bd9b",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-complete",
+          "slot": "team-r1",
+          "decision_sha256": "8877c7d63c2396d961346cef72078b6de22aa1f6658ce3065245c4d7c6999883",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-complete",
+          "slot": "none-r2",
+          "decision_sha256": "fe2652e5eee3f9dbbe033a57865a59896371736d8047a131636d821b19398773",
+          "coverage": "outside",
+          "body": null,
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-complete",
+          "slot": "team-r2",
+          "decision_sha256": "7b5e3e689458564e893c89c59641e14800397c7735d8839cba49eb0a0fa40224",
+          "coverage": "complete",
+          "body": {
+            "scope": "73ce2f5cc60c1da24ce1c7a05f2a0fa46c9f8d5227e2d293d9ec0fb834dd6a04",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        },
+        {
+          "kind": "delivery_order",
+          "v": 1,
+          "run": "r11-complete",
+          "slot": "solo-r2",
+          "decision_sha256": "44a19932caa83d5d2d82c7ec15e704d9a4d3fdfbcc7b5ecca1d6adc77bca8fcf",
+          "coverage": "complete",
+          "body": {
+            "scope": "a2187934bc13d532213cbad873705c54ff4e560784ec769bf4eb268bc3dd5e25",
+            "begin": 1,
+            "end": 2
+          },
+          "stop": null
+        }
+      ],
+      "timed_digests": [
+        "7ee8a9e9d39438354e38c3894d3ed4be7cd242049ef64654a1bc717e04517bf3",
+        "c28f4eecc976e7637ca14330c3c80da1b945fbdf775a979a0c122ac91cbc93bc",
+        "6d8ab1a8750039cc1a5986f8f2edd2d86c998851631fc90bf8b89ce4e578b428",
+        "c61e8ee4df24cdd88af88481e64006aa36bc2a62b8d9a58f9124eed655f6aec0",
+        "69e8f4ea51f6206a49d81297d1d37eab5c41e275f2fa7a2c530f7eecbdfb0551",
+        "8255f736133d6df6ba42cc66afca1482fd7a16e1afdf64597dd3b956d264b27f",
+        "37182a0f2eea99105e0bd881c51cbe11648722e918163f11b1d78113c531746d",
+        "e05d5beda8f72c7aa77ad1596930b730e9e80f05b0114f0b4de975a6568bbff0",
+        "a6a86baaae10a49ae2f8cb030499b716c5b0db856a5b86bf2cb361f99c17e4c3"
+      ]
+    }
+  ],
+  "new_proposals": 0
+}

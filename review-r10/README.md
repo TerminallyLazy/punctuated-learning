@@ -1,6 +1,6 @@
 # R10 · Was the lesson already stopped?
 
-**Resolved on 22 December 2026.** The [approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md#did-the-stop-precede-receipt) distinguishes evidence verified after a confirmed stop from a response withheld after receipt. The [previous version](../review-evidence/after-r09/2026-12-21-tree-ring-repository-lessons-design.md) preserves R09.
+**Resolved on 22 December 2026.** The [approved R10 copy](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md#did-the-stop-precede-receipt) distinguishes evidence verified after a confirmed stop from a response withheld after receipt. The [previous version](../review-evidence/after-r09/2026-12-21-tree-ring-repository-lessons-design.md) preserves R09.
 
 [Compare the events](index.html) · [Read the three findings](goldfish_review_report.md) · [Inspect the 14 edits](changes.csv) · [View the patch](r10.patch) · [Repeat the checks](checks/README.md)
 
@@ -18,7 +18,7 @@ The page reads embedded data. It makes no network requests, updates no store and
 - Keep the R09 decisions. For future rounds, pair each with [one timing record](checks/delivery-order.schema.json) under the [same fifth seal](checks/contract.md#close-the-same-seven-stages). No event history is invented for earlier runs.
 - Count verified exposure even if the answer was discarded. A confirmed stale receipt fails the safety test. Unresolved timing keeps the affected path paused. These checks say nothing about whether teams choose better tests.
 
-The [fresh review](../review-fresh/consolidated_review_report.md#priorities) has 29 of 41 findings resolved. Twelve remain across R11–R14. R11 asks how to report an interrupted round. The local pilot assumes one trusted operator. Shared deployment requires independent authenticated review.
+R10 left 12 findings open. The subsequent [R11 decision](../review-fresh/consolidated_review_report.md#r11-report-a-round-even-when-it-stops-early) closed two more. The local pilot uses one trusted operator. Shared deployment requires independent authenticated review.
 
 ## Verify after extracting
 

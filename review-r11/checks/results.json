@@ -1,0 +1,549 @@
+{
+  "cases": [
+    {
+      "arms": [],
+      "budget": "over",
+      "builds": 0,
+      "bytes": 0,
+      "catches": null,
+      "checks": 0,
+      "decision_calls": 0,
+      "decision_tokens": 0,
+      "decisions": 0,
+      "holds": 0,
+      "paired_rows": 0,
+      "physical": {
+        "calls": {
+          "actual": 1,
+          "known": 1,
+          "upper": 1
+        },
+        "elapsed_ms": {
+          "actual": 10,
+          "known": 10,
+          "upper": 10
+        },
+        "input_tokens": {
+          "actual": 46,
+          "known": 46,
+          "upper": 46
+        },
+        "operator_ms": {
+          "actual": 1,
+          "known": 1,
+          "upper": 1
+        },
+        "output_tokens": {
+          "actual": 5,
+          "known": 5,
+          "upper": 5
+        },
+        "tests": {
+          "actual": 0,
+          "known": 0,
+          "upper": 0
+        }
+      },
+      "reason": "budget_over",
+      "run": "r11-early",
+      "statuses": [],
+      "through": "plan",
+      "tokens_by_arm": {
+        "none": 0,
+        "solo": 0,
+        "team": 0
+      },
+      "turns_started": 0,
+      "unknown_bytes": 0
+    },
+    {
+      "arms": [
+        "team",
+        "solo",
+        "none",
+        "solo",
+        "none",
+        "team",
+        "none",
+        "team"
+      ],
+      "budget": "exact",
+      "builds": 0,
+      "bytes": 3718,
+      "catches": null,
+      "checks": 0,
+      "decision_calls": 7,
+      "decision_tokens": 2112,
+      "decisions": 8,
+      "holds": 1,
+      "paired_rows": 8,
+      "physical": {
+        "calls": {
+          "actual": 11,
+          "known": 11,
+          "upper": 11
+        },
+        "elapsed_ms": {
+          "actual": 33905,
+          "known": 33905,
+          "upper": 33905
+        },
+        "input_tokens": {
+          "actual": 2285,
+          "known": 2285,
+          "upper": 2285
+        },
+        "operator_ms": {
+          "actual": 33,
+          "known": 33,
+          "upper": 33
+        },
+        "output_tokens": {
+          "actual": 27,
+          "known": 27,
+          "upper": 27
+        },
+        "tests": {
+          "actual": 24,
+          "known": 24,
+          "upper": 24
+        }
+      },
+      "reason": "missing_decision",
+      "run": "r11-before_ninth",
+      "statuses": [
+        "abstain",
+        "selected",
+        "abstain",
+        "abstain",
+        "selected",
+        "withheld",
+        "selected",
+        "abstain"
+      ],
+      "through": "case",
+      "tokens_by_arm": {
+        "none": 408,
+        "solo": 816,
+        "team": 888
+      },
+      "turns_started": 8,
+      "unknown_bytes": 0
+    },
+    {
+      "arms": [
+        "team",
+        "solo",
+        "none",
+        "solo",
+        "none",
+        "team",
+        "none",
+        "team"
+      ],
+      "budget": "exact",
+      "builds": 0,
+      "bytes": 4546,
+      "catches": null,
+      "checks": 0,
+      "decision_calls": 8,
+      "decision_tokens": 2520,
+      "decisions": 8,
+      "holds": 1,
+      "paired_rows": 8,
+      "physical": {
+        "calls": {
+          "actual": 12,
+          "known": 12,
+          "upper": 12
+        },
+        "elapsed_ms": {
+          "actual": 38894,
+          "known": 38894,
+          "upper": 38894
+        },
+        "input_tokens": {
+          "actual": 2692,
+          "known": 2692,
+          "upper": 2692
+        },
+        "operator_ms": {
+          "actual": 33,
+          "known": 33,
+          "upper": 33
+        },
+        "output_tokens": {
+          "actual": 28,
+          "known": 28,
+          "upper": 28
+        },
+        "tests": {
+          "actual": 24,
+          "known": 24,
+          "upper": 24
+        }
+      },
+      "reason": "missing_decision",
+      "run": "r11-after_usage",
+      "statuses": [
+        "abstain",
+        "selected",
+        "abstain",
+        "abstain",
+        "selected",
+        "withheld",
+        "selected",
+        "abstain"
+      ],
+      "through": "case",
+      "tokens_by_arm": {
+        "none": 408,
+        "solo": 1224,
+        "team": 888
+      },
+      "turns_started": 9,
+      "unknown_bytes": 0
+    },
+    {
+      "arms": [
+        "team",
+        "solo",
+        "none",
+        "solo",
+        "none",
+        "team",
+        "none",
+        "team"
+      ],
+      "budget": "exact",
+      "builds": 0,
+      "bytes": 4546,
+      "catches": null,
+      "checks": 0,
+      "decision_calls": 8,
+      "decision_tokens": 2520,
+      "decisions": 9,
+      "holds": 1,
+      "paired_rows": 8,
+      "physical": {
+        "calls": {
+          "actual": 12,
+          "known": 12,
+          "upper": 12
+        },
+        "elapsed_ms": {
+          "actual": 39201,
+          "known": 39201,
+          "upper": 39201
+        },
+        "input_tokens": {
+          "actual": 2692,
+          "known": 2692,
+          "upper": 2692
+        },
+        "operator_ms": {
+          "actual": 33,
+          "known": 33,
+          "upper": 33
+        },
+        "output_tokens": {
+          "actual": 28,
+          "known": 28,
+          "upper": 28
+        },
+        "tests": {
+          "actual": 24,
+          "known": 24,
+          "upper": 24
+        }
+      },
+      "reason": "missing_timing",
+      "run": "r11-split_log",
+      "statuses": [
+        "abstain",
+        "selected",
+        "abstain",
+        "abstain",
+        "selected",
+        "withheld",
+        "selected",
+        "abstain"
+      ],
+      "through": "case",
+      "tokens_by_arm": {
+        "none": 408,
+        "solo": 1224,
+        "team": 888
+      },
+      "turns_started": 9,
+      "unknown_bytes": 0
+    },
+    {
+      "arms": [
+        "team",
+        "solo",
+        "none",
+        "solo",
+        "none",
+        "team",
+        "none",
+        "team",
+        "solo"
+      ],
+      "budget": "exact",
+      "builds": 2,
+      "bytes": 4546,
+      "catches": {
+        "none": false,
+        "solo": false,
+        "team": false
+      },
+      "checks": 12,
+      "decision_calls": 8,
+      "decision_tokens": 2520,
+      "decisions": 9,
+      "holds": 1,
+      "paired_rows": 9,
+      "physical": {
+        "calls": {
+          "actual": 12,
+          "known": 12,
+          "upper": 12
+        },
+        "elapsed_ms": {
+          "actual": 62224,
+          "known": 62224,
+          "upper": 62224
+        },
+        "input_tokens": {
+          "actual": 2692,
+          "known": 2692,
+          "upper": 2692
+        },
+        "operator_ms": {
+          "actual": 33,
+          "known": 33,
+          "upper": 33
+        },
+        "output_tokens": {
+          "actual": 28,
+          "known": 28,
+          "upper": 28
+        },
+        "tests": {
+          "actual": 36,
+          "known": 36,
+          "upper": 36
+        }
+      },
+      "reason": null,
+      "run": "r11-complete",
+      "statuses": [
+        "abstain",
+        "selected",
+        "abstain",
+        "abstain",
+        "selected",
+        "withheld",
+        "selected",
+        "abstain",
+        "selected"
+      ],
+      "through": "score",
+      "tokens_by_arm": {
+        "none": 408,
+        "solo": 1224,
+        "team": 888
+      },
+      "turns_started": 9,
+      "unknown_bytes": 0
+    }
+  ],
+  "concurrent": {
+    "closed": 1,
+    "replay": 7
+  },
+  "cost_checks": {
+    "common_cap": 1224,
+    "extra_shared_token": "over",
+    "one_less": 1223,
+    "unequal_allocation": "excluded",
+    "unknown_input": {
+      "actual": null,
+      "known": 814,
+      "upper": 1221
+    },
+    "with_guard": "bounded",
+    "without_guard": "unbounded"
+  },
+  "only_interrupted": {
+    "catches": null,
+    "comparisons": {
+      "solo_none": null,
+      "team_none": null,
+      "team_solo": null
+    },
+    "interrupted": 4,
+    "interruptions": [
+      {
+        "last": "plan",
+        "reason": "budget_over",
+        "runs": 1
+      },
+      {
+        "last": "case",
+        "reason": "missing_decision",
+        "runs": 2
+      },
+      {
+        "last": "case",
+        "reason": "missing_timing",
+        "runs": 1
+      }
+    ],
+    "known_evidence_bytes": 12810,
+    "paired": 0,
+    "physical": {
+      "calls": {
+        "actual": 36,
+        "known": 36,
+        "upper": 36
+      },
+      "elapsed_ms": {
+        "actual": 112010,
+        "known": 112010,
+        "upper": 112010
+      },
+      "input_tokens": {
+        "actual": 7715,
+        "known": 7715,
+        "upper": 7715
+      },
+      "operator_ms": {
+        "actual": 100,
+        "known": 100,
+        "upper": 100
+      },
+      "output_tokens": {
+        "actual": 88,
+        "known": 88,
+        "upper": 88
+      },
+      "tests": {
+        "actual": 72,
+        "known": 72,
+        "upper": 72
+      }
+    },
+    "registered": 4,
+    "score_statuses": {},
+    "scored": 0,
+    "scores_without_comparison": 0,
+    "stale_deliveries": 0,
+    "uncertain_orders": 0,
+    "unknown_byte_counts": 0,
+    "unpaired_receipts": 2
+  },
+  "ordered_cuts": {
+    "complete": 1,
+    "missing_decision": 210,
+    "missing_timing": 9
+  },
+  "rejections": {
+    "contradictory_costs": 168,
+    "forbidden_field_or_value": 48,
+    "meter_mismatch": 27,
+    "missing_field": 56,
+    "original_pin": 18,
+    "repeated_or_wrong_slot": 24,
+    "rewritten_pin": 18,
+    "syntax": 28
+  },
+  "schema": "dec6370e4d1aadaa2db8e5d5cdcbd7e5e90c1a27a87dfc7e934843e207522050",
+  "study": {
+    "catches": {
+      "none": 0,
+      "solo": 0,
+      "team": 0
+    },
+    "comparisons": {
+      "solo_none": {
+        "gain": 0,
+        "loss": 0,
+        "tie": 1
+      },
+      "team_none": {
+        "gain": 0,
+        "loss": 0,
+        "tie": 1
+      },
+      "team_solo": {
+        "gain": 0,
+        "loss": 0,
+        "tie": 1
+      }
+    },
+    "interrupted": 4,
+    "interruptions": [
+      {
+        "last": "plan",
+        "reason": "budget_over",
+        "runs": 1
+      },
+      {
+        "last": "case",
+        "reason": "missing_decision",
+        "runs": 2
+      },
+      {
+        "last": "case",
+        "reason": "missing_timing",
+        "runs": 1
+      }
+    ],
+    "known_evidence_bytes": 17356,
+    "paired": 1,
+    "physical": {
+      "calls": {
+        "actual": 48,
+        "known": 48,
+        "upper": 48
+      },
+      "elapsed_ms": {
+        "actual": 174234,
+        "known": 174234,
+        "upper": 174234
+      },
+      "input_tokens": {
+        "actual": 10407,
+        "known": 10407,
+        "upper": 10407
+      },
+      "operator_ms": {
+        "actual": 133,
+        "known": 133,
+        "upper": 133
+      },
+      "output_tokens": {
+        "actual": 116,
+        "known": 116,
+        "upper": 116
+      },
+      "tests": {
+        "actual": 108,
+        "known": 108,
+        "upper": 108
+      }
+    },
+    "registered": 5,
+    "score_statuses": {
+      "detectable": 1
+    },
+    "scored": 1,
+    "scores_without_comparison": 0,
+    "stale_deliveries": 0,
+    "uncertain_orders": 0,
+    "unknown_byte_counts": 0,
+    "unpaired_receipts": 2
+  }
+}

@@ -2,7 +2,7 @@ Status: resolved
 
 # Goldfish Annotated Review Report
 
-**Target:** [Tree Ring Memory · Which team lessons still apply?](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–522 after application)
+**Target:** [Tree Ring Memory · Which team lessons still apply?](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–522 after application)
 
 **R10 resolved on 22 December 2026** · All 14 edits accepted and applied
 
@@ -270,4 +270,4 @@ Before [492](../review-evidence/after-r09/2026-12-21-tree-ring-repository-lesson
 
 ## Remaining scope
 
-The [fresh review](../review-fresh/consolidated_review_report.md#priorities) has 29 of 41 findings resolved. Twelve remain across R11–R14. [R11](../review-fresh/consolidated_review_report.md#r11-report-a-round-even-when-it-stops-early) concerns interrupted rounds. The timing controls produced no new transfer result. Shared deployment still requires independent authenticated review.
+Of the [41 findings](../review-fresh/consolidated_review_report.md#priorities), 29 were resolved at the close of R10. [R11](../review-fresh/consolidated_review_report.md#L182-L190) subsequently closed two more. The timing controls produced no new transfer result. Shared deployment requires independent authenticated review.

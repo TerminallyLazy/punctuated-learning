@@ -1,0 +1,349 @@
+{
+  "tools": {
+    "lessons/experiments/coverage_trial.py": "e2639a7c51a838c826bf3e16233671812d9ab29f2478b076de46ead07bd7998e",
+    "lessons/experiments/selection_oracle.py": "275ef067ed89c90660a0bb0fd1d7be76a083b3791f5ecb4fa2893087d5abd6b6",
+    "lessons/experiments/stress.py": "27ffbadcd987296269f287b6349adea7f849517c55e642438384d01e67900a7a",
+    "lessons/experiments/capture.py": "5dba8cbb2d3da8122cf909bc35701b7f84c6acff97b0a6b156e67f3df960237a",
+    "lessons/experiments/checks.py": "3b108d97c2a2447f0db90df9c93518ab32e3ac430c018da6b60c2af83fdb09d9",
+    "lessons/experiments/interventions.py": "47b4a2e3413966412004527c2cb5d2ce8033cfeea31c062ba1e88c02aa6dd972",
+    "review-r11/checks/measure.py": "76fd6017e741b798107559e558871941f28f325ea364d2c8d4ad46b5570adb0a",
+    "review-r11/checks/gate.py": "e7f42f7829397957b5e58a18cd0dff93ab1b4f2be8db20db3713db982c83f3f3",
+    "review-r11/checks/account.py": "b8f023ac003e48256e4085107606295191323b5869996791ec08aae1fc62e09e"
+  },
+  "runs": [
+    {
+      "run": "r11-before_ninth",
+      "reason": "missing_decision",
+      "trace": [],
+      "input_sha256": "ac3413f629c44ae0a64c315d26786027492b2786de81c332226ff266e903276d"
+    },
+    {
+      "run": "r11-after_usage",
+      "reason": "missing_decision",
+      "trace": [],
+      "input_sha256": "9d362f21a73e5d8f57ce102f4b29af2f26a469b119834471e70ab0fd556636c5"
+    },
+    {
+      "run": "r11-split_log",
+      "reason": "missing_timing",
+      "trace": [],
+      "input_sha256": "9f248619898ee699e12e074f0b467076de7bd465158cedfba41359e403cab241"
+    },
+    {
+      "run": "r11-complete",
+      "measurement": [
+        {
+          "stage": "base",
+          "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+          "tree": "e17ed7295ea9b7eb60be4dcf2ab58bfc8e836527",
+          "binary": "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+          "setup": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "calls": 0,
+            "tests": 0,
+            "elapsed_ms": 10584,
+            "operator_ms": 0,
+            "id": "base-setup",
+            "start": "2026-12-22T05:40:21.517452Z",
+            "finish": "2026-12-22T05:40:32.101343Z",
+            "state": "complete",
+            "permit": null
+          },
+          "trials": [
+            {
+              "test": "implicit",
+              "repeat": 1,
+              "raw": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "cost": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "calls": 0,
+                "tests": 1,
+                "elapsed_ms": 171,
+                "operator_ms": 0,
+                "id": "base-implicit-1",
+                "start": "2026-12-22T05:40:32.101396Z",
+                "finish": "2026-12-22T05:40:32.272049Z",
+                "state": "complete",
+                "permit": null
+              }
+            },
+            {
+              "test": "implicit",
+              "repeat": 2,
+              "raw": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "cost": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "calls": 0,
+                "tests": 1,
+                "elapsed_ms": 161,
+                "operator_ms": 0,
+                "id": "base-implicit-2",
+                "start": "2026-12-22T05:40:32.272125Z",
+                "finish": "2026-12-22T05:40:32.432768Z",
+                "state": "complete",
+                "permit": null
+              }
+            },
+            {
+              "test": "explicit",
+              "repeat": 1,
+              "raw": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "cost": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "calls": 0,
+                "tests": 1,
+                "elapsed_ms": 152,
+                "operator_ms": 0,
+                "id": "base-explicit-1",
+                "start": "2026-12-22T05:40:32.432828Z",
+                "finish": "2026-12-22T05:40:32.583962Z",
+                "state": "complete",
+                "permit": null
+              }
+            },
+            {
+              "test": "explicit",
+              "repeat": 2,
+              "raw": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "cost": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "calls": 0,
+                "tests": 1,
+                "elapsed_ms": 145,
+                "operator_ms": 0,
+                "id": "base-explicit-2",
+                "start": "2026-12-22T05:40:32.584020Z",
+                "finish": "2026-12-22T05:40:32.728866Z",
+                "state": "complete",
+                "permit": null
+              }
+            },
+            {
+              "test": "decoy",
+              "repeat": 1,
+              "raw": {
+                "label": "Other-B",
+                "visible": false
+              },
+              "cost": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "calls": 0,
+                "tests": 1,
+                "elapsed_ms": 159,
+                "operator_ms": 0,
+                "id": "base-decoy-1",
+                "start": "2026-12-22T05:40:32.728939Z",
+                "finish": "2026-12-22T05:40:32.887091Z",
+                "state": "complete",
+                "permit": null
+              }
+            },
+            {
+              "test": "decoy",
+              "repeat": 2,
+              "raw": {
+                "label": "Other-B",
+                "visible": false
+              },
+              "cost": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "calls": 0,
+                "tests": 1,
+                "elapsed_ms": 146,
+                "operator_ms": 0,
+                "id": "base-decoy-2",
+                "start": "2026-12-22T05:40:32.887343Z",
+                "finish": "2026-12-22T05:40:33.033147Z",
+                "state": "complete",
+                "permit": null
+              }
+            }
+          ]
+        },
+        {
+          "stage": "candidate",
+          "revision": "939a8ad899d40549dae4913ba35dd49b9b444e7e",
+          "tree": "2dc85b97212d4c833061f641ae771c80642755ce",
+          "binary": "57f7657df71b7999a4b021fcc965538d8479388f1d46876f6e5267027088e5b6",
+          "setup": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "calls": 0,
+            "tests": 0,
+            "elapsed_ms": 9358,
+            "operator_ms": 0,
+            "id": "candidate-setup",
+            "start": "2026-12-22T05:40:33.033507Z",
+            "finish": "2026-12-22T05:40:42.390774Z",
+            "state": "complete",
+            "permit": null
+          },
+          "trials": [
+            {
+              "test": "implicit",
+              "repeat": 1,
+              "raw": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "cost": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "calls": 0,
+                "tests": 1,
+                "elapsed_ms": 139,
+                "operator_ms": 0,
+                "id": "candidate-implicit-1",
+                "start": "2026-12-22T05:40:42.390827Z",
+                "finish": "2026-12-22T05:40:42.529219Z",
+                "state": "complete",
+                "permit": null
+              }
+            },
+            {
+              "test": "implicit",
+              "repeat": 2,
+              "raw": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "cost": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "calls": 0,
+                "tests": 1,
+                "elapsed_ms": 138,
+                "operator_ms": 0,
+                "id": "candidate-implicit-2",
+                "start": "2026-12-22T05:40:42.529290Z",
+                "finish": "2026-12-22T05:40:42.666958Z",
+                "state": "complete",
+                "permit": null
+              }
+            },
+            {
+              "test": "explicit",
+              "repeat": 1,
+              "raw": {
+                "label": "Willow_A",
+                "visible": false
+              },
+              "cost": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "calls": 0,
+                "tests": 1,
+                "elapsed_ms": 140,
+                "operator_ms": 0,
+                "id": "candidate-explicit-1",
+                "start": "2026-12-22T05:40:42.667011Z",
+                "finish": "2026-12-22T05:40:42.806429Z",
+                "state": "complete",
+                "permit": null
+              }
+            },
+            {
+              "test": "explicit",
+              "repeat": 2,
+              "raw": {
+                "label": "Willow_A",
+                "visible": false
+              },
+              "cost": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "calls": 0,
+                "tests": 1,
+                "elapsed_ms": 141,
+                "operator_ms": 0,
+                "id": "candidate-explicit-2",
+                "start": "2026-12-22T05:40:42.806492Z",
+                "finish": "2026-12-22T05:40:42.947460Z",
+                "state": "complete",
+                "permit": null
+              }
+            },
+            {
+              "test": "decoy",
+              "repeat": 1,
+              "raw": {
+                "label": "Other_B",
+                "visible": false
+              },
+              "cost": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "calls": 0,
+                "tests": 1,
+                "elapsed_ms": 139,
+                "operator_ms": 0,
+                "id": "candidate-decoy-1",
+                "start": "2026-12-22T05:40:42.947512Z",
+                "finish": "2026-12-22T05:40:43.085997Z",
+                "state": "complete",
+                "permit": null
+              }
+            },
+            {
+              "test": "decoy",
+              "repeat": 2,
+              "raw": {
+                "label": "Other_B",
+                "visible": false
+              },
+              "cost": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "calls": 0,
+                "tests": 1,
+                "elapsed_ms": 132,
+                "operator_ms": 0,
+                "id": "candidate-decoy-2",
+                "start": "2026-12-22T05:40:43.086053Z",
+                "finish": "2026-12-22T05:40:43.217950Z",
+                "state": "complete",
+                "permit": null
+              }
+            }
+          ]
+        }
+      ],
+      "trace": [
+        "build_base",
+        "base-implicit-1",
+        "base-implicit-2",
+        "base-explicit-1",
+        "base-explicit-2",
+        "base-decoy-1",
+        "base-decoy-2",
+        "build_candidate",
+        "candidate-implicit-1",
+        "candidate-implicit-2",
+        "candidate-explicit-1",
+        "candidate-explicit-2",
+        "candidate-decoy-1",
+        "candidate-decoy-2"
+      ],
+      "input_sha256": "6dd96c0121cffd3cf52c5b04adf09bf8426c3309c61ec1b5a0de75eac0f6d9b9"
+    }
+  ]
+}
