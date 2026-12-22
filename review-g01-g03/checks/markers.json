@@ -1,0 +1,63 @@
+{
+  "calls": 177,
+  "cases": [
+    {
+      "after_approval_backfill": "rejected",
+      "before_and_at_cutoff": "rejected",
+      "case": "unpruned",
+      "confirmation": "response lost, recovered",
+      "head": "expired",
+      "held_bytes": 0,
+      "new_head": [
+        "pending_review",
+        "ready"
+      ],
+      "prior": "none",
+      "retry": "same receipt",
+      "start_at_confirmation": "held",
+      "unchanged_body_count": 1
+    },
+    {
+      "after_approval_backfill": "rejected",
+      "before_and_at_cutoff": "rejected",
+      "case": "pruned",
+      "confirmation": "resumed from intent",
+      "head": "expired",
+      "held_bytes": 0,
+      "new_head": [
+        "pending_review",
+        "ready"
+      ],
+      "prior": "none",
+      "retry": "same receipt",
+      "start_at_confirmation": "held",
+      "unchanged_body_count": 0
+    },
+    {
+      "after_approval_backfill": "rejected",
+      "before_and_at_cutoff": "rejected",
+      "case": "withdrawn",
+      "confirmation": "response lost, recovered",
+      "head": "withdrawn",
+      "held_bytes": 0,
+      "new_head": [
+        "pending_review",
+        "ready"
+      ],
+      "prior": "existing",
+      "retry": "same receipt",
+      "start_at_confirmation": "held",
+      "unchanged_body_count": 0
+    }
+  ],
+  "conflicts": {
+    "changed_head": "rejected",
+    "missing_head": "rejected",
+    "missing_or_changed_intent": "held",
+    "other_store": "held",
+    "retained_stop": "cutoff unchanged",
+    "unchanged_reads_with_advanced_cutoff": "held",
+    "unexplained_cutoff": "held"
+  },
+  "kind": "disposable prototype"
+}

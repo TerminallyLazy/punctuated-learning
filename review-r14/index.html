@@ -209,7 +209,7 @@ footer span{width:100%}
    </div>
    <div class="links">
     <a href="goldfish_review_report.md">Annotated report <span aria-hidden="true">→</span></a>
-    <a href="../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md">Approved design <span aria-hidden="true">→</span></a>
+    <a href="../review-evidence/after-r14/2026-12-21-tree-ring-repository-lessons-design.md">R14 design <span aria-hidden="true">→</span></a>
     <a href="checks/README.md">Run the checks <span aria-hidden="true">→</span></a>
     <a href="r14.patch">Exact patch <span aria-hidden="true">→</span></a>
    </div>
@@ -289,7 +289,7 @@ function read(el,raw){
   const bullet=s.startsWith("- ");
   if(bullet)s=s.slice(2);
   const p=elem("p",null,bullet?"bullet":"");
-  const dir=el.id==="old-text"?"../review-evidence/after-r13/":"../docs/designs/";
+  const dir=el.id==="old-text"?"../review-evidence/after-r13/":"../review-evidence/after-r14/";
   let last=0;
   for(const m of s.matchAll(/\[([^\]]+)\]\((\.\.\/\.\.\/[^)]+|#[^)]+)\)/g)){
     rich(p,s.slice(last,m.index));
@@ -395,7 +395,7 @@ function drawEdit(i){
   "  ·  "+(i+1)+" of "+list.length+"  ·  "+e.ids.join("  ·  "));
  if(tiny.matches)q("#meta").append(elem("p",e.title));
  q("#old-target").replaceChildren(target("../review-evidence/after-r13/"+name,e.start,e.end));
- q("#new-target").replaceChildren(target("../docs/designs/"+name,e.new_start,e.new_end));
+ q("#new-target").replaceChildren(target("../review-evidence/after-r14/"+name,e.new_start,e.new_end));
  read(q("#old-text"),e.old);read(q("#new-text"),e.change);
 }
 q("#selector").addEventListener("change",e=>drawEdit(e.target.selectedIndex));

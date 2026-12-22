@@ -10,9 +10,18 @@ The useful memory includes the failed attempt, the competing explanations, the t
 
 ## Can the team run the transfer study?
 
-**The study is on hold.** On the original base commit, the required investigation cannot see the later teaching edit in its history. The filing order also overlaps the two stores’ charges. A separate local recovery problem can leave an expired or withdrawn lesson paused indefinitely.
+**The local pilot runs. The study on unfamiliar tasks is on hold.** The [runnable demo](README.md#try-it) improved on its previous choices in controlled examples. A solo learner and a learner using only feedback did just as well. We still need to test when a teammate adds value.
 
-The [review of all 621 lines](review-complete/README.md) groups 53 findings into 21 open actions. [Inspect the five cases](review-complete/checks/README.md), [trace each finding](review-complete/traceability.csv) or extract the [offline review packet](archives/tree-ring-complete-review.zip) and open `review-complete/index.html`. The [previous R14 approval](review-r14/goldfish_review_report.md) stands. The new recommendations have not changed the design or runtime.
+The [complete review](review-complete/README.md) grouped 53 findings into 21 actions. The author [accepted G01–G03](review-g01-g03/goldfish_review_report.md) on 22 December 2026. The 30 edits close nine findings and all three design blockers. They explain how to verify the teaching change, keep the two conditions’ costs separate and confirm a durable stop when advice is withdrawn. The [Rust prototype](review-g01-g03/checks/README.md) ran in an isolated copy. The shipped companion still uses the original code.
+
+| Remaining work | How to tell when it is done |
+| --- | --- |
+| Resolve [15 major actions and three minor corrections](review-complete/consolidated_review_report.md#reading-the-priorities) | Each finding has a recorded decision and a check. [G04](review-complete/consolidated_review_report.md#g04) asks how to stop advice when a0lite disappears. |
+| Implement and exercise the amended companion and study runner | A local operator can reproduce the protocol, including interruptions, fresh starts, stop confirmation and cost limits. |
+| Measure transfer to unfamiliar tasks | Publish the results against solo learning and the other controls, including ties, failures and costs. |
+| Consider shared deployment separately | Authenticate independent review and enforce the separation of roles. The pilot assumes one trusted local operator. |
+
+[Compare the accepted changes](review-g01-g03/index.html) · [Trace all 53 findings](review-complete/traceability.csv) · [Download the accepted packet](archives/tree-ring-resolved-g01-g03.zip)
 
 ## Try the failure offline
 
@@ -36,7 +45,7 @@ For an interactive version, open [lessons/lesson_lab.html](lessons/lesson_lab.ht
 3. **Compare explanations in a short review.** Reproduce the failure and restoration. Give a fresh [a0lite](https://github.com/agent0ai/a0lite) reader the evidence without the teacher. Keep the counterexample as a regression test.
 4. **Review before reuse.** After a stop, a new measurement and explicit approval are required. One trusted operator can conduct the local pilot. Shared deployment requires independent authenticated review. No model weights, agent defaults or shared permissions change automatically.
 
-The [operator guide](lessons/operator.md) covers the implemented local companion. The [design](docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) also describes work still to build and evaluate. The author closed R01–R14, covering all 41 findings in the [review of the 362-line design](review-fresh/consolidated_review_report.md#priorities). The accepted design has 621 lines. This records design decisions. Shared deployment and the study of learning on new tasks remain on hold.
+The [operator guide](lessons/operator.md) covers the implemented local companion. The [design](docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) also describes work still to build and evaluate. The author closed R01–R14, covering all 41 findings in the [review of the 362-line design](review-fresh/consolidated_review_report.md#priorities). The [R14 snapshot](review-complete/design/2026-12-21-tree-ring-repository-lessons-design.md) has 621 lines. The [G01–G03 revision](review-g01-g03/design/2026-12-21-tree-ring-repository-lessons-design.md) has 665.
 
 In the [R06 rehearsal](review-r06/checks/README.md), all 156 changes to external evidence or assignments left the ledger response unchanged. The additional checks withheld 104 simulated sends and suppressed 52 simulated answers. The design now requires verification of both assigned observations, including the historical failure. Implementation and shared deployment remain separate decisions.
 
@@ -75,7 +84,7 @@ The four extra successes came on questions about the past. In a separate [six-ed
 | When should a team teach a change? | [Research report](research/field_report.pdf) and [evidence ledger](research/evidence.md) | [Peer comparisons](research/peer_explorer.html) · [Recompute](research/reproduction/README.md) |
 | How should an agent retrieve, compress and retire dated evidence? | [Memory field note](tree-ring/field_note.pdf) and [measurements](tree-ring/measurements.md) | [Memory lab](tree-ring/memory_lab.html) · [Recompute](tree-ring/REPRODUCE.md) |
 | Can the team tell when its own advice has gone stale? | [Workload](lessons/README.md) and [operator guide](lessons/operator.md) | [Lesson lab](lessons/lesson_lab.html) · [Inspect the Rust companion](Tree-Ring-Memory/crates/tree-ring-memory-cli/src/lessons/main.rs) |
-| Which issues changed the design? | [First review](consolidated_review_report.md), [fresh review](review-fresh/consolidated_review_report.md), [R01–R02](review-r/README.md), [R03–R05](review-r345/README.md), [R06](review-r06/README.md), [R07](review-r07/README.md), [R08](review-r08/README.md), [R09](review-r09/README.md), [R10](review-r10/README.md), [R11](review-r11/README.md), [R12](review-r12/README.md), [R13](review-r13/README.md) and [R14](review-r14/README.md) | [Review explorer](review-fresh/index.html) · [Archive guide](archives/README.md) |
+| Which issues changed the design? | [First review](consolidated_review_report.md), [fresh review](review-fresh/consolidated_review_report.md), [R01–R02](review-r/README.md), [R03–R05](review-r345/README.md), [R06](review-r06/README.md), [R07](review-r07/README.md), [R08](review-r08/README.md), [R09](review-r09/README.md), [R10](review-r10/README.md), [R11](review-r11/README.md), [R12](review-r12/README.md), [R13](review-r13/README.md), [R14](review-r14/README.md) and [G01–G03](review-g01-g03/README.md) | [Review explorer](review-fresh/index.html) · [Archive guide](archives/README.md) |
 
 ### Source and scope
 

@@ -1,0 +1,461 @@
+diff --git a/crates/tree-ring-memory-cli/src/lessons/main.rs b/crates/tree-ring-memory-cli/src/lessons/main.rs
+index deaff76..3345bc6 100644
+--- a/crates/tree-ring-memory-cli/src/lessons/main.rs
++++ b/crates/tree-ring-memory-cli/src/lessons/main.rs
+@@ -113,6 +113,28 @@ enum Action {
+         #[arg(long,value_parser=["safety","recheck","changed-check","failed-setup"])]
+         reason: String,
+     },
++    /// Operator only. Inspect the current cutoff and time status without evidence.
++    StopStatus {
++        #[arg(long)]
++        lesson: String,
++        #[arg(long)]
++        expected: String,
++    },
++    /// Operator only. Advance a verified terminal head's cutoff without erasing history.
++    StopMarker {
++        #[arg(long)]
++        lesson: String,
++        #[arg(long)]
++        expected: String,
++        #[arg(long,value_parser=["expired","withdrawn"])]
++        status: String,
++        /// Expected cutoff in UTC, or none.
++        #[arg(long)]
++        prior: String,
++        /// Explicit UTC cutoff from the independently recorded operator intent.
++        #[arg(long)]
++        through: String,
++    },
+     /// Delete every attempt for this key and leave a withdrawal marker.
+     Withdraw {
+         #[arg(long)]
+@@ -319,6 +341,7 @@ fn execute(args: Args) -> Result<Value> {
+         Action::Record { .. }
+             | Action::Approve { .. }
+             | Action::Suspend { .. }
++            | Action::StopMarker { .. }
+             | Action::Withdraw { .. }
+             | Action::Prune { apply: true }
+     );
+@@ -440,6 +463,50 @@ fn execute(args: Args) -> Result<Value> {
+             db.suspend(&lesson, &expected, &by, &reason)?;
+             Ok(json!({"id":expected,"status":Status::Suspended}))
+         }
++        Action::StopStatus { lesson, expected } => {
++            let (time_status, cutoff) = db.stop_status(&lesson, &expected)?;
++            Ok(
++                json!({"operator_only":true,"lesson":lesson,"id":expected,"time_status":time_status,"cutoff":cutoff}),
++            )
++        }
++        Action::StopMarker {
++            lesson,
++            expected,
++            status,
++            prior,
++            through,
++        } => {
++            fn utc(value: &str) -> Result<DateTime<Utc>> {
++                let bad = || fail("expected a UTC timestamp with Z");
++                let at = DateTime::parse_from_rfc3339(value)
++                    .map_err(|_| bad())?
++                    .to_utc();
++                if !value.ends_with('Z')
++                    || value
++                        .split_once('.')
++                        .is_some_and(|(_, frac)| frac.len() > 10)
++                    || at.timestamp_subsec_nanos() >= 1_000_000_000
++                {
++                    return Err(bad());
++                }
++                Ok(at)
++            }
++            let state = match status.as_str() {
++                "expired" => Status::Expired,
++                "withdrawn" => Status::Withdrawn,
++                _ => return Err(fail("expected a terminal marker")),
++            };
++            let old = if prior == "none" {
++                None
++            } else {
++                Some(utc(&prior)?)
++            };
++            let at = utc(&through)?;
++            db.stop_marker(&lesson, &expected, state, old, at)?;
++            Ok(
++                json!({"operator_only":true,"lesson":lesson,"id":expected,"time_status":state,"cutoff":at}),
++            )
++        }
+         Action::Withdraw { lesson, expected } => {
+             Ok(json!({"id":db.withdraw(&lesson,&expected)?,"withdrawn":true}))
+         }
+diff --git a/crates/tree-ring-memory-sqlite/src/lessons.rs b/crates/tree-ring-memory-sqlite/src/lessons.rs
+index fdc9015..1422e87 100644
+--- a/crates/tree-ring-memory-sqlite/src/lessons.rs
++++ b/crates/tree-ring-memory-sqlite/src/lessons.rs
+@@ -70,6 +70,7 @@ const MAX_HISTORY: usize = 512;
+ 
+ pub struct Ledger {
+     db: Connection,
++    checkout: String,
+ }
+ 
+ #[derive(Debug, Clone, Serialize)]
+@@ -164,6 +165,7 @@ fn lookup(
+     now: DateTime<Utc>,
+ ) -> TreeRingResult<Option<Row>> {
+     label(lesson)?;
++    check_clock(db, lesson, now)?;
+     db.query_row(
+         "SELECT lesson,id,state,expiry,body FROM trials
+                   WHERE lesson=?1 AND (?2 IS NULL OR id=?2) ORDER BY serial DESC LIMIT 1",
+@@ -176,6 +178,15 @@ fn lookup(
+     .transpose()
+ }
+ 
++// Check in the same snapshot as the data. Expiry alone is reversible on
++// clock rollback. Once a terminal stop covers the expiry it must stay hidden.
++fn check_clock(db: &Connection, lesson: &str, now: DateTime<Utc>) -> TreeRingResult<()> {
++    if cutoff(db, lesson)?.is_some_and(|floor| now < floor) {
++        return Err(reject("clock precedes the last safety stop"));
++    }
++    Ok(())
++}
++
+ fn snapshot(db: &Connection, lesson: &str, now: DateTime<Utc>) -> TreeRingResult<Option<Snapshot>> {
+     let Some(head) = lookup(db, lesson, None, now)? else {
+         return Ok(None);
+@@ -208,6 +219,67 @@ fn snapshot(db: &Connection, lesson: &str, now: DateTime<Utc>) -> TreeRingResult
+ }
+ 
+ impl Ledger {
++    /// Operator only. Do not expose bodies or infer approval from time status.
++    pub fn stop_status(
++        &self,
++        lesson: &str,
++        expected: &str,
++    ) -> TreeRingResult<(Status, Option<DateTime<Utc>>)> {
++        let tx = self.db.unchecked_transaction().map_err(database)?;
++        Self::check_binding(&tx, &self.checkout)?;
++        let head = lookup(&tx, lesson, None, Utc::now())?
++            .filter(|r| r.id == expected)
++            .ok_or_else(|| reject("stop head changed"))?;
++        let prior = cutoff(&tx, lesson)?;
++        if matches!(head.state, Status::Suspended | Status::Withdrawn) && prior.is_none() {
++            return Err(reject("required cutoff is missing"));
++        }
++        if head.state == Status::ClockConflict {
++            return Err(reject("unreliable clock"));
++        }
++        if let Some(stop) = head.entry.as_ref().and_then(|e| e.suspension.as_ref()) {
++            if prior != Some(stop.at) {
++                return Err(reject("inconsistent suspension cutoff"));
++            }
++        }
++        tx.commit().map_err(database)?;
++        Ok((head.state, prior))
++    }
++
++    /// Diagnostic implementation of the proposed trusted-operator operation.
++    /// The operator binds the old and proposed cutoffs in a separate durable intent.
++    pub fn stop_marker(
++        &mut self,
++        lesson: &str,
++        expected: &str,
++        state: Status,
++        prior: Option<DateTime<Utc>>,
++        through: DateTime<Utc>,
++    ) -> TreeRingResult<()> {
++        let tx = self
++            .db
++            .transaction_with_behavior(TransactionBehavior::Immediate)
++            .map_err(database)?;
++        Self::check_binding(&tx, &self.checkout)?;
++        let now = Utc::now();
++        if !matches!(state, Status::Expired | Status::Withdrawn) {
++            return Err(reject("expected a terminal marker"));
++        }
++        if through > now || prior.is_some_and(|p| through <= p) {
++            return Err(reject("invalid cutoff interval"));
++        }
++        if (state == Status::Withdrawn && prior.is_none()) || cutoff(&tx, lesson)? != prior {
++            return Err(reject("prior cutoff changed"));
++        }
++        for at in [now, through] {
++            lookup(&tx, lesson, None, at)?
++                .filter(|r| r.id == expected && r.state == state && r.entry.is_none())
++                .ok_or_else(|| reject("terminal marker mismatch"))?;
++        }
++        set_cutoff(&tx, lesson, through)?;
++        tx.commit().map_err(database)
++    }
++
+     /// Call only on a newly created empty private file.
+     pub fn initialize(path: &Path, checkout: &str) -> TreeRingResult<Self> {
+         if !hex(checkout, 64)
+@@ -228,11 +300,13 @@ impl Ledger {
+         tx.execute("INSERT INTO binding VALUES(2,?1)", [checkout])
+             .map_err(database)?;
+         tx.commit().map_err(database)?;
+-        Ok(Self { db })
++        Ok(Self {
++            db,
++            checkout: checkout.into(),
++        })
+     }
+ 
+-    pub fn open(path: &Path, checkout: &str, write: bool) -> TreeRingResult<Self> {
+-        let db = connect(path, write)?;
++    fn check_binding(db: &Connection, checkout: &str) -> TreeRingResult<()> {
+         let bound: bool = db
+             .query_row(
+                 "SELECT count(*)=1 AND min(version)=2 AND min(checkout)=?1 FROM binding",
+@@ -243,9 +317,17 @@ impl Ledger {
+         if !bound || !hex(checkout, 64) {
+             return Err(reject("checkout or ledger version mismatch"));
+         }
++        Ok(())
++    }
++    pub fn open(path: &Path, checkout: &str, write: bool) -> TreeRingResult<Self> {
++        let db = connect(path, write)?;
++        Self::check_binding(&db, checkout)?;
+         db.prepare("SELECT lesson,observed_after FROM cutoffs LIMIT 0")
+             .map_err(database)?;
+-        Ok(Self { db })
++        Ok(Self {
++            db,
++            checkout: checkout.into(),
++        })
+     }
+ 
+     /// Only the original, unambiguous prototype can opt in. Version 1
+@@ -458,11 +540,13 @@ impl Ledger {
+ 
+     pub fn history(&self, lesson: &str) -> TreeRingResult<Vec<Row>> {
+         label(lesson)?;
+-        let mut statement=self.db.prepare("SELECT lesson,id,state,expiry,body FROM trials WHERE lesson=?1 ORDER BY serial DESC LIMIT ?2").map_err(database)?;
++        let tx = self.db.unchecked_transaction().map_err(database)?;
++        let now = Utc::now();
++        check_clock(&tx, lesson, now)?;
++        let mut statement=tx.prepare("SELECT lesson,id,state,expiry,body FROM trials WHERE lesson=?1 ORDER BY serial DESC LIMIT ?2").map_err(database)?;
+         let rows = statement
+             .query_map(params![lesson, MAX_HISTORY + 1], stored)
+             .map_err(database)?;
+-        let now = Utc::now();
+         let mut history = Vec::new();
+         for row in rows {
+             if history.len() == MAX_HISTORY {
+@@ -470,6 +554,8 @@ impl Ledger {
+             }
+             history.push(decode(row.map_err(database)?, now)?)
+         }
++        drop(statement);
++        tx.commit().map_err(database)?;
+         Ok(history)
+     }
+ 
+@@ -562,6 +648,203 @@ mod tests {
+         (f, db)
+     }
+ 
++    // The fixture has valid historical clocks. No test changes the OS clock.
++    fn long_ago(db: &Ledger, stopped: bool) -> Entry {
++        let at = Utc::now() - chrono::Duration::days(6);
++        let mut item = observation();
++        item.trial.observed_at = at;
++        let entry = Entry {
++            id: item.id().unwrap(),
++            recorded_at: at + chrono::Duration::minutes(1),
++            evidence: item,
++            approval: Some(Review {
++                at: at + chrono::Duration::minutes(2),
++                by: "operator".into(),
++                contrast: None,
++            }),
++            suspension: stopped.then_some(Suspension {
++                at: at + chrono::Duration::minutes(3),
++                by: "operator".into(),
++                reason: "safety".into(),
++            }),
++        };
++        entry.validate().unwrap();
++        db.db.execute("INSERT INTO trials(lesson,id,state,expiry,body) VALUES('owner',?1,'recorded',?2,?3)",
++           params![entry.id,entry.expires_at().timestamp_micros(),serde_json::to_string(&entry).unwrap()]).unwrap();
++        if let Some(ref stop) = entry.suspension {
++            set_cutoff(&db.db, "owner", stop.at).unwrap();
++        }
++        entry
++    }
++
++    #[test]
++    fn marker_rechecks_checkout_after_open() {
++        let (_file, mut db) = new();
++        let old = long_ago(&db, false);
++        db.db
++            .execute("UPDATE binding SET checkout=?1", ["b".repeat(64)])
++            .unwrap();
++        assert!(db.stop_status("owner", &old.id).is_err());
++        assert!(db
++            .stop_marker("owner", &old.id, Status::Expired, None, Utc::now())
++            .is_err());
++        assert_eq!(cutoff(&db.db, "owner").unwrap(), None);
++    }
++
++    #[test]
++    fn marker_clock_rollback_protects_an_unpruned_approval_across_restart() {
++        let (file, mut db) = new();
++        let old = long_ago(&db, false);
++        let rewind = old.recorded_at + chrono::Duration::hours(2);
++        let h = snapshot(&db.db, "owner", rewind).unwrap().unwrap().head;
++        assert_eq!(h.state, Status::Ready);
++        assert!(h.entry.unwrap().approval.is_some());
++        assert_eq!(
++            db.stop_status("owner", &old.id).unwrap(),
++            (Status::Expired, None)
++        );
++        assert!(db
++            .stop_marker("owner", &old.id, Status::Expired, None, rewind)
++            .is_err());
++        assert!(cutoff(&db.db, "owner").unwrap().is_none());
++        let t = Utc::now();
++        db.stop_marker("owner", &old.id, Status::Expired, None, t)
++            .unwrap();
++        drop(db);
++        let db = Ledger::open(file.path(), &"a".repeat(64), true).unwrap();
++        assert!(snapshot(&db.db, "owner", rewind).is_err());
++        assert!(snapshot(&db.db, "owner", t - chrono::Duration::nanoseconds(1)).is_err());
++        assert_eq!(
++            snapshot(&db.db, "owner", t).unwrap().unwrap().head.state,
++            Status::Expired
++        );
++        let stored: String = db
++            .db
++            .query_row("SELECT body FROM trials WHERE lesson='owner'", [], |r| {
++                r.get(0)
++            })
++            .unwrap();
++        assert_eq!(stored, serde_json::to_string(&old).unwrap());
++        assert_eq!(
++            db.stop_status("owner", &old.id).unwrap(),
++            (Status::Expired, Some(t))
++        );
++    }
++
++    #[test]
++    fn marker_expiry_during_confirmation_preserves_the_original_stop() {
++        let (_file, mut db) = new();
++        let old = long_ago(&db, true);
++        let prior = old.suspension.unwrap().at;
++        assert_eq!(
++            snapshot(&db.db, "owner", prior)
++                .unwrap()
++                .unwrap()
++                .head
++                .state,
++            Status::Suspended
++        );
++        assert_eq!(
++            db.stop_status("owner", &old.id).unwrap(),
++            (Status::Expired, Some(prior))
++        );
++        assert!(db.suspend("owner", &old.id, "operator", "safety").is_err());
++        let t = Utc::now();
++        assert!(db
++            .stop_marker("owner", &old.id, Status::Expired, None, t)
++            .is_err());
++        assert_eq!(cutoff(&db.db, "owner").unwrap(), Some(prior));
++        db.stop_marker("owner", &old.id, Status::Expired, Some(prior), t)
++            .unwrap();
++        let text: String = db
++            .db
++            .query_row("SELECT body FROM trials WHERE lesson='owner'", [], |r| {
++                r.get(0)
++            })
++            .unwrap();
++        assert_eq!(
++            serde_json::from_str::<Entry>(&text)
++                .unwrap()
++                .suspension
++                .unwrap()
++                .at,
++            prior
++        );
++        assert_eq!(db.prune(true).unwrap(), 1);
++        assert_eq!(
++            db.stop_status("owner", &old.id).unwrap(),
++            (Status::Expired, Some(t))
++        );
++        let mut stale = observation();
++        stale.trial.previous = Some(old.id);
++        for at in [prior, t - chrono::Duration::nanoseconds(1), t] {
++            stale.trial.observed_at = at;
++            assert!(db.record(stale.clone()).is_err());
++        }
++    }
++
++    #[test]
++    fn marker_concurrent_transactions_never_overwrite_the_winner() {
++        for other in ["record", "advance", "prune"] {
++            let (file, mut db) = new();
++            let old = long_ago(&db, false);
++            let mut successor = observation();
++            successor.trial.previous = Some(old.id.clone());
++            let t = Utc::now();
++            let first = successor.trial.observed_at;
++            let barrier = Arc::new(Barrier::new(2));
++            let jobs: Vec<_> = ["advance1", other]
++                .into_iter()
++                .map(|kind| {
++                    let path = file.path().to_owned();
++                    let id = old.id.clone();
++                    let attempt = successor.clone();
++                    let gate = barrier.clone();
++                    std::thread::spawn(move || {
++                        let mut writer = Ledger::open(&path, &"a".repeat(64), true).unwrap();
++                        gate.wait();
++                        match kind {
++                            "record" => writer.record(attempt).is_ok(),
++                            "prune" => writer.prune(true).is_ok_and(|n| n == 1),
++                            "advance" => writer
++                                .stop_marker("owner", &id, Status::Expired, None, first)
++                                .is_ok(),
++                            _ => writer
++                                .stop_marker("owner", &id, Status::Expired, None, t)
++                                .is_ok(),
++                        }
++                    })
++                })
++                .collect();
++            let ok: Vec<_> = jobs.into_iter().map(|job| job.join().unwrap()).collect();
++            let head = db.snapshot("owner").unwrap().unwrap().head;
++            let actual = cutoff(&db.db, "owner").unwrap();
++            match other {
++                "prune" => {
++                    assert_eq!(ok, [true, true]);
++                    assert_eq!(actual, Some(t));
++                    assert_eq!(head.id, old.id);
++                    assert_eq!(db.prune(false).unwrap(), 0);
++                }
++                "advance" => {
++                    assert_ne!(ok[0], ok[1]);
++                    assert_eq!(actual, Some(if ok[0] { t } else { first }));
++                    assert_eq!(head.id, old.id);
++                }
++                _ => {
++                    assert_ne!(ok[0], ok[1]);
++                    if ok[0] {
++                        assert_eq!(actual, Some(t));
++                        assert_eq!(head.id, old.id);
++                    } else {
++                        assert_eq!(actual, None);
++                        assert_eq!(head.id, successor.id().unwrap());
++                    }
++                }
++            }
++        }
++    }
++
+     #[test]
+     fn duplicate_delivery_preserves_time_and_a_racing_successor_loses() {
+         let (file, mut db) = new();

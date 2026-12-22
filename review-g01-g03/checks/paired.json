@@ -1,0 +1,1351 @@
+{
+  "base": [
+    "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+    "e17ed7295ea9b7eb60be4dcf2ab58bfc8e836527"
+  ],
+  "binary_sha256": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+  "cases": [
+    {
+      "arithmetic": {
+        "eleven_tests_per_arm": "over for both",
+        "illustrative_caps": {
+          "elapsed_ms": 300000,
+          "operator_ms": 16,
+          "tests": 12,
+          "tokens": 100
+        },
+        "minimum_elapsed_cap_ms": {
+          "solo": 18041,
+          "team": 17879
+        },
+        "one_less_per_arm": "over",
+        "subtotals": {
+          "shared": {
+            "elapsed_ms": 34610,
+            "operator_ms": 0,
+            "tests": 24,
+            "tokens": 0
+          },
+          "solo": {
+            "elapsed_ms": 736,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          },
+          "team": {
+            "elapsed_ms": 574,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          }
+        },
+        "twice_assessed": {
+          "solo": {
+            "elapsed_ms": 36082,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          },
+          "team": {
+            "elapsed_ms": 35758,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          }
+        },
+        "verdict": "exact"
+      },
+      "case": "valid",
+      "charges": [
+        {
+          "calls": 0,
+          "elapsed_ms": 554,
+          "finish": "2026-12-22T11:33:46.140035Z",
+          "id": "team",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:45.586244Z",
+          "state": "complete",
+          "tests": 0
+        },
+        {
+          "calls": 0,
+          "elapsed_ms": 716,
+          "finish": "2026-12-22T11:33:46.855480Z",
+          "id": "solo",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:46.140053Z",
+          "state": "complete",
+          "tests": 0
+        },
+        {
+          "calls": 0,
+          "elapsed_ms": 203,
+          "finish": "2026-12-22T11:33:47.058484Z",
+          "id": "shared",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:46.855497Z",
+          "state": "complete",
+          "tests": 0
+        }
+      ],
+      "common_sha256": "b1b0cbfa91d5119a1612541ad790a421b0cdf7dc50d574735e1045540aea552f",
+      "end_checkout": "B",
+      "events": [
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:45.732547Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:45.751215Z",
+          "event": "exact B restored"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:45.877569Z",
+          "event": "B pending, reversed, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:45.986468Z",
+          "event": "matched two private rows and both sources"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:46.140028Z",
+          "event": "B ready with E historical"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:46.290753Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:46.312747Z",
+          "event": "exact B restored"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:46.423813Z",
+          "event": "B pending, reversed, empty"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:46.547669Z",
+          "event": "matched two private rows and both sources"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:46.855470Z",
+          "event": "B ready with E historical"
+        },
+        {
+          "arm": "shared",
+          "at": "2026-12-22T11:33:47.058472Z",
+          "event": "both pairs rechecked"
+        }
+      ],
+      "ids": {
+        "solo": {
+          "current": "ba41bb5bbd603b5ebbe96079af6870359c83c3f2e70faaa2e764764047c8d547",
+          "historical_contrast_only": "e8af22a0263c7a4b4f707ec88b8515292e3c6e1446626ebe8ae5dee288caae31"
+        },
+        "team": {
+          "current": "ba41bb5bbd603b5ebbe96079af6870359c83c3f2e70faaa2e764764047c8d547",
+          "historical_contrast_only": "e8af22a0263c7a4b4f707ec88b8515292e3c6e1446626ebe8ae5dee288caae31"
+        }
+      },
+      "pair_check": "pass",
+      "private_states": {
+        "solo": "ready",
+        "team": "ready"
+      },
+      "proposal": null,
+      "reason": null,
+      "selector_calls": 0
+    },
+    {
+      "arithmetic": {
+        "eleven_tests_per_arm": "over for both",
+        "illustrative_caps": {
+          "elapsed_ms": 300000,
+          "operator_ms": 16,
+          "tests": 12,
+          "tokens": 100
+        },
+        "minimum_elapsed_cap_ms": {
+          "solo": 17224,
+          "team": 17525
+        },
+        "one_less_per_arm": "over",
+        "subtotals": {
+          "shared": {
+            "elapsed_ms": 34407,
+            "operator_ms": 0,
+            "tests": 24,
+            "tokens": 0
+          },
+          "solo": {
+            "elapsed_ms": 20,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          },
+          "team": {
+            "elapsed_ms": 321,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          }
+        },
+        "twice_assessed": {
+          "solo": {
+            "elapsed_ms": 34447,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          },
+          "team": {
+            "elapsed_ms": 35049,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          }
+        },
+        "verdict": "exact"
+      },
+      "case": "wrong_parent",
+      "charges": [
+        {
+          "calls": 0,
+          "elapsed_ms": 301,
+          "finish": "2026-12-22T11:33:47.580476Z",
+          "id": "team",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:47.280423Z",
+          "state": "incomplete",
+          "tests": 0
+        }
+      ],
+      "common_sha256": null,
+      "end_checkout": "B",
+      "events": [
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:47.442656Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:47.465562Z",
+          "event": "exact B restored"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:47.566874Z",
+          "event": "B pending, reversed, empty"
+        }
+      ],
+      "ids": null,
+      "pair_check": "held",
+      "private_states": {
+        "solo": "missing",
+        "team": "pending_review"
+      },
+      "proposal": null,
+      "reason": "parent",
+      "selector_calls": 0
+    },
+    {
+      "arithmetic": {
+        "eleven_tests_per_arm": "over for both",
+        "illustrative_caps": {
+          "elapsed_ms": 300000,
+          "operator_ms": 16,
+          "tests": 12,
+          "tokens": 100
+        },
+        "minimum_elapsed_cap_ms": {
+          "solo": 17224,
+          "team": 17543
+        },
+        "one_less_per_arm": "over",
+        "subtotals": {
+          "shared": {
+            "elapsed_ms": 34407,
+            "operator_ms": 0,
+            "tests": 24,
+            "tokens": 0
+          },
+          "solo": {
+            "elapsed_ms": 20,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          },
+          "team": {
+            "elapsed_ms": 339,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          }
+        },
+        "twice_assessed": {
+          "solo": {
+            "elapsed_ms": 34447,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          },
+          "team": {
+            "elapsed_ms": 35085,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          }
+        },
+        "verdict": "exact"
+      },
+      "case": "altered_change",
+      "charges": [
+        {
+          "calls": 0,
+          "elapsed_ms": 319,
+          "finish": "2026-12-22T11:33:48.069680Z",
+          "id": "team",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:47.751650Z",
+          "state": "incomplete",
+          "tests": 0
+        }
+      ],
+      "common_sha256": null,
+      "end_checkout": "B",
+      "events": [
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:47.927097Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:47.948627Z",
+          "event": "exact B restored"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:48.053147Z",
+          "event": "B pending, reversed, empty"
+        }
+      ],
+      "ids": null,
+      "pair_check": "held",
+      "private_states": {
+        "solo": "missing",
+        "team": "pending_review"
+      },
+      "proposal": null,
+      "reason": "change",
+      "selector_calls": 0
+    },
+    {
+      "arithmetic": {
+        "eleven_tests_per_arm": "over for both",
+        "illustrative_caps": {
+          "elapsed_ms": 300000,
+          "operator_ms": 16,
+          "tests": 12,
+          "tokens": 100
+        },
+        "minimum_elapsed_cap_ms": {
+          "solo": 17224,
+          "team": 17591
+        },
+        "one_less_per_arm": "over",
+        "subtotals": {
+          "shared": {
+            "elapsed_ms": 34407,
+            "operator_ms": 0,
+            "tests": 24,
+            "tokens": 0
+          },
+          "solo": {
+            "elapsed_ms": 20,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          },
+          "team": {
+            "elapsed_ms": 387,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          }
+        },
+        "twice_assessed": {
+          "solo": {
+            "elapsed_ms": 34447,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          },
+          "team": {
+            "elapsed_ms": 35181,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          }
+        },
+        "verdict": "exact"
+      },
+      "case": "stale_report",
+      "charges": [
+        {
+          "calls": 0,
+          "elapsed_ms": 367,
+          "finish": "2026-12-22T11:33:48.615309Z",
+          "id": "team",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:48.248974Z",
+          "state": "incomplete",
+          "tests": 0
+        }
+      ],
+      "common_sha256": null,
+      "end_checkout": "B",
+      "events": [
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:48.416798Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:48.441406Z",
+          "event": "exact B restored"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:48.557434Z",
+          "event": "B pending, reversed, empty"
+        }
+      ],
+      "ids": null,
+      "pair_check": "held",
+      "private_states": {
+        "solo": "missing",
+        "team": "pending_review"
+      },
+      "proposal": null,
+      "reason": "changed_report",
+      "selector_calls": 0
+    },
+    {
+      "arithmetic": {
+        "eleven_tests_per_arm": "over for both",
+        "illustrative_caps": {
+          "elapsed_ms": 300000,
+          "operator_ms": 16,
+          "tests": 12,
+          "tokens": 100
+        },
+        "minimum_elapsed_cap_ms": {
+          "solo": 17224,
+          "team": 17601
+        },
+        "one_less_per_arm": "over",
+        "subtotals": {
+          "shared": {
+            "elapsed_ms": 34407,
+            "operator_ms": 0,
+            "tests": 24,
+            "tokens": 0
+          },
+          "solo": {
+            "elapsed_ms": 20,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          },
+          "team": {
+            "elapsed_ms": 397,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          }
+        },
+        "twice_assessed": {
+          "solo": {
+            "elapsed_ms": 34447,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          },
+          "team": {
+            "elapsed_ms": 35201,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          }
+        },
+        "verdict": "exact"
+      },
+      "case": "wrong_earlier_id",
+      "charges": [
+        {
+          "calls": 0,
+          "elapsed_ms": 377,
+          "finish": "2026-12-22T11:33:49.330539Z",
+          "id": "team",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:48.954103Z",
+          "state": "incomplete",
+          "tests": 0
+        }
+      ],
+      "common_sha256": null,
+      "end_checkout": "B",
+      "events": [
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:49.133605Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:49.156017Z",
+          "event": "exact B restored"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:49.268118Z",
+          "event": "B pending, reversed, empty"
+        }
+      ],
+      "ids": null,
+      "pair_check": "held",
+      "private_states": {
+        "solo": "missing",
+        "team": "pending_review"
+      },
+      "proposal": null,
+      "reason": "predecessor",
+      "selector_calls": 0
+    },
+    {
+      "arithmetic": {
+        "eleven_tests_per_arm": "over for both",
+        "illustrative_caps": {
+          "elapsed_ms": 300000,
+          "operator_ms": 16,
+          "tests": 12,
+          "tokens": 100
+        },
+        "minimum_elapsed_cap_ms": {
+          "solo": 17224,
+          "team": 17581
+        },
+        "one_less_per_arm": "over",
+        "subtotals": {
+          "shared": {
+            "elapsed_ms": 34407,
+            "operator_ms": 0,
+            "tests": 24,
+            "tokens": 0
+          },
+          "solo": {
+            "elapsed_ms": 20,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          },
+          "team": {
+            "elapsed_ms": 377,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          }
+        },
+        "twice_assessed": {
+          "solo": {
+            "elapsed_ms": 34447,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          },
+          "team": {
+            "elapsed_ms": 35161,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          }
+        },
+        "verdict": "exact"
+      },
+      "case": "wrong_head_id",
+      "charges": [
+        {
+          "calls": 0,
+          "elapsed_ms": 357,
+          "finish": "2026-12-22T11:33:49.871232Z",
+          "id": "team",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:49.514812Z",
+          "state": "incomplete",
+          "tests": 0
+        }
+      ],
+      "common_sha256": null,
+      "end_checkout": "B",
+      "events": [
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:49.673762Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:49.693459Z",
+          "event": "exact B restored"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:49.814222Z",
+          "event": "B pending, reversed, empty"
+        }
+      ],
+      "ids": null,
+      "pair_check": "held",
+      "private_states": {
+        "solo": "missing",
+        "team": "pending_review"
+      },
+      "proposal": null,
+      "reason": "history_id_or_state",
+      "selector_calls": 0
+    },
+    {
+      "arithmetic": {
+        "eleven_tests_per_arm": "over for both",
+        "illustrative_caps": {
+          "elapsed_ms": 300000,
+          "operator_ms": 16,
+          "tests": 12,
+          "tokens": 100
+        },
+        "minimum_elapsed_cap_ms": {
+          "solo": 17224,
+          "team": 17413
+        },
+        "one_less_per_arm": "over",
+        "subtotals": {
+          "shared": {
+            "elapsed_ms": 34407,
+            "operator_ms": 0,
+            "tests": 24,
+            "tokens": 0
+          },
+          "solo": {
+            "elapsed_ms": 20,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          },
+          "team": {
+            "elapsed_ms": 209,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          }
+        },
+        "twice_assessed": {
+          "solo": {
+            "elapsed_ms": 34447,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          },
+          "team": {
+            "elapsed_ms": 34825,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          }
+        },
+        "verdict": "exact"
+      },
+      "case": "stop_team_E",
+      "charges": [
+        {
+          "calls": 0,
+          "elapsed_ms": 189,
+          "finish": "2026-12-22T11:33:50.232746Z",
+          "id": "team",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:50.044077Z",
+          "state": "incomplete",
+          "tests": 0
+        }
+      ],
+      "common_sha256": null,
+      "end_checkout": "B",
+      "events": [
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:50.210093Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:50.232725Z",
+          "event": "exact B restored"
+        }
+      ],
+      "ids": null,
+      "pair_check": "held",
+      "private_states": {
+        "solo": "missing",
+        "team": "different_history"
+      },
+      "proposal": null,
+      "reason": "operator_stop",
+      "selector_calls": 0
+    },
+    {
+      "arithmetic": {
+        "eleven_tests_per_arm": "over for both",
+        "illustrative_caps": {
+          "elapsed_ms": 300000,
+          "operator_ms": 16,
+          "tests": 12,
+          "tokens": 100
+        },
+        "minimum_elapsed_cap_ms": {
+          "solo": 17224,
+          "team": 17914
+        },
+        "one_less_per_arm": "over",
+        "subtotals": {
+          "shared": {
+            "elapsed_ms": 34407,
+            "operator_ms": 0,
+            "tests": 24,
+            "tokens": 0
+          },
+          "solo": {
+            "elapsed_ms": 20,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          },
+          "team": {
+            "elapsed_ms": 710,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          }
+        },
+        "twice_assessed": {
+          "solo": {
+            "elapsed_ms": 34447,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          },
+          "team": {
+            "elapsed_ms": 35827,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          }
+        },
+        "verdict": "exact"
+      },
+      "case": "between_stores",
+      "charges": [
+        {
+          "calls": 0,
+          "elapsed_ms": 690,
+          "finish": "2026-12-22T11:33:51.099196Z",
+          "id": "team",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:50.409867Z",
+          "state": "complete",
+          "tests": 0
+        }
+      ],
+      "common_sha256": null,
+      "end_checkout": "B",
+      "events": [
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:50.567287Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:50.589732Z",
+          "event": "exact B restored"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:50.694610Z",
+          "event": "B pending, reversed, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:50.815719Z",
+          "event": "matched two private rows and both sources"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:51.099187Z",
+          "event": "B ready with E historical"
+        }
+      ],
+      "ids": null,
+      "pair_check": "held",
+      "private_states": {
+        "solo": "missing",
+        "team": "ready"
+      },
+      "proposal": null,
+      "reason": "operator_stop",
+      "selector_calls": 0
+    },
+    {
+      "arithmetic": {
+        "eleven_tests_per_arm": "over for both",
+        "illustrative_caps": {
+          "elapsed_ms": 300000,
+          "operator_ms": 16,
+          "tests": 12,
+          "tokens": 100
+        },
+        "minimum_elapsed_cap_ms": {
+          "solo": 17399,
+          "team": 17754
+        },
+        "one_less_per_arm": "over",
+        "subtotals": {
+          "shared": {
+            "elapsed_ms": 34407,
+            "operator_ms": 0,
+            "tests": 24,
+            "tokens": 0
+          },
+          "solo": {
+            "elapsed_ms": 195,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          },
+          "team": {
+            "elapsed_ms": 550,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          }
+        },
+        "twice_assessed": {
+          "solo": {
+            "elapsed_ms": 34797,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          },
+          "team": {
+            "elapsed_ms": 35507,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          }
+        },
+        "verdict": "exact"
+      },
+      "case": "stop_solo_E",
+      "charges": [
+        {
+          "calls": 0,
+          "elapsed_ms": 530,
+          "finish": "2026-12-22T11:33:51.798402Z",
+          "id": "team",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:51.269208Z",
+          "state": "complete",
+          "tests": 0
+        },
+        {
+          "calls": 0,
+          "elapsed_ms": 175,
+          "finish": "2026-12-22T11:33:51.973114Z",
+          "id": "solo",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:51.798416Z",
+          "state": "incomplete",
+          "tests": 0
+        }
+      ],
+      "common_sha256": null,
+      "end_checkout": "B",
+      "events": [
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:51.426159Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:51.449424Z",
+          "event": "exact B restored"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:51.548477Z",
+          "event": "B pending, reversed, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:51.664891Z",
+          "event": "matched two private rows and both sources"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:51.798394Z",
+          "event": "B ready with E historical"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:51.951969Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:51.973094Z",
+          "event": "exact B restored"
+        }
+      ],
+      "ids": null,
+      "pair_check": "held",
+      "private_states": {
+        "solo": "different_history",
+        "team": "ready"
+      },
+      "proposal": null,
+      "reason": "operator_stop",
+      "selector_calls": 0
+    },
+    {
+      "arithmetic": {
+        "eleven_tests_per_arm": "over for both",
+        "illustrative_caps": {
+          "elapsed_ms": 300000,
+          "operator_ms": 16,
+          "tests": 12,
+          "tokens": 100
+        },
+        "minimum_elapsed_cap_ms": {
+          "solo": 17689,
+          "team": 17770
+        },
+        "one_less_per_arm": "over",
+        "subtotals": {
+          "shared": {
+            "elapsed_ms": 34407,
+            "operator_ms": 0,
+            "tests": 24,
+            "tokens": 0
+          },
+          "solo": {
+            "elapsed_ms": 485,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          },
+          "team": {
+            "elapsed_ms": 566,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          }
+        },
+        "twice_assessed": {
+          "solo": {
+            "elapsed_ms": 35377,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          },
+          "team": {
+            "elapsed_ms": 35539,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          }
+        },
+        "verdict": "exact"
+      },
+      "case": "solo_history_mismatch",
+      "charges": [
+        {
+          "calls": 0,
+          "elapsed_ms": 546,
+          "finish": "2026-12-22T11:33:52.696429Z",
+          "id": "team",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:52.151027Z",
+          "state": "complete",
+          "tests": 0
+        },
+        {
+          "calls": 0,
+          "elapsed_ms": 465,
+          "finish": "2026-12-22T11:33:53.161169Z",
+          "id": "solo",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:52.696445Z",
+          "state": "incomplete",
+          "tests": 0
+        }
+      ],
+      "common_sha256": null,
+      "end_checkout": "B",
+      "events": [
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:52.306054Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:52.331215Z",
+          "event": "exact B restored"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:52.428789Z",
+          "event": "B pending, reversed, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:52.535498Z",
+          "event": "matched two private rows and both sources"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:52.696419Z",
+          "event": "B ready with E historical"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:52.852035Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:52.874116Z",
+          "event": "exact B restored"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:53.081710Z",
+          "event": "B pending, reversed, empty"
+        }
+      ],
+      "ids": null,
+      "pair_check": "held",
+      "private_states": {
+        "solo": "pending_review",
+        "team": "ready"
+      },
+      "proposal": null,
+      "reason": "history_id_or_state",
+      "selector_calls": 0
+    },
+    {
+      "arithmetic": {
+        "eleven_tests_per_arm": "over for both",
+        "illustrative_caps": {
+          "elapsed_ms": 300000,
+          "operator_ms": 16,
+          "tests": 12,
+          "tokens": 100
+        },
+        "minimum_elapsed_cap_ms": {
+          "solo": 17852,
+          "team": 17840
+        },
+        "one_less_per_arm": "over",
+        "subtotals": {
+          "shared": {
+            "elapsed_ms": 34504,
+            "operator_ms": 0,
+            "tests": 24,
+            "tokens": 0
+          },
+          "solo": {
+            "elapsed_ms": 600,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          },
+          "team": {
+            "elapsed_ms": 588,
+            "operator_ms": 2,
+            "tests": 0,
+            "tokens": 100
+          }
+        },
+        "twice_assessed": {
+          "solo": {
+            "elapsed_ms": 35704,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          },
+          "team": {
+            "elapsed_ms": 35680,
+            "operator_ms": 4,
+            "tests": 24,
+            "tokens": 200
+          }
+        },
+        "verdict": "exact"
+      },
+      "case": "changed_before_common",
+      "charges": [
+        {
+          "calls": 0,
+          "elapsed_ms": 568,
+          "finish": "2026-12-22T11:33:53.929028Z",
+          "id": "team",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:53.361940Z",
+          "state": "complete",
+          "tests": 0
+        },
+        {
+          "calls": 0,
+          "elapsed_ms": 580,
+          "finish": "2026-12-22T11:33:54.508393Z",
+          "id": "solo",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:53.929046Z",
+          "state": "complete",
+          "tests": 0
+        },
+        {
+          "calls": 0,
+          "elapsed_ms": 97,
+          "finish": "2026-12-22T11:33:54.604759Z",
+          "id": "shared",
+          "input_tokens": 0,
+          "operator_ms": 0,
+          "output_tokens": 0,
+          "permit": null,
+          "start": "2026-12-22T11:33:54.508411Z",
+          "state": "incomplete",
+          "tests": 0
+        }
+      ],
+      "common_sha256": null,
+      "end_checkout": "B",
+      "events": [
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:53.542949Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:53.568746Z",
+          "event": "exact B restored"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:53.666338Z",
+          "event": "B pending, reversed, empty"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:53.783276Z",
+          "event": "matched two private rows and both sources"
+        },
+        {
+          "arm": "team",
+          "at": "2026-12-22T11:33:53.929018Z",
+          "event": "B ready with E historical"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:54.095785Z",
+          "event": "E pending, first, empty"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:54.122240Z",
+          "event": "exact B restored"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:54.225361Z",
+          "event": "B pending, reversed, empty"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:54.353752Z",
+          "event": "matched two private rows and both sources"
+        },
+        {
+          "arm": "solo",
+          "at": "2026-12-22T11:33:54.508385Z",
+          "event": "B ready with E historical"
+        }
+      ],
+      "ids": null,
+      "pair_check": "held",
+      "private_states": {
+        "solo": "ready",
+        "team": "ready"
+      },
+      "proposal": null,
+      "reason": "changed_report",
+      "selector_calls": 0
+    }
+  ],
+  "edit": [
+    "001cb91bf426947d018c2c879f3a9485e2cc05f1",
+    "2dc85b97212d4c833061f641ae771c80642755ce"
+  ],
+  "host_tree_commit": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "kind": "known Writer fixture only",
+  "menu": [
+    "implicit",
+    "explicit",
+    "decoy"
+  ],
+  "ordinary_controls": {
+    "solo": {
+      "approval_attempted": false,
+      "bytes": 0,
+      "checkout": "B",
+      "comparison": "reversed",
+      "error": "both observed revisions must be in this checkout history",
+      "status": "pending_review"
+    },
+    "team": {
+      "approval_attempted": false,
+      "bytes": 0,
+      "checkout": "B",
+      "comparison": "reversed",
+      "error": "both observed revisions must be in this checkout history",
+      "status": "pending_review"
+    }
+  },
+  "reviewed_delta_sha256": "ee2e3438af1a5cac24ab13de8650395310e09cf87a59eadefbf4f2d3984e346e",
+  "teaching": {
+    "finish": "2026-12-22T11:33:44.841759Z",
+    "outcomes": [
+      [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      [
+        [
+          true,
+          false,
+          true
+        ],
+        [
+          true,
+          false,
+          true
+        ]
+      ],
+      [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ]
+    ],
+    "start": "2026-12-22T11:33:10.435470Z",
+    "tests": 24
+  }
+}

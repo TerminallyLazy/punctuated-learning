@@ -20,7 +20,7 @@ ROOT = HERE.parent
 NAME = "2026-12-21-tree-ring-repository-lessons-design.md"
 REL = Path("docs/designs") / NAME
 OLD, NEW = ROOT / "review-evidence/after-r13" / NAME, HERE / "design" / NAME
-APPLIED = ROOT / REL
+APPLIED = ROOT / "review-evidence/after-r14" / NAME
 ORIGINAL = "b9e1bc501a10157ec2a260e18a953d8d5c777746655ee33897ba384beb3fb15b"
 CHECKS = HERE / "checks"
 BASE = "81aa1d41b55df74f3da71525172157e3c0896f2d186af6b94474610ccceffa7d"
@@ -59,13 +59,13 @@ def manifest():
         frozen = {}
         for row in raw.decode().splitlines():
             expected, item = row.split("  ", 1)
-            path = (ROOT / item).resolve(strict=True)
+            path = APPLIED if item == str(REL) else (ROOT / item).resolve(strict=True)
             assert path in seen and item not in frozen
             body = original.read(item) if item in keys else path.read_bytes()
             assert sha256(body).hexdigest() == expected, item
             frozen[item] = expected
         assert len(frozen) == 506 and frozen["review-r13/packet.sha256"] == PREVIOUS
-        assert keys == {index} | {k for k, h in frozen.items() if digest(ROOT / k) != h}
+        assert keys == {index} | {k for k, h in frozen.items() if digest(APPLIED if k == str(REL) else ROOT / k) != h}
         assert original.read(str(REL)) == OLD.read_bytes()
         assert frozen["review-r14/design/" + NAME] == DRAFT
         report = original.read("review-r14/goldfish_review_report.md").decode()
@@ -102,7 +102,7 @@ def verify_text():
     assert "Awaiting author decision" not in report and "Design changes approved" in html
     assert report.startswith("Status: resolved\n\n# Goldfish Annotated Review Report")
     assert 'target("../review-evidence/after-r13/"+name,e.start,e.end)' in html
-    assert 'target("../docs/designs/"+name,e.new_start,e.new_end)' in html
+    assert 'target("../review-evidence/after-r14/"+name,e.new_start,e.new_end)' in html
     for path in (
         HERE / "r14.patch",
         CHECKS / "README.md",

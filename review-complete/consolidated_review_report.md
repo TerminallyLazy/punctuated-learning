@@ -1,8 +1,8 @@
 # Tree Ring Memory · Complete Goldfish review
 
-**Hold the transfer study.** Resolve G01 and G02 together before choosing an unfamiliar proposal. Resolve G03 before relying on the risky-retest procedure for an expired or withdrawn lesson. The approved local design remains intact. The 21 actions below are open recommendations.
+**G01–G03 resolved in the design on 22 December 2026.** The author approved [30 edits](../review-g01-g03/goldfish_review_report.md) covering all three blocker actions. The [approved copy](../review-g01-g03/design/2026-12-21-tree-ring-repository-lessons-design.md) has 665 lines. The original findings below describe the reviewed 621-line input. Keep the transfer study on hold until the remaining design, implementation and acceptance work is complete.
 
-[Offline explorer](index.html) · [Approved design](design/2026-12-21-tree-ring-repository-lessons-design.md) · [Evidence and reproduction](checks/README.md) · [Traceability matrix](#traceability-matrix) · [CSV](traceability.csv)
+[Offline explorer](index.html) · [Reviewed design](design/2026-12-21-tree-ring-repository-lessons-design.md) · [Evidence and reproduction](checks/README.md) · [Traceability matrix](#traceability-matrix) · [CSV](traceability.csv)
 
 ## Decision for the operator
 
@@ -24,18 +24,20 @@ Ten fresh reviewer sessions examined the [621-line snapshot](design/2026-12-21-t
 
 | Priority | Observations | Actions | Treatment |
 |---|---:|---:|---|
-| 🔴 Blocker | 4 | 3 | The specified path cannot complete. |
+| 🔴 Blocker | 4 | 3 | The author approved all three design corrections. Implementation and acceptance remain. |
 | 🟡 Major | 33 | 15 | Resolve before relying on the affected decision or measurement. |
 | 🟢 Nit | 16 | 3 | Tighten the remaining prompts, labels and result descriptions. |
-| **Total** | **53** | **21** | **All actions open.** |
+| **Total** | **53** | **21** | **3 resolved in the design · 18 open** |
 
-Start with the three blockers. Protect live advice and attribution in G04–G09. Fix enrollment, safety outcomes and accounting in G10–G14 before data collection. Pin the artifacts, actual candidate and phase order in G15–G18. Finish the reader and evidence wording in G19–G21.
+The three blocker actions are resolved in the design. Protect live advice and attribution in G04–G09. Fix enrollment, safety outcomes and accounting in G10–G14 before data collection. Pin the artifacts, actual candidate and phase order in G15–G18. Finish the reader and evidence wording in G19–G21.
 
 The five stage reports retain the reviewers’ critiques and citations. The following checks are acceptance criteria for proposed changes. The [reproductions](checks/README.md) report what was actually observed.
 
 ## 🔴 Blockers
 
 ### G01
+
+**Resolved in the design.** [Decision and tests](../review-g01-g03/checks/README.md#original-base)
 
 **Investigate a reversal on the original base**
 
@@ -49,6 +51,8 @@ The study records a failure on teaching edit E, then a success on its parent B. 
 
 ### G02
 
+**Resolved in the design.** [Decision and tests](../review-g01-g03/checks/README.md#filing-order-and-costs)
+
 **Give each store one uninterrupted filing interval**
 
 Both E filings currently precede both B filings. A single charge from each store’s E start to its B finish then overlaps the other charge. Both version 1 readers rejected every such order in the fictional examples.
@@ -60,6 +64,8 @@ Both E filings currently precede both B filings. A single charge from each store
 [Six schedules in two readers](checks/README.md#which-filing-order-can-be-charged) · [P01](implementation_readiness_report.md#L9) (Blocker) · [K09](implementation_readiness_report.md#L171) (Major)
 
 ### G03
+
+**Resolved in the design.** [Decision and tests](../review-g01-g03/checks/README.md#terminal-markers)
 
 **Recover when the evidence body is gone**
 

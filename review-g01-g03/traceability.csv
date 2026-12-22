@@ -1,0 +1,95 @@
+Action,Finding,Severity,Reviewer,Report,Line,Edit,Original lines,Applied lines,Title
+G01,M01,Blocker,egm-zoom-out,intermediate_zoom_out_report.md,9,E236,129,130,State the ancestry limit
+G01,M01,Blocker,egm-zoom-out,intermediate_zoom_out_report.md,9,E237,257,274,Select the investigation before filing
+G01,M01,Blocker,egm-zoom-out,intermediate_zoom_out_report.md,9,E238,269,296,Keep ordinary failures terminal
+G01,M01,Blocker,egm-zoom-out,intermediate_zoom_out_report.md,9,E239,387,414,Freeze the two conditions together
+G01,M01,Blocker,egm-zoom-out,intermediate_zoom_out_report.md,9,E240,467,494–496,Set the single allowed schedule
+G01,M01,Blocker,egm-zoom-out,intermediate_zoom_out_report.md,9,E241,469,498–501,File one historical attempt and restore the worktree
+G01,M01,Blocker,egm-zoom-out,intermediate_zoom_out_report.md,9,E242,470,502–510,"Investigate, approve and charge the pair on B"
+G01,M01,Blocker,egm-zoom-out,intermediate_zoom_out_report.md,9,E243,471,511,Keep selection behind the study gates
+G01,M01,Blocker,egm-zoom-out,intermediate_zoom_out_report.md,9,E244,478,518,Use independent assignments before the lookup exists
+G01,M01,Blocker,egm-zoom-out,intermediate_zoom_out_report.md,9,E245,479,519,Bind the exact filing bytes before approval
+G01,M01,Blocker,egm-zoom-out,intermediate_zoom_out_report.md,9,E246,480,520,Verify preapproval evidence without a future packet
+G01,M01,Blocker,egm-zoom-out,intermediate_zoom_out_report.md,9,E249,604,646–648,Exercise valid and interrupted paths
+G01,K01,Blocker,egm-codebase-details,implementation_readiness_report.md,91,E236,129,130,State the ancestry limit
+G01,K01,Blocker,egm-codebase-details,implementation_readiness_report.md,91,E237,257,274,Select the investigation before filing
+G01,K01,Blocker,egm-codebase-details,implementation_readiness_report.md,91,E238,269,296,Keep ordinary failures terminal
+G01,K01,Blocker,egm-codebase-details,implementation_readiness_report.md,91,E239,387,414,Freeze the two conditions together
+G01,K01,Blocker,egm-codebase-details,implementation_readiness_report.md,91,E240,467,494–496,Set the single allowed schedule
+G01,K01,Blocker,egm-codebase-details,implementation_readiness_report.md,91,E241,469,498–501,File one historical attempt and restore the worktree
+G01,K01,Blocker,egm-codebase-details,implementation_readiness_report.md,91,E242,470,502–510,"Investigate, approve and charge the pair on B"
+G01,K01,Blocker,egm-codebase-details,implementation_readiness_report.md,91,E243,471,511,Keep selection behind the study gates
+G01,K01,Blocker,egm-codebase-details,implementation_readiness_report.md,91,E244,478,518,Use independent assignments before the lookup exists
+G01,K01,Blocker,egm-codebase-details,implementation_readiness_report.md,91,E245,479,519,Bind the exact filing bytes before approval
+G01,K01,Blocker,egm-codebase-details,implementation_readiness_report.md,91,E246,480,520,Verify preapproval evidence without a future packet
+G01,K01,Blocker,egm-codebase-details,implementation_readiness_report.md,91,E249,604,646–648,Exercise valid and interrupted paths
+G02,P01,Blocker,egm-implementation-readiness,implementation_readiness_report.md,9,E239,387,414,Freeze the two conditions together
+G02,P01,Blocker,egm-implementation-readiness,implementation_readiness_report.md,9,E240,467,494–496,Set the single allowed schedule
+G02,P01,Blocker,egm-implementation-readiness,implementation_readiness_report.md,9,E241,469,498–501,File one historical attempt and restore the worktree
+G02,P01,Blocker,egm-implementation-readiness,implementation_readiness_report.md,9,E242,470,502–510,"Investigate, approve and charge the pair on B"
+G02,P01,Blocker,egm-implementation-readiness,implementation_readiness_report.md,9,E243,471,511,Keep selection behind the study gates
+G02,P01,Blocker,egm-implementation-readiness,implementation_readiness_report.md,9,E247,510,550,Count every filing interval exactly once
+G02,P01,Blocker,egm-implementation-readiness,implementation_readiness_report.md,9,E248,556,596,Order physical times and record closure
+G02,P01,Blocker,egm-implementation-readiness,implementation_readiness_report.md,9,E249,604,646–648,Exercise valid and interrupted paths
+G03,K02,Blocker,egm-codebase-details,implementation_readiness_report.md,101,E251,109,109–110,Preserve a small private record of each stop
+G03,K02,Blocker,egm-codebase-details,implementation_readiness_report.md,101,E252,123–125,124–126,"Separate retained, terminal and missing heads"
+G03,K02,Blocker,egm-codebase-details,implementation_readiness_report.md,101,E254,184,185,Place the new commands on the implementation plan
+G03,K02,Blocker,egm-codebase-details,implementation_readiness_report.md,101,E255,217,218–233,Define two operator commands and one atomic write
+G03,K02,Blocker,egm-codebase-details,implementation_readiness_report.md,101,E256,241–242,257–259,Keep zero-byte lookup separate from authorization
+G03,K02,Blocker,egm-codebase-details,implementation_readiness_report.md,101,E257,247,264,Require independent approval to remeasure
+G03,K02,Blocker,egm-codebase-details,implementation_readiness_report.md,101,E259,258,275,Start closed and bind the previous incident
+G03,K02,Blocker,egm-codebase-details,implementation_readiness_report.md,101,E260,262,279–289,Give the operator explicit stop and recovery branches
+G03,K02,Blocker,egm-codebase-details,implementation_readiness_report.md,101,E261,264,291,Remeasure after confirmation and review the new head
+G03,K02,Blocker,egm-codebase-details,implementation_readiness_report.md,101,E262,322,349,Update the future operator guide
+G03,K02,Blocker,egm-codebase-details,implementation_readiness_report.md,101,E264,598,638–640,"Exercise expiry, restart, conflicts and time reversal"
+G03,K02,Blocker,egm-codebase-details,implementation_readiness_report.md,101,E265,617,661,Exclude earlier clients on rollback
+G02,K09,Major,egm-codebase-details,implementation_readiness_report.md,171,E239,387,414,Freeze the two conditions together
+G02,K09,Major,egm-codebase-details,implementation_readiness_report.md,171,E240,467,494–496,Set the single allowed schedule
+G02,K09,Major,egm-codebase-details,implementation_readiness_report.md,171,E241,469,498–501,File one historical attempt and restore the worktree
+G02,K09,Major,egm-codebase-details,implementation_readiness_report.md,171,E242,470,502–510,"Investigate, approve and charge the pair on B"
+G02,K09,Major,egm-codebase-details,implementation_readiness_report.md,171,E243,471,511,Keep selection behind the study gates
+G02,K09,Major,egm-codebase-details,implementation_readiness_report.md,171,E247,510,550,Count every filing interval exactly once
+G02,K09,Major,egm-codebase-details,implementation_readiness_report.md,171,E248,556,596,Order physical times and record closure
+G02,K09,Major,egm-codebase-details,implementation_readiness_report.md,171,E249,604,646–648,Exercise valid and interrupted paths
+G03,Z01,Major,egm-zoom-out,zoom_out_report.md,11,E250,37–38,37–38,Define recovery even when only an ID remains
+G03,Z01,Major,egm-zoom-out,zoom_out_report.md,11,E252,123–125,124–126,"Separate retained, terminal and missing heads"
+G03,Z01,Major,egm-zoom-out,zoom_out_report.md,11,E253,142,143,Keep team investigation behind the same check
+G03,Z01,Major,egm-zoom-out,zoom_out_report.md,11,E255,217,218–233,Define two operator commands and one atomic write
+G03,Z01,Major,egm-zoom-out,zoom_out_report.md,11,E256,241–242,257–259,Keep zero-byte lookup separate from authorization
+G03,Z01,Major,egm-zoom-out,zoom_out_report.md,11,E257,247,264,Require independent approval to remeasure
+G03,Z01,Major,egm-zoom-out,zoom_out_report.md,11,E259,258,275,Start closed and bind the previous incident
+G03,Z01,Major,egm-zoom-out,zoom_out_report.md,11,E260,262,279–289,Give the operator explicit stop and recovery branches
+G03,Z01,Major,egm-zoom-out,zoom_out_report.md,11,E261,264,291,Remeasure after confirmation and review the new head
+G03,Z01,Major,egm-zoom-out,zoom_out_report.md,11,E262,322,349,Update the future operator guide
+G03,Z01,Major,egm-zoom-out,zoom_out_report.md,11,E264,598,638–640,"Exercise expiry, restart, conflicts and time reversal"
+G03,I01,Major,egm-inventive-catalyst,zoom_out_report.md,59,E251,109,109–110,Preserve a small private record of each stop
+G03,I01,Major,egm-inventive-catalyst,zoom_out_report.md,59,E252,123–125,124–126,"Separate retained, terminal and missing heads"
+G03,I01,Major,egm-inventive-catalyst,zoom_out_report.md,59,E254,184,185,Place the new commands on the implementation plan
+G03,I01,Major,egm-inventive-catalyst,zoom_out_report.md,59,E255,217,218–233,Define two operator commands and one atomic write
+G03,I01,Major,egm-inventive-catalyst,zoom_out_report.md,59,E258,249,266,Detect a cutoff change with an unchanged ID
+G03,I01,Major,egm-inventive-catalyst,zoom_out_report.md,59,E259,258,275,Start closed and bind the previous incident
+G03,I01,Major,egm-inventive-catalyst,zoom_out_report.md,59,E260,262,279–289,Give the operator explicit stop and recovery branches
+G03,I01,Major,egm-inventive-catalyst,zoom_out_report.md,59,E261,264,291,Remeasure after confirmation and review the new head
+G03,I01,Major,egm-inventive-catalyst,zoom_out_report.md,59,E263,434,461,Keep cutoff time separate from observed commit order
+G03,I01,Major,egm-inventive-catalyst,zoom_out_report.md,59,E264,598,638–640,"Exercise expiry, restart, conflicts and time reversal"
+G03,I01,Major,egm-inventive-catalyst,zoom_out_report.md,59,E265,617,661,Exclude earlier clients on rollback
+G03,D02,Major,egm-design,critic_report.md,19,E250,37–38,37–38,Define recovery even when only an ID remains
+G03,D02,Major,egm-design,critic_report.md,19,E251,109,109–110,Preserve a small private record of each stop
+G03,D02,Major,egm-design,critic_report.md,19,E252,123–125,124–126,"Separate retained, terminal and missing heads"
+G03,D02,Major,egm-design,critic_report.md,19,E253,142,143,Keep team investigation behind the same check
+G03,D02,Major,egm-design,critic_report.md,19,E255,217,218–233,Define two operator commands and one atomic write
+G03,D02,Major,egm-design,critic_report.md,19,E259,258,275,Start closed and bind the previous incident
+G03,D02,Major,egm-design,critic_report.md,19,E260,262,279–289,Give the operator explicit stop and recovery branches
+G03,D02,Major,egm-design,critic_report.md,19,E261,264,291,Remeasure after confirmation and review the new head
+G03,D02,Major,egm-design,critic_report.md,19,E262,322,349,Update the future operator guide
+G03,D02,Major,egm-design,critic_report.md,19,E264,598,638–640,"Exercise expiry, restart, conflicts and time reversal"
+G03,P07,Major,egm-implementation-readiness,implementation_readiness_report.md,69,E252,123–125,124–126,"Separate retained, terminal and missing heads"
+G03,P07,Major,egm-implementation-readiness,implementation_readiness_report.md,69,E255,217,218–233,Define two operator commands and one atomic write
+G03,P07,Major,egm-implementation-readiness,implementation_readiness_report.md,69,E256,241–242,257–259,Keep zero-byte lookup separate from authorization
+G03,P07,Major,egm-implementation-readiness,implementation_readiness_report.md,69,E257,247,264,Require independent approval to remeasure
+G03,P07,Major,egm-implementation-readiness,implementation_readiness_report.md,69,E258,249,266,Detect a cutoff change with an unchanged ID
+G03,P07,Major,egm-implementation-readiness,implementation_readiness_report.md,69,E259,258,275,Start closed and bind the previous incident
+G03,P07,Major,egm-implementation-readiness,implementation_readiness_report.md,69,E260,262,279–289,Give the operator explicit stop and recovery branches
+G03,P07,Major,egm-implementation-readiness,implementation_readiness_report.md,69,E261,264,291,Remeasure after confirmation and review the new head
+G03,P07,Major,egm-implementation-readiness,implementation_readiness_report.md,69,E263,434,461,Keep cutoff time separate from observed commit order
+G03,P07,Major,egm-implementation-readiness,implementation_readiness_report.md,69,E264,598,638–640,"Exercise expiry, restart, conflicts and time reversal"

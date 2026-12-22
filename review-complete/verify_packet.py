@@ -18,7 +18,7 @@ ROOT = HERE.parent
 CHECKS = HERE / "checks"
 SOURCE = "2026-12-21-tree-ring-repository-lessons-design.md"
 APPROVED = "ec50cdea2bb1615e08702ae487b88278b40f6280f24e659fc75d7cd1f829fc70"
-PRIOR = "b4b94e2c5facd2a44054f8c340b0faec2c2d925f19fb8709ef89a3769be194c4"
+PRIOR = "fb9354618168dc64f2bd81e957acbd55d3c9e7bc1f598927c9bcd480f1c38c48"
 REPORTS = {
     5: (
         "zoom_out_report.md",
@@ -98,7 +98,7 @@ def packet():
         digest(HERE / "references/punctuated/contracts.py")
         == "431620440f0b328c8d0974114f77459cd618be6b8a1fc8129361de318cf2dffa"
     )
-    for p in (ROOT / "docs/designs", ROOT / "review-r14/design", HERE / "design"):
+    for p in (ROOT / "review-evidence/after-r14", ROOT / "review-r14/design", HERE / "design"):
         assert digest(p / SOURCE) == APPROVED
     assert read(ROOT / "review-r14/goldfish_review_report.md").startswith("Status: resolved\n")
     print(
@@ -152,7 +152,8 @@ def coverage():
         ident = r["Finding"]
         x = items[ident]
         a = actions[r["Action"]]
-        assert ident == x["id"] and ident in a["ids"] and r["Status"] == "Open"
+        assert ident == x["id"] and ident in a["ids"]
+        assert r["Status"] == ("Resolved in design" if a["id"] in {"G01", "G02", "G03"} else "Open")
         assert (
             r["Action title"] == a["title"]
             and r["Action severity"] == a["level"]
@@ -178,7 +179,7 @@ def coverage():
             in text
         )
     print(
-        "Verified the 621-line design, five stage reports, 53 findings, 21 open actions and viewer data.",
+        "Verified the 621-line design, five stage reports, 53 findings, 3 resolved and 18 open actions and viewer data.",
         flush=True,
     )
 

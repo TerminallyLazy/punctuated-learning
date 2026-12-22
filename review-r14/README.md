@@ -1,6 +1,6 @@
 # Tree Ring Memory · R14 review
 
-**Resolved on 22 December 2026.** The author accepted [both R14 edits](goldfish_review_report.md#exact-replacements). They update the [approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md). Compare it with the [R13 input](../review-evidence/after-r13/2026-12-21-tree-ring-repository-lessons-design.md) and the [original review files](before-approval.zip).
+**Resolved on 22 December 2026.** The author accepted [both R14 edits](goldfish_review_report.md#exact-replacements). They update the [approved R14 design](../review-evidence/after-r14/2026-12-21-tree-ring-repository-lessons-design.md). Compare it with the [R13 input](../review-evidence/after-r13/2026-12-21-tree-ring-repository-lessons-design.md) and the [original review files](before-approval.zip).
 
 ## Read the evidence
 

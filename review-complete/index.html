@@ -205,18 +205,18 @@ footer a{white-space:nowrap}
 <path d="M23 24 39 10"/></svg>Tree Ring Memory</strong><span>Independent review · 22 Dec 2026</span></div>
   <div class="hero"><div><div class="eyebrow">Punctuated Learning &nbsp; / &nbsp; Goldfish review</div>
    <h1>Hold the transfer study.</h1>
-   <p>Two conflicts stop the team-versus-solo test. A third can leave a lesson paused indefinitely. Inspect the evidence before changing the design.</p>
+   <p>G01–G03 are resolved in the design. The examples show the original failures. Eighteen actions remain before implementation and evaluation.</p>
   </div>
   <nav aria-label="Review files">
    <a href="consolidated_review_report.md">Consolidated report <span>→</span></a>
-   <a href="design/2026-12-21-tree-ring-repository-lessons-design.md">Approved design <span>→</span></a>
+   <a href="design/2026-12-21-tree-ring-repository-lessons-design.md">Reviewed design <span>→</span></a>
    <a href="checks/README.md">Reproduce the checks <span>→</span></a>
    <a href="traceability.csv" download>Findings CSV <span>↓</span></a>
   </nav></div>
  </div>
 </header>
 <main class="wrap">
- <div class="numbers"><div><strong>53</strong><span>Findings</span></div><div><strong>21</strong><span>Open actions</span></div><div><strong>3</strong><span>Blockers</span></div><div><strong>15</strong><span>Major</span></div><div><strong>3</strong><span>Nits</span></div></div>
+ <div class="numbers"><div><strong>53</strong><span>Findings</span></div><div><strong>18</strong><span>Open actions</span></div><div><strong>3</strong><span>Resolved in design</span></div><div><strong>15</strong><span>Major</span></div><div><strong>3</strong><span>Nits</span></div></div>
  <noscript><p>JavaScript is off. Read the <a href="consolidated_review_report.md">full report</a> and <a href="checks/README.md">evidence</a> locally.</p></noscript>
  <section class="panel proof" aria-labelledby="trace">
   <div class="tabs" role="group" aria-label="Recorded experiments">
@@ -236,7 +236,7 @@ footer a{white-space:nowrap}
  </section>
  <section id="findings" aria-labelledby="heading">
   <div class="row"><h2 id="heading">Review actions</h2><a class="tiny" href="README.md">Method and scope →</a></div>
-  <p class="sub">These recommendations are open. Expand a finding for the reviewer’s reasoning and the exact design lines behind it.</p>
+  <p class="sub"><a href="../review-g01-g03/index.html">G01–G03 were accepted</a>. G04–G21 remain open. Expand a finding for the reviewer’s reasoning and the exact design lines behind it.</p>
   <div class="work">
    <div class="left panel">
     <label for="search">Search findings and actions</label>
@@ -434,10 +434,11 @@ function detail(action, open) {
   return;
  }
  const badge=node('div',null,'row');
- badge.append(node('span',action.id+' · '+action.level,'badge '+action.level),link('Report →','consolidated_review_report.md#'+action.id.toLowerCase()));
+ badge.append(node('span',action.id+' · '+action.level+(['G01','G02','G03'].includes(action.id)?' · Resolved in design':' · Open'),'badge '+action.level),link('Report →','consolidated_review_report.md#'+action.id.toLowerCase()));
  const test=node('div',null,'check');
  test.append(node('h4','Acceptance check'),inline(node('p'),action.test));
  const links=node('div',null,'row rawlinks');
+ if (['G01','G02','G03'].includes(action.id)) links.append(link('Accepted edits →','../review-g01-g03/index.html#'+action.id));
  links.append(link(action.label+' →',action.evidence),link('Link to '+action.id,'#'+action.id));
  pane.replaceChildren(badge,node('h3',action.title),inline(node('p'),action.risk),node('h4','Proposed change'),inline(node('p'),action.proposal),test,links,node('h4',action.ids.length===1?'Source finding':action.ids.length+' source findings'));
  for (const id of action.ids) {
@@ -520,7 +521,7 @@ document.addEventListener('click',e=>{
  navigate(key);
 });
 window.addEventListener('hashchange',()=>navigate(location.hash.slice(1).toUpperCase()));
-render('G01');
+render('G04');
 if (location.hash) navigate(location.hash.slice(1).toUpperCase());
 })();
 </script>

@@ -1,12 +1,12 @@
 # Tree Ring Memory · Complete design review
 
-**22 December 2026 · Review complete, recommendations open.** Read the [decision and blockers](consolidated_review_report.md#decision-for-the-operator), inspect the [recorded cases](checks/README.md) or download the [traceability matrix](traceability.csv). The two [R14 changes](../review-r14/goldfish_review_report.md) are part of the [frozen design](design/2026-12-21-tree-ring-repository-lessons-design.md). The prior 41 design findings remain resolved. This review produced 53 observations grouped into **3 blockers, 15 major actions and 3 nits**. No new recommendation has been applied.
+**22 December 2026 · G01–G03 resolved in the design.** Nine findings closed through [30 accepted edits](../review-g01-g03/goldfish_review_report.md). The [tracker](consolidated_review_report.md#reading-the-priorities) now has 15 major actions and three minor corrections open. [G04](consolidated_review_report.md#g04) is next. The reviewer reports and original [test evidence](checks/README.md) refer to the [621-line input](design/2026-12-21-tree-ring-repository-lessons-design.md).
 
 Open [index.html](index.html) locally after extracting the packet. The viewer contains the five recorded cases, findings, design text and acceptance checks. Select an experiment and change its case. Search by keyword, reviewer, severity or ID. Expand a finding and then its cited text. Direct links such as [G02](index.html#G02) and [K12](index.html#K12) select the relevant action. The viewer makes no network requests, stores no answers and cannot approve, file, release or run anything.
 
 ## Who read what
 
-The [approved text](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) and frozen copy are identical. The implementation plan starts at line 180. All 246 Markdown links were inventoried, including internal links, repeated targets and file fragments. They resolved locally. The [context list](context.txt) has 101 distinct files, with [digests](inputs.sha256) relative to the extracted root. The reviewed text did not change between stages.
+The [reviewed R14 text](../review-evidence/after-r14/2026-12-21-tree-ring-repository-lessons-design.md) and frozen copy are identical. The implementation plan starts at line 180. All 246 Markdown links were inventoried, including internal links, repeated targets and file fragments. They resolved locally. The [context list](context.txt) has 101 distinct files, with [digests](inputs.sha256) relative to the extracted root. The reviewed text did not change between stages.
 
 | Stage | Scope | Reviewer sessions | Findings |
 |---|---|---|---:|

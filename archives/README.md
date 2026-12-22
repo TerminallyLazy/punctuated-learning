@@ -22,6 +22,7 @@ The individual files in the main repository are the easiest way to browse this w
 | R13 | [Accepted packet](tree-ring-resolved-r13.zip) | [Compare the delivery traces](../review-r13/index.html) · [Report](../review-r13/goldfish_review_report.md) · [Reproduce](../review-r13/checks/README.md) |
 | R14 | [Accepted packet](tree-ring-resolved-r14.zip) | [Compare memory checks](../review-r14/index.html) · [Report](../review-r14/goldfish_review_report.md) · [Reproduce](../review-r14/checks/README.md) |
 | Complete design review | [Open recommendations and R14 baseline](tree-ring-complete-review.zip) | [Decision](../review-complete/consolidated_review_report.md) · [Evidence](../review-complete/checks/README.md) · [Offline viewer](../review-complete/index.html) |
+| G01–G03 | [Accepted packet](tree-ring-resolved-g01-g03.zip) | [30 edits](../review-g01-g03/goldfish_review_report.md) · [Compare the cases](../review-g01-g03/index.html) · [Reproduce the checks](../review-g01-g03/checks/README.md) |
 
 To compare both R12 runs offline, extract its accepted packet and clean replay together. From the extracted root run `python3 -B review-r12/verify_packet.py --fresh r12-replay`. The replay README identifies the original proposal by its earlier archive digest. The [approved packet](../review-r12/README.md) preserves the measured inputs and checks the same example.
 

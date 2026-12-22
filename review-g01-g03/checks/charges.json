@@ -1,0 +1,129 @@
+{
+  "fixture": "Synthetic seals and forecasts. Measured visits. No live enrollment.",
+  "interruptions": [
+    {
+      "case": "wrong_parent",
+      "last": "teach",
+      "paid": [
+        "team"
+      ],
+      "proposal": null,
+      "reason": "invalid_record",
+      "slots": 0,
+      "terminal_rows_after_retry": 1
+    },
+    {
+      "case": "altered_change",
+      "last": "teach",
+      "paid": [
+        "team"
+      ],
+      "proposal": null,
+      "reason": "invalid_record",
+      "slots": 0,
+      "terminal_rows_after_retry": 1
+    },
+    {
+      "case": "stale_report",
+      "last": "teach",
+      "paid": [
+        "team"
+      ],
+      "proposal": null,
+      "reason": "invalid_record",
+      "slots": 0,
+      "terminal_rows_after_retry": 1
+    },
+    {
+      "case": "wrong_earlier_id",
+      "last": "teach",
+      "paid": [
+        "team"
+      ],
+      "proposal": null,
+      "reason": "invalid_record",
+      "slots": 0,
+      "terminal_rows_after_retry": 1
+    },
+    {
+      "case": "wrong_head_id",
+      "last": "teach",
+      "paid": [
+        "team"
+      ],
+      "proposal": null,
+      "reason": "invalid_record",
+      "slots": 0,
+      "terminal_rows_after_retry": 1
+    },
+    {
+      "case": "stop_team_E",
+      "last": "teach",
+      "paid": [
+        "team"
+      ],
+      "proposal": null,
+      "reason": "operator_stop",
+      "slots": 0,
+      "terminal_rows_after_retry": 1
+    },
+    {
+      "case": "between_stores",
+      "last": "teach",
+      "paid": [
+        "team"
+      ],
+      "proposal": null,
+      "reason": "operator_stop",
+      "slots": 0,
+      "terminal_rows_after_retry": 1
+    },
+    {
+      "case": "stop_solo_E",
+      "last": "teach",
+      "paid": [
+        "team",
+        "solo"
+      ],
+      "proposal": null,
+      "reason": "operator_stop",
+      "slots": 0,
+      "terminal_rows_after_retry": 1
+    },
+    {
+      "case": "solo_history_mismatch",
+      "last": "teach",
+      "paid": [
+        "team",
+        "solo"
+      ],
+      "proposal": null,
+      "reason": "invalid_record",
+      "slots": 0,
+      "terminal_rows_after_retry": 1
+    },
+    {
+      "case": "changed_before_common",
+      "last": "teach",
+      "paid": [
+        "team",
+        "solo",
+        "shared"
+      ],
+      "proposal": null,
+      "reason": "invalid_record",
+      "slots": 0,
+      "terminal_rows_after_retry": 1
+    }
+  ],
+  "round": {
+    "at_limit": "accept",
+    "common_limit_ms": 963,
+    "elapsed_floor_ms": {
+      "solo": 963,
+      "team": 801
+    },
+    "one_ms_lower": "exclude",
+    "touching_intervals": "reject"
+  }
+}

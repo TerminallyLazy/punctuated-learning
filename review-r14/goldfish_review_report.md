@@ -2,7 +2,7 @@ Status: resolved
 
 # Goldfish Annotated Review Report
 
-**Target:** [Tree Ring Memory · Which team lessons still apply?](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–621 after application)
+**Target:** [Tree Ring Memory · Which team lessons still apply?](../review-evidence/after-r14/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–621 after application)
 
 **R14 resolved on 22 December 2026** · Both edits accepted and applied
 
