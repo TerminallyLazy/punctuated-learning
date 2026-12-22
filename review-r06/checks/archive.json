@@ -1,0 +1,12 @@
+{
+  "attempts": 64,
+  "catalog_citations": 56,
+  "catalog_pull_requests": 8,
+  "changed_digests_after_compact_serialization": 64,
+  "lessons": 10,
+  "live_permissions_granted": 0,
+  "other_citations": 8,
+  "proof_digests_matching": 64,
+  "report_digests_matching": 64,
+  "same_result_code_and_prose": 0
+}

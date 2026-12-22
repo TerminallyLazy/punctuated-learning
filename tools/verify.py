@@ -59,7 +59,7 @@ def main():
             run(f"lessons/experiments/{script}.py", "--out", str(output))
             require(output.read_bytes() == (ROOT / "lessons/results" / output.name).read_bytes(),
                     f"Schedule replay differed in {script}.")
-    run("review-r345/verify_packet.py")
+    run("review-r06/verify_packet.py")
     print("Offline checks passed. These checks reuse saved observations and run no model.")
 
 

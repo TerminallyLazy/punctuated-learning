@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 NAME = "2026-12-21-tree-ring-repository-lessons-design.md"
 TARGET = Path("docs/designs") / NAME
-LIVE = ROOT / TARGET
+LIVE = ROOT / "review-evidence/after-r05" / NAME
 ARCHIVE = ROOT / "tree-ring-r03-r05-review.zip"
 SOURCE = ROOT / "review-evidence/after-r02" / NAME
 FIRST, FULL = HERE / "after-r04" / NAME, HERE / "design" / NAME
@@ -102,7 +102,7 @@ def review():
     assert "Awaiting author decision" not in report and "R03–R05 resolved" in screen
     assert "Before · 383 lines" in screen and "Applied · 419 lines" in screen
     assert "target(\"../review-evidence/after-r02/\"+name,e.start,e.end)" in screen
-    assert "target(\"../docs/designs/\"+name,e.new_start,e.new_end)" in screen
+    assert "target(\"../review-evidence/after-r05/\"+name,e.new_start,e.new_end)" in screen
     with ZipFile(ARCHIVE) as frozen:
         original = frozen.read("review-r345/goldfish_review_report.md").decode()
         assert "Awaiting author decision" in original
@@ -121,11 +121,11 @@ def review():
     assert len([r for r in matrix if int(r["Action"][1:]) >= 6]) == 26
     consolidated = (ROOT / "review-fresh/consolidated_review_report.md").read_text()
     status = re.findall(r"^\| \[(R\d\d)\]\(#r.*? \| (Resolved|Open) \|$", consolidated, re.M)
-    assert status == [(f"R{n:02}", "Resolved" if n <= 5 else "Open") for n in range(1,15)]
-    assert Counter(dict(status)[r["Action"]] for r in matrix) == {"Resolved":15,"Open":26}
+    assert status == [(f"R{n:02}", "Resolved" if n <= 6 else "Open") for n in range(1,15)]
+    assert Counter(dict(status)[r["Action"]] for r in matrix) == {"Resolved":20,"Open":21}
     index = (ROOT / "review-fresh/index.html").read_text()
-    assert 'const resolved=new Set(["R01","R02","R03","R04","R05"]);' in index
-    assert "Open 9" in index and "Resolved 5" in index and "<b>15</b>resolved" in index
+    assert 'const resolved=new Set(["R01","R02","R03","R04","R05","R06"]);' in index
+    assert "Open 8" in index and "Resolved 6" in index and "<b>20</b>resolved" in index
     assert len(subset) == len(data["issues"]) == 5
     assert set(subset) == {f["id"] for f in data["issues"]} == {"C03","D01","D02","C01","F05"}
     assert Counter(r["Action"] for r in subset.values()) == {"R03":3,"R04":1,"R05":1}
@@ -307,4 +307,4 @@ if __name__ == "__main__":
     patch()
     evidence()
     assert LIVE.read_bytes() == FULL.read_bytes()
-    print("The approved 419-line design matches the frozen proposal. R06–R14 remain open.")
+    print("Verified the preserved 419-line design through R05.")

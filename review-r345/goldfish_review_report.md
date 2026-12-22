@@ -2,7 +2,7 @@ Status: resolved
 
 # Goldfish Annotated Review Report
 
-**Target:** [Tree Ring Memory · Which team lessons still apply?](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–419 after application)
+**Target:** [Tree Ring Memory · Which team lessons still apply?](../review-evidence/after-r05/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–419 after application)
 
 **R03, R04 and R05 resolved on 22 December 2026** · All 30 edits accepted and applied
 
@@ -464,6 +464,6 @@ Before [373](../review-evidence/after-r02/2026-12-21-tree-ring-repository-lesson
 
 ## Remaining scope
 
-Five observations closed in this batch. The [independent review](../review-fresh/consolidated_review_report.md) now has 15 of 41 observations resolved across five of 14 actions. [R06–R14](../review-fresh/consolidated_review_report.md#r06-verify-the-proof-behind-each-approved-observation) cover the remaining 26 observations. The next action is to verify each approved source against its proof, check implementation and measured report. The [rehearsals](checks/README.md) do not establish a transfer benefit or authorize promotion. Keep shared deployment gated on independent, authenticated review.
+Five observations closed in this batch. The subsequent [R06 decision](../review-fresh/consolidated_review_report.md#priorities) closed five more. The [rehearsals](checks/README.md) do not establish a transfer benefit or authorize promotion. Keep shared deployment gated on independent, authenticated review.
 
 The [original review packet](../tree-ring-r03-r05-review.zip) preserves the pre-approval documents. Its pending status is historical. [Verify the accepted packet](verify_packet.py) to replay both patch paths in scratch copies.

@@ -1,6 +1,6 @@
 # Tree Ring Memory · R03 through R05
 
-**Resolved on 22 December 2026** · [Approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) · [Change index](changes.csv)
+**Resolved on 22 December 2026** · [Approved R05 copy](../review-evidence/after-r05/2026-12-21-tree-ring-repository-lessons-design.md) · [Change index](changes.csv)
 
 Start with the [interactive comparison](index.html) or the [annotated findings and exact replacements](goldfish_review_report.md). All 30 edits across five findings were applied in one batch. Project code, installed lessons and deployment permissions remain unchanged.
 
@@ -27,4 +27,4 @@ python3 -B review-r345/verify_packet.py
 
 This checks the [manifest](packet.sha256), prior packet, five original findings, the intermediate and applied copies, all three patches and recorded outcomes. Only temporary copies receive patches. Repeating the experiments requires the separate trusted runtime described in the [reproduction notes](checks/README.md#reproduction).
 
-The [independent review](../review-fresh/consolidated_review_report.md) has 26 observations open under R06 through R14. [R06](../review-fresh/consolidated_review_report.md#r06-verify-the-proof-behind-each-approved-observation) is next. It covers proof verification for both observations. Shared deployment still requires independent, authenticated review.
+R03–R05 left 26 findings open. The subsequent [R06 decision](../review-fresh/consolidated_review_report.md#priorities) closed five more. The original ratings and findings remain accessible in that review. Shared deployment still requires independent, authenticated review.

@@ -9,7 +9,7 @@
 | R01 | Separate teaching from future measurement. Freeze the teaching edit first, verify the restoration, and use a fresh measurement for both review drafts. | A known writer edit failed twice. Repeated checks and scripted approvals demonstrate the sequence. A learning advantage remains unmeasured. |
 | R02 | Compare the ID and status around each check without receiving lesson text. A missing key reserves nothing. | Eight checks completed beyond both list limits. A same-ID stop withheld the draft. The installed script still needs an end-to-end acceptance run after amendment. |
 
-The ten original findings retain their reviewer ratings. All ten **PROPOSE FIX** recommendations are accepted. No finding in this batch was contested, escalated or declined. This snapshot records the first ten resolutions. The [subsequent update](../review-fresh/consolidated_review_report.md) accepts R03–R05 and leaves 26 observations under R06–R14. The pilot keeps one trusted local operator. Shared deployment requires independent authenticated review.
+The ten original findings retain their reviewer ratings. All ten **PROPOSE FIX** recommendations are accepted. No finding in this batch was contested, escalated or declined. This snapshot records the first ten resolutions. The [subsequent update](../review-fresh/consolidated_review_report.md) records the subsequent decisions. The pilot keeps one trusted local operator. Shared deployment requires independent authenticated review.
 
 ## Review offline
 

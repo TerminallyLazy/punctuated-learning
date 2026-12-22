@@ -1,0 +1,19 @@
+Edit,Action,Findings,Before first,Before last,Applied first,Applied last,Change
+E118,R06,C02 D03 F04,81,81,81,83,Name the operator who replaces the draft citation
+E119,R06,D03 K03,90,90,92,92,Check both original measurements before accepting a comparison
+E120,R06,P02 D03,100,100,102,102,Retire the private lookup with its dependent copies
+E121,R06,C02 P02 K03,107,107,109,109,Separate the existing reader check from external verification
+E122,R06,C02 K03,194,194,196,197,"Define the trial receipt, report digest and measured code"
+E123,R06,D03 F04 K03,241,241,244,244,Preserve the draft and close the actual filing body
+E124,R06,D03 P02 K03,244,244,247,247,Check the historical files even though approval accepts one proof
+E125,R06,C02 P02,279,279,282,282,Retain the packet gate and add the study check
+E126,R06,C02,285,285,288,290,"Distinguish proof, host activation and provider receipt"
+E127,R06,P02 K03,294,294,299,300,Assign one evidence check to the trusted study controller
+E128,R06,P02 K03,322,322,328,328,Repeat the full chain check at all three gates
+E129,R06,C02,326,326,332,332,Label the decision field as a provider acknowledgement
+E130,R06,P02 D03 K03,339,339,345,345,Close the private inputs before any lesson is filed
+E131,R06,C02 P02 K03 D03,348,348,354,364,Specify who locates a source and exactly what must match
+E132,R06,P02 K03,371,371,387,389,"Pass a private, condition-scoped source record"
+E133,R06,P02 K03 C02,381,381,399,399,Bind the frozen lessons to the operator’s independent lookup
+E134,R06,P02,383,383,401,401,Recheck assignments without exposing the private case
+E135,R06,C02 P02 K03 D03 F04,408,408,426,427,"Make substitutions, same-ID stores and retained exposure acceptance cases"

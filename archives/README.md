@@ -12,6 +12,7 @@ The individual files in the main repository are the easiest way to browse this w
 | A13–A14 | [Final two actions](tree-ring-resolved-minor.zip) | [Report](../review-minor/goldfish_review_report.md) |
 | R01–R02 | [Accepted packet](tree-ring-resolved-r01-r02.zip) | [Report](../review-r/goldfish_review_report.md) |
 | R03–R05 | [Accepted packet](tree-ring-resolved-r03-r05.zip) | [Report](../review-r345/goldfish_review_report.md) |
+| R06 | [Accepted packet](tree-ring-resolved-r06.zip) | [Report](../review-r06/goldfish_review_report.md) |
 
 Five earlier proposal and review ZIPs remain at repository root. Historical manifests and patch checks address them by those exact paths. The [initial draft](../design_draft.md) and root review reports are historical, too. Use the [approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) to see the current rules.
 

@@ -167,7 +167,7 @@ table,td{font-size:12px;line-height:1.4} th,td{padding:6px 3px}
    <div class="links">
     <a href="goldfish_review_report.md">Annotated report <span aria-hidden="true">→</span></a>
     <a href="after-r04/2026-12-21-tree-ring-repository-lessons-design.md">After R03 and R04 <span aria-hidden="true">→</span></a>
-    <a href="../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md">Approved design <span aria-hidden="true">→</span></a>
+    <a href="../review-evidence/after-r05/2026-12-21-tree-ring-repository-lessons-design.md">Approved R05 copy <span aria-hidden="true">→</span></a>
     <a href="r03-r05.patch">Exact patch <span aria-hidden="true">→</span></a>
    </div>
   </div>
@@ -216,7 +216,7 @@ table,td{font-size:12px;line-height:1.4} th,td{padding:6px 3px}
   </div>
   <p class="note">Read view simplifies Markdown. Switch to Markdown for the exact text. Line numbers compare the 383-line input through R02 with the 419-line result through R05.</p>
  </section>
- <aside><div class="label">Limits of this evidence</div><p id="limit"></p><a id="next-action" href="../review-fresh/index.html#R06">Next action · Verify both proofs →</a></aside>
+ <aside><div class="label">Limits of this evidence</div><p id="limit"></p><a id="next-action" href="../review-fresh/index.html#R06">Subsequent decision · Verify both proofs →</a></aside>
  <noscript>Use the <a href="goldfish_review_report.md">annotated report</a> to read the findings and exact changes without JavaScript.</noscript>
 </main>
 <footer class="wrap"><span>Local pilot · 3ad0746</span><a href="../review-evidence/after-r02/2026-12-21-tree-ring-repository-lessons-design.md">Previous design</a><a href="changes.csv">Change index</a><a href="../review-fresh/index.html">Full review</a></footer>
@@ -306,7 +306,7 @@ function drawEdit(i){
   "  ·  "+(i+1)+" of "+list.length+"  ·  "+e.ids.join("  ·  "));
  if(tiny.matches)q("#meta").append(elem("p",e.title));
  q("#old-target").replaceChildren(target("../review-evidence/after-r02/"+name,e.start,e.end));
- q("#new-target").replaceChildren(target("../docs/designs/"+name,e.new_start,e.new_end));
+ q("#new-target").replaceChildren(target("../review-evidence/after-r05/"+name,e.new_start,e.new_end));
  read(q("#old-text"),e.old);read(q("#new-text"),e.change);
 }
 q("#selector").addEventListener("change",e=>drawEdit(e.target.selectedIndex));
