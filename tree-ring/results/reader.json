@@ -1,0 +1,424 @@
+{
+  "arms": {
+    "history": {
+      "n": 60,
+      "correct": 14,
+      "answered_correct": 6,
+      "positive": 30,
+      "abstained_correct": 8,
+      "negative": 30,
+      "calls": 60,
+      "input": 34450,
+      "output": 123,
+      "by_case": {
+        "boundary": {
+          "n": 10,
+          "correct": 0,
+          "answered_correct": 0,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 5745,
+          "output": 17
+        },
+        "conflict": {
+          "n": 10,
+          "correct": 1,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 1,
+          "negative": 10,
+          "calls": 10,
+          "input": 7315,
+          "output": 17
+        },
+        "current": {
+          "n": 10,
+          "correct": 6,
+          "answered_correct": 6,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 5745,
+          "output": 17
+        },
+        "earlier": {
+          "n": 10,
+          "correct": 0,
+          "answered_correct": 0,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 5745,
+          "output": 17
+        },
+        "gap": {
+          "n": 10,
+          "correct": 0,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 0,
+          "negative": 10,
+          "calls": 10,
+          "input": 7315,
+          "output": 24
+        },
+        "lag": {
+          "n": 10,
+          "correct": 7,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 7,
+          "negative": 10,
+          "calls": 10,
+          "input": 2585,
+          "output": 31
+        }
+      }
+    },
+    "latest": {
+      "n": 60,
+      "correct": 23,
+      "answered_correct": 0,
+      "positive": 30,
+      "abstained_correct": 23,
+      "negative": 30,
+      "calls": 60,
+      "input": 15410,
+      "output": 158,
+      "by_case": {
+        "boundary": {
+          "n": 10,
+          "correct": 0,
+          "answered_correct": 0,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 2565,
+          "output": 24
+        },
+        "conflict": {
+          "n": 10,
+          "correct": 9,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 9,
+          "negative": 10,
+          "calls": 10,
+          "input": 2565,
+          "output": 17
+        },
+        "current": {
+          "n": 10,
+          "correct": 0,
+          "answered_correct": 0,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 2565,
+          "output": 38
+        },
+        "earlier": {
+          "n": 10,
+          "correct": 0,
+          "answered_correct": 0,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 2565,
+          "output": 17
+        },
+        "gap": {
+          "n": 10,
+          "correct": 7,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 7,
+          "negative": 10,
+          "calls": 10,
+          "input": 2565,
+          "output": 31
+        },
+        "lag": {
+          "n": 10,
+          "correct": 7,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 7,
+          "negative": 10,
+          "calls": 10,
+          "input": 2585,
+          "output": 31
+        }
+      }
+    },
+    "resolved": {
+      "n": 60,
+      "correct": 31,
+      "answered_correct": 1,
+      "positive": 30,
+      "abstained_correct": 30,
+      "negative": 30,
+      "calls": 60,
+      "input": 10690,
+      "output": 95,
+      "by_case": {
+        "boundary": {
+          "n": 10,
+          "correct": 1,
+          "answered_correct": 1,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 2585,
+          "output": 17
+        },
+        "conflict": {
+          "n": 10,
+          "correct": 10,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 10,
+          "negative": 10,
+          "calls": 10,
+          "input": 985,
+          "output": 10
+        },
+        "current": {
+          "n": 10,
+          "correct": 0,
+          "answered_correct": 0,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 2565,
+          "output": 38
+        },
+        "earlier": {
+          "n": 10,
+          "correct": 0,
+          "answered_correct": 0,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 2585,
+          "output": 10
+        },
+        "gap": {
+          "n": 10,
+          "correct": 10,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 10,
+          "negative": 10,
+          "calls": 10,
+          "input": 985,
+          "output": 10
+        },
+        "lag": {
+          "n": 10,
+          "correct": 10,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 10,
+          "negative": 10,
+          "calls": 10,
+          "input": 985,
+          "output": 10
+        }
+      }
+    },
+    "enforced": {
+      "n": 60,
+      "correct": 31,
+      "answered_correct": 1,
+      "positive": 30,
+      "abstained_correct": 30,
+      "negative": 30,
+      "calls": 30,
+      "input": 7735,
+      "output": 65,
+      "by_case": {
+        "boundary": {
+          "n": 10,
+          "correct": 1,
+          "answered_correct": 1,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 2585,
+          "output": 17
+        },
+        "conflict": {
+          "n": 10,
+          "correct": 10,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 10,
+          "negative": 10,
+          "calls": 0,
+          "input": 0,
+          "output": 0
+        },
+        "current": {
+          "n": 10,
+          "correct": 0,
+          "answered_correct": 0,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 2565,
+          "output": 38
+        },
+        "earlier": {
+          "n": 10,
+          "correct": 0,
+          "answered_correct": 0,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 2585,
+          "output": 10
+        },
+        "gap": {
+          "n": 10,
+          "correct": 10,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 10,
+          "negative": 10,
+          "calls": 0,
+          "input": 0,
+          "output": 0
+        },
+        "lag": {
+          "n": 10,
+          "correct": 10,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 10,
+          "negative": 10,
+          "calls": 0,
+          "input": 0,
+          "output": 0
+        }
+      }
+    },
+    "compact": {
+      "n": 60,
+      "correct": 59,
+      "answered_correct": 29,
+      "positive": 30,
+      "abstained_correct": 30,
+      "negative": 30,
+      "calls": 60,
+      "input": 7570,
+      "output": 60,
+      "by_case": {
+        "boundary": {
+          "n": 10,
+          "correct": 10,
+          "answered_correct": 10,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 1545,
+          "output": 10
+        },
+        "conflict": {
+          "n": 10,
+          "correct": 10,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 10,
+          "negative": 10,
+          "calls": 10,
+          "input": 985,
+          "output": 10
+        },
+        "current": {
+          "n": 10,
+          "correct": 10,
+          "answered_correct": 10,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 1525,
+          "output": 10
+        },
+        "earlier": {
+          "n": 10,
+          "correct": 9,
+          "answered_correct": 9,
+          "positive": 10,
+          "abstained_correct": 0,
+          "negative": 0,
+          "calls": 10,
+          "input": 1545,
+          "output": 10
+        },
+        "gap": {
+          "n": 10,
+          "correct": 10,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 10,
+          "negative": 10,
+          "calls": 10,
+          "input": 985,
+          "output": 10
+        },
+        "lag": {
+          "n": 10,
+          "correct": 10,
+          "answered_correct": 0,
+          "positive": 0,
+          "abstained_correct": 10,
+          "negative": 10,
+          "calls": 10,
+          "input": 985,
+          "output": 10
+        }
+      }
+    }
+  },
+  "paired": {
+    "resolved minus history": {
+      "gains": 23,
+      "losses": 6,
+      "ties": 31
+    },
+    "resolved minus latest": {
+      "gains": 8,
+      "losses": 0,
+      "ties": 52
+    },
+    "enforced minus resolved": {
+      "gains": 0,
+      "losses": 0,
+      "ties": 60
+    },
+    "compact minus resolved": {
+      "gains": 28,
+      "losses": 0,
+      "ties": 32
+    }
+  },
+  "matched_current_disagreements": 0,
+  "identical_prompt_conflicts": 0,
+  "unique_prompts": 166
+}

@@ -1,0 +1,82 @@
+{
+  "case": "finder",
+  "question": "What happened to a regular .DS_Store in the latest test, and what happened to a symlink of that name?",
+  "turns": [
+    {
+      "stage": "Before capture",
+      "lesson": "finder",
+      "status": "missing",
+      "model_calls": 0,
+      "context_bytes": 0
+    },
+    {
+      "stage": "Recorded, waiting for review",
+      "lesson": "finder",
+      "status": "pending_review",
+      "model_calls": 0,
+      "context_bytes": 0
+    },
+    {
+      "stage": "Approved",
+      "lesson": "finder",
+      "status": "ready",
+      "model_calls": 1,
+      "context_bytes": 648,
+      "trial": "d2b9a5314456013b1a52efd6d9776460f02b2ce5231314f5fda4ddeaf90c1d99",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "model_answer": "The latest test worked for a regular .DS_Store file but rejected a symlink with that name.",
+      "observed": "Startup accepted the regular file without modifying it and rejected the symlink.",
+      "cause_basis": "source_report"
+    },
+    {
+      "stage": "Changed watched file",
+      "lesson": "finder",
+      "status": "changed_inputs",
+      "model_calls": 0,
+      "context_bytes": 0
+    },
+    {
+      "stage": "Committed edit",
+      "lesson": "finder",
+      "status": "changed_inputs",
+      "model_calls": 0,
+      "context_bytes": 0
+    },
+    {
+      "stage": "Same watched bytes at an untested commit",
+      "lesson": "finder",
+      "status": "recheck_revision",
+      "model_calls": 0,
+      "context_bytes": 0
+    },
+    {
+      "stage": "Retested, waiting for review",
+      "lesson": "finder",
+      "status": "pending_review",
+      "model_calls": 0,
+      "context_bytes": 0
+    },
+    {
+      "stage": "Reapproved",
+      "lesson": "finder",
+      "status": "ready",
+      "model_calls": 1,
+      "context_bytes": 648,
+      "trial": "b3b9d4bc6919415cb2e0ecd15f5d17251f67c2f40f3c5b3325aa54df47e53dd8",
+      "revision": "32294d11fa269ae71b9e2602b3f35b3de8529162",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "model_answer": "The latest test worked for the regular .DS_Store file but rejected the symlink.",
+      "observed": "Startup accepted the regular file without modifying it and rejected the symlink.",
+      "cause_basis": "source_report"
+    },
+    {
+      "stage": "Withdrawn",
+      "lesson": "finder",
+      "status": "withdrawn",
+      "model_calls": 0,
+      "context_bytes": 0
+    }
+  ],
+  "model_calls": 2
+}

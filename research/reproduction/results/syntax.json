@@ -1,0 +1,21 @@
+[
+  {
+    "start": 45
+  },
+  {
+    "start": 90
+  },
+  {
+    "start": 105,
+    "error": "unexpected indent",
+    "line": 124
+  },
+  {
+    "start": 329,
+    "error": "invalid syntax",
+    "line": 426
+  },
+  {
+    "start": 496
+  }
+]

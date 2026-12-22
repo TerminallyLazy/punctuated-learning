@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Tree Ring Memory Launch Updates</title>
+  <subtitle>Launch updates for the framework-agnostic memory lifecycle layer for AI agents.</subtitle>
+  <id>https://terminallylazy.github.io/Tree-Ring-Memory/</id>
+  <link href="https://terminallylazy.github.io/Tree-Ring-Memory/" rel="alternate"/>
+  <link href="https://terminallylazy.github.io/Tree-Ring-Memory/feed.xml" rel="self"/>
+  <updated>2026-08-25T20:56:04Z</updated>
+  <author>
+    <name>Tree Ring Memory</name>
+    <uri>https://github.com/TerminallyLazy/Tree-Ring-Memory</uri>
+  </author>
+
+  <entry>
+    <title>Tree Ring Memory v0.15.0 adds verified bootstrap and CLI updates</title>
+    <id>https://github.com/TerminallyLazy/Tree-Ring-Memory/releases/tag/v0.15.0</id>
+    <link href="https://github.com/TerminallyLazy/Tree-Ring-Memory/releases/tag/v0.15.0"/>
+    <updated>2026-08-25T20:56:04Z</updated>
+    <summary>Tree Ring Memory v0.15.0 adds checksum-verified project-local bootstrap, project-root-aware agent instructions, a read-only update check, and scope-preserving CLI updates for direct, project-local, and Homebrew-managed installs.</summary>
+  </entry>
+
+  <entry>
+    <title>Tree Ring Memory v0.14.0 adds receipt-backed harness activation</title>
+    <id>https://github.com/TerminallyLazy/Tree-Ring-Memory/releases/tag/v0.14.0</id>
+    <link href="https://github.com/TerminallyLazy/Tree-Ring-Memory/releases/tag/v0.14.0"/>
+    <updated>2026-08-14T08:25:58Z</updated>
+    <summary>Tree Ring Memory v0.14.0 adds project-local harness activation with adapter preflight and receipt-backed status, so configured bridges do not imply that an agent has used memory. Agent Zero remains passive until its separately installed plugin provides its capability and writes a fresh receipt.</summary>
+  </entry>
+
+  <entry>
+    <title>Tree Ring Memory v0.13.0 adds same-host multi-agent guardrails</title>
+    <id>https://github.com/TerminallyLazy/Tree-Ring-Memory/releases/tag/v0.13.0</id>
+    <link href="https://github.com/TerminallyLazy/Tree-Ring-Memory/releases/tag/v0.13.0"/>
+    <updated>2026-07-23T20:26:15Z</updated>
+    <summary>Tree Ring Memory v0.13.0 adds same-host agent, workflow, session, and operation correlation; exact-retry idempotency; and opt-in coordinator authorization for shared writes and lifecycle mutations. Schema v3 fences memory inserts, updates, and deletes from old writers; all mixed-version operation is unsupported. These guarantees cover cooperative processes sharing local SQLite on one host, not distributed storage or a read ACL.</summary>
+  </entry>
+
+  <entry>
+    <title>Tree Ring Memory v0.12.0 workflow-proof preview is live</title>
+    <id>https://github.com/TerminallyLazy/Tree-Ring-Memory/releases/tag/v0.12.0</id>
+    <link href="https://github.com/TerminallyLazy/Tree-Ring-Memory/releases/tag/v0.12.0"/>
+    <updated>2026-07-15T22:09:47Z</updated>
+    <summary>Tree Ring Memory v0.12.0 adds a controlled agent-workflow proof that retains paired workspaces, records the explicit model identity, and validates exact structured decisions. The proof reports only its observed fixture outcomes; it is not a universal memory benchmark.</summary>
+  </entry>
+
+  <entry>
+    <title>Tree Ring Memory submitted to Awesome Command Line Tools</title>
+    <id>https://github.com/ad-si/awesome-command-line-tools/pull/2</id>
+    <link href="https://github.com/ad-si/awesome-command-line-tools/pull/2"/>
+    <updated>2026-07-07T09:07:25Z</updated>
+    <summary>Tree Ring Memory was submitted to Awesome Command Line Tools under Shell Utilities as a local-first memory lifecycle CLI for AI agents.</summary>
+  </entry>
+
+  <entry>
+    <title>Tree Ring Memory submitted to Awesome AI SDKs</title>
+    <id>https://github.com/e2b-dev/awesome-ai-sdks/pull/268</id>
+    <link href="https://github.com/e2b-dev/awesome-ai-sdks/pull/268"/>
+    <updated>2026-07-07T08:56:19Z</updated>
+    <summary>Tree Ring Memory was submitted to the Awesome AI SDKs directory as a framework-agnostic, local-first memory lifecycle layer for AI agents. The PR is open and mergeable, with E2B CLA completion still required.</summary>
+  </entry>
+
+  <entry>
+    <title>Tree Ring Memory submitted to Awesome Local-First</title>
+    <id>https://github.com/alexanderop/awesome-local-first/pull/42</id>
+    <link href="https://github.com/alexanderop/awesome-local-first/pull/42"/>
+    <updated>2026-07-07T08:46:57Z</updated>
+    <summary>Tree Ring Memory was submitted to the Awesome Local-First directory under Frameworks &amp; Platforms as a local-first memory lifecycle framework for AI agents.</summary>
+  </entry>
+
+  <entry>
+    <title>Homebrew tap opened for Tree Ring Memory</title>
+    <id>https://github.com/TerminallyLazy/homebrew-tree-ring</id>
+    <link href="https://github.com/TerminallyLazy/homebrew-tree-ring"/>
+    <updated>2026-07-07T08:45:00Z</updated>
+    <summary>The macOS ARM64 launch-preview artifact can now be installed with brew tap TerminallyLazy/tree-ring and brew install tree-ring.</summary>
+  </entry>
+
+  <entry>
+    <title>Building a Rust-native memory lifecycle CLI for AI agents</title>
+    <id>https://terminallylazy.github.io/Tree-Ring-Memory/launch/rust-native-agent-memory-cli.md</id>
+    <link href="https://terminallylazy.github.io/Tree-Ring-Memory/launch/rust-native-agent-memory-cli.md"/>
+    <updated>2026-07-07T08:35:00Z</updated>
+    <summary>A Rust-focused launch article covering Tree Ring Memory's workspace split, SQLite/FTS storage choice, explicit writes, explainable recall, and Ratatui operator console.</summary>
+  </entry>
+
+  <entry>
+    <title>Tree Ring Memory v0.11.0 launch preview is live</title>
+    <id>https://github.com/TerminallyLazy/Tree-Ring-Memory/releases/tag/v0.11.0</id>
+    <link href="https://github.com/TerminallyLazy/Tree-Ring-Memory/releases/tag/v0.11.0"/>
+    <updated>2026-07-07T07:42:46Z</updated>
+    <summary>Tree Ring Memory v0.11.0 ships a Rust-native local-first CLI with SQLite/FTS recall, audit, forgetting, consolidation, DOX/Revolve adapters, framework discovery, and a Ratatui terminal console.</summary>
+  </entry>
+
+  <entry>
+    <title>Launch discussion opened for Tree Ring Memory</title>
+    <id>https://github.com/TerminallyLazy/Tree-Ring-Memory/discussions/27</id>
+    <link href="https://github.com/TerminallyLazy/Tree-Ring-Memory/discussions/27"/>
+    <updated>2026-07-07T08:04:29Z</updated>
+    <summary>Use the launch discussion for feedback on adapter priorities, explainable recall, the ring model, privacy controls, and first-ten-minute install friction.</summary>
+  </entry>
+
+  <entry>
+    <title>Tree Ring Memory launch page and press kit</title>
+    <id>https://terminallylazy.github.io/Tree-Ring-Memory/</id>
+    <link href="https://terminallylazy.github.io/Tree-Ring-Memory/"/>
+    <updated>2026-07-07T07:42:50Z</updated>
+    <summary>The public launch page, press kit, LLM summary, and feedback issue are live for the first campaign wave.</summary>
+  </entry>
+</feed>

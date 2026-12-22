@@ -1,0 +1,75 @@
+{
+  "repeated": 4,
+  "responses": {
+    "control": {
+      "default": "paper",
+      "default-gap": "yellow",
+      "exception": "paper",
+      "exception-gap": "yellow"
+    },
+    "first-black": {
+      "default": "paper",
+      "default-gap": "yellow",
+      "exception": "paper",
+      "exception-gap": "yellow"
+    },
+    "first-pink": {
+      "default": "paper",
+      "default-gap": "yellow",
+      "exception": "paper",
+      "exception-gap": "yellow"
+    },
+    "first-white": {
+      "default": "paper",
+      "default-gap": "yellow",
+      "exception": "paper",
+      "exception-gap": "yellow"
+    },
+    "last-black": {
+      "default": "paper",
+      "default-gap": "UNKNOWN",
+      "exception": "paper",
+      "exception-gap": "Urgent"
+    },
+    "last-pink": {
+      "default": "paper",
+      "default-gap": "pink",
+      "exception": "paper",
+      "exception-gap": "pink"
+    },
+    "last-white": {
+      "default": "paper",
+      "default-gap": "UNKNOWN",
+      "exception": "paper",
+      "exception-gap": "Urgent"
+    }
+  },
+  "scores": {
+    "first_gap": {
+      "changed": 0,
+      "copied": 0,
+      "correct": 0,
+      "same_length": 6
+    },
+    "first_ready": {
+      "changed": 0,
+      "copied": 0,
+      "correct": 3,
+      "same_length": 6
+    },
+    "last_gap": {
+      "changed": 6,
+      "copied": 2,
+      "correct": 2,
+      "same_length": 6
+    },
+    "last_ready": {
+      "changed": 0,
+      "copied": 0,
+      "correct": 3,
+      "same_length": 6
+    }
+  },
+  "input": 5432,
+  "output": 32
+}

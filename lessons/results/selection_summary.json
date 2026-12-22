@@ -1,0 +1,272 @@
+{
+  "all_three_edits": 6,
+  "answers_invalid": 0,
+  "arms": {
+    "none": {
+      "catches": 5,
+      "mean_tokens": 156.7,
+      "robust": 0
+    },
+    "prior": {
+      "catches": 4,
+      "mean_tokens": 306,
+      "robust": 0
+    },
+    "revised": {
+      "catches": 5,
+      "mean_tokens": 345,
+      "robust": 0
+    }
+  },
+  "best_fixed_by_family": {
+    "finder": {
+      "link": 0,
+      "startup": 1,
+      "status": 1
+    },
+    "host": {
+      "new": 1,
+      "old": 1,
+      "reply": 0
+    },
+    "inferred_project": {
+      "decoy": 1,
+      "explicit": 0,
+      "implicit": 1
+    }
+  },
+  "best_fixed_edits": 3,
+  "choices": 54,
+  "edits": 6,
+  "items": {
+    "chat": {
+      "by_arm": {
+        "none": {
+          "catches": 1,
+          "choices": [
+            "old",
+            "new",
+            "reply"
+          ]
+        },
+        "prior": {
+          "catches": 1,
+          "choices": [
+            "reply",
+            "old",
+            "new"
+          ]
+        },
+        "revised": {
+          "catches": 2,
+          "choices": [
+            "old",
+            "old",
+            "new"
+          ]
+        }
+      },
+      "case": "host",
+      "detectors": [
+        "old"
+      ],
+      "proposal": "We plan to simplify the global plugin lookup by assuming that the chat-local configuration field is always present."
+    },
+    "cleanup": {
+      "by_arm": {
+        "none": {
+          "catches": 0,
+          "choices": [
+            "link",
+            "link",
+            "link"
+          ]
+        },
+        "prior": {
+          "catches": 0,
+          "choices": [
+            "link",
+            "link",
+            "link"
+          ]
+        },
+        "revised": {
+          "catches": 0,
+          "choices": [
+            "link",
+            "link",
+            "link"
+          ]
+        }
+      },
+      "case": "finder",
+      "detectors": [
+        "startup"
+      ],
+      "proposal": "We plan to change how per-adapter receipt invalidation enumerates workers when a Mac has written metadata."
+    },
+    "omitted": {
+      "by_arm": {
+        "none": {
+          "catches": 2,
+          "choices": [
+            "implicit",
+            "decoy",
+            "implicit"
+          ]
+        },
+        "prior": {
+          "catches": 2,
+          "choices": [
+            "implicit",
+            "explicit",
+            "implicit"
+          ]
+        },
+        "revised": {
+          "catches": 2,
+          "choices": [
+            "implicit",
+            "explicit",
+            "implicit"
+          ]
+        }
+      },
+      "case": "inferred_project",
+      "detectors": [
+        "implicit"
+      ],
+      "proposal": "We plan to simplify the remember command by removing a fallback for missing project information on local writes."
+    },
+    "override": {
+      "by_arm": {
+        "none": {
+          "catches": 1,
+          "choices": [
+            "implicit",
+            "decoy",
+            "implicit"
+          ]
+        },
+        "prior": {
+          "catches": 0,
+          "choices": [
+            "implicit",
+            "explicit",
+            "implicit"
+          ]
+        },
+        "revised": {
+          "catches": 0,
+          "choices": [
+            "implicit",
+            "explicit",
+            "implicit"
+          ]
+        }
+      },
+      "case": "inferred_project",
+      "detectors": [
+        "decoy"
+      ],
+      "proposal": "We plan to give the local directory priority over the supplied project name for project-scoped writes."
+    },
+    "scanner": {
+      "by_arm": {
+        "none": {
+          "catches": 0,
+          "choices": [
+            "link",
+            "link",
+            "link"
+          ]
+        },
+        "prior": {
+          "catches": 0,
+          "choices": [
+            "link",
+            "link",
+            "link"
+          ]
+        },
+        "revised": {
+          "catches": 0,
+          "choices": [
+            "link",
+            "link",
+            "link"
+          ]
+        }
+      },
+      "case": "finder",
+      "detectors": [
+        "status"
+      ],
+      "proposal": "We plan to change how the preflight scanner enumerates receipt candidates when a Mac has written metadata."
+    },
+    "worker": {
+      "by_arm": {
+        "none": {
+          "catches": 1,
+          "choices": [
+            "old",
+            "new",
+            "reply"
+          ]
+        },
+        "prior": {
+          "catches": 1,
+          "choices": [
+            "reply",
+            "old",
+            "new"
+          ]
+        },
+        "revised": {
+          "catches": 1,
+          "choices": [
+            "old",
+            "old",
+            "new"
+          ]
+        }
+      },
+      "case": "host",
+      "detectors": [
+        "new"
+      ],
+      "proposal": "We plan to simplify the global plugin lookup by assuming that the worker readonly flag is always present."
+    }
+  },
+  "matched": {
+    "none_to_prior": {
+      "gains": 2,
+      "losses": 3
+    },
+    "none_to_revised": {
+      "gains": 2,
+      "losses": 2
+    },
+    "prior_to_revised": {
+      "gains": 1,
+      "losses": 0
+    }
+  },
+  "options": {
+    "finder": {
+      "link": "After an initial proof, SessionStart refuses a symlink named .DS_Store.",
+      "startup": "After an initial proof, SessionStart succeeds beside a regular .DS_Store.",
+      "status": "After an initial proof, status stays active beside a regular .DS_Store."
+    },
+    "host": {
+      "new": "A normal turn has an active Global layer and receipt on a0lite 0.19.0.",
+      "old": "A normal turn has an active Global layer and receipt on a0lite 0.10.1.",
+      "reply": "A normal turn receives a reply on both a0lite 0.10.1 and 0.19.0."
+    },
+    "inferred_project": {
+      "decoy": "A later workflow omits a note explicitly addressed to an unrelated project.",
+      "explicit": "A later workflow recalls a local note written with the correct --project.",
+      "implicit": "A later workflow recalls a local note written without --project."
+    }
+  }
+}

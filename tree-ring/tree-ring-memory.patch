@@ -1,0 +1,1910 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 51b4a72..1b1b1ae 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -61,6 +61,12 @@ their own instructions; do not recursively rewrite their contents.
+ Daily maintenance is shared runtime behavior. Keep it separate from recall proof and
+ model permissions. Never infer expiry or heartwood status from age.
+ 
++The [experimental timeline](docs/protocol/timeline.md) requires explicit offline
++store opt-in. Keep the default format at v3. The opted-in format uses v4 and
++version 2 exports for dated observations. Close older readers first. Preserve
++the existing v3 writer checks. Dated data stays out of startup and task briefs.
++Compare two points only within one series, snapshot, cutoff and total budget.
++
+ ## Work and verification
+ 
+ Keep behavior in the Rust core, SQLite implementation, and shared CLI actions.
+diff --git a/README.md b/README.md
+index cc2693d..144c625 100644
+--- a/README.md
++++ b/README.md
+@@ -683,6 +683,19 @@ report, including on a missing root. It can apply eligible temporary-memory
+ expiry, redact secret-like memories, and rebuild SQLite FTS only when explicitly
+ asked through `--apply-expired`, `--apply-secret-redactions`, or `--repair-fts`.
+ 
++## Experimental dated observations
++
++The optional [timeline commands](docs/protocol/timeline.md) answer two
++different questions. When did a statement apply? When was it recorded?
++Compare two instants with `--compare-to` under one information cutoff. The
++complete evidence must fit the requested byte budget. Overlap,
++review deadlines and missing support can all cause abstention.
++
++Test on a disposable store. `timeline enable` changes that store to an
++experimental format that older readers reject. Close all clients before a
++format change. No production plugin gains access to dated observations
++through ordinary recall. See the operator guide for compatibility and rollback.
++
+ ## Daily lifecycle
+ 
+ Since 0.15.16, successful harness startups and CLI/console memory
+diff --git a/crates/AGENTS.md b/crates/AGENTS.md
+index 2d588b4..7bac1d3 100644
+--- a/crates/AGENTS.md
++++ b/crates/AGENTS.md
+@@ -17,6 +17,11 @@ Keep project identity resolution in activation, shared query and visibility rule
+ Core plans the daily lifecycle; SQLite serializes scope selection, changes and the daily
+ marker; CLI and host integrations trigger it on activity.
+ 
++Timeline observations span the same three layers. Supply both comparison
++points together from a single database snapshot. Keep the optional store format
++and export version fenced from earlier clients. Ordinary records retain their
++existing behavior.
++
+ ## Work Guidance
+ 
+ Follow the relevant crate contract and keep protocol changes compatible or explicitly versioned.
+diff --git a/crates/tree-ring-memory-cli/AGENTS.md b/crates/tree-ring-memory-cli/AGENTS.md
+index cf2bc8b..948d6dd 100644
+--- a/crates/tree-ring-memory-cli/AGENTS.md
++++ b/crates/tree-ring-memory-cli/AGENTS.md
+@@ -26,6 +26,11 @@ Lite owns its separate host trigger.
+ Report pruned startup repeats and embedding comparisons separately from
+ temporary deletions. Keep the lifecycle response free of source data.
+ 
++Timeline commands are operator-only. Open timeline reads read-only. Require
++an explicit store format change, keep project sharing opt-in, and expose a
++nonempty context only for a ready result. Both comparison points must fit the same context budget.
++No host receipt is issued.
++
+ ## Work Guidance
+ 
+ Use real command acceptance tests for public argument/path behavior; keep JSON machine-readable and diagnostics truthful.
+diff --git a/crates/tree-ring-memory-cli/src/actions/mod.rs b/crates/tree-ring-memory-cli/src/actions/mod.rs
+index 00a40ac..e63882f 100644
+--- a/crates/tree-ring-memory-cli/src/actions/mod.rs
++++ b/crates/tree-ring-memory-cli/src/actions/mod.rs
+@@ -7,3 +7,4 @@ pub mod recall;
+ pub mod remember;
+ 
+ pub type ActionResult<T> = Result<T, String>;
++pub mod timeline;
+diff --git a/crates/tree-ring-memory-cli/src/actions/timeline.rs b/crates/tree-ring-memory-cli/src/actions/timeline.rs
+new file mode 100644
+index 0000000..d3e99ef
+--- /dev/null
++++ b/crates/tree-ring-memory-cli/src/actions/timeline.rs
+@@ -0,0 +1,123 @@
++//! Opt-in operator commands. No changes to host hooks, their capture authority,
++//! the startup budget or the proof carried by a host receipt.
++use super::{
++    remember::{store_event_idempotently, RememberReport},
++    ActionResult,
++};
++use chrono::{DateTime, Utc};
++use tree_ring_memory_core::{
++    timeline::{Packet, Query, Window, EPISODE, MAX_CONTEXT_BYTES},
++    MemoryEvent,
++};
++use tree_ring_memory_sqlite::{MemoryRetriever, SQLiteMemoryStore, TimelineKey};
++
++#[derive(Debug, clap::Args)]
++pub struct Key {
++    /// Stable, exact subject within one project and scope.
++    topic: String,
++    #[arg(long)]
++    project: String,
++    #[arg(long)]
++    pub agent_profile: String,
++    /// Choose the project partition instead of this agent's private series.
++    #[arg(long)]
++    shared: bool,
++}
++
++#[derive(Debug, clap::Args)]
++pub struct Record {
++    #[command(flatten)]
++    pub key: Key,
++    /// A single observation, at most 512 UTF-8 bytes.
++    summary: String,
++    /// Inclusive start of the period described (RFC 3339).
++    #[arg(long)]
++    valid_from: DateTime<Utc>,
++    /// Exclusive end of the period described (RFC 3339).
++    #[arg(long)]
++    valid_until: DateTime<Utc>,
++    /// Stop disclosing until reviewed and replaced (RFC 3339).
++    #[arg(long)]
++    review_at: DateTime<Utc>,
++    /// Stop recall and make eligible for expiry maintenance (RFC 3339).
++    #[arg(long)]
++    expires_at: DateTime<Utc>,
++    #[arg(long)]
++    source_ref: String,
++    #[arg(long)]
++    operation_id: String,
++}
++
++#[derive(Debug, clap::Args)]
++pub struct Read {
++    #[command(flatten)]
++    key: Key,
++    /// Which instant the evidence should describe (RFC 3339).
++    #[arg(long)]
++    at: DateTime<Utc>,
++    /// Optionally compare to a later instant at the same cutoff and byte budget.
++    #[arg(long)]
++    compare_to: Option<DateTime<Utc>>,
++    /// Only surviving observations recorded by this instant. Defaults to now.
++    #[arg(long)]
++    known_by: Option<DateTime<Utc>>,
++    /// Budget for the whole decoded context field, including provenance.
++    #[arg(long,default_value_t=MAX_CONTEXT_BYTES)]
++    max_bytes: usize,
++}
++
++#[derive(Debug, clap::Subcommand)]
++pub enum Timeline {
++    /// Offline opt-in. Older binaries cannot reopen this store. Close them first.
++    Enable,
++    /// Return a store to v3 only if no dated observations remain. Deletes nothing.
++    Disable,
++    /// Record one bounded observation, agent-scoped unless --shared.
++    Record(Record),
++    /// Read one time or compare two times in the same topic and scope.
++    Read(Read),
++}
++
++pub fn record(store: &mut SQLiteMemoryStore, request: Record) -> ActionResult<RememberReport> {
++    let mut event = MemoryEvent::new(request.summary, "observation").map_err(|e| e.to_string())?;
++    event.event_type = EPISODE.into();
++    event.scope = if request.key.shared {
++        "project".into()
++    } else {
++        "agent".into()
++    };
++    event.project = Some(request.key.project);
++    event.agent_profile = Some(request.key.agent_profile);
++    event.operation_id = Some(request.operation_id);
++    event.tags = vec![request.key.topic];
++    event.details = serde_json::to_string(&Window {
++        valid_from: request.valid_from,
++        valid_until: request.valid_until,
++        review_at: request.review_at,
++    })
++    .map_err(|e| e.to_string())?;
++    event.retention = "forget_after_date".into();
++    event.expires_at = Some(request.expires_at.to_rfc3339());
++    event.source.ref_ = request.source_ref;
++    event.validate().map_err(|e| e.to_string())?;
++    let (memory, created) = store_event_idempotently(store, &event)?;
++    Ok(RememberReport { memory, created })
++}
++
++pub fn read(store: &SQLiteMemoryStore, request: &Read) -> ActionResult<Packet> {
++    let key = TimelineKey {
++        project: &request.key.project,
++        agent_profile: &request.key.agent_profile,
++        shared: request.key.shared,
++        topic: &request.key.topic,
++    };
++    let query = Query {
++        at: request.at,
++        compare_to: request.compare_to,
++        known_by: request.known_by.unwrap_or_else(Utc::now),
++        max_bytes: request.max_bytes,
++    };
++    MemoryRetriever::new(store)
++        .read_timeline(&key, query)
++        .map_err(|e| e.to_string())
++}
+diff --git a/crates/tree-ring-memory-cli/src/main.rs b/crates/tree-ring-memory-cli/src/main.rs
+index 342d0a8..fd32d69 100644
+--- a/crates/tree-ring-memory-cli/src/main.rs
++++ b/crates/tree-ring-memory-cli/src/main.rs
+@@ -34,6 +34,7 @@ use actions::remember::{
+     capture as capture_action, remember as remember_action, store_event_idempotently,
+     CaptureRequest, RememberRequest,
+ };
++use actions::timeline::Timeline;
+ use harness_evidence::{
+     certify_harnesses, HarnessCertificationReport, HarnessCertificationRequest,
+ };
+@@ -91,6 +92,11 @@ enum Command {
+         #[arg(long, help = "check for an update without changing any files")]
+         check: bool,
+     },
++    #[command(about = "record and resolve time-bounded observations by exact topic")]
++    Timeline {
++        #[command(subcommand)]
++        command: Timeline,
++    },
+     #[command(about = "store a memory")]
+     Remember {
+         summary: String,
+@@ -677,6 +683,40 @@ fn global_welcome_request(args: &[OsString]) -> Option<(PathBuf, bool)> {
+ fn run(cli: Cli) -> Result<(), String> {
+     let db_path = cli.root.join("memory.sqlite");
+ 
++    if matches!(
++        cli.command,
++        Command::Timeline {
++            command: Timeline::Disable | Timeline::Record(_)
++        }
++    ) && !db_path.is_file()
++    {
++        return Err("no store. Use tree-ring timeline enable on a disposable store first".into());
++    }
++    if let Command::Timeline {
++        command: Timeline::Read(request),
++    } = &cli.command
++    {
++        let store = SQLiteMemoryStore::open_read_only(&db_path).map_err(|e| e.to_string())?;
++        let packet = actions::timeline::read(&store, request)?;
++        if cli.json {
++            println!(
++                "{}",
++                serde_json::to_string(&packet).map_err(|e| e.to_string())?
++            );
++        } else if packet.context.is_empty() {
++            println!(
++                "{}",
++                serde_json::to_value(packet.status)
++                    .map_err(|e| e.to_string())?
++                    .as_str()
++                    .unwrap_or("withheld")
++            );
++        } else {
++            println!("{}", packet.context);
++        }
++        return Ok(());
++    }
++
+     if let Command::Welcome { init, no_animation } = &cli.command {
+         return welcome::run(&cli.root, *init, *no_animation, cli.json);
+     }
+@@ -1144,6 +1184,39 @@ fn run(cli: Cli) -> Result<(), String> {
+         Command::Doctor => unreachable!("doctor returns before the shared store route"),
+         Command::Init { .. } => unreachable!("init returns before the shared store route"),
+         Command::Update { .. } => unreachable!("update returns before the shared store route"),
++        Command::Timeline {
++            command: operation @ (Timeline::Enable | Timeline::Disable),
++        } => {
++            let enabled = matches!(operation, Timeline::Enable);
++            let version = store
++                .set_timeline_enabled(enabled)
++                .map_err(|e| e.to_string())?;
++            if cli.json {
++                println!(
++                    "{}",
++                    json!({"timeline_enabled":enabled,"schema_version":version})
++                );
++            } else {
++                println!("Timeline enabled={enabled}, store format v{version}");
++            }
++        }
++        Command::Timeline {
++            command: Timeline::Read(_),
++        } => unreachable!("timeline read uses a read-only store"),
++        Command::Timeline {
++            command: Timeline::Record(request),
++        } => {
++            let report = actions::timeline::record(&mut store, request)?;
++            actions::lifecycle::after_write(&store, &report.memory);
++            if cli.json {
++                println!(
++                    "{}",
++                    json!({"id": report.memory.id, "created": report.created,"recorded_at":report.memory.created_at})
++                );
++            } else {
++                println!("{}", report.memory.id);
++            }
++        }
+         Command::Remember {
+             summary,
+             event_type,
+@@ -1821,6 +1894,9 @@ fn command_actor_profile(command: &Command) -> Option<String> {
+         | Command::Evidence { agent_profile, .. }
+         | Command::Recall { agent_profile, .. }
+         | Command::Consolidate { agent_profile, .. } => agent_profile.clone(),
++        Command::Timeline {
++            command: Timeline::Record(request),
++        } => Some(request.key.agent_profile.clone()),
+         Command::Capture { agent_profile, .. } => Some(agent_profile.clone()),
+         _ => None,
+     }
+@@ -1831,6 +1907,7 @@ fn command_origin(command: &Command) -> &'static str {
+         Command::Doctor => "cli:doctor",
+         Command::Init { .. } => "cli:init",
+         Command::Update { .. } => "cli:update",
++        Command::Timeline { .. } => "cli:timeline",
+         Command::Remember { .. } => "cli:remember",
+         Command::Capture { .. } => "cli:capture",
+         Command::Evidence { .. } => "cli:evidence",
+diff --git a/crates/tree-ring-memory-cli/tests/timeline.rs b/crates/tree-ring-memory-cli/tests/timeline.rs
+new file mode 100644
+index 0000000..8ea5114
+--- /dev/null
++++ b/crates/tree-ring-memory-cli/tests/timeline.rs
+@@ -0,0 +1,369 @@
++//! Two independent processes for every capture and recall. No user home/store is used.
++use serde_json::Value;
++use std::process::{Command, Output};
++use tempfile::TempDir;
++
++struct Trial(TempDir);
++impl Trial {
++    fn new() -> Self {
++        Self(tempfile::tempdir().unwrap())
++    }
++    fn call(&self, args: &[&str]) -> Output {
++        Command::new(env!("CARGO_BIN_EXE_tree-ring"))
++            .env_clear()
++            .env("TREE_RING_AUTO_MAINTAIN", "0")
++            .current_dir(self.0.path())
++            .args(["--json"])
++            .args(args)
++            .output()
++            .unwrap()
++    }
++    fn run(&self, args: &[&str]) -> Value {
++        let r = self.call(args);
++        assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
++        serde_json::from_slice(&r.stdout).unwrap()
++    }
++    fn record(&self, value: &str, op: &str) -> Value {
++        self.run(&record(value, op))
++    }
++    fn read(&self, options: &[&str]) -> Value {
++        let mut args = reader();
++        args.extend_from_slice(options);
++        self.run(&args)
++    }
++}
++fn record<'a>(value: &'a str, op: &'a str) -> Vec<&'a str> {
++    vec![
++        "timeline",
++        "record",
++        "digest.day",
++        value,
++        "--project",
++        "atlas",
++        "--agent-profile",
++        "a0lite",
++        "--valid-from",
++        "2025-01-01T00:00:00Z",
++        "--valid-until",
++        "2025-03-01T00:00:00Z",
++        "--review-at",
++        "2098-12-01T00:00:00Z",
++        "--expires-at",
++        "2099-01-01T00:00:00Z",
++        "--source-ref",
++        "meeting-17",
++        "--operation-id",
++        op,
++    ]
++}
++fn reader() -> Vec<&'static str> {
++    vec![
++        "timeline",
++        "read",
++        "digest.day",
++        "--project",
++        "atlas",
++        "--agent-profile",
++        "a0lite",
++        "--at",
++        "2025-01-01T00:00:00Z",
++    ]
++}
++fn withheld(v: &Value, status: &str) {
++    assert_eq!(v["status"], status);
++    assert_eq!(v["context"], "");
++    assert_eq!(v["used_bytes"], 0);
++    assert!(!v.to_string().contains("Monday"));
++}
++
++#[test]
++fn fresh_session_gets_whole_claim_or_nothing() {
++    let t = Trial::new();
++    t.run(&["timeline", "enable"]);
++    let first = t.record("Monday except holidays 🪵", "obs-one");
++    assert_eq!(first["created"], true);
++    let again = t.record("Monday except holidays 🪵", "obs-one");
++    assert_eq!(again["created"], false);
++    assert_eq!(again["id"], first["id"]);
++    assert!(!t.call(&record("Tuesday", "obs-one")).status.success());
++    let current = t.read(&[]);
++    assert_eq!(current["status"], "ready");
++    let text = current["context"].as_str().unwrap();
++    let source: Value = serde_json::from_str(text).unwrap();
++    assert_eq!(source["id"], first["id"]);
++    assert_eq!(source["summary"], "Monday except holidays 🪵");
++    assert_eq!(source["source_ref"], "meeting-17");
++    assert_eq!(current["used_bytes"], text.len());
++    assert_eq!(t.read(&["--max-bytes", &text.len().to_string()]), current);
++    withheld(
++        &t.read(&["--max-bytes", &(text.len() - 1).to_string()]),
++        "over_budget",
++    );
++    withheld(
++        &t.read(&["--known-by", "2025-02-01T00:00:00Z"]),
++        "no_evidence",
++    );
++    let mut q = reader();
++    *q.last_mut().unwrap() = "2025-03-01T01:00:00+01:00";
++    withheld(&t.run(&q), "no_evidence");
++    for (i, value) in [
++        (2, "different.topic"),
++        (4, "other-project"),
++        (6, "other-agent"),
++    ] {
++        let mut other = reader();
++        other[i] = value;
++        withheld(&t.run(&other), "no_evidence");
++    }
++    withheld(&t.read(&["--shared"]), "no_evidence");
++    assert_eq!(t.run(&["recall", "Monday"]), serde_json::json!([]));
++    assert_eq!(
++        t.run(&[
++            "recall",
++            "Monday",
++            "--for-session",
++            "--project",
++            "atlas",
++            "--agent-profile",
++            "a0lite",
++            "--workflow-id",
++            "wf",
++            "--session-id",
++            "next"
++        ]),
++        serde_json::json!([])
++    );
++}
++
++#[test]
++fn correction_and_forgetting_cannot_restore_displaced_text() {
++    let t = Trial::new();
++    t.run(&["timeline", "enable"]);
++    let a = t.record("Monday", "first");
++    let b = t.record("Friday", "second");
++    withheld(&t.read(&[]), "conflict");
++    let old = a["id"].as_str().unwrap();
++    let new = b["id"].as_str().unwrap();
++    t.run(&["supersede", old, new]);
++    let v = t.read(&[]);
++    assert!(v["context"].as_str().unwrap().contains("Friday"));
++    assert!(!v.to_string().contains("Monday"));
++    t.run(&["forget", new, "--reason", "withdrawn", "--mode", "redact"]);
++    withheld(&t.read(&[]), "no_evidence");
++    assert!(!t.call(&record("Friday", "second")).status.success());
++}
++
++#[test]
++fn read_does_not_initialize_and_validation_is_strict() {
++    let t = Trial::new();
++    assert!(!t.call(&reader()).status.success());
++    assert!(!t.0.path().join(".tree-ring").exists());
++    t.run(&["timeline", "enable"]);
++    for (i, invalid) in [
++        (2, "topic with spaces"),
++        (3, "a\nb"),
++        (9, "2025-03-01T00:00:00Z"),
++        (11, "unknown"),
++        (13, "2099-02-01T00:00:00Z"),
++        (15, "2001-01-01T00:00:00Z"),
++        (17, " "),
++    ] {
++        let mut args = record("Monday", "attempt");
++        args[i] = invalid;
++        assert!(!t.call(&args).status.success(), "field {i}");
++    }
++    let mut args = record("Monday", "shared");
++    args.push("--shared");
++    t.run(&args);
++    assert_eq!(t.read(&["--shared"])["status"], "ready");
++    withheld(&t.read(&[]), "no_evidence");
++}
++
++#[test]
++fn imported_snapshots_cannot_reopen_a_superseded_observation() {
++    let t = Trial::new();
++    t.run(&["timeline", "enable"]);
++    let a = t.record("Monday", "first");
++    t.run(&["export", "--output", "initial.jsonl"]);
++    let other = Trial::new();
++    other.run(&["timeline", "enable"]);
++    let path = t.0.path().join("initial.jsonl");
++    other.run(&["import", path.to_str().unwrap()]);
++    assert_eq!(other.read(&[]), t.read(&[]));
++    let b = t.record("Friday", "second");
++    t.run(&[
++        "supersede",
++        a["id"].as_str().unwrap(),
++        b["id"].as_str().unwrap(),
++    ]);
++    assert!(!t
++        .call(&["import", "initial.jsonl", "--replace-existing"])
++        .status
++        .success());
++    assert!(t.read(&[])["context"].as_str().unwrap().contains("Friday"));
++    t.run(&[
++        "forget",
++        b["id"].as_str().unwrap(),
++        "--mode",
++        "delete",
++        "--reason",
++        "removed",
++    ]);
++    withheld(&t.read(&[]), "no_evidence");
++}
++
++#[test]
++fn visibility_and_coordinator_boundaries_apply_to_observations() {
++    let t = Trial::new();
++    t.run(&["timeline", "enable"]);
++    t.run(&["policy", "enable", "--coordinator", "release-desk"]);
++    let mut shared = record("Monday", "team-one");
++    shared.push("--shared");
++    assert!(!t.call(&shared).status.success());
++    assert_eq!(t.record("Monday", "private-one")["created"], true);
++    assert_eq!(t.read(&[])["status"], "ready");
++    withheld(&t.read(&["--shared"]), "no_evidence");
++}
++
++#[test]
++fn unrelated_topics_and_general_notes_cannot_retire_observations() {
++    let t = Trial::new();
++    t.run(&["timeline", "enable"]);
++    let a = t.record("Monday", "first");
++    let mut other = record("Friday", "second");
++    other[2] = "other-topic";
++    let b = t.run(&other);
++    let c = t.run(&[
++        "remember",
++        "Friday",
++        "--event-type",
++        "decision",
++        "--scope",
++        "agent",
++        "--agent-profile",
++        "a0lite",
++        "--project",
++        "atlas",
++    ]);
++    for next in [&b, &c] {
++        assert!(!t
++            .call(&[
++                "supersede",
++                a["id"].as_str().unwrap(),
++                next["id"].as_str().unwrap()
++            ])
++            .status
++            .success());
++    }
++    assert_eq!(t.read(&[])["status"], "ready");
++}
++
++#[test]
++fn format_changes_are_explicit_and_cannot_unmask_dated_records() {
++    let t = Trial::new();
++    assert!(!t.call(&record("Monday", "first")).status.success());
++    assert!(!t.0.path().join(".tree-ring").exists());
++    t.run(&["remember", "green", "--event-type", "decision"]);
++    assert!(!t.call(&record("Monday", "first")).status.success());
++    for _ in 0..2 {
++        assert_eq!(t.run(&["timeline", "enable"])["schema_version"], 4);
++    }
++    let a = t.record("Monday", "first");
++    assert!(!t.call(&["timeline", "disable"]).status.success());
++    t.run(&["export", "--output", "observed.jsonl"]);
++    let path = t.0.path().join("observed.jsonl");
++    let file = std::fs::read_to_string(&path).unwrap();
++    assert_eq!(
++        serde_json::from_str::<Value>(file.lines().next().unwrap()).unwrap()["schema_version"],
++        2
++    );
++    let plain = Trial::new();
++    assert!(!plain
++        .call(&["import", path.to_str().unwrap()])
++        .status
++        .success());
++    assert_eq!(plain.run(&["recall", "green"]), serde_json::json!([]));
++    t.run(&[
++        "forget",
++        a["id"].as_str().unwrap(),
++        "--mode",
++        "redact",
++        "--reason",
++        "withdrawn",
++    ]);
++    assert_eq!(t.run(&["timeline", "disable"])["schema_version"], 3);
++    assert!(!t.call(&reader()).status.success());
++    assert_eq!(t.run(&["recall", "green"]).as_array().unwrap().len(), 1);
++}
++
++#[test]
++fn unprivileged_caller_cannot_opt_in_a_coordinated_store() {
++    let t = Trial::new();
++    t.run(&["policy", "enable", "--coordinator", "release-desk"]);
++    assert!(!t.call(&["timeline", "enable"]).status.success());
++    assert!(!t.call(&record("Monday", "private")).status.success());
++}
++
++#[test]
++fn sensitive_keyword_recall_cannot_disclose_an_inapplicable_observation() {
++    let t = Trial::new();
++    t.run(&["timeline", "enable"]);
++    t.record("Monday", "first");
++    assert_eq!(
++        t.run(&["recall", "Monday", "--include-sensitive"]),
++        serde_json::json!([])
++    );
++}
++
++#[test]
++fn compare_reads_two_dated_sources_under_a_single_budget_or_returns_neither() {
++    let t = Trial::new();
++    t.run(&["timeline", "enable"]);
++    t.record("Monday except holidays", "old-period");
++    let boundary = "2025-03-01T00:00:00Z";
++    let mut later = record("Tuesday", "later-period");
++    later[9] = boundary;
++    later[11] = "2025-04-01T00:00:00Z";
++    let compare = ["--compare-to", boundary];
++    withheld(&t.read(&compare), "no_evidence");
++    let right = t.run(&later);
++    let pair = t.read(&compare);
++    assert_eq!(pair["status"], "ready");
++    let data: Value = serde_json::from_str(pair["context"].as_str().unwrap()).unwrap();
++    assert_eq!(data["points"][0]["at"], "2025-01-01T00:00:00Z");
++    assert_eq!(data["points"][1]["at"], boundary);
++    assert_eq!(data["points"][0]["source_index"], 0);
++    assert_eq!(data["points"][1]["source_index"], 1);
++    assert_eq!(data["sources"][0]["summary"], "Monday except holidays");
++    assert_eq!(data["sources"][1]["id"], right["id"]);
++    let n = pair["context"].as_str().unwrap().len();
++    assert_eq!(pair["used_bytes"], n);
++    let held = t.read(&[
++        "--compare-to",
++        boundary,
++        "--max-bytes",
++        &(n - 1).to_string(),
++    ]);
++    withheld(&held, "over_budget");
++    assert!(!held.to_string().contains("Tuesday"));
++    later[19] = "conflicting-period";
++    later[3] = "Thursday";
++    t.run(&later);
++    withheld(&t.read(&compare), "conflict");
++}
++
++#[test]
++fn compare_deduplicates_one_source_and_rejects_non_increasing_dates() {
++    let t = Trial::new();
++    t.run(&["timeline", "enable"]);
++    t.record("Monday", "single-source");
++    let same = t.read(&["--compare-to", "2025-01-15T00:00:00Z"]);
++    let data: Value = serde_json::from_str(same["context"].as_str().unwrap()).unwrap();
++    assert_eq!(data["sources"].as_array().unwrap().len(), 1);
++    assert_eq!(data["points"][1]["source_index"], 0);
++    for invalid in ["2024-12-31T23:59:59Z", "2025-01-01T01:00:00+01:00"] {
++        let mut args = reader();
++        args.extend_from_slice(&["--compare-to", invalid]);
++        assert!(!t.call(&args).status.success());
++    }
++}
+diff --git a/crates/tree-ring-memory-core/AGENTS.md b/crates/tree-ring-memory-core/AGENTS.md
+index d3a88a9..f03c277 100644
+--- a/crates/tree-ring-memory-core/AGENTS.md
++++ b/crates/tree-ring-memory-core/AGENTS.md
+@@ -25,6 +25,11 @@ Keep ordered meaning checks ahead of similarity. `embedding.m` uses macOS
+ Natural Language when available. Keep the local sparse fallback and never
+ send summaries to a service or treat similarity as authorization to delete.
+ 
++The timeline module owns bounded observation validation, temporal eligibility,
++whole-source context and abstention. Keep review and expiry on the serving clock.
++Dated records require version 2 export headers and skip consolidation.
++Comparison packets require support for both instants and include each source once.
++
+ ## Work Guidance
+ 
+ Change the owning module and its existing tests; coordinate persistence or public CLI effects with sibling crates.
+diff --git a/crates/tree-ring-memory-core/src/consolidation.rs b/crates/tree-ring-memory-core/src/consolidation.rs
+index b7e250a..609c597 100644
+--- a/crates/tree-ring-memory-core/src/consolidation.rs
++++ b/crates/tree-ring-memory-core/src/consolidation.rs
+@@ -246,7 +246,8 @@ pub fn period_key_for_datetime(
+ }
+ 
+ fn is_candidate(event: &MemoryEvent, request: &ConsolidationRequest, period_key: &str) -> bool {
+-    if event.superseded_by.is_some()
++    if event.event_type == crate::timeline::EPISODE
++        || event.superseded_by.is_some()
+         || event.summary == "[REDACTED]"
+         || event.expires_at.as_ref().is_some_and(|expiry| {
+             DateTime::parse_from_rfc3339(expiry).map_or(true, |date| date <= Utc::now())
+diff --git a/crates/tree-ring-memory-core/src/import_export.rs b/crates/tree-ring-memory-core/src/import_export.rs
+index 6c008cf..fc90ecb 100644
+--- a/crates/tree-ring-memory-core/src/import_export.rs
++++ b/crates/tree-ring-memory-core/src/import_export.rs
+@@ -8,6 +8,8 @@ use crate::sensitivity::SensitivityGuard;
+ pub const EXPORT_RECORD_TYPE: &str = "tree_ring_memory_export";
+ pub const MEMORY_EVENT_RECORD_TYPE: &str = "memory_event";
+ pub const EXPORT_SCHEMA_VERSION: u32 = 1;
++// Earlier importers must reject a file containing dated evidence.
++pub const TIMELINE_EXPORT_SCHEMA_VERSION: u32 = 2;
+ pub const EXPORT_PLUGIN_VERSION: &str = env!("CARGO_PKG_VERSION");
+ const LEGACY_PRIVATE_SCOPE_IDENTITY_DOMAIN: &[u8] =
+     b"tree-ring-memory/legacy-private-scope-identity/v1";
+@@ -44,7 +46,14 @@ pub fn encode_jsonl(events: &[MemoryEvent], sensitive_included: bool) -> TreeRin
+     }
+     let header = ExportHeader {
+         record_type: EXPORT_RECORD_TYPE.to_string(),
+-        schema_version: EXPORT_SCHEMA_VERSION,
++        schema_version: if events
++            .iter()
++            .any(|e| e.event_type == crate::timeline::EPISODE)
++        {
++            TIMELINE_EXPORT_SCHEMA_VERSION
++        } else {
++            EXPORT_SCHEMA_VERSION
++        },
+         plugin_version: EXPORT_PLUGIN_VERSION.to_string(),
+         created_at: now_iso(),
+         memory_count: events.len(),
+@@ -85,7 +94,10 @@ pub fn decode_jsonl(input: &str) -> TreeRingResult<DecodedJsonl> {
+                         "line {line_number}: invalid export header: {err}"
+                     ))
+                 })?;
+-                if parsed.schema_version != EXPORT_SCHEMA_VERSION {
++                if !matches!(
++                    parsed.schema_version,
++                    EXPORT_SCHEMA_VERSION | TIMELINE_EXPORT_SCHEMA_VERSION
++                ) {
+                     return Err(TreeRingError::Validation(format!(
+                         "line {line_number}: unsupported export schema version {}",
+                         parsed.schema_version
+@@ -125,6 +137,18 @@ pub fn decode_jsonl(input: &str) -> TreeRingResult<DecodedJsonl> {
+         }
+     }
+ 
++    let dated = events
++        .iter()
++        .any(|e| e.event_type == crate::timeline::EPISODE);
++    let fenced = header
++        .as_ref()
++        .is_some_and(|h| h.schema_version == TIMELINE_EXPORT_SCHEMA_VERSION);
++    if dated != fenced {
++        return Err(TreeRingError::Validation(
++            "only timeline exports use a version 2 header, and all dated observations require one"
++                .into(),
++        ));
++    }
+     Ok(DecodedJsonl { header, events })
+ }
+ 
+diff --git a/crates/tree-ring-memory-core/src/lib.rs b/crates/tree-ring-memory-core/src/lib.rs
+index 215f2be..50770dc 100644
+--- a/crates/tree-ring-memory-core/src/lib.rs
++++ b/crates/tree-ring-memory-core/src/lib.rs
+@@ -9,6 +9,7 @@ pub mod quality;
+ pub mod recall;
+ pub mod revolve;
+ pub mod sensitivity;
++pub mod timeline;
+ pub mod workflow;
+ 
+ pub use audit::{audit_memories, AuditFinding, AuditReport, AuditSeverity, AuditType, AUDIT_TYPES};
+diff --git a/crates/tree-ring-memory-core/src/models.rs b/crates/tree-ring-memory-core/src/models.rs
+index 317b32b..5457019 100644
+--- a/crates/tree-ring-memory-core/src/models.rs
++++ b/crates/tree-ring-memory-core/src/models.rs
+@@ -230,6 +230,9 @@ impl MemoryEvent {
+         validate_member("retention", &self.retention, RETENTIONS)?;
+         validate_score("salience", self.salience)?;
+         validate_score("confidence", self.confidence)?;
++        if self.event_type == crate::timeline::EPISODE {
++            crate::timeline::validate_observation(self)?;
++        }
+         Ok(())
+     }
+ 
+diff --git a/crates/tree-ring-memory-core/src/timeline.rs b/crates/tree-ring-memory-core/src/timeline.rs
+new file mode 100644
+index 0000000..2113bf5
+--- /dev/null
++++ b/crates/tree-ring-memory-core/src/timeline.rs
+@@ -0,0 +1,416 @@
++//! Bounded, exact-key observations. A semantic match may suggest a topic. It
++//! cannot decide when a claim held or authorize its disclosure.
++use crate::{MemoryEvent, SensitivityGuard, TreeRingError, TreeRingResult};
++use chrono::{DateTime, Utc};
++use serde::{Deserialize, Serialize};
++
++/// Uses existing portable fields. No new store or opaque vector payload.
++pub const EPISODE: &str = "tree-ring.episode.v1";
++pub const MAX_CONTEXT_BYTES: usize = 6000;
++
++#[derive(Debug, Clone, Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++pub struct Window {
++    pub valid_from: DateTime<Utc>,
++    pub valid_until: DateTime<Utc>,
++    pub review_at: DateTime<Utc>,
++}
++
++fn invalid(s: &str) -> TreeRingError {
++    TreeRingError::Validation(s.into())
++}
++
++pub fn validate_key(topic: &str, project: &str, actor: &str) -> TreeRingResult<()> {
++    if topic.is_empty()
++        || topic.len() > 96
++        || !topic.starts_with(|ch: char| ch.is_ascii_alphanumeric())
++        || !topic
++            .bytes()
++            .all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b))
++    {
++        return Err(invalid("use a topic of 1–96 ASCII letters, digits, dots, underscores or hyphens, starting with a letter or digit"));
++    }
++    if [project, actor]
++        .into_iter()
++        .any(|s| s.trim().is_empty() || s.chars().count() > 256 || s.chars().any(char::is_control))
++    {
++        return Err(invalid("a project and agent profile are required"));
++    }
++    if SensitivityGuard::default().detect_text_sensitivity([topic, project, actor])? != "normal" {
++        return Err(invalid("timeline requires a normal-sensitivity key"));
++    }
++    Ok(())
++}
++
++fn parse(text: &str) -> TreeRingResult<DateTime<Utc>> {
++    DateTime::parse_from_rfc3339(text)
++        .map(|t| t.to_utc())
++        .map_err(|_| invalid("timeline timestamps require RFC 3339 with a time zone"))
++}
++
++struct Checked {
++    window: Window,
++    recorded: DateTime<Utc>,
++    expiry: DateTime<Utc>,
++}
++
++/// Recheck the portable observation after imports as well as on creation.
++/// A legacy record with an unrelated event type cannot become an observation.
++fn check(e: &MemoryEvent) -> TreeRingResult<Checked> {
++    let [topic] = e.tags.as_slice() else {
++        return Err(invalid("one exact topic is required"));
++    };
++    validate_key(
++        topic,
++        e.project.as_deref().unwrap_or_default(),
++        e.agent_profile.as_deref().unwrap_or_default(),
++    )?;
++    let normal = SensitivityGuard::default().detect_memory_event_sensitivity(e)? == "normal";
++    if e.event_type != EPISODE
++        || !matches!(e.scope.as_str(), "agent" | "project")
++        || e.sensitivity != "normal"
++        || !normal
++        || e.retention != "forget_after_date"
++        || e.operation_id.is_none()
++        || e.source.ref_.trim().is_empty()
++        || e.source.ref_.len() > 256
++        || e.source.ref_.chars().any(char::is_control)
++        || e.id.trim().is_empty()
++        || e.id.len() > 256
++        || e.id.chars().any(char::is_control)
++        || e.summary.trim().is_empty()
++        || e.summary == "[REDACTED]"
++        || e.summary.len() > 512
++        || e.summary.chars().any(char::is_control)
++    {
++        return Err(invalid("timeline requires a normal-sensitivity observation, a single line of up to 512 bytes and a source of up to 256 bytes"));
++    }
++    let window: Window =
++        serde_json::from_str(&e.details).map_err(|_| invalid("invalid timeline window"))?;
++    let expiry = parse(e.expires_at.as_deref().unwrap_or_default())?;
++    let recorded = parse(&e.created_at)?;
++    if window.valid_from >= window.valid_until
++        || recorded >= window.review_at
++        || window.review_at > expiry
++    {
++        return Err(invalid(
++            "require valid-from < valid-until and recorded time < review-at <= expires-at",
++        ));
++    }
++    Ok(Checked {
++        window,
++        recorded,
++        expiry,
++    })
++}
++
++/// Accept only well-formed typed events at a normal write boundary.
++pub fn validate_observation(e: &MemoryEvent) -> TreeRingResult<()> {
++    check(e).map(|_| ())
++}
++
++#[derive(Debug, Clone, Copy)]
++pub struct Query {
++    pub at: DateTime<Utc>,
++    /// Optional later endpoint in the same series, snapshot and knowledge horizon.
++    pub compare_to: Option<DateTime<Utc>>,
++    pub known_by: DateTime<Utc>,
++    pub max_bytes: usize,
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
++#[serde(rename_all = "snake_case")]
++pub enum Status {
++    Ready,
++    NoEvidence,
++    Conflict,
++    NeedsReview,
++    OverBudget,
++    Incomplete,
++}
++
++#[derive(Debug, Serialize)]
++pub struct Packet {
++    pub status: Status,
++    pub used_bytes: usize,
++    pub context: String,
++}
++
++impl Packet {
++    pub fn withheld(status: Status) -> Self {
++        Self {
++            status,
++            used_bytes: 0,
++            context: String::new(),
++        }
++    }
++}
++
++#[derive(Serialize)]
++struct Evidence<'a> {
++    id: &'a str,
++    project: &'a str,
++    scope: &'a str,
++    topic: &'a str,
++    source_ref: &'a str,
++    recorded_at: DateTime<Utc>,
++    #[serde(flatten)]
++    window: Window,
++    expires_at: DateTime<Utc>,
++    summary: &'a str,
++}
++
++enum Finding<'a> {
++    Admissible(Evidence<'a>),
++    Withheld(Status),
++}
++
++#[derive(Serialize)]
++struct Point {
++    at: DateTime<Utc>,
++    source_index: usize,
++}
++
++#[derive(Serialize)]
++struct Comparison<'a> {
++    known_by: String,
++    points: [Point; 2],
++    sources: Vec<Evidence<'a>>,
++}
++
++fn select(
++    records: &[MemoryEvent],
++    at: DateTime<Utc>,
++    known_by: DateTime<Utc>,
++    now: DateTime<Utc>,
++) -> TreeRingResult<Finding<'_>> {
++    let mut candidate = None;
++    let mut conflict = false;
++    for e in records {
++        if e.superseded_by.is_some() || e.event_type != EPISODE || e.sensitivity != "normal" {
++            continue;
++        }
++        let Checked {
++            window,
++            recorded,
++            expiry,
++        } = check(e)?;
++        if expiry <= now
++            || recorded > known_by
++            || at < window.valid_from
++            || at >= window.valid_until
++        {
++            continue;
++        }
++        if e.review.needs_review || window.review_at <= now {
++            return Ok(Finding::Withheld(Status::NeedsReview));
++        }
++        // Two live observations must be reconciled explicitly. Votes, recency
++        // or similarity cannot override a contradiction or an ambiguous copy.
++        conflict |= candidate.is_some();
++        candidate = Some((e, window, recorded, expiry));
++    }
++    if conflict {
++        return Ok(Finding::Withheld(Status::Conflict));
++    }
++    let Some((e, window, recorded, expiry)) = candidate else {
++        return Ok(Finding::Withheld(Status::NoEvidence));
++    };
++    Ok(Finding::Admissible(Evidence {
++        id: &e.id,
++        project: e.project.as_deref().unwrap_or_default(),
++        scope: &e.scope,
++        topic: &e.tags[0],
++        source_ref: &e.source.ref_,
++        recorded_at: recorded,
++        window,
++        expires_at: expiry,
++        summary: &e.summary,
++    }))
++}
++
++/// Read only a complete, already scope-filtered series. The caller owns access
++/// control and supplies the real clock, never the model or the requested date.
++/// A comparison uses two instants from the same snapshot. It makes no claim
++/// about events in between, continuity, the meaning of a change or its cause.
++pub fn resolve(
++    records: &[MemoryEvent],
++    query: Query,
++    now: DateTime<Utc>,
++) -> TreeRingResult<Packet> {
++    if query.known_by > now || query.max_bytes > MAX_CONTEXT_BYTES {
++        return Err(invalid(
++            "known-by must not be in the future and the budget cannot exceed 6000 bytes",
++        ));
++    }
++    if query.compare_to.is_some_and(|later| later <= query.at) {
++        return Err(invalid("compare-to must be strictly later than at"));
++    }
++    let before = match select(records, query.at, query.known_by, now)? {
++        Finding::Withheld(status) => return Ok(Packet::withheld(status)),
++        Finding::Admissible(ev) => ev,
++    };
++    let context = if let Some(later) = query.compare_to {
++        let after = match select(records, later, query.known_by, now)? {
++            Finding::Withheld(status) => return Ok(Packet::withheld(status)),
++            Finding::Admissible(ev) => ev,
++        };
++        let mut sources = vec![before];
++        if after.id != sources[0].id {
++            sources.push(after);
++        }
++        let points = [
++            Point {
++                at: query.at,
++                source_index: 0,
++            },
++            Point {
++                at: later,
++                source_index: sources.len() - 1,
++            },
++        ];
++        // Give the cutoff a stable width even when the clock resolution varies.
++        let known_by = query
++            .known_by
++            .to_rfc3339_opts(chrono::SecondsFormat::Nanos, true);
++        serde_json::to_string(&Comparison {
++            known_by,
++            points,
++            sources,
++        })?
++    } else {
++        serde_json::to_string(&before)?
++    };
++    if context.len() > query.max_bytes {
++        return Ok(Packet::withheld(Status::OverBudget));
++    }
++    Ok(Packet {
++        status: Status::Ready,
++        used_bytes: context.len(),
++        context,
++    })
++}
++
++/// A reviewed correction replaces one assertion in its entirety. It cannot
++/// silently change subjects or turn a normal note into a dated observation.
++pub fn compatible_correction(a: &MemoryEvent, b: &MemoryEvent) -> bool {
++    match (a.event_type.as_str(), b.event_type.as_str()) {
++        (EPISODE, EPISODE) => a.tags == b.tags && check(a).is_ok() && check(b).is_ok(),
++        (EPISODE, _) | (_, EPISODE) => false,
++        _ => true,
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn day(d: u32) -> DateTime<Utc> {
++        parse(&format!("2026-01-{d:02}T00:00:00Z")).unwrap()
++    }
++    fn episode() -> MemoryEvent {
++        let mut e = MemoryEvent::new("Route via Riga", "observation").unwrap();
++        e.event_type = EPISODE.into();
++        e.project = Some("logistics".into());
++        e.agent_profile = Some("dispatch".into());
++        e.scope = "agent".into();
++        e.source.ref_ = "release-7".into();
++        e.tags = vec!["route".into()];
++        e.operation_id = Some("op-1".into());
++        e.created_at = day(6).to_rfc3339();
++        e.details = serde_json::to_string(&Window {
++            valid_from: day(2),
++            valid_until: day(5),
++            review_at: day(10),
++        })
++        .unwrap();
++        e.retention = "forget_after_date".into();
++        e.expires_at = Some(day(15).to_rfc3339());
++        e.validated().unwrap()
++    }
++    fn query() -> Query {
++        Query {
++            at: day(3),
++            compare_to: None,
++            known_by: day(6),
++            max_bytes: MAX_CONTEXT_BYTES,
++        }
++    }
++
++    #[test]
++    fn late_arrival_review_and_expiry_use_independent_clocks() {
++        let records = [episode()];
++        for at in 1..=8 {
++            for known in 1..=9 {
++                for now in 9..=16 {
++                    let q = Query {
++                        at: day(at),
++                        known_by: day(known),
++                        ..query()
++                    };
++                    let p = resolve(&records, q, day(now)).unwrap();
++                    let expected = if !(2..5).contains(&at) || known < 6 || now >= 15 {
++                        Status::NoEvidence
++                    } else if now >= 10 {
++                        Status::NeedsReview
++                    } else {
++                        Status::Ready
++                    };
++                    assert_eq!(p.status, expected, "at={at},known={known},now={now}");
++                    assert_eq!(!p.context.is_empty(), p.status == Status::Ready);
++                }
++            }
++        }
++        assert!(resolve(&records, query(), day(5)).is_err());
++        assert!(resolve(
++            &records,
++            Query {
++                max_bytes: 6001,
++                ..query()
++            },
++            day(8)
++        )
++        .is_err());
++    }
++
++    #[test]
++    fn matching_copies_do_not_vote_and_review_is_order_independent() {
++        let mut copy = episode();
++        copy.id = "copy".into();
++        let mut review = episode();
++        review.review.needs_review = true;
++        assert_eq!(
++            resolve(&[episode(), copy.clone()], query(), day(7))
++                .unwrap()
++                .status,
++            Status::Conflict
++        );
++        for batch in [
++            [copy.clone(), episode(), review.clone()],
++            [review, episode(), copy],
++        ] {
++            let p = resolve(&batch, query(), day(7)).unwrap();
++            assert_eq!(p.status, Status::NeedsReview);
++            assert!(p.context.is_empty());
++        }
++    }
++
++    #[test]
++    fn malformed_windows_and_missing_sources_fail_validation() {
++        let mut e = episode();
++        e.details = "{}".into();
++        assert!(e.validate().is_err());
++        let mut e = episode();
++        e.source.ref_.clear();
++        assert!(e.validate().is_err());
++        let mut e = episode();
++        e.expires_at = None;
++        assert!(e.validate().is_err());
++        let mut e = episode();
++        e.review.needs_review = true;
++        assert_eq!(
++            resolve(&[e], query(), day(8)).unwrap().status,
++            Status::NeedsReview
++        );
++    }
++}
+diff --git a/crates/tree-ring-memory-sqlite/AGENTS.md b/crates/tree-ring-memory-sqlite/AGENTS.md
+index ac4cdb6..a397ff0 100644
+--- a/crates/tree-ring-memory-sqlite/AGENTS.md
++++ b/crates/tree-ring-memory-sqlite/AGENTS.md
+@@ -19,7 +19,7 @@ Keep group indexes out of working recall. Coalesce repeated results within a par
+ Console review reads inventory and current eligibility together. Compare the SQLite data version and local write count on the same connection. Recheck timed expiry even without a write.
+ 
+ Lifecycle runs commit ring changes, weekly indexes, expired temporary deletions and the
+-per-partition daily marker together. Automatic runs use existing open v3 stores only.
++per-partition daily marker together. Automatic runs use only existing compatible open stores (v3 or an enabled v4).
+ Explicit lifecycle apply requires coordinator authorization in coordinated stores.
+ 
+ Store only member and keeper IDs in the derived startup index. Refresh it in
+@@ -27,6 +27,11 @@ the same transaction and partition as lifecycle changes. Invalidate either
+ endpoint on edit or deletion. Apply the index only to unfiltered startup
+ briefs. Focused search must still find alternate wording.
+ 
++Timeline format changes are explicit, coordinated transactions. Preserve the
++v3 default and accept v4 only with its topic index. Exclude dated records from
++working recall. Resolve one or both dates from a complete series in the requested
++partition and reject replacement writes to immutable observations.
++
+ ## Work Guidance
+ 
+ Exercise concurrent writes and old-session recall where relevant. Do not weaken privacy or scope checks to fill a result budget.
+diff --git a/crates/tree-ring-memory-sqlite/src/lib.rs b/crates/tree-ring-memory-sqlite/src/lib.rs
+index 31c75ae..b730d25 100644
+--- a/crates/tree-ring-memory-sqlite/src/lib.rs
++++ b/crates/tree-ring-memory-sqlite/src/lib.rs
+@@ -20,13 +20,18 @@ mod policy;
+ mod schema;
+ mod search;
+ mod session_recall;
++mod timeline;
+ mod write;
+ 
+ pub use lifecycle::LifecycleReport;
+ pub use policy::{AuthorizationAuditEvent, PolicyGrant, PolicyMode, PolicyStatus, WriteContext};
+ pub use session_recall::SessionRecallScope;
++pub use timeline::TimelineKey;
+ 
++// The default stays at v3. An explicit, offline opt-in adds a topic index
++// and a reader fence. Old clients cannot safely display dated records.
+ const SQLITE_SCHEMA_VERSION: i64 = 3;
++const TIMELINE_SCHEMA_VERSION: i64 = 4;
+ 
+ #[derive(Debug, Clone)]
+ pub struct RecallResult {
+@@ -162,7 +167,7 @@ impl SQLiteMemoryStore {
+     }
+ 
+     pub fn migrate(&self) -> TreeRingResult<()> {
+-        if schema::ensure_supported_schema_version(&self.connection)? == SQLITE_SCHEMA_VERSION {
++        if schema::ensure_supported_schema_version(&self.connection)? >= SQLITE_SCHEMA_VERSION {
+             return Ok(());
+         }
+         write::retry_locked(|| {
+@@ -171,7 +176,7 @@ impl SQLiteMemoryStore {
+                 TransactionBehavior::Immediate,
+             )
+             .map_err(sqlite_error_from_rusqlite)?;
+-            if schema::ensure_supported_schema_version(&transaction)? == SQLITE_SCHEMA_VERSION {
++            if schema::ensure_supported_schema_version(&transaction)? >= SQLITE_SCHEMA_VERSION {
+                 transaction.commit().map_err(sqlite_error_from_rusqlite)?;
+                 return Ok(());
+             }
+@@ -549,7 +554,7 @@ impl SQLiteMemoryStore {
+           count(*) FILTER (WHERE project='project' AND project NOT IN (?1,?2)),
+           count(*) FILTER (WHERE captured AND project IN (?1,?2)),
+           max(unixepoch(created_at)) FILTER (WHERE captured AND project IN (?1,?2)) FROM live",
+-            search::CURRENT
++            search::WORKING.as_str()
+         );
+         self.connection
+             .query_row(&sql, params![project, alias], |r| {
+@@ -581,7 +586,7 @@ impl SQLiteMemoryStore {
+         let sql = format!(
+             "SELECT raw_json, (superseded_by IS NULL {})
+             FROM memories ORDER BY created_at DESC, id",
+-            search::CURRENT
++            search::WORKING.as_str()
+         );
+         let mut statement = self
+             .connection
+@@ -619,7 +624,9 @@ impl SQLiteMemoryStore {
+         limit: Option<usize>,
+     ) -> TreeRingResult<Vec<MemoryEvent>> {
+         if query.trim().is_empty() {
+-            return self.list_all(include_superseded);
++            let mut rows = self.list_all(include_superseded)?;
++            rows.retain(|e| e.event_type != tree_ring_memory_core::timeline::EPISODE);
++            return Ok(rows);
+         }
+         let Some(fts_query) = format_plain_text_fts_query(query) else {
+             return Ok(Vec::new());
+@@ -628,10 +635,7 @@ impl SQLiteMemoryStore {
+             "SELECT memories.raw_json FROM memory_fts
+             JOIN memories ON memories.id = memory_fts.id WHERE memory_fts MATCH ?",
+         );
+-        if !include_superseded {
+-            sql.push_str(search::CURRENT);
+-            sql.push_str(" AND memories.superseded_by IS NULL");
+-        }
++        search::filter_keyword_search(&mut sql, include_superseded);
+         sql.push_str(" ORDER BY rank");
+         if limit.is_some() {
+             sql.push_str(" LIMIT ?");
+@@ -746,10 +750,7 @@ impl SQLiteMemoryStore {
+         );
+         let mut parameters = vec![Value::Text(fts_query.to_string())];
+ 
+-        if !include_superseded {
+-            sql.push_str(search::CURRENT);
+-            sql.push_str(" AND memories.superseded_by IS NULL");
+-        }
++        search::filter_keyword_search(&mut sql, include_superseded);
+         if let Some(project) = project {
+             sql.push_str(" AND memories.project = ?");
+             parameters.push(Value::Text(project.to_string()));
+@@ -844,7 +845,8 @@ impl SQLiteMemoryStore {
+                 )?;
+                 if !matches!(records.as_slice(),[a,b] if a.project==b.project &&
+                     a.scope==b.scope && a.sensitivity==b.sensitivity &&
+-                    a.scope_owner()==b.scope_owner())
++                    a.scope_owner()==b.scope_owner() &&
++                    tree_ring_memory_core::timeline::compatible_correction(a,b))
+                 {
+                     return Err(TreeRingError::Validation(
+                         "correction requires two current records in the same project and visibility partition".into()));
+diff --git a/crates/tree-ring-memory-sqlite/src/lifecycle.rs b/crates/tree-ring-memory-sqlite/src/lifecycle.rs
+index fd8d4c1..d33c0cf 100644
+--- a/crates/tree-ring-memory-sqlite/src/lifecycle.rs
++++ b/crates/tree-ring-memory-sqlite/src/lifecycle.rs
+@@ -132,7 +132,7 @@ pub(crate) fn has_pruning(connection: &Connection) -> TreeRingResult<bool> {
+ }
+ 
+ impl SQLiteMemoryStore {
+-    /// Open an existing v3 store only. Never initialize, migrate, inherit a
++    /// Open an existing compatible store only. Never initialize, migrate, inherit a
+     /// capability or wait behind a busy writer during automatic housekeeping.
+     pub fn daily_lifecycle(
+         path: &Path,
+@@ -148,7 +148,7 @@ impl SQLiteMemoryStore {
+             .busy_timeout(std::time::Duration::from_millis(100))
+             .map_err(sqlite_error_from_rusqlite)?;
+         schema::register_writer_protocol(&connection)?;
+-        if schema::user_version(&connection)? != SQLITE_SCHEMA_VERSION {
++        if schema::ensure_supported_schema_version(&connection)? < SQLITE_SCHEMA_VERSION {
+             return Err(TreeRingError::Validation(
+                 "lifecycle requires current schema".into(),
+             ));
+diff --git a/crates/tree-ring-memory-sqlite/src/schema.rs b/crates/tree-ring-memory-sqlite/src/schema.rs
+index bf4827b..0f6c986 100644
+--- a/crates/tree-ring-memory-sqlite/src/schema.rs
++++ b/crates/tree-ring-memory-sqlite/src/schema.rs
+@@ -6,7 +6,7 @@ use std::path::Path;
+ 
+ use tree_ring_memory_core::models::{sqlite_error, TreeRingResult};
+ 
+-use crate::{sqlite_error_from_rusqlite, write, SQLITE_SCHEMA_VERSION};
++use crate::{sqlite_error_from_rusqlite, write, TIMELINE_SCHEMA_VERSION};
+ 
+ pub(crate) const WRITER_PROTOCOL_VERSION: i64 = 3;
+ pub(crate) const WRITER_PROTOCOL_FUNCTION: &str = "tree_ring_writer_protocol";
+@@ -74,9 +74,20 @@ pub(crate) fn register_writer_protocol(connection: &Connection) -> TreeRingResul
+ 
+ pub(crate) fn ensure_supported_schema_version(connection: &Connection) -> TreeRingResult<i64> {
+     let version = user_version(connection)?;
+-    if version > SQLITE_SCHEMA_VERSION {
++    // Version 4 alone is insufficient. Do not open an unrelated future
++    // layout that happens to use the same number as this opt-in format.
++    let missing_index = version == TIMELINE_SCHEMA_VERSION
++        && !connection
++            .query_row(
++                "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='index'
++             AND name='tree_ring_episode_v1_key' AND tbl_name='memories')",
++                [],
++                |row| row.get::<_, bool>(0),
++            )
++            .map_err(sqlite_error_from_rusqlite)?;
++    if version > TIMELINE_SCHEMA_VERSION || missing_index {
+         return Err(sqlite_error(format!(
+-            "unsupported SQLite schema version {version}; this build supports up to version {SQLITE_SCHEMA_VERSION}"
++            "unsupported SQLite schema version {version}; this build requires a known layout up to version {TIMELINE_SCHEMA_VERSION}"
+         )));
+     }
+     Ok(version)
+diff --git a/crates/tree-ring-memory-sqlite/src/search.rs b/crates/tree-ring-memory-sqlite/src/search.rs
+index 42bfeae..7e6d329 100644
+--- a/crates/tree-ring-memory-sqlite/src/search.rs
++++ b/crates/tree-ring-memory-sqlite/src/search.rs
+@@ -53,6 +53,28 @@ pub(crate) const CURRENT: &str = "
+     AND NOT EXISTS (SELECT 1 FROM redaction_tombstones WHERE memory_id = memories.id)
+     AND NOT (memories.event_type = 'summary' AND json_extract(memories.source_json, '$.type') = 'consolidation') ";
+ 
++/// Dated observations require an exact topic and both clocks. Never
++/// surface their contents through a general brief or focused recall.
++static NOT_DATED: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
++    format!(
++        " AND memories.event_type != '{}' ",
++        tree_ring_memory_core::timeline::EPISODE
++    )
++});
++pub(crate) static WORKING: std::sync::LazyLock<String> =
++    std::sync::LazyLock::new(|| format!("{CURRENT}{}", NOT_DATED.as_str()));
++
++pub(crate) fn filter_keyword_search(sql: &mut String, include_superseded: bool) {
++    // This flag only changes the treatment of ordinary notes. An operator
++    // must use explicit inventory or export to inspect dated rows directly.
++    if include_superseded {
++        sql.push_str(&NOT_DATED);
++    } else {
++        sql.push_str(&WORKING);
++        sql.push_str(" AND memories.superseded_by IS NULL");
++    }
++}
++
+ pub(crate) enum Selection {
+     Startup,
+     Task,
+diff --git a/crates/tree-ring-memory-sqlite/src/session_recall.rs b/crates/tree-ring-memory-sqlite/src/session_recall.rs
+index 528ea49..eaa107e 100644
+--- a/crates/tree-ring-memory-sqlite/src/session_recall.rs
++++ b/crates/tree-ring-memory-sqlite/src/session_recall.rs
+@@ -78,7 +78,7 @@ impl MemoryRetriever<'_> {
+              AND memories.superseded_by IS NULL
+              ",
+         );
+-        sql.push_str(search::CURRENT);
++        sql.push_str(&search::WORKING);
+         // Free slots before the bounded candidate page. A focused search
+         // may match only the alternate wording, so always search every source.
+         if fts.is_none() && crate::lifecycle::has_pruning(&self.store.connection)? {
+diff --git a/crates/tree-ring-memory-sqlite/src/timeline.rs b/crates/tree-ring-memory-sqlite/src/timeline.rs
+new file mode 100644
+index 0000000..aab0805
+--- /dev/null
++++ b/crates/tree-ring-memory-sqlite/src/timeline.rs
+@@ -0,0 +1,269 @@
++use crate::{
++    policy, schema, search, sqlite_error_from_rusqlite, write, MemoryRetriever, SQLiteMemoryStore,
++    SQLITE_SCHEMA_VERSION, TIMELINE_SCHEMA_VERSION,
++};
++use chrono::Utc;
++use rusqlite::params;
++use std::time::Duration;
++use tree_ring_memory_core::{
++    timeline::{self, Packet, Query, Status, EPISODE},
++    TreeRingError, TreeRingResult,
++};
++
++pub(crate) fn require_format(db: &rusqlite::Connection) -> TreeRingResult<()> {
++    if schema::ensure_supported_schema_version(db)? != TIMELINE_SCHEMA_VERSION {
++        return Err(TreeRingError::Validation("timeline disabled. Stop older readers and run tree-ring timeline enable on a disposable or backed-up store first".into()));
++    }
++    Ok(())
++}
++
++impl SQLiteMemoryStore {
++    /// Offline store-format change. A v3 reader could otherwise display a
++    /// statement without checking its applicability or review deadline.
++    pub fn set_timeline_enabled(&mut self, enabled: bool) -> TreeRingResult<i64> {
++        let context = self.write_context.clone();
++        write::retry_locked(|| {
++            let tx = self
++                .connection
++                .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)
++                .map_err(sqlite_error_from_rusqlite)?;
++            let operation = if enabled {
++                "timeline_enable"
++            } else {
++                "timeline_disable"
++            };
++            if let policy::AuthorizationOutcome::Denied(e) =
++                policy::authorize_coordinator_action(&tx, &context, operation, None)?
++            {
++                tx.commit().map_err(sqlite_error_from_rusqlite)?;
++                return Err(e);
++            }
++            let previous = schema::ensure_supported_schema_version(&tx)?;
++            let next = if enabled {
++                TIMELINE_SCHEMA_VERSION
++            } else {
++                SQLITE_SCHEMA_VERSION
++            };
++            if previous != next {
++                if enabled {
++                    // Keep the event type literal in sync with the partial
++                    // index in the lookup so SQLite can use it.
++                    tx.execute_batch(&format!(
++                        "CREATE INDEX tree_ring_episode_v1_key ON memories(
++                        project,scope,json_extract(tags_json,'$[0]'),agent_profile
++                    ) WHERE event_type='{EPISODE}'"
++                    ))
++                    .map_err(sqlite_error_from_rusqlite)?;
++                } else {
++                    let remaining: bool = tx
++                        .query_row(
++                            "SELECT EXISTS(SELECT 1 FROM memories WHERE event_type=?1)",
++                            [EPISODE],
++                            |row| row.get(0),
++                        )
++                        .map_err(sqlite_error_from_rusqlite)?;
++                    if remaining {
++                        return Err(TreeRingError::Validation("dated observations remain, including possibly retired records. No changes made".into()));
++                    }
++                    tx.execute_batch("DROP INDEX tree_ring_episode_v1_key")
++                        .map_err(sqlite_error_from_rusqlite)?;
++                }
++                tx.pragma_update(None, "user_version", next)
++                    .map_err(sqlite_error_from_rusqlite)?;
++            }
++            tx.commit().map_err(sqlite_error_from_rusqlite)?;
++            Ok(next)
++        })
++    }
++}
++
++/// Exactly one partition. Shared project observations are an explicit choice,
++/// never a fallback for a missing or restricted agent observation.
++pub struct TimelineKey<'a> {
++    pub project: &'a str,
++    pub agent_profile: &'a str,
++    pub shared: bool,
++    pub topic: &'a str,
++}
++
++impl MemoryRetriever<'_> {
++    pub fn read_timeline(&self, key: &TimelineKey<'_>, query: Query) -> TreeRingResult<Packet> {
++        require_format(&self.store.connection)?;
++        timeline::validate_key(key.topic, key.project, key.agent_profile)?;
++        self.with_recall_timeout(Duration::from_secs(3), |_| {
++            // Collect all surviving observations for this key in one snapshot.
++            // Never return a plausible answer based on a truncated candidate set.
++            const MAX_ROWS: usize = 512;
++            let scope = if key.shared { "project" } else { "agent" };
++            let sql = format!(
++                "SELECT raw_json FROM memories WHERE project=?1 AND scope=?2
++                AND (?2='project' OR agent_profile=?3) AND event_type='{EPISODE}'
++                AND sensitivity='normal' AND superseded_by IS NULL {}
++                AND json_extract(tags_json,'$[0]')=?4 LIMIT ?5",
++                search::CURRENT
++            );
++            let mut statement = self
++                .store
++                .connection
++                .prepare(&sql)
++                .map_err(sqlite_error_from_rusqlite)?;
++            let rows = statement
++                .query_map(
++                    params![
++                        key.project,
++                        scope,
++                        key.agent_profile,
++                        key.topic,
++                        MAX_ROWS + 1
++                    ],
++                    search::event_from_row,
++                )
++                .map_err(sqlite_error_from_rusqlite)?;
++            let events = search::collect_rows(rows)?;
++            if events.len() > MAX_ROWS {
++                return Ok(Packet::withheld(Status::Incomplete));
++            }
++            timeline::resolve(&events, query, Utc::now())
++        })
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::{SQLiteMemoryStore, SessionRecallScope};
++    use chrono::Duration as Days;
++    use tree_ring_memory_core::{timeline::Window, MemoryEvent};
++
++    fn episode(offset: i64) -> MemoryEvent {
++        let now = Utc::now();
++        let mut e = MemoryEvent::new("Monday", "observation").unwrap();
++        e.event_type = EPISODE.into();
++        e.scope = "agent".into();
++        e.project = Some("atlas".into());
++        e.agent_profile = Some("a0lite".into());
++        e.tags = vec!["digest".into()];
++        e.operation_id = Some(e.id.clone());
++        e.source.ref_ = "agenda".into();
++        e.created_at = (now - Days::days(60)).to_rfc3339();
++        e.retention = "forget_after_date".into();
++        e.expires_at = Some((now + Days::days(offset)).to_rfc3339());
++        e.details = serde_json::to_string(&Window {
++            valid_from: now - Days::days(60),
++            valid_until: now - Days::days(10),
++            review_at: now + Days::days(offset - 1),
++        })
++        .unwrap();
++        e.validated().unwrap()
++    }
++    fn key() -> TimelineKey<'static> {
++        TimelineKey {
++            project: "atlas",
++            agent_profile: "a0lite",
++            shared: false,
++            topic: "digest",
++        }
++    }
++    fn query() -> Query {
++        let now = Utc::now();
++        Query {
++            at: now - Days::days(20),
++            compare_to: None,
++            known_by: now - Days::days(15),
++            max_bytes: 1000,
++        }
++    }
++
++    #[test]
++    fn expiry_applies_before_maintenance_even_for_historical_queries() {
++        let temp = tempfile::tempdir().unwrap();
++        let mut db = SQLiteMemoryStore::open(temp.path().join("memory.sqlite")).unwrap();
++        db.set_timeline_enabled(true).unwrap();
++        let expired = episode(-1);
++        db.put(&expired).unwrap();
++        let p = MemoryRetriever::new(&db)
++            .read_timeline(&key(), query())
++            .unwrap();
++        assert_eq!(p.status, Status::NoEvidence);
++        assert!(db.get(&expired.id).unwrap().is_some());
++        assert_eq!(db.lifecycle(Some("atlas"), true).unwrap().deleted, 1);
++        assert!(db.get(&expired.id).unwrap().is_none());
++        let dated = episode(7);
++        db.put(&dated).unwrap();
++        let r = MemoryRetriever::new(&db);
++        assert_eq!(
++            r.read_timeline(&key(), query()).unwrap().status,
++            Status::Ready
++        );
++        let scope = SessionRecallScope {
++            project: "atlas",
++            project_alias: None,
++            agent_profile: "a0lite",
++            workflow_id: "job",
++            session_id: "next",
++        };
++        for q in [None, Some("Monday")] {
++            assert!(r
++                .recall_for_session_timeout(q, &scope, 5, Duration::from_secs(2))
++                .unwrap()
++                .is_empty());
++        }
++    }
++
++    #[test]
++    fn dated_rows_are_inventory_only_on_blank_and_historical_keyword_searches() {
++        let temp = tempfile::tempdir().unwrap();
++        let mut db = SQLiteMemoryStore::open(temp.path().join("memory.sqlite")).unwrap();
++        db.set_timeline_enabled(true).unwrap();
++        let observation = episode(7);
++        db.put(&observation).unwrap();
++        let note = MemoryEvent::new("Monday", "lesson").unwrap();
++        db.put(&note).unwrap();
++        for history in [false, true] {
++            assert_eq!(db.list_all(history).unwrap().len(), 2);
++            let visible = MemoryRetriever::new(&db)
++                .recall_with_options(
++                    "Monday",
++                    &crate::RecallOptions {
++                        include_superseded: history,
++                        ..Default::default()
++                    },
++                )
++                .unwrap();
++            assert_eq!(visible.len(), 1);
++            assert_eq!(visible[0].memory.id, note.id);
++            for text in ["", "Monday"] {
++                let results = db.search_text(text, history).unwrap();
++                assert_eq!(results.as_slice(), std::slice::from_ref(&note));
++            }
++        }
++    }
++
++    #[test]
++    fn candidate_overflow_refuses_partial_resolution_after_owner_filtering() {
++        let temp = tempfile::tempdir().unwrap();
++        let mut db = SQLiteMemoryStore::open(temp.path().join("memory.sqlite")).unwrap();
++        db.set_timeline_enabled(true).unwrap();
++        let mut records = Vec::new();
++        for i in 0..513 {
++            let mut e = episode(30);
++            e.agent_profile = Some("peer".into());
++            e.operation_id = Some(i.to_string());
++            records.push(e);
++        }
++        db.put_many(&records).unwrap();
++        db.put(&episode(30)).unwrap();
++        let r = MemoryRetriever::new(&db);
++        let other = TimelineKey {
++            agent_profile: "peer",
++            ..key()
++        };
++        assert_eq!(
++            r.read_timeline(&key(), query()).unwrap().status,
++            Status::Ready
++        );
++        let p = r.read_timeline(&other, query()).unwrap();
++        assert_eq!(p.status, Status::Incomplete);
++        assert!(p.context.is_empty());
++    }
++}
+diff --git a/crates/tree-ring-memory-sqlite/src/write.rs b/crates/tree-ring-memory-sqlite/src/write.rs
+index a02b68d..6818cb7 100644
+--- a/crates/tree-ring-memory-sqlite/src/write.rs
++++ b/crates/tree-ring-memory-sqlite/src/write.rs
+@@ -160,6 +160,9 @@ pub(crate) fn prepare_memory_write(
+     event: &MemoryEvent,
+ ) -> TreeRingResult<()> {
+     validate_memory_for_storage(event)?;
++    if event.event_type == tree_ring_memory_core::timeline::EPISODE {
++        crate::timeline::require_format(transaction)?;
++    }
+     let tombstoned: bool = transaction
+         .query_row(
+             "SELECT EXISTS(SELECT 1 FROM redaction_tombstones WHERE memory_id = ?)",
+@@ -184,6 +187,17 @@ pub(crate) fn prepare_memory_write(
+         .map_err(sqlite_error_from_rusqlite)?
+         .transpose()?;
+     if let Some(existing) = existing {
++        // A replacement import, generic put or ring edit must never reopen
++        // a retired observation. Corrections use the dedicated transaction.
++        if (existing.event_type == tree_ring_memory_core::timeline::EPISODE
++            || event.event_type == tree_ring_memory_core::timeline::EPISODE)
++            && &existing != event
++            && !is_sanitized_redaction(event)
++        {
++            return Err(TreeRingError::Validation(
++                "timeline observations are immutable; record a new observation and supersede the old one".into()
++            ));
++        }
+         preserve_replaced_operation_claim(transaction, &existing, event)?;
+     }
+     ensure_operation_claim_available(transaction, event)
+diff --git a/docs/AGENTS.md b/docs/AGENTS.md
+index 517feca..f529211 100644
+--- a/docs/AGENTS.md
++++ b/docs/AGENTS.md
+@@ -21,6 +21,10 @@ Describe the difference between project opt-in, host hook trust, recall delivery
+ Distinguish activity-triggered maintenance from idle scheduling, receipt-backed recall
+ and explicit lifecycle apply. Document protected data and expiry conditions.
+ 
++The timeline protocol covers the opt-in store and export formats, offline
++upgrade and downgrade conditions, paired reads, temporal authority and retention limits.
++Keep authenticated identity separate from operator-supplied scope labels.
++
+ ## Work Guidance
+ 
+ Update the closest protocol or integration document when its contract changes. Keep public links and version claims verifiable.
+diff --git a/docs/protocol/memory-event.md b/docs/protocol/memory-event.md
+index 5f971db..ef3568a 100644
+--- a/docs/protocol/memory-event.md
++++ b/docs/protocol/memory-event.md
+@@ -6,6 +6,13 @@ The event is not a transcript line. It is a meaningful memory statement with
+ scope, ring, source evidence, confidence, salience, sensitivity, retention,
+ review state, and optional multi-agent correlation metadata.
+ 
++## Experimental dated observations
++
++The reserved event type `tree-ring.episode.v1` follows the stricter
++[timeline contract](timeline.md). It requires store opt-in, a version 2
++export header, a bounded interval, review and expiry. Ordinary event exports
++remain version 1. Standard briefs and consolidation exclude dated observations.
++
+ ## Multi-Agent Context
+ 
+ The portable JSON event supports these optional fields:
+diff --git a/docs/protocol/timeline.md b/docs/protocol/timeline.md
+new file mode 100644
+index 0000000..bc1abeb
+--- /dev/null
++++ b/docs/protocol/timeline.md
+@@ -0,0 +1,84 @@
++# Dated observations
++
++**Experimental branch.** A weekly digest may have been sent on Mondays in January and Tuesdays in February. Someone may only report the change on February 3. A search for “digest” cannot tell which statement applied on February 1 or which one the agent could have known then.
++
++The operator can ask for one exact topic at a particular time, with a separate cutoff for when the evidence was recorded. Both decisions are constrained by what the operator may use **now**. This command makes no model call and creates no activation receipt. Ordinary startup, keyword recall (including historical options) and consolidation exclude these observations. Administrative inventory, ID lookup and export can still inspect them. A0 Lite has no new tool or permission.
++
++## Try it in a disposable root
++
++Use a build of this branch. The dates are a synthetic illustration. All timestamps need an explicit time zone. Choose a future review and expiry when recording a real observation.
++
++```sh
++DEMO="$(mktemp -d)"
++tree-ring --root "$DEMO" timeline enable
++tree-ring --root "$DEMO" --json timeline record digest.day \
++  "Send the weekly digest on Tuesdays except holidays." \
++  --project atlas --agent-profile a0lite --operation-id agenda-17 \
++  --valid-from 2025-02-01T00:00:00Z --valid-until 2025-03-01T00:00:00Z \
++  --review-at 2034-01-01T00:00:00Z --expires-at 2035-01-01T00:00:00Z \
++  --source-ref agenda-17
++tree-ring --root "$DEMO" --json timeline read digest.day \
++  --project atlas --agent-profile a0lite --at 2025-02-04T00:00:00Z
++tree-ring --root "$DEMO" --json timeline read digest.day \
++  --project atlas --agent-profile a0lite --at 2025-02-04T00:00:00Z \
++  --known-by 2025-02-02T00:00:00Z
++```
++
++The first query can use the observation entered today about February 2025. The second query has no evidence recorded by its cutoff. Recording a past event cannot backdate its arrival. The command does not check a calendar for holidays or authorize sending anything.
++
++## Compare two instants
++
++Add the next period to the disposable root above, then request both dates in one read.
++
++```sh
++tree-ring --root "$DEMO" --json timeline record digest.day \
++  "Send the weekly digest on Wednesdays except holidays." \
++  --project atlas --agent-profile a0lite --operation-id agenda-18 \
++  --valid-from 2025-03-01T00:00:00Z --valid-until 2025-04-01T00:00:00Z \
++  --review-at 2034-01-01T00:00:00Z --expires-at 2035-01-01T00:00:00Z \
++  --source-ref agenda-18
++tree-ring --root "$DEMO" --json timeline read digest.day \
++  --project atlas --agent-profile a0lite --at 2025-02-04T00:00:00Z \
++  --compare-to 2025-03-04T00:00:00Z
++```
++
++`--compare-to` must be strictly later than `--at`. Both endpoints use one series, one SQLite snapshot, one `known_by` cutoff and one serving clock. The decoded context has `known_by`, two ordered `points` with an `at` and a zero-based `source_index`, and a `sources` list containing each record once. When a record spans both instants, both indexes are 0. Distinct records with identical text remain distinct sources.
++
++The reader checks the earlier point first and withholds on the first failed endpoint. If both pass, the complete comparison has to fit a single byte budget. No partial source is returned. A comparison cannot establish continuity, intermediate changes or their cause.
++
++## Store compatibility
++
++Keep the pilot on a separate root. Enabling on an existing store is an offline format change. Stop all readers and writers, including open consoles, and verify a restorable backup under the applicable retention rules. Upgrade **every** binary that can open the root, including copies bundled with host plugins. A version string alone cannot identify this research build. Check for `timeline --help` and test each client on the disposable root.
++
++* Ordinary stores stay at SQLite user version 3. `timeline enable` adds the topic index and marks the selected store as version 4 in one transaction. The existing v3 writer protocol stays in place. Newly opened v3 clients reject v4. An already-open v3 connection cannot be recalled by changing a file header.
++* `timeline disable` returns the root to v3 only when no dated observations remain, including expired and superseded ones. It never deletes observations to permit a downgrade. Prefer leaving a populated store on a compatible binary with dated reads disabled at the host. Stop all clients before downgrading. No rollout should restore an earlier backup without replaying withdrawals.
++* Both changes and shared writes require coordinator authority in a coordinated store. The CLI uses the existing coordinator environment variable. Keep that capability away from model workers. See [write policy](memory-event.md#store-write-policy).
++* Exports containing observations carry a version 2 header. Ordinary exports stay at version 1. An older importer rejects the version 2 file. Keep the header and import only into an enabled compatible store. Import previews check data shape without certifying target permissions. A replacement import cannot overwrite a dated record or undo its supersession. An imported creation time is source metadata. A later import can therefore affect a historical reconstruction.
++* A dedicated root created by the example is a local database, independent of plugin installation or activation. No command here initializes a new harness binding.
++
++## Record contract
++
++The versioned event type is `tree-ring.episode.v1`. The original summary is one nonblank line of at most 512 UTF-8 bytes. The first and only tag is a case-sensitive topic, 1–96 ASCII letters, digits, dots, underscores or hyphens, starting with a letter or digit. The details field is a JSON object with `valid_from`, `valid_until` and `review_at`. The event also has an operation ID, agent profile, exact project, nonblank source reference (at most 256 bytes), creation time and expiry. The retention class is `forget_after_date`. Only normal-sensitivity records qualify. The existing detector does not establish consent or prove content is harmless.
++
++The scope defaults to the named agent in the exact project. Add `--shared` explicitly on both write and read for a project series. There is no implicit fallback, alias expansion, workflow or global lookup. Use a short, stable topic per property, such as `invoice.issue-day` and `invoice.due-day`. Operator-supplied labels are routing inputs. Any process with the database can inspect raw data. Bind identities outside the model, isolate roots by trust boundary, and keep private data out of command-line arguments.
++
++## Read contract
++
++Use `--json` and check the status before including the decoded `context` field in any prompt. A successful process exit can mean abstention. A nonzero exit means the command failed. Discard the entire result on any error. Never fall back to arbitrary keyword matches.
++
++| Status | Meaning |
++| --- | --- |
++| `ready` | Exactly one admissible record per requested instant. The context encodes a complete summary, source, ID, project, scope, topic and timestamps for each distinct record. Treat it as untrusted data. |
++| `no_evidence` | No current admissible observation described that instant and was recorded by the requested cutoff. |
++| `conflict` | Multiple live observations apply, even if text matches. Resolve the sources. A replay with the same operation ID and content creates no duplicate. |
++| `needs_review` | Applicable evidence is due for review or explicitly flagged. |
++| `over_budget` | The complete evidence would not fit. No truncated text is returned. |
++| `incomplete` | More than 512 live observations in the selected series before the historical time filter. No partial answer is safe. |
++
++All non-ready statuses carry an empty context. The default and maximum budget is 6,000 bytes of decoded context, adjustable with `--max-bytes`. The JSON envelope, host instructions and history cost extra. Check the final token count with the serving tokenizer before dispatch.
++
++The valid interval includes its start and excludes its end. The creation cutoff is inclusive, defaults to now and cannot be in the future. Review and expiry use the current clock even for a historical query. Review must follow recording and be no later than expiry. The command returns **surviving evidence**, never an exact rollback of what a database or user once saw. An old query cannot revive a superseded, expired or redacted record.
++
++Use `supersede OLD_ID NEW_ID` after reviewing a correction in the same topic and partition. It retires the entire old assertion. To retain distinct historical periods, record disjoint windows. A short exception to an open period needs explicit disjoint coverage or the read will withhold. While both versions overlap, the reader withholds the answer. Recheck current authority before acting on any previously returned packet.
++
++Expiry immediately blocks reads. Physical cleanup follows [eligible lifecycle maintenance](../../README.md#daily-lifecycle). Protected, inactive or superseded rows may remain. Redaction retains a local operation claim. Hard deletion releases it, so a replay or old backup requires an external withdrawal policy. The command cannot erase prior prompts, process memory, exports, provider logs or backups. Never use it as a guarantee of total erasure.

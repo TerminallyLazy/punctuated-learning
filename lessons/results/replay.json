@@ -1,0 +1,3598 @@
+{
+  "format": "tree-ring-replay/1",
+  "started": "2026-12-21T15:52:21.992987+00:00",
+  "ended": "2026-12-21T15:52:26.926362+00:00",
+  "python": "3.12.14",
+  "git": "git version 2.56.1",
+  "rust": "rustc 1.99.0-nightly (d453bdd8f 2026-08-14)",
+  "snapshots": [
+    {
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "version": "0.15.5",
+      "sha256": "4b59c39945533dab3327101fab0a7b5ad597fed4a62b85a31242a5546a1f1af5"
+    },
+    {
+      "revision": "c807d3f507bf15300e4f40449acca40001a6121e",
+      "version": "0.15.6",
+      "sha256": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080"
+    },
+    {
+      "revision": "889b7c62aa18fb8d80b4aa19de2e38d2f66445a1",
+      "version": "0.15.6",
+      "sha256": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080"
+    },
+    {
+      "revision": "8319b40d848ac9d2da0df513bb54350b47e8f0bd",
+      "version": "0.15.7",
+      "sha256": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040"
+    },
+    {
+      "revision": "7d7e94336310c5f1a7a45fbd1bc7ef2ae95d368a",
+      "version": "0.15.7",
+      "sha256": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040"
+    },
+    {
+      "revision": "db2034ace4d1f7a027f0e67d38be4787e0028953",
+      "version": "0.15.8",
+      "sha256": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df"
+    },
+    {
+      "revision": "db98ef22403c9f63769859b310b81c23fc80d5a7",
+      "version": "0.15.8",
+      "sha256": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df"
+    },
+    {
+      "revision": "5cb649d82d6e4ef6c200bb2c8552644fdd9a0375",
+      "version": "0.15.8",
+      "sha256": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df"
+    },
+    {
+      "revision": "c681eded0d30026b8ed7cc7620679cdcf3efa8ae",
+      "version": "0.15.9",
+      "sha256": "77b9a3f23148b1e0ee9ae8c36888fba506f9c661fff79ae744429b65883e517b"
+    },
+    {
+      "revision": "fe7b6f01c490466a301b7367dbca587a10d05815",
+      "version": "0.15.10",
+      "sha256": "111ff24cd28f44f35d645044f0c9aa6c2c93928da180148265e44bed8feb3d4e"
+    },
+    {
+      "revision": "11879690ae34ea8d8c415d70692fba6918a24838",
+      "version": "0.15.11",
+      "sha256": "040ccee9152dec98fdfa2245ab678caa2ccd9851e6d5d6950a25c627f844c627"
+    },
+    {
+      "revision": "e9433e281c9743988a194f5af36a8258f2b9cc68",
+      "version": "0.15.12",
+      "sha256": "1a8df6cb7d5d9855c76df472ed0b9344e33c8d1afb39596e498abbe89d2e2a94"
+    },
+    {
+      "revision": "f719c34cfac06a483867b16c8a14e129833dbe9c",
+      "version": "0.15.13",
+      "sha256": "ad189ce92a216aaeace1a636727101044735cb36494b15a5b714f7ec237007e3"
+    },
+    {
+      "revision": "00591d469ea99631241b09a58e78a84b6c3a88b8",
+      "version": "0.15.13",
+      "sha256": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b"
+    },
+    {
+      "revision": "31d7aaf5647b0325233fcf5551eed4ba23d37fce",
+      "version": "0.15.13",
+      "sha256": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b"
+    },
+    {
+      "revision": "86b4cc0549b2734db86a3ca3034591dd392a0df1",
+      "version": "0.15.14",
+      "sha256": "622b68a4a6eee021c3af457da1301fc514dd8e1fe3b4f139688923feb60e7ad8"
+    },
+    {
+      "revision": "e1811b4093456e8db09df31e78390e8189046d44",
+      "version": "0.15.14",
+      "sha256": "3ade596dde972190eea6f7cc6ce109ade45c84809b7913c4c4c6b72c2e703366"
+    },
+    {
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "version": "0.15.16",
+      "sha256": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944"
+    },
+    {
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "version": "0.15.17",
+      "sha256": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a"
+    },
+    {
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "version": "0.15.18",
+      "sha256": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251"
+    },
+    {
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "version": "0.15.18",
+      "sha256": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502"
+    }
+  ],
+  "hosts": {
+    "0.10.1": "997174eae2e1c316df3e00796e805f0177ade1e0",
+    "0.11.3": "9cef947a44a320ef8fb9f8816305d604319eb384",
+    "0.19.0": "aa2de23cd864334f21992e3c3800eb288ee7d34a"
+  },
+  "checks": [
+    {
+      "case": "continuity",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "version": "0.15.5",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob 355c43cc7426519e1225cded3894bc07f807deb8",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 28a3a9a19454747438c34a129e3ab59da8fcaa84",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": null
+      },
+      "binary": "4b59c39945533dab3327101fab0a7b5ad597fed4a62b85a31242a5546a1f1af5",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": false,
+      "observed": "note_missing",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "825b11fb26dbb2ec27f38386e2b692ec068246c68bbd6ca13678645460a96c23"
+    },
+    {
+      "case": "local_root",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "version": "0.15.5",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 7e3470354b11888281419f859298cec02ba39121",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob d00867e73d4ef2cc5ad7cd96b495a7c05f6464e6"
+      },
+      "binary": "4b59c39945533dab3327101fab0a7b5ad597fed4a62b85a31242a5546a1f1af5",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": false,
+      "observed": "relative_refused",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "881bc271cf035bf7c241d3b231c520d81ce1bc2216961b2f934005457c451984"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "version": "0.15.5",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 7e3470354b11888281419f859298cec02ba39121",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob b3e7fae4093dbe47fbd8753a26e794e7d5d9f6f2"
+      },
+      "binary": "4b59c39945533dab3327101fab0a7b5ad597fed4a62b85a31242a5546a1f1af5",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": false,
+      "observed": "needs-user-review",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "7daeed79272bc1b0adbdd35f889e21ff4c89b72c9c5d6602a768d03ea4f61290"
+    },
+    {
+      "case": "same_name",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "version": "0.15.5",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 28a3a9a19454747438c34a129e3ab59da8fcaa84"
+      },
+      "binary": "4b59c39945533dab3327101fab0a7b5ad597fed4a62b85a31242a5546a1f1af5",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": false,
+      "observed": "second_root_accepted",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "7ccfabd9aaa356f00a783736b1461f14da80cf36ea913cbb905893470246713a"
+    },
+    {
+      "case": "absent_root",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "version": "0.15.5",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob f6f44d2ed8d0c5f9eb5242bd2189042a30ddf93a",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 83e5eb3b16a0cbc1afbcc454eb1c971f6aff2d74"
+      },
+      "binary": "4b59c39945533dab3327101fab0a7b5ad597fed4a62b85a31242a5546a1f1af5",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": false,
+      "observed": "absent_error",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "9d0f7b6b8801310ee3584b4de88d4b6737fe1b27883e51b41b59497e3e20e260"
+    },
+    {
+      "case": "continuity",
+      "revision": "c807d3f507bf15300e4f40449acca40001a6121e",
+      "version": "0.15.6",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "e492478a0426db93b86c73ca053dda548e2eedbed3f32a797d1073d3033ec843"
+    },
+    {
+      "case": "local_root",
+      "revision": "c807d3f507bf15300e4f40449acca40001a6121e",
+      "version": "0.15.6",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 7b3b80b946b8f1d27b7533f068eda84c25427061",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob 67ab35dbba22492458abd37cc3d8a815bc1ec90d"
+      },
+      "binary": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": false,
+      "observed": "relative_refused",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "f898519b793093eef28b912f30c711f5b1bcd78491c30835b6825238b0ce948c"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "c807d3f507bf15300e4f40449acca40001a6121e",
+      "version": "0.15.6",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 7b3b80b946b8f1d27b7533f068eda84c25427061",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob b3e7fae4093dbe47fbd8753a26e794e7d5d9f6f2"
+      },
+      "binary": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": false,
+      "observed": "needs-user-review",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "fcb1213e6a3fba012e0a5bec0806c7b49a09d966322a25346d6468103e766d8f"
+    },
+    {
+      "case": "same_name",
+      "revision": "c807d3f507bf15300e4f40449acca40001a6121e",
+      "version": "0.15.6",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623"
+      },
+      "binary": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": false,
+      "observed": "second_root_accepted",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "6778c7dccbc193c4a8507189cf17d5844072c33106b5fb930f916e3aeb3f139e"
+    },
+    {
+      "case": "absent_root",
+      "revision": "c807d3f507bf15300e4f40449acca40001a6121e",
+      "version": "0.15.6",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 3804183942f61e8af20f38e19a02d186368006ab",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 2835de74f57498cfd473e0f2904d434b6765cf84"
+      },
+      "binary": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": false,
+      "observed": "absent_error",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "8b52593067fa0ea0adabac8c7ad1ed496c97c1c0e8a6435581a77fe51ef249dd"
+    },
+    {
+      "case": "continuity",
+      "revision": "889b7c62aa18fb8d80b4aa19de2e38d2f66445a1",
+      "version": "0.15.6",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "05f45b90f4195e665f7806b403220f3001adbe3a918de3097ae7d500a016c603"
+    },
+    {
+      "case": "local_root",
+      "revision": "889b7c62aa18fb8d80b4aa19de2e38d2f66445a1",
+      "version": "0.15.6",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 7b3b80b946b8f1d27b7533f068eda84c25427061",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob 67ab35dbba22492458abd37cc3d8a815bc1ec90d"
+      },
+      "binary": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": false,
+      "observed": "relative_refused",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "4672d49d95790b692aee9df0ccb913b08861ab996ac0b0ff5dc626202591a469"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "889b7c62aa18fb8d80b4aa19de2e38d2f66445a1",
+      "version": "0.15.6",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 7b3b80b946b8f1d27b7533f068eda84c25427061",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob b3e7fae4093dbe47fbd8753a26e794e7d5d9f6f2"
+      },
+      "binary": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": false,
+      "observed": "needs-user-review",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "7603ade67dd53bd6b2f894ac31cb38cf05e2900e6ab7948ea51549c0a644f3d7"
+    },
+    {
+      "case": "same_name",
+      "revision": "889b7c62aa18fb8d80b4aa19de2e38d2f66445a1",
+      "version": "0.15.6",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623"
+      },
+      "binary": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": false,
+      "observed": "second_root_accepted",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "2935fc0556baeb29befe0c4a36b957a9b03bc3959b4ec4c15a1bc87aa36f4a02"
+    },
+    {
+      "case": "absent_root",
+      "revision": "889b7c62aa18fb8d80b4aa19de2e38d2f66445a1",
+      "version": "0.15.6",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 3804183942f61e8af20f38e19a02d186368006ab",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 2835de74f57498cfd473e0f2904d434b6765cf84"
+      },
+      "binary": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": false,
+      "observed": "absent_error",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "a9d315323b0c7750160fe5a6abe43262f142ddd65c9ee96de942239b646a0f12"
+    },
+    {
+      "case": "continuity",
+      "revision": "8319b40d848ac9d2da0df513bb54350b47e8f0bd",
+      "version": "0.15.7",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "9f434d9954ac46cb900edb6bc4eb2cfcf2d80e25ac096cf13e8b1bb3647bdf29"
+    },
+    {
+      "case": "local_root",
+      "revision": "8319b40d848ac9d2da0df513bb54350b47e8f0bd",
+      "version": "0.15.7",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 7b3b80b946b8f1d27b7533f068eda84c25427061",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob 67ab35dbba22492458abd37cc3d8a815bc1ec90d"
+      },
+      "binary": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": false,
+      "observed": "relative_refused",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "722849cf61526d53f47f7f07750512f815d17ae4909980372c73605413894b3a"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "8319b40d848ac9d2da0df513bb54350b47e8f0bd",
+      "version": "0.15.7",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 7b3b80b946b8f1d27b7533f068eda84c25427061",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob b3e7fae4093dbe47fbd8753a26e794e7d5d9f6f2"
+      },
+      "binary": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": false,
+      "observed": "needs-user-review",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "92e6f28dfc00138f22696ec0555986eeccede4d1c786edfaf5f594109fd644e2"
+    },
+    {
+      "case": "same_name",
+      "revision": "8319b40d848ac9d2da0df513bb54350b47e8f0bd",
+      "version": "0.15.7",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623"
+      },
+      "binary": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": false,
+      "observed": "second_root_accepted",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "e19c03c48b2886a811b02aa9f6f0fc8162a60125a5f5bdb8566b9d2df521fa9d"
+    },
+    {
+      "case": "absent_root",
+      "revision": "8319b40d848ac9d2da0df513bb54350b47e8f0bd",
+      "version": "0.15.7",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 3804183942f61e8af20f38e19a02d186368006ab",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 66987b3faa144a6070bf953a3f441b85d98246a2"
+      },
+      "binary": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": false,
+      "observed": "absent_error",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "c416a42897c833cd86e6693b0dd1252036c41daf2dc8c2bcfab98dcadf5b9f6c"
+    },
+    {
+      "case": "continuity",
+      "revision": "7d7e94336310c5f1a7a45fbd1bc7ef2ae95d368a",
+      "version": "0.15.7",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "f446cd368a9655dfdf41cc0f5f81dacaaeb3cfe8b2ab9d05c8b1986b62c2a0cd"
+    },
+    {
+      "case": "local_root",
+      "revision": "7d7e94336310c5f1a7a45fbd1bc7ef2ae95d368a",
+      "version": "0.15.7",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 7b3b80b946b8f1d27b7533f068eda84c25427061",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob 67ab35dbba22492458abd37cc3d8a815bc1ec90d"
+      },
+      "binary": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": false,
+      "observed": "relative_refused",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "7fd2f1e39576b66e63bc7dad3ff2735a743362513c1f95787a657a1a3262e3f3"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "7d7e94336310c5f1a7a45fbd1bc7ef2ae95d368a",
+      "version": "0.15.7",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 7b3b80b946b8f1d27b7533f068eda84c25427061",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob b3e7fae4093dbe47fbd8753a26e794e7d5d9f6f2"
+      },
+      "binary": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": false,
+      "observed": "needs-user-review",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "681e2231d7dc068c62b268d57d89e2d51de8cb42ce35912411b37abf1742e0c9"
+    },
+    {
+      "case": "same_name",
+      "revision": "7d7e94336310c5f1a7a45fbd1bc7ef2ae95d368a",
+      "version": "0.15.7",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623"
+      },
+      "binary": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": false,
+      "observed": "second_root_accepted",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "62fad204d5e43a90196d6b72522cea5c33061891d7aefc8e4f408f52b105a557"
+    },
+    {
+      "case": "absent_root",
+      "revision": "7d7e94336310c5f1a7a45fbd1bc7ef2ae95d368a",
+      "version": "0.15.7",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 3804183942f61e8af20f38e19a02d186368006ab",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 66987b3faa144a6070bf953a3f441b85d98246a2"
+      },
+      "binary": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": false,
+      "observed": "absent_error",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "7b74f6c0964ef9b5afe80483b827f1cd130ae2f2f74ea62c9a4d7fa76c1edaa6"
+    },
+    {
+      "case": "continuity",
+      "revision": "db2034ace4d1f7a027f0e67d38be4787e0028953",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "06d3ee443092c693a4d30ab812050e0af324e39283741ce351145d049b574f3f"
+    },
+    {
+      "case": "local_root",
+      "revision": "db2034ace4d1f7a027f0e67d38be4787e0028953",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 4cd1483f4162dbd6759addac0d1217b8e31db5cb",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob decae414d862c0d9c78c76ef29ed24cb38f461e3"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "f3a8b4ea5b78f2e48e888312ca15585556e4ab5473ff27bf3f9694b7021a93c8"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "db2034ace4d1f7a027f0e67d38be4787e0028953",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 4cd1483f4162dbd6759addac0d1217b8e31db5cb",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob b3e7fae4093dbe47fbd8753a26e794e7d5d9f6f2"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": false,
+      "observed": "needs-user-review",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "5a5f8abbd708a0562c616bfb0e61ade460d20a494f48a9324cb79718e21024a4"
+    },
+    {
+      "case": "same_name",
+      "revision": "db2034ace4d1f7a027f0e67d38be4787e0028953",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": false,
+      "observed": "second_root_accepted",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "0c2f9b7cda3a47e326f266c50d309a7afa7e0708f528295d4a1e391674d60889"
+    },
+    {
+      "case": "absent_root",
+      "revision": "db2034ace4d1f7a027f0e67d38be4787e0028953",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 3804183942f61e8af20f38e19a02d186368006ab",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 66987b3faa144a6070bf953a3f441b85d98246a2"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": false,
+      "observed": "absent_error",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "32f09b37ff99e9a4bef3c51d590c1fa10b64b7ebd9c20b551e4c9b5ba664896a"
+    },
+    {
+      "case": "continuity",
+      "revision": "db98ef22403c9f63769859b310b81c23fc80d5a7",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "3f837fca212fbd989951872e41cc419c54c3a86789894062a8dfffe9bb95e308"
+    },
+    {
+      "case": "local_root",
+      "revision": "db98ef22403c9f63769859b310b81c23fc80d5a7",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 4cd1483f4162dbd6759addac0d1217b8e31db5cb",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob decae414d862c0d9c78c76ef29ed24cb38f461e3"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "13bab1e7195709818981d6103949f6d0ec15a5f4a6b2b333eecd0d7bd1cbc61c"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "db98ef22403c9f63769859b310b81c23fc80d5a7",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 4cd1483f4162dbd6759addac0d1217b8e31db5cb",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob b3e7fae4093dbe47fbd8753a26e794e7d5d9f6f2"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": false,
+      "observed": "needs-user-review",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "5a9c997d79d4ab8ad505ea9ca8db78e86631deb93fee5a6268bcdeb47e077e6d"
+    },
+    {
+      "case": "same_name",
+      "revision": "db98ef22403c9f63769859b310b81c23fc80d5a7",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": false,
+      "observed": "second_root_accepted",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "a252b0ffb7ba9d92d71702e69c049483608ccb432bb364f2b9b2436a097f79e7"
+    },
+    {
+      "case": "absent_root",
+      "revision": "db98ef22403c9f63769859b310b81c23fc80d5a7",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 3804183942f61e8af20f38e19a02d186368006ab",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 66987b3faa144a6070bf953a3f441b85d98246a2"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": false,
+      "observed": "absent_error",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "40d373f651f0d635a0a43840e11510e1b271210bacee2be259712e8eef30b597"
+    },
+    {
+      "case": "continuity",
+      "revision": "5cb649d82d6e4ef6c200bb2c8552644fdd9a0375",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "703c31a01621f7b157316b854951ba5a3439d8dd102ddb40ab37ea4228d96d06"
+    },
+    {
+      "case": "local_root",
+      "revision": "5cb649d82d6e4ef6c200bb2c8552644fdd9a0375",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 4cd1483f4162dbd6759addac0d1217b8e31db5cb",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob decae414d862c0d9c78c76ef29ed24cb38f461e3"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "c6893be393573b6452c9cca93854fa35d769f402e92ca88eb43cb227fa3f34ef"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "5cb649d82d6e4ef6c200bb2c8552644fdd9a0375",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 4cd1483f4162dbd6759addac0d1217b8e31db5cb",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob b3e7fae4093dbe47fbd8753a26e794e7d5d9f6f2"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": false,
+      "observed": "needs-user-review",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "679c3f467ad3d1a82b688354b13346d9116b786e6760fa3637544e82f76bd1ef"
+    },
+    {
+      "case": "same_name",
+      "revision": "5cb649d82d6e4ef6c200bb2c8552644fdd9a0375",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": false,
+      "observed": "second_root_accepted",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "ad8cd98568ba2ca9634115ed0467ef8b39733d810d8beaff029af280b8af35a7"
+    },
+    {
+      "case": "absent_root",
+      "revision": "5cb649d82d6e4ef6c200bb2c8552644fdd9a0375",
+      "version": "0.15.8",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 3804183942f61e8af20f38e19a02d186368006ab",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 66987b3faa144a6070bf953a3f441b85d98246a2"
+      },
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": false,
+      "observed": "absent_error",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "7ba7355b369be514e849d89fce0b50d0e7b2db7db97049a6fc0bf50bd730df9f"
+    },
+    {
+      "case": "continuity",
+      "revision": "c681eded0d30026b8ed7cc7620679cdcf3efa8ae",
+      "version": "0.15.9",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "77b9a3f23148b1e0ee9ae8c36888fba506f9c661fff79ae744429b65883e517b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "aa23454435f2e4a69113736636e638e4a4add91a4b25dab40ae173ebd886bfc2"
+    },
+    {
+      "case": "local_root",
+      "revision": "c681eded0d30026b8ed7cc7620679cdcf3efa8ae",
+      "version": "0.15.9",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob ea0e406749d130a88f00dc1fbfec776f600f0326",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob decae414d862c0d9c78c76ef29ed24cb38f461e3"
+      },
+      "binary": "77b9a3f23148b1e0ee9ae8c36888fba506f9c661fff79ae744429b65883e517b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "fa243bebe2b234ef8baaacaf8295593458bd8f4dccfa1252bbd3c62f18a210d3"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "c681eded0d30026b8ed7cc7620679cdcf3efa8ae",
+      "version": "0.15.9",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob ea0e406749d130a88f00dc1fbfec776f600f0326",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob 721fb4f54f5c598c00393d1ccf242ccbe6e87d29"
+      },
+      "binary": "77b9a3f23148b1e0ee9ae8c36888fba506f9c661fff79ae744429b65883e517b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": true,
+      "observed": "configured-awaiting-proof",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "236b6288817be05c46eee5ed2a1cdf92b09b24825237a4af2b5abd9319cac249"
+    },
+    {
+      "case": "same_name",
+      "revision": "c681eded0d30026b8ed7cc7620679cdcf3efa8ae",
+      "version": "0.15.9",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623"
+      },
+      "binary": "77b9a3f23148b1e0ee9ae8c36888fba506f9c661fff79ae744429b65883e517b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": false,
+      "observed": "second_root_accepted",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "9315096b97b7eb4997fc415781e90967181d56690c15c5a33ca1d6d32a04e1d1"
+    },
+    {
+      "case": "absent_root",
+      "revision": "c681eded0d30026b8ed7cc7620679cdcf3efa8ae",
+      "version": "0.15.9",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 3804183942f61e8af20f38e19a02d186368006ab",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 66987b3faa144a6070bf953a3f441b85d98246a2"
+      },
+      "binary": "77b9a3f23148b1e0ee9ae8c36888fba506f9c661fff79ae744429b65883e517b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": false,
+      "observed": "absent_error",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "9681badb27ef9f5b9aa2dca077a4515070678f97de20ac6e857e789b142f31c2"
+    },
+    {
+      "case": "continuity",
+      "revision": "fe7b6f01c490466a301b7367dbca587a10d05815",
+      "version": "0.15.10",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "111ff24cd28f44f35d645044f0c9aa6c2c93928da180148265e44bed8feb3d4e",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "5f8b5f62bfcd0243148620009b9f714cf98de05ce00348d23a331fd58cf519d9"
+    },
+    {
+      "case": "local_root",
+      "revision": "fe7b6f01c490466a301b7367dbca587a10d05815",
+      "version": "0.15.10",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob ea0e406749d130a88f00dc1fbfec776f600f0326",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob 8a71cbb8628456d62dca45c2d3dc6e1c1e74f815"
+      },
+      "binary": "111ff24cd28f44f35d645044f0c9aa6c2c93928da180148265e44bed8feb3d4e",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "2b84a763799b0a20bc69f09d484cbc3717abef46ad4fa8c3ff5bd0feda249ce6"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "fe7b6f01c490466a301b7367dbca587a10d05815",
+      "version": "0.15.10",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob ea0e406749d130a88f00dc1fbfec776f600f0326",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob 721fb4f54f5c598c00393d1ccf242ccbe6e87d29"
+      },
+      "binary": "111ff24cd28f44f35d645044f0c9aa6c2c93928da180148265e44bed8feb3d4e",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": true,
+      "observed": "configured-awaiting-proof",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "db1ee31681a879854bfbba8dd239f231c1f137176caa8f2f53fe147f518bf928"
+    },
+    {
+      "case": "same_name",
+      "revision": "fe7b6f01c490466a301b7367dbca587a10d05815",
+      "version": "0.15.10",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623"
+      },
+      "binary": "111ff24cd28f44f35d645044f0c9aa6c2c93928da180148265e44bed8feb3d4e",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": false,
+      "observed": "second_root_accepted",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "c6ee409ffdb58907e351739d35e81ad027172e2bca7eeb9ab407d158ef2e2b99"
+    },
+    {
+      "case": "absent_root",
+      "revision": "fe7b6f01c490466a301b7367dbca587a10d05815",
+      "version": "0.15.10",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 3804183942f61e8af20f38e19a02d186368006ab",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 66987b3faa144a6070bf953a3f441b85d98246a2"
+      },
+      "binary": "111ff24cd28f44f35d645044f0c9aa6c2c93928da180148265e44bed8feb3d4e",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": false,
+      "observed": "absent_error",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "4106c1f6e69cbaa3eb048fc286f684fc80f65e6c53c4d4fbf116559220dd86cf"
+    },
+    {
+      "case": "continuity",
+      "revision": "11879690ae34ea8d8c415d70692fba6918a24838",
+      "version": "0.15.11",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob bf2150c57a25bba0faf50f54b829ded8fb0ce50d",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "040ccee9152dec98fdfa2245ab678caa2ccd9851e6d5d6950a25c627f844c627",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "aa44559faba79fcf685d22122f4650cfed893e2ee25b5ad2ffe5ab4d873c3ff4"
+    },
+    {
+      "case": "local_root",
+      "revision": "11879690ae34ea8d8c415d70692fba6918a24838",
+      "version": "0.15.11",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob ea0e406749d130a88f00dc1fbfec776f600f0326",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob 8a71cbb8628456d62dca45c2d3dc6e1c1e74f815"
+      },
+      "binary": "040ccee9152dec98fdfa2245ab678caa2ccd9851e6d5d6950a25c627f844c627",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "8ad4debe248fc3daa4b651dccef44e8e4aac95fc6bd310ab6c22c4a014e84014"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "11879690ae34ea8d8c415d70692fba6918a24838",
+      "version": "0.15.11",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob ea0e406749d130a88f00dc1fbfec776f600f0326",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob d29afcfbd107778482c8eb08a9569ec5b1ce74f1"
+      },
+      "binary": "040ccee9152dec98fdfa2245ab678caa2ccd9851e6d5d6950a25c627f844c627",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": true,
+      "observed": "configured-awaiting-proof",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "8638fe3e922285704cd4b5041417773f57487323d9137b4c7488dddf2c1856a0"
+    },
+    {
+      "case": "same_name",
+      "revision": "11879690ae34ea8d8c415d70692fba6918a24838",
+      "version": "0.15.11",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob bf2150c57a25bba0faf50f54b829ded8fb0ce50d"
+      },
+      "binary": "040ccee9152dec98fdfa2245ab678caa2ccd9851e6d5d6950a25c627f844c627",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": true,
+      "observed": "collision_blocked",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "a2e744ff459a39de666de585f177094cb96db1a1fbf1e3f7b31a2209c56492f8"
+    },
+    {
+      "case": "absent_root",
+      "revision": "11879690ae34ea8d8c415d70692fba6918a24838",
+      "version": "0.15.11",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 3804183942f61e8af20f38e19a02d186368006ab",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 66987b3faa144a6070bf953a3f441b85d98246a2"
+      },
+      "binary": "040ccee9152dec98fdfa2245ab678caa2ccd9851e6d5d6950a25c627f844c627",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": false,
+      "observed": "absent_error",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "247f75c187ed36e1107268687bb0e6ec6037fbe1e4a8d0c034dbc2267933db3e"
+    },
+    {
+      "case": "continuity",
+      "revision": "e9433e281c9743988a194f5af36a8258f2b9cc68",
+      "version": "0.15.12",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob bf2150c57a25bba0faf50f54b829ded8fb0ce50d",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "1a8df6cb7d5d9855c76df472ed0b9344e33c8d1afb39596e498abbe89d2e2a94",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "3212a545033c71712f5dae9266f385f26cd58ff732a30864e14cf3f45f2fb155"
+    },
+    {
+      "case": "local_root",
+      "revision": "e9433e281c9743988a194f5af36a8258f2b9cc68",
+      "version": "0.15.12",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob ea0e406749d130a88f00dc1fbfec776f600f0326",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob 8a71cbb8628456d62dca45c2d3dc6e1c1e74f815"
+      },
+      "binary": "1a8df6cb7d5d9855c76df472ed0b9344e33c8d1afb39596e498abbe89d2e2a94",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "d7555d053589197401e0defbe8c890516fddc3cd44e3f33fc273c4bd03f4fd80"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "e9433e281c9743988a194f5af36a8258f2b9cc68",
+      "version": "0.15.12",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob ea0e406749d130a88f00dc1fbfec776f600f0326",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob d29afcfbd107778482c8eb08a9569ec5b1ce74f1"
+      },
+      "binary": "1a8df6cb7d5d9855c76df472ed0b9344e33c8d1afb39596e498abbe89d2e2a94",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": true,
+      "observed": "configured-awaiting-proof",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "7784eeb722ab9a811e5b865b6936ea8ed51afcb2211a2592846f3a450eef1d57"
+    },
+    {
+      "case": "same_name",
+      "revision": "e9433e281c9743988a194f5af36a8258f2b9cc68",
+      "version": "0.15.12",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob bf2150c57a25bba0faf50f54b829ded8fb0ce50d"
+      },
+      "binary": "1a8df6cb7d5d9855c76df472ed0b9344e33c8d1afb39596e498abbe89d2e2a94",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": true,
+      "observed": "collision_blocked",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "0ab627a0be900fc120077e1801be2fc3d6b198b9af13a062715e62a12041a569"
+    },
+    {
+      "case": "absent_root",
+      "revision": "e9433e281c9743988a194f5af36a8258f2b9cc68",
+      "version": "0.15.12",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 3804183942f61e8af20f38e19a02d186368006ab",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 66987b3faa144a6070bf953a3f441b85d98246a2"
+      },
+      "binary": "1a8df6cb7d5d9855c76df472ed0b9344e33c8d1afb39596e498abbe89d2e2a94",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": false,
+      "observed": "absent_error",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "80346146b2b9acbded175174683ec61f4ac8349e4b8d248a24292061f77909a2"
+    },
+    {
+      "case": "continuity",
+      "revision": "f719c34cfac06a483867b16c8a14e129833dbe9c",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob bf2150c57a25bba0faf50f54b829ded8fb0ce50d",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "ad189ce92a216aaeace1a636727101044735cb36494b15a5b714f7ec237007e3",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "6efa066aaadd2ff8051bb0544c418b409f5921c9210ffc25cee7c9563a8273c8"
+    },
+    {
+      "case": "local_root",
+      "revision": "f719c34cfac06a483867b16c8a14e129833dbe9c",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob f495597104420c7c263bdca16fa1a2c5fc83f25b",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob 8a71cbb8628456d62dca45c2d3dc6e1c1e74f815"
+      },
+      "binary": "ad189ce92a216aaeace1a636727101044735cb36494b15a5b714f7ec237007e3",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "714005bf1e6015570a1d009c713c963242a2c4818d838963befa9e3ed053c6a9"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "f719c34cfac06a483867b16c8a14e129833dbe9c",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob f495597104420c7c263bdca16fa1a2c5fc83f25b",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob d29afcfbd107778482c8eb08a9569ec5b1ce74f1"
+      },
+      "binary": "ad189ce92a216aaeace1a636727101044735cb36494b15a5b714f7ec237007e3",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": true,
+      "observed": "configured-awaiting-proof",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "c1b3c788284eb68e9d8a84fe8c1d078dab614ea63b85b78a778416462bb68045"
+    },
+    {
+      "case": "same_name",
+      "revision": "f719c34cfac06a483867b16c8a14e129833dbe9c",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob bf2150c57a25bba0faf50f54b829ded8fb0ce50d"
+      },
+      "binary": "ad189ce92a216aaeace1a636727101044735cb36494b15a5b714f7ec237007e3",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": true,
+      "observed": "collision_blocked",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "5d270d0b55d345d90534d2cf5877c3875e5fadd1b9193ed61ad357bb1b9745c1"
+    },
+    {
+      "case": "absent_root",
+      "revision": "f719c34cfac06a483867b16c8a14e129833dbe9c",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob daf4d22446e09c0eef0aa517558f5d06b64e78d6",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob b50aa96f87f971f7fb42db2cbf729f9c784f6bdf"
+      },
+      "binary": "ad189ce92a216aaeace1a636727101044735cb36494b15a5b714f7ec237007e3",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": true,
+      "observed": "absent_skipped",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "0400064a151b0650692d17a4fb46b734219dbea62ad3b9c49913068322be7fec"
+    },
+    {
+      "case": "continuity",
+      "revision": "00591d469ea99631241b09a58e78a84b6c3a88b8",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob bf2150c57a25bba0faf50f54b829ded8fb0ce50d",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "94ea78677cf5a69894606cd71e241710c05d3a552733fe04a1c8345fe783b9d9"
+    },
+    {
+      "case": "local_root",
+      "revision": "00591d469ea99631241b09a58e78a84b6c3a88b8",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 14b94bd9938d900023626fbf4c7179d128acac5e",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob 8a71cbb8628456d62dca45c2d3dc6e1c1e74f815"
+      },
+      "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "6c69ce9352b21ace09fa92c94ce3f40c3ca54f4af068e4c67058777d69af8478"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "00591d469ea99631241b09a58e78a84b6c3a88b8",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 14b94bd9938d900023626fbf4c7179d128acac5e",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob d29afcfbd107778482c8eb08a9569ec5b1ce74f1"
+      },
+      "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": true,
+      "observed": "configured-awaiting-proof",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "25e223aa87bb019e2c450067cd9d1ce87def0daddf4d1a73644167cfc19c0d87"
+    },
+    {
+      "case": "same_name",
+      "revision": "00591d469ea99631241b09a58e78a84b6c3a88b8",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob bf2150c57a25bba0faf50f54b829ded8fb0ce50d"
+      },
+      "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": true,
+      "observed": "collision_blocked",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "da76136730791893b2b12b68cfb1f93aa87dca22a578f283f2efcc81a18b3711"
+    },
+    {
+      "case": "absent_root",
+      "revision": "00591d469ea99631241b09a58e78a84b6c3a88b8",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob daf4d22446e09c0eef0aa517558f5d06b64e78d6",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob b50aa96f87f971f7fb42db2cbf729f9c784f6bdf"
+      },
+      "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": true,
+      "observed": "absent_skipped",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "1f2aa5dd1a537d96f69c7148bdd912a75523dd3712a37a0f4f4b87ad9e1c1d68"
+    },
+    {
+      "case": "continuity",
+      "revision": "31d7aaf5647b0325233fcf5551eed4ba23d37fce",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob bf2150c57a25bba0faf50f54b829ded8fb0ce50d",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "7f43f9f8c32342f6cd95802d77f7582a4c2e6db3168fa416ccbd08299fe1b437"
+    },
+    {
+      "case": "local_root",
+      "revision": "31d7aaf5647b0325233fcf5551eed4ba23d37fce",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 14b94bd9938d900023626fbf4c7179d128acac5e",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob 8a71cbb8628456d62dca45c2d3dc6e1c1e74f815"
+      },
+      "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "54e6fe9272a968f147bda0ec72fe9c12472a5859ee8c02733b281993bdde48b8"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "31d7aaf5647b0325233fcf5551eed4ba23d37fce",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 14b94bd9938d900023626fbf4c7179d128acac5e",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob d29afcfbd107778482c8eb08a9569ec5b1ce74f1"
+      },
+      "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": true,
+      "observed": "configured-awaiting-proof",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "6a61f082c1fb3018872c42d9f36b9ab5c66b7caedc14b3dc588b2d40c5cbf8c3"
+    },
+    {
+      "case": "same_name",
+      "revision": "31d7aaf5647b0325233fcf5551eed4ba23d37fce",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob bf2150c57a25bba0faf50f54b829ded8fb0ce50d"
+      },
+      "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": true,
+      "observed": "collision_blocked",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "1d93b9d4aa3e15f4aa66f76c40f7bf17af32c8a3b98a0c578cc410c5fea405f1"
+    },
+    {
+      "case": "absent_root",
+      "revision": "31d7aaf5647b0325233fcf5551eed4ba23d37fce",
+      "version": "0.15.13",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob daf4d22446e09c0eef0aa517558f5d06b64e78d6",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob b50aa96f87f971f7fb42db2cbf729f9c784f6bdf"
+      },
+      "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": true,
+      "observed": "absent_skipped",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "17dd512d9d0ceb17b5c87952203c9f26e87becdacf06f0bd7190cb534d938fd7"
+    },
+    {
+      "case": "continuity",
+      "revision": "86b4cc0549b2734db86a3ca3034591dd392a0df1",
+      "version": "0.15.14",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob c8ddc49cde3c529463c0bb9959bb2e1191ff2db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 59423b9f76be8b53eac5aa6eca1ba440fbe403cc",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 447fc6853c3c568878a99868bcdb0d48f7fe1378"
+      },
+      "binary": "622b68a4a6eee021c3af457da1301fc514dd8e1fe3b4f139688923feb60e7ad8",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "f6b5d299f6896b2eefb57c41045003cc2beab9ee6ae565d11e6084996505cc0d"
+    },
+    {
+      "case": "local_root",
+      "revision": "86b4cc0549b2734db86a3ca3034591dd392a0df1",
+      "version": "0.15.14",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 3cdaff624de1ccf743faaa532c0476472edbf5d4",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob 39ba461fe977e482fd01895997b4210c677432aa"
+      },
+      "binary": "622b68a4a6eee021c3af457da1301fc514dd8e1fe3b4f139688923feb60e7ad8",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "3bb320df79d71db6f0bf1d275f86ef0dba09b77e2f0438c9713a97bb8d18bb51"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "86b4cc0549b2734db86a3ca3034591dd392a0df1",
+      "version": "0.15.14",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 3cdaff624de1ccf743faaa532c0476472edbf5d4",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob d29afcfbd107778482c8eb08a9569ec5b1ce74f1"
+      },
+      "binary": "622b68a4a6eee021c3af457da1301fc514dd8e1fe3b4f139688923feb60e7ad8",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": true,
+      "observed": "configured-awaiting-proof",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "24d1882706226e253f1b888a0176e836dbd564a219c42cd48b0ffc9a7759551c"
+    },
+    {
+      "case": "same_name",
+      "revision": "86b4cc0549b2734db86a3ca3034591dd392a0df1",
+      "version": "0.15.14",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 59423b9f76be8b53eac5aa6eca1ba440fbe403cc"
+      },
+      "binary": "622b68a4a6eee021c3af457da1301fc514dd8e1fe3b4f139688923feb60e7ad8",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": true,
+      "observed": "collision_blocked",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "48ff015edbaaf3a9185aef1a0668482bda98a785dbcc9dc35ebaca307dc64d04"
+    },
+    {
+      "case": "absent_root",
+      "revision": "86b4cc0549b2734db86a3ca3034591dd392a0df1",
+      "version": "0.15.14",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 1ce219fc41ea6a50cf5dbb22b435353c3ffe200e",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 51e9f47855c783a4ad214690f96172c69d525483"
+      },
+      "binary": "622b68a4a6eee021c3af457da1301fc514dd8e1fe3b4f139688923feb60e7ad8",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": true,
+      "observed": "absent_skipped",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "f03fabeb626f3134d7b265a162f203148037172a47d762baf2e726fac024eea7"
+    },
+    {
+      "case": "continuity",
+      "revision": "e1811b4093456e8db09df31e78390e8189046d44",
+      "version": "0.15.14",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob c8ddc49cde3c529463c0bb9959bb2e1191ff2db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 59423b9f76be8b53eac5aa6eca1ba440fbe403cc",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 447fc6853c3c568878a99868bcdb0d48f7fe1378"
+      },
+      "binary": "3ade596dde972190eea6f7cc6ce109ade45c84809b7913c4c4c6b72c2e703366",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "863eb590c1e5615882d33156e7257a798a78b9023b25608c3da193e0f56beebe"
+    },
+    {
+      "case": "local_root",
+      "revision": "e1811b4093456e8db09df31e78390e8189046d44",
+      "version": "0.15.14",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 3cdaff624de1ccf743faaa532c0476472edbf5d4",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob 39ba461fe977e482fd01895997b4210c677432aa"
+      },
+      "binary": "3ade596dde972190eea6f7cc6ce109ade45c84809b7913c4c4c6b72c2e703366",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "66ab7a082102892036c7cae7eed6e78e80ac920617d2a3bc52d304795cce437e"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "e1811b4093456e8db09df31e78390e8189046d44",
+      "version": "0.15.14",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 3cdaff624de1ccf743faaa532c0476472edbf5d4",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob d29afcfbd107778482c8eb08a9569ec5b1ce74f1"
+      },
+      "binary": "3ade596dde972190eea6f7cc6ce109ade45c84809b7913c4c4c6b72c2e703366",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": true,
+      "observed": "configured-awaiting-proof",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "4b42da502e56fd2d21b9c6b07f4c1c8eed4e0e40249fd7160caeac3a21bfb277"
+    },
+    {
+      "case": "same_name",
+      "revision": "e1811b4093456e8db09df31e78390e8189046d44",
+      "version": "0.15.14",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 59423b9f76be8b53eac5aa6eca1ba440fbe403cc"
+      },
+      "binary": "3ade596dde972190eea6f7cc6ce109ade45c84809b7913c4c4c6b72c2e703366",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": true,
+      "observed": "collision_blocked",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "60a3064e485d1877e08c56af35293b617543d5c04d04189e2fb0699cfb73e1ac"
+    },
+    {
+      "case": "absent_root",
+      "revision": "e1811b4093456e8db09df31e78390e8189046d44",
+      "version": "0.15.14",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 1ce219fc41ea6a50cf5dbb22b435353c3ffe200e",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 51e9f47855c783a4ad214690f96172c69d525483"
+      },
+      "binary": "3ade596dde972190eea6f7cc6ce109ade45c84809b7913c4c4c6b72c2e703366",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": true,
+      "observed": "absent_skipped",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "680998b356edfbb07385bc4db79c7d51faabaa00314733803d035d6173ff47d7"
+    },
+    {
+      "case": "continuity",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "version": "0.15.16",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob d62a94fa6c81a55c0b911254e76ff9e18fb77339",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 1d95834700f88c2c0c5ab679e80ac1cfc8d540ab",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 447fc6853c3c568878a99868bcdb0d48f7fe1378"
+      },
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "d1002fe6d9fca11e0ec52828b10c010c3b1f20235b303f574b05cb7bddbd8681"
+    },
+    {
+      "case": "local_root",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "version": "0.15.16",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 9006d08466a5a0a2a1cff734246c17e9762de232",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob d70d90ccce1af1faea7ae10448674b191d029b08"
+      },
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "1dc227ce605131ef3c50b577d02ba56f47aed67e32f176cea53b229b4bda8fab"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "version": "0.15.16",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 9006d08466a5a0a2a1cff734246c17e9762de232",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob cdc15f2c4962a3100ed6a466db5798951382e814"
+      },
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": true,
+      "observed": "configured-awaiting-proof",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "92ecf6cf9cf13829882fe985c69f5a5467be3dc9b6917f89a40907529ec1d7af"
+    },
+    {
+      "case": "same_name",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "version": "0.15.16",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 1d95834700f88c2c0c5ab679e80ac1cfc8d540ab"
+      },
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": true,
+      "observed": "collision_blocked",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "890f8ba12092929aab2a7230d29d655bece22a1d7c679f4ae8cc0367da84610c"
+    },
+    {
+      "case": "absent_root",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "version": "0.15.16",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 1ce219fc41ea6a50cf5dbb22b435353c3ffe200e",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 0de8fd842909da06b2fd2afe9061043d28194672"
+      },
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": true,
+      "observed": "absent_skipped",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "de239f0c359ca37275255e442e212eff9fad0c364fedfabf3f3724a8b98556e7"
+    },
+    {
+      "case": "finder",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "version": "0.15.16",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 blob 709739456d106d2d049d97a176bfb78dace5053f",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob d62a94fa6c81a55c0b911254e76ff9e18fb77339"
+      },
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "ok": false,
+      "observed": "regular_refused",
+      "controls": [
+        "clean_start",
+        "metadata_preserved",
+        "symlink_refused"
+      ],
+      "digest": "8359e5f03df112df5e37e04fe4abca205911a117be141ed0dcdd10a67b678937"
+    },
+    {
+      "case": "host",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "version": "0.15.16",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 68528fa89a03e1e381aaad6b3e4c4b2130b5b6be",
+        "plugin.json": "100644 blob 057117db121636f29dec3494c202ad3539c4d306"
+      },
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "observed": "turn_delivered",
+      "ok": true,
+      "model_calls": 1,
+      "host": "0.10.1",
+      "digest": "eed7f9fa5c5a34850b995d6ae552830cdb5699b5d0cc7aabb3841425f3d499d8"
+    },
+    {
+      "case": "host",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "version": "0.15.16",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 68528fa89a03e1e381aaad6b3e4c4b2130b5b6be",
+        "plugin.json": "100644 blob 057117db121636f29dec3494c202ad3539c4d306"
+      },
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "observed": "readonly_missing",
+      "ok": false,
+      "model_calls": 0,
+      "host": "0.11.3",
+      "digest": "fe7b42719ac42a2fbfcebabe9b4ebb61b560e3146631413458b2c3fddc2e7ce8"
+    },
+    {
+      "case": "host",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "version": "0.15.16",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 68528fa89a03e1e381aaad6b3e4c4b2130b5b6be",
+        "plugin.json": "100644 blob 057117db121636f29dec3494c202ad3539c4d306"
+      },
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "observed": "readonly_missing",
+      "ok": false,
+      "model_calls": 0,
+      "host": "0.19.0",
+      "digest": "8aba980a40a043ec3a5e7c6dadb12368104192dce2d3ad6c4afa670f9fb0a19f"
+    },
+    {
+      "case": "continuity",
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "version": "0.15.17",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob d62a94fa6c81a55c0b911254e76ff9e18fb77339",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 31c75ae3089c4108b484bbfb473d332af966c69f",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 528ea4962058ff83a7fe443773f8104e6673bd71"
+      },
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "b3a68386f68f188bc5bf323e951abf4720a5591a0947cab6a6330e7543fb6afd"
+    },
+    {
+      "case": "local_root",
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "version": "0.15.17",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 9006d08466a5a0a2a1cff734246c17e9762de232",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob d70d90ccce1af1faea7ae10448674b191d029b08"
+      },
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "d6f042676d5d569a36018f63728d9c7eb2947f826465d55f8e39da18c11e1893"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "version": "0.15.17",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 9006d08466a5a0a2a1cff734246c17e9762de232",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob cdc15f2c4962a3100ed6a466db5798951382e814"
+      },
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": true,
+      "observed": "configured-awaiting-proof",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "388035adef20596c5de0d536117428cf2b9b0185286e3d00758f251fd51bd916"
+    },
+    {
+      "case": "same_name",
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "version": "0.15.17",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 31c75ae3089c4108b484bbfb473d332af966c69f"
+      },
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": true,
+      "observed": "collision_blocked",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "126ac7b03dbe649a697fc3a9cb910fbb413a40fbe3efcb08b2d4bbbef3878c53"
+    },
+    {
+      "case": "absent_root",
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "version": "0.15.17",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 1ce219fc41ea6a50cf5dbb22b435353c3ffe200e",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 342d0a831d02307ed331d91cfee4e839d9b3c2b6"
+      },
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": true,
+      "observed": "absent_skipped",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "a238890e1d4398c17235dcfa2f5cfab438a406d1bba1cf8112a2dc9b6fe705e7"
+    },
+    {
+      "case": "finder",
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "version": "0.15.17",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 blob 709739456d106d2d049d97a176bfb78dace5053f",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob d62a94fa6c81a55c0b911254e76ff9e18fb77339"
+      },
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "ok": false,
+      "observed": "regular_refused",
+      "controls": [
+        "clean_start",
+        "metadata_preserved",
+        "symlink_refused"
+      ],
+      "digest": "cd6adcf497600bc0254c0c7e0d85fd57a4669837ed37555523b50dc90de6cd31"
+    },
+    {
+      "case": "host",
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "version": "0.15.17",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 45c99954b67ed52dffae4fa70be547ee3cac51ba",
+        "plugin.json": "100644 blob d56ef897b63221c22444778358dccad58927904b"
+      },
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "observed": "turn_delivered",
+      "ok": true,
+      "model_calls": 1,
+      "host": "0.10.1",
+      "digest": "9e2c30a08083142bc9755f4eedbb80cd98cb9ab4a357ca65e1233327c5575fb6"
+    },
+    {
+      "case": "host",
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "version": "0.15.17",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 45c99954b67ed52dffae4fa70be547ee3cac51ba",
+        "plugin.json": "100644 blob d56ef897b63221c22444778358dccad58927904b"
+      },
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "observed": "turn_delivered",
+      "ok": true,
+      "model_calls": 1,
+      "host": "0.11.3",
+      "digest": "9bd2ddb2ea630768bacfa9251ebb45e4e0d6239c3761d51e3074ec1175703422"
+    },
+    {
+      "case": "host",
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "version": "0.15.17",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 45c99954b67ed52dffae4fa70be547ee3cac51ba",
+        "plugin.json": "100644 blob d56ef897b63221c22444778358dccad58927904b"
+      },
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "observed": "turn_delivered",
+      "ok": true,
+      "model_calls": 1,
+      "host": "0.19.0",
+      "digest": "41ba30dd03258a889a12fa712432a15265cd0c7608e5c2506932b3d83ff7dc72"
+    },
+    {
+      "case": "continuity",
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "version": "0.15.18",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 31c75ae3089c4108b484bbfb473d332af966c69f",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 528ea4962058ff83a7fe443773f8104e6673bd71"
+      },
+      "binary": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "bd0260b84c8bb7bb105cd312376bdd9d2d282fe8c4b6b3279e2d73aa5fe3f968"
+    },
+    {
+      "case": "local_root",
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "version": "0.15.18",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob d70d90ccce1af1faea7ae10448674b191d029b08"
+      },
+      "binary": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "32937d61feed9f57c1cb2bea367a1ab76a29a60eed4fc61e32bc92ed42cc760e"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "version": "0.15.18",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob cdc15f2c4962a3100ed6a466db5798951382e814"
+      },
+      "binary": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": true,
+      "observed": "configured-awaiting-proof",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "69caf066b99e2d4abf3271f8d070fdfe2e651e3dcdf609ed434fa0f6bea47c17"
+    },
+    {
+      "case": "same_name",
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "version": "0.15.18",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 31c75ae3089c4108b484bbfb473d332af966c69f"
+      },
+      "binary": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": true,
+      "observed": "collision_blocked",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "f6fc2fbe5aefcd52a22faa4385e8f49107108651cacd59cf189d9501f8ba744c"
+    },
+    {
+      "case": "absent_root",
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "version": "0.15.18",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 1ce219fc41ea6a50cf5dbb22b435353c3ffe200e",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 342d0a831d02307ed331d91cfee4e839d9b3c2b6"
+      },
+      "binary": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": true,
+      "observed": "absent_skipped",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "1c773ecb75c272ce42395919e72b6d0c1928e15ef8e9ac155e808e0548d21a3d"
+    },
+    {
+      "case": "finder",
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "version": "0.15.18",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 blob 98ac51d3879c1eaf77cd31ac16e9ffdc2bbb3157",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd"
+      },
+      "binary": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "ok": true,
+      "observed": "regular_ignored",
+      "controls": [
+        "clean_start",
+        "metadata_preserved",
+        "symlink_refused"
+      ],
+      "digest": "f87e042f01f7e06319d22ece66318153c91e5b85adffb824e1f2b0b7195b2e6e"
+    },
+    {
+      "case": "host",
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "version": "0.15.18",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+        "plugin.json": "100644 blob 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+      },
+      "binary": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "observed": "turn_delivered",
+      "ok": true,
+      "model_calls": 1,
+      "host": "0.10.1",
+      "digest": "f110c94e94b0f3d050acdedf6ff2f3d685f19f2ba7a15d1a3ab40b664e991ef0"
+    },
+    {
+      "case": "host",
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "version": "0.15.18",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+        "plugin.json": "100644 blob 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+      },
+      "binary": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "observed": "turn_delivered",
+      "ok": true,
+      "model_calls": 1,
+      "host": "0.11.3",
+      "digest": "a5b7a53ff2370bfe6e196cf1d554dc6c4bf757e08016fff73d67859fd0a387bd"
+    },
+    {
+      "case": "host",
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "version": "0.15.18",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+        "plugin.json": "100644 blob 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+      },
+      "binary": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "observed": "turn_delivered",
+      "ok": true,
+      "model_calls": 1,
+      "host": "0.19.0",
+      "digest": "bbedd1e056067a1548cd84fc2d1a5e894a995b5d14c94a9b1428d82934c4bfa4"
+    },
+    {
+      "case": "continuity",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "version": "0.15.18",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob b730d2575feff16a152ffd40f4837184537408c8",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+      },
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "ok": true,
+      "observed": "note_recalled",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "7a71b8c4e2a3f3f2f7186668567db9f9d7cef698510e6c03afa618b4a1a3439c"
+    },
+    {
+      "case": "local_root",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "version": "0.15.18",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob d70d90ccce1af1faea7ae10448674b191d029b08"
+      },
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "ok": true,
+      "observed": "relative_accepted",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "3b583dafc6913748c90466d5db64d378ad5b77b29eb4133d6ae0d36824d1488c"
+    },
+    {
+      "case": "owner_edit",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "version": "0.15.18",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob cdc15f2c4962a3100ed6a466db5798951382e814"
+      },
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "ok": true,
+      "observed": "configured-awaiting-proof",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "a5ae74feca1090fffb51c60c32226f327b2307feaa47f99e587e712db16e4709"
+    },
+    {
+      "case": "same_name",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "version": "0.15.18",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob b730d2575feff16a152ffd40f4837184537408c8"
+      },
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "ok": true,
+      "observed": "collision_blocked",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "1c825a73b6621f8ddcd6608b4d095c1cb2e701a851b9fe057a5b16d1b5e2ff62"
+    },
+    {
+      "case": "absent_root",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "version": "0.15.18",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 1ce219fc41ea6a50cf5dbb22b435353c3ffe200e",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob fd32d6973991dcd4a3d1fce30561bb8c1a492016"
+      },
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "ok": true,
+      "observed": "absent_skipped",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "ed8f19a4e6acc1b36ec17024c1f7f7e21d66e5be614eea328e5d37e53ae1b4d7"
+    },
+    {
+      "case": "finder",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "version": "0.15.18",
+      "host_revision": null,
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 blob 98ac51d3879c1eaf77cd31ac16e9ffdc2bbb3157",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd"
+      },
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "ok": true,
+      "observed": "regular_ignored",
+      "controls": [
+        "clean_start",
+        "metadata_preserved",
+        "symlink_refused"
+      ],
+      "digest": "94d4452b3134f3ec26af00c8bfd8eadae539ef0442cb447d6ab5ede4b05b1e47"
+    },
+    {
+      "case": "host",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "version": "0.15.18",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+        "plugin.json": "100644 blob 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+      },
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "observed": "turn_delivered",
+      "ok": true,
+      "model_calls": 1,
+      "host": "0.10.1",
+      "digest": "52bb1b4b013bb380cab8c6e5cea2823ddecfc47cebf61b283c777db64227161d"
+    },
+    {
+      "case": "host",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "version": "0.15.18",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+        "plugin.json": "100644 blob 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+      },
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "observed": "turn_delivered",
+      "ok": true,
+      "model_calls": 1,
+      "host": "0.11.3",
+      "digest": "38b5a5642776c3aad37c11a4de5c47b07b7585f58d49396ec83e6946a84a9b91"
+    },
+    {
+      "case": "host",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "version": "0.15.18",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+        "plugin.json": "100644 blob 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+      },
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "observed": "turn_delivered",
+      "ok": true,
+      "model_calls": 1,
+      "host": "0.19.0",
+      "digest": "77d8d906d8083eb6ad068ed3e6ac4fbb5896c9905de50138fb3d36cd96310412"
+    }
+  ],
+  "edges": [
+    {
+      "previous": "825b11fb26dbb2ec27f38386e2b692ec068246c68bbd6ca13678645460a96c23",
+      "next": "e492478a0426db93b86c73ca053dda548e2eedbed3f32a797d1073d3033ec843",
+      "case": "continuity",
+      "changed": true,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "e492478a0426db93b86c73ca053dda548e2eedbed3f32a797d1073d3033ec843",
+      "next": "05f45b90f4195e665f7806b403220f3001adbe3a918de3097ae7d500a016c603",
+      "case": "continuity",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "05f45b90f4195e665f7806b403220f3001adbe3a918de3097ae7d500a016c603",
+      "next": "9f434d9954ac46cb900edb6bc4eb2cfcf2d80e25ac096cf13e8b1bb3647bdf29",
+      "case": "continuity",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "9f434d9954ac46cb900edb6bc4eb2cfcf2d80e25ac096cf13e8b1bb3647bdf29",
+      "next": "f446cd368a9655dfdf41cc0f5f81dacaaeb3cfe8b2ab9d05c8b1986b62c2a0cd",
+      "case": "continuity",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "f446cd368a9655dfdf41cc0f5f81dacaaeb3cfe8b2ab9d05c8b1986b62c2a0cd",
+      "next": "06d3ee443092c693a4d30ab812050e0af324e39283741ce351145d049b574f3f",
+      "case": "continuity",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "06d3ee443092c693a4d30ab812050e0af324e39283741ce351145d049b574f3f",
+      "next": "3f837fca212fbd989951872e41cc419c54c3a86789894062a8dfffe9bb95e308",
+      "case": "continuity",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "3f837fca212fbd989951872e41cc419c54c3a86789894062a8dfffe9bb95e308",
+      "next": "703c31a01621f7b157316b854951ba5a3439d8dd102ddb40ab37ea4228d96d06",
+      "case": "continuity",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "703c31a01621f7b157316b854951ba5a3439d8dd102ddb40ab37ea4228d96d06",
+      "next": "aa23454435f2e4a69113736636e638e4a4add91a4b25dab40ae173ebd886bfc2",
+      "case": "continuity",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "aa23454435f2e4a69113736636e638e4a4add91a4b25dab40ae173ebd886bfc2",
+      "next": "5f8b5f62bfcd0243148620009b9f714cf98de05ce00348d23a331fd58cf519d9",
+      "case": "continuity",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "5f8b5f62bfcd0243148620009b9f714cf98de05ce00348d23a331fd58cf519d9",
+      "next": "aa44559faba79fcf685d22122f4650cfed893e2ee25b5ad2ffe5ab4d873c3ff4",
+      "case": "continuity",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "aa44559faba79fcf685d22122f4650cfed893e2ee25b5ad2ffe5ab4d873c3ff4",
+      "next": "3212a545033c71712f5dae9266f385f26cd58ff732a30864e14cf3f45f2fb155",
+      "case": "continuity",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "3212a545033c71712f5dae9266f385f26cd58ff732a30864e14cf3f45f2fb155",
+      "next": "6efa066aaadd2ff8051bb0544c418b409f5921c9210ffc25cee7c9563a8273c8",
+      "case": "continuity",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "6efa066aaadd2ff8051bb0544c418b409f5921c9210ffc25cee7c9563a8273c8",
+      "next": "94ea78677cf5a69894606cd71e241710c05d3a552733fe04a1c8345fe783b9d9",
+      "case": "continuity",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "94ea78677cf5a69894606cd71e241710c05d3a552733fe04a1c8345fe783b9d9",
+      "next": "7f43f9f8c32342f6cd95802d77f7582a4c2e6db3168fa416ccbd08299fe1b437",
+      "case": "continuity",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "7f43f9f8c32342f6cd95802d77f7582a4c2e6db3168fa416ccbd08299fe1b437",
+      "next": "f6b5d299f6896b2eefb57c41045003cc2beab9ee6ae565d11e6084996505cc0d",
+      "case": "continuity",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "f6b5d299f6896b2eefb57c41045003cc2beab9ee6ae565d11e6084996505cc0d",
+      "next": "863eb590c1e5615882d33156e7257a798a78b9023b25608c3da193e0f56beebe",
+      "case": "continuity",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "863eb590c1e5615882d33156e7257a798a78b9023b25608c3da193e0f56beebe",
+      "next": "d1002fe6d9fca11e0ec52828b10c010c3b1f20235b303f574b05cb7bddbd8681",
+      "case": "continuity",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "d1002fe6d9fca11e0ec52828b10c010c3b1f20235b303f574b05cb7bddbd8681",
+      "next": "b3a68386f68f188bc5bf323e951abf4720a5591a0947cab6a6330e7543fb6afd",
+      "case": "continuity",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "b3a68386f68f188bc5bf323e951abf4720a5591a0947cab6a6330e7543fb6afd",
+      "next": "bd0260b84c8bb7bb105cd312376bdd9d2d282fe8c4b6b3279e2d73aa5fe3f968",
+      "case": "continuity",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "bd0260b84c8bb7bb105cd312376bdd9d2d282fe8c4b6b3279e2d73aa5fe3f968",
+      "next": "7a71b8c4e2a3f3f2f7186668567db9f9d7cef698510e6c03afa618b4a1a3439c",
+      "case": "continuity",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "881bc271cf035bf7c241d3b231c520d81ce1bc2216961b2f934005457c451984",
+      "next": "f898519b793093eef28b912f30c711f5b1bcd78491c30835b6825238b0ce948c",
+      "case": "local_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "f898519b793093eef28b912f30c711f5b1bcd78491c30835b6825238b0ce948c",
+      "next": "4672d49d95790b692aee9df0ccb913b08861ab996ac0b0ff5dc626202591a469",
+      "case": "local_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "4672d49d95790b692aee9df0ccb913b08861ab996ac0b0ff5dc626202591a469",
+      "next": "722849cf61526d53f47f7f07750512f815d17ae4909980372c73605413894b3a",
+      "case": "local_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "722849cf61526d53f47f7f07750512f815d17ae4909980372c73605413894b3a",
+      "next": "7fd2f1e39576b66e63bc7dad3ff2735a743362513c1f95787a657a1a3262e3f3",
+      "case": "local_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "7fd2f1e39576b66e63bc7dad3ff2735a743362513c1f95787a657a1a3262e3f3",
+      "next": "f3a8b4ea5b78f2e48e888312ca15585556e4ab5473ff27bf3f9694b7021a93c8",
+      "case": "local_root",
+      "changed": true,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "f3a8b4ea5b78f2e48e888312ca15585556e4ab5473ff27bf3f9694b7021a93c8",
+      "next": "13bab1e7195709818981d6103949f6d0ec15a5f4a6b2b333eecd0d7bd1cbc61c",
+      "case": "local_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "13bab1e7195709818981d6103949f6d0ec15a5f4a6b2b333eecd0d7bd1cbc61c",
+      "next": "c6893be393573b6452c9cca93854fa35d769f402e92ca88eb43cb227fa3f34ef",
+      "case": "local_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "c6893be393573b6452c9cca93854fa35d769f402e92ca88eb43cb227fa3f34ef",
+      "next": "fa243bebe2b234ef8baaacaf8295593458bd8f4dccfa1252bbd3c62f18a210d3",
+      "case": "local_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "fa243bebe2b234ef8baaacaf8295593458bd8f4dccfa1252bbd3c62f18a210d3",
+      "next": "2b84a763799b0a20bc69f09d484cbc3717abef46ad4fa8c3ff5bd0feda249ce6",
+      "case": "local_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "2b84a763799b0a20bc69f09d484cbc3717abef46ad4fa8c3ff5bd0feda249ce6",
+      "next": "8ad4debe248fc3daa4b651dccef44e8e4aac95fc6bd310ab6c22c4a014e84014",
+      "case": "local_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "8ad4debe248fc3daa4b651dccef44e8e4aac95fc6bd310ab6c22c4a014e84014",
+      "next": "d7555d053589197401e0defbe8c890516fddc3cd44e3f33fc273c4bd03f4fd80",
+      "case": "local_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "d7555d053589197401e0defbe8c890516fddc3cd44e3f33fc273c4bd03f4fd80",
+      "next": "714005bf1e6015570a1d009c713c963242a2c4818d838963befa9e3ed053c6a9",
+      "case": "local_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "714005bf1e6015570a1d009c713c963242a2c4818d838963befa9e3ed053c6a9",
+      "next": "6c69ce9352b21ace09fa92c94ce3f40c3ca54f4af068e4c67058777d69af8478",
+      "case": "local_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "6c69ce9352b21ace09fa92c94ce3f40c3ca54f4af068e4c67058777d69af8478",
+      "next": "54e6fe9272a968f147bda0ec72fe9c12472a5859ee8c02733b281993bdde48b8",
+      "case": "local_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "54e6fe9272a968f147bda0ec72fe9c12472a5859ee8c02733b281993bdde48b8",
+      "next": "3bb320df79d71db6f0bf1d275f86ef0dba09b77e2f0438c9713a97bb8d18bb51",
+      "case": "local_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "3bb320df79d71db6f0bf1d275f86ef0dba09b77e2f0438c9713a97bb8d18bb51",
+      "next": "66ab7a082102892036c7cae7eed6e78e80ac920617d2a3bc52d304795cce437e",
+      "case": "local_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "66ab7a082102892036c7cae7eed6e78e80ac920617d2a3bc52d304795cce437e",
+      "next": "1dc227ce605131ef3c50b577d02ba56f47aed67e32f176cea53b229b4bda8fab",
+      "case": "local_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "1dc227ce605131ef3c50b577d02ba56f47aed67e32f176cea53b229b4bda8fab",
+      "next": "d6f042676d5d569a36018f63728d9c7eb2947f826465d55f8e39da18c11e1893",
+      "case": "local_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "d6f042676d5d569a36018f63728d9c7eb2947f826465d55f8e39da18c11e1893",
+      "next": "32937d61feed9f57c1cb2bea367a1ab76a29a60eed4fc61e32bc92ed42cc760e",
+      "case": "local_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "32937d61feed9f57c1cb2bea367a1ab76a29a60eed4fc61e32bc92ed42cc760e",
+      "next": "3b583dafc6913748c90466d5db64d378ad5b77b29eb4133d6ae0d36824d1488c",
+      "case": "local_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "7daeed79272bc1b0adbdd35f889e21ff4c89b72c9c5d6602a768d03ea4f61290",
+      "next": "fcb1213e6a3fba012e0a5bec0806c7b49a09d966322a25346d6468103e766d8f",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "fcb1213e6a3fba012e0a5bec0806c7b49a09d966322a25346d6468103e766d8f",
+      "next": "7603ade67dd53bd6b2f894ac31cb38cf05e2900e6ab7948ea51549c0a644f3d7",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "7603ade67dd53bd6b2f894ac31cb38cf05e2900e6ab7948ea51549c0a644f3d7",
+      "next": "92e6f28dfc00138f22696ec0555986eeccede4d1c786edfaf5f594109fd644e2",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "92e6f28dfc00138f22696ec0555986eeccede4d1c786edfaf5f594109fd644e2",
+      "next": "681e2231d7dc068c62b268d57d89e2d51de8cb42ce35912411b37abf1742e0c9",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "681e2231d7dc068c62b268d57d89e2d51de8cb42ce35912411b37abf1742e0c9",
+      "next": "5a5f8abbd708a0562c616bfb0e61ade460d20a494f48a9324cb79718e21024a4",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "5a5f8abbd708a0562c616bfb0e61ade460d20a494f48a9324cb79718e21024a4",
+      "next": "5a9c997d79d4ab8ad505ea9ca8db78e86631deb93fee5a6268bcdeb47e077e6d",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "5a9c997d79d4ab8ad505ea9ca8db78e86631deb93fee5a6268bcdeb47e077e6d",
+      "next": "679c3f467ad3d1a82b688354b13346d9116b786e6760fa3637544e82f76bd1ef",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "679c3f467ad3d1a82b688354b13346d9116b786e6760fa3637544e82f76bd1ef",
+      "next": "236b6288817be05c46eee5ed2a1cdf92b09b24825237a4af2b5abd9319cac249",
+      "case": "owner_edit",
+      "changed": true,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "236b6288817be05c46eee5ed2a1cdf92b09b24825237a4af2b5abd9319cac249",
+      "next": "db1ee31681a879854bfbba8dd239f231c1f137176caa8f2f53fe147f518bf928",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "db1ee31681a879854bfbba8dd239f231c1f137176caa8f2f53fe147f518bf928",
+      "next": "8638fe3e922285704cd4b5041417773f57487323d9137b4c7488dddf2c1856a0",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "8638fe3e922285704cd4b5041417773f57487323d9137b4c7488dddf2c1856a0",
+      "next": "7784eeb722ab9a811e5b865b6936ea8ed51afcb2211a2592846f3a450eef1d57",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "7784eeb722ab9a811e5b865b6936ea8ed51afcb2211a2592846f3a450eef1d57",
+      "next": "c1b3c788284eb68e9d8a84fe8c1d078dab614ea63b85b78a778416462bb68045",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "c1b3c788284eb68e9d8a84fe8c1d078dab614ea63b85b78a778416462bb68045",
+      "next": "25e223aa87bb019e2c450067cd9d1ce87def0daddf4d1a73644167cfc19c0d87",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "25e223aa87bb019e2c450067cd9d1ce87def0daddf4d1a73644167cfc19c0d87",
+      "next": "6a61f082c1fb3018872c42d9f36b9ab5c66b7caedc14b3dc588b2d40c5cbf8c3",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "6a61f082c1fb3018872c42d9f36b9ab5c66b7caedc14b3dc588b2d40c5cbf8c3",
+      "next": "24d1882706226e253f1b888a0176e836dbd564a219c42cd48b0ffc9a7759551c",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "24d1882706226e253f1b888a0176e836dbd564a219c42cd48b0ffc9a7759551c",
+      "next": "4b42da502e56fd2d21b9c6b07f4c1c8eed4e0e40249fd7160caeac3a21bfb277",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "4b42da502e56fd2d21b9c6b07f4c1c8eed4e0e40249fd7160caeac3a21bfb277",
+      "next": "92ecf6cf9cf13829882fe985c69f5a5467be3dc9b6917f89a40907529ec1d7af",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "92ecf6cf9cf13829882fe985c69f5a5467be3dc9b6917f89a40907529ec1d7af",
+      "next": "388035adef20596c5de0d536117428cf2b9b0185286e3d00758f251fd51bd916",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "388035adef20596c5de0d536117428cf2b9b0185286e3d00758f251fd51bd916",
+      "next": "69caf066b99e2d4abf3271f8d070fdfe2e651e3dcdf609ed434fa0f6bea47c17",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "69caf066b99e2d4abf3271f8d070fdfe2e651e3dcdf609ed434fa0f6bea47c17",
+      "next": "a5ae74feca1090fffb51c60c32226f327b2307feaa47f99e587e712db16e4709",
+      "case": "owner_edit",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "7ccfabd9aaa356f00a783736b1461f14da80cf36ea913cbb905893470246713a",
+      "next": "6778c7dccbc193c4a8507189cf17d5844072c33106b5fb930f916e3aeb3f139e",
+      "case": "same_name",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "6778c7dccbc193c4a8507189cf17d5844072c33106b5fb930f916e3aeb3f139e",
+      "next": "2935fc0556baeb29befe0c4a36b957a9b03bc3959b4ec4c15a1bc87aa36f4a02",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "2935fc0556baeb29befe0c4a36b957a9b03bc3959b4ec4c15a1bc87aa36f4a02",
+      "next": "e19c03c48b2886a811b02aa9f6f0fc8162a60125a5f5bdb8566b9d2df521fa9d",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "e19c03c48b2886a811b02aa9f6f0fc8162a60125a5f5bdb8566b9d2df521fa9d",
+      "next": "62fad204d5e43a90196d6b72522cea5c33061891d7aefc8e4f408f52b105a557",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "62fad204d5e43a90196d6b72522cea5c33061891d7aefc8e4f408f52b105a557",
+      "next": "0c2f9b7cda3a47e326f266c50d309a7afa7e0708f528295d4a1e391674d60889",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "0c2f9b7cda3a47e326f266c50d309a7afa7e0708f528295d4a1e391674d60889",
+      "next": "a252b0ffb7ba9d92d71702e69c049483608ccb432bb364f2b9b2436a097f79e7",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "a252b0ffb7ba9d92d71702e69c049483608ccb432bb364f2b9b2436a097f79e7",
+      "next": "ad8cd98568ba2ca9634115ed0467ef8b39733d810d8beaff029af280b8af35a7",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "ad8cd98568ba2ca9634115ed0467ef8b39733d810d8beaff029af280b8af35a7",
+      "next": "9315096b97b7eb4997fc415781e90967181d56690c15c5a33ca1d6d32a04e1d1",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "9315096b97b7eb4997fc415781e90967181d56690c15c5a33ca1d6d32a04e1d1",
+      "next": "c6ee409ffdb58907e351739d35e81ad027172e2bca7eeb9ab407d158ef2e2b99",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "c6ee409ffdb58907e351739d35e81ad027172e2bca7eeb9ab407d158ef2e2b99",
+      "next": "a2e744ff459a39de666de585f177094cb96db1a1fbf1e3f7b31a2209c56492f8",
+      "case": "same_name",
+      "changed": true,
+      "files": [
+        "crates/tree-ring-memory-core/src/dox.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "a2e744ff459a39de666de585f177094cb96db1a1fbf1e3f7b31a2209c56492f8",
+      "next": "0ab627a0be900fc120077e1801be2fc3d6b198b9af13a062715e62a12041a569",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "0ab627a0be900fc120077e1801be2fc3d6b198b9af13a062715e62a12041a569",
+      "next": "5d270d0b55d345d90534d2cf5877c3875e5fadd1b9193ed61ad357bb1b9745c1",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "5d270d0b55d345d90534d2cf5877c3875e5fadd1b9193ed61ad357bb1b9745c1",
+      "next": "da76136730791893b2b12b68cfb1f93aa87dca22a578f283f2efcc81a18b3711",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "da76136730791893b2b12b68cfb1f93aa87dca22a578f283f2efcc81a18b3711",
+      "next": "1d93b9d4aa3e15f4aa66f76c40f7bf17af32c8a3b98a0c578cc410c5fea405f1",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "1d93b9d4aa3e15f4aa66f76c40f7bf17af32c8a3b98a0c578cc410c5fea405f1",
+      "next": "48ff015edbaaf3a9185aef1a0668482bda98a785dbcc9dc35ebaca307dc64d04",
+      "case": "same_name",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "48ff015edbaaf3a9185aef1a0668482bda98a785dbcc9dc35ebaca307dc64d04",
+      "next": "60a3064e485d1877e08c56af35293b617543d5c04d04189e2fb0699cfb73e1ac",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "60a3064e485d1877e08c56af35293b617543d5c04d04189e2fb0699cfb73e1ac",
+      "next": "890f8ba12092929aab2a7230d29d655bece22a1d7c679f4ae8cc0367da84610c",
+      "case": "same_name",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "890f8ba12092929aab2a7230d29d655bece22a1d7c679f4ae8cc0367da84610c",
+      "next": "126ac7b03dbe649a697fc3a9cb910fbb413a40fbe3efcb08b2d4bbbef3878c53",
+      "case": "same_name",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "126ac7b03dbe649a697fc3a9cb910fbb413a40fbe3efcb08b2d4bbbef3878c53",
+      "next": "f6fc2fbe5aefcd52a22faa4385e8f49107108651cacd59cf189d9501f8ba744c",
+      "case": "same_name",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "f6fc2fbe5aefcd52a22faa4385e8f49107108651cacd59cf189d9501f8ba744c",
+      "next": "1c825a73b6621f8ddcd6608b4d095c1cb2e701a851b9fe057a5b16d1b5e2ff62",
+      "case": "same_name",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "9d0f7b6b8801310ee3584b4de88d4b6737fe1b27883e51b41b59497e3e20e260",
+      "next": "8b52593067fa0ea0adabac8c7ad1ed496c97c1c0e8a6435581a77fe51ef249dd",
+      "case": "absent_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs",
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "8b52593067fa0ea0adabac8c7ad1ed496c97c1c0e8a6435581a77fe51ef249dd",
+      "next": "a9d315323b0c7750160fe5a6abe43262f142ddd65c9ee96de942239b646a0f12",
+      "case": "absent_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "a9d315323b0c7750160fe5a6abe43262f142ddd65c9ee96de942239b646a0f12",
+      "next": "c416a42897c833cd86e6693b0dd1252036c41daf2dc8c2bcfab98dcadf5b9f6c",
+      "case": "absent_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "c416a42897c833cd86e6693b0dd1252036c41daf2dc8c2bcfab98dcadf5b9f6c",
+      "next": "7b74f6c0964ef9b5afe80483b827f1cd130ae2f2f74ea62c9a4d7fa76c1edaa6",
+      "case": "absent_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "7b74f6c0964ef9b5afe80483b827f1cd130ae2f2f74ea62c9a4d7fa76c1edaa6",
+      "next": "32f09b37ff99e9a4bef3c51d590c1fa10b64b7ebd9c20b551e4c9b5ba664896a",
+      "case": "absent_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "32f09b37ff99e9a4bef3c51d590c1fa10b64b7ebd9c20b551e4c9b5ba664896a",
+      "next": "40d373f651f0d635a0a43840e11510e1b271210bacee2be259712e8eef30b597",
+      "case": "absent_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "40d373f651f0d635a0a43840e11510e1b271210bacee2be259712e8eef30b597",
+      "next": "7ba7355b369be514e849d89fce0b50d0e7b2db7db97049a6fc0bf50bd730df9f",
+      "case": "absent_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "7ba7355b369be514e849d89fce0b50d0e7b2db7db97049a6fc0bf50bd730df9f",
+      "next": "9681badb27ef9f5b9aa2dca077a4515070678f97de20ac6e857e789b142f31c2",
+      "case": "absent_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "9681badb27ef9f5b9aa2dca077a4515070678f97de20ac6e857e789b142f31c2",
+      "next": "4106c1f6e69cbaa3eb048fc286f684fc80f65e6c53c4d4fbf116559220dd86cf",
+      "case": "absent_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "4106c1f6e69cbaa3eb048fc286f684fc80f65e6c53c4d4fbf116559220dd86cf",
+      "next": "247f75c187ed36e1107268687bb0e6ec6037fbe1e4a8d0c034dbc2267933db3e",
+      "case": "absent_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "247f75c187ed36e1107268687bb0e6ec6037fbe1e4a8d0c034dbc2267933db3e",
+      "next": "80346146b2b9acbded175174683ec61f4ac8349e4b8d248a24292061f77909a2",
+      "case": "absent_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "80346146b2b9acbded175174683ec61f4ac8349e4b8d248a24292061f77909a2",
+      "next": "0400064a151b0650692d17a4fb46b734219dbea62ad3b9c49913068322be7fec",
+      "case": "absent_root",
+      "changed": true,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs",
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "0400064a151b0650692d17a4fb46b734219dbea62ad3b9c49913068322be7fec",
+      "next": "1f2aa5dd1a537d96f69c7148bdd912a75523dd3712a37a0f4f4b87ad9e1c1d68",
+      "case": "absent_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "1f2aa5dd1a537d96f69c7148bdd912a75523dd3712a37a0f4f4b87ad9e1c1d68",
+      "next": "17dd512d9d0ceb17b5c87952203c9f26e87becdacf06f0bd7190cb534d938fd7",
+      "case": "absent_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "17dd512d9d0ceb17b5c87952203c9f26e87becdacf06f0bd7190cb534d938fd7",
+      "next": "f03fabeb626f3134d7b265a162f203148037172a47d762baf2e726fac024eea7",
+      "case": "absent_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs",
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "f03fabeb626f3134d7b265a162f203148037172a47d762baf2e726fac024eea7",
+      "next": "680998b356edfbb07385bc4db79c7d51faabaa00314733803d035d6173ff47d7",
+      "case": "absent_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "680998b356edfbb07385bc4db79c7d51faabaa00314733803d035d6173ff47d7",
+      "next": "de239f0c359ca37275255e442e212eff9fad0c364fedfabf3f3724a8b98556e7",
+      "case": "absent_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "de239f0c359ca37275255e442e212eff9fad0c364fedfabf3f3724a8b98556e7",
+      "next": "a238890e1d4398c17235dcfa2f5cfab438a406d1bba1cf8112a2dc9b6fe705e7",
+      "case": "absent_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "a238890e1d4398c17235dcfa2f5cfab438a406d1bba1cf8112a2dc9b6fe705e7",
+      "next": "1c773ecb75c272ce42395919e72b6d0c1928e15ef8e9ac155e808e0548d21a3d",
+      "case": "absent_root",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "1c773ecb75c272ce42395919e72b6d0c1928e15ef8e9ac155e808e0548d21a3d",
+      "next": "ed8f19a4e6acc1b36ec17024c1f7f7e21d66e5be614eea328e5d37e53ae1b4d7",
+      "case": "absent_root",
+      "changed": false,
+      "files": [
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "8359e5f03df112df5e37e04fe4abca205911a117be141ed0dcdd10a67b678937",
+      "next": "cd6adcf497600bc0254c0c7e0d85fd57a4669837ed37555523b50dc90de6cd31",
+      "case": "finder",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "cd6adcf497600bc0254c0c7e0d85fd57a4669837ed37555523b50dc90de6cd31",
+      "next": "f87e042f01f7e06319d22ece66318153c91e5b85adffb824e1f2b0b7195b2e6e",
+      "case": "finder",
+      "changed": true,
+      "files": [
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+      ],
+      "host": false
+    },
+    {
+      "previous": "f87e042f01f7e06319d22ece66318153c91e5b85adffb824e1f2b0b7195b2e6e",
+      "next": "94d4452b3134f3ec26af00c8bfd8eadae539ef0442cb447d6ab5ede4b05b1e47",
+      "case": "finder",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "eed7f9fa5c5a34850b995d6ae552830cdb5699b5d0cc7aabb3841425f3d499d8",
+      "next": "9e2c30a08083142bc9755f4eedbb80cd98cb9ab4a357ca65e1233327c5575fb6",
+      "case": "host",
+      "changed": false,
+      "files": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "host": false
+    },
+    {
+      "previous": "9e2c30a08083142bc9755f4eedbb80cd98cb9ab4a357ca65e1233327c5575fb6",
+      "next": "f110c94e94b0f3d050acdedf6ff2f3d685f19f2ba7a15d1a3ab40b664e991ef0",
+      "case": "host",
+      "changed": false,
+      "files": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "host": false
+    },
+    {
+      "previous": "f110c94e94b0f3d050acdedf6ff2f3d685f19f2ba7a15d1a3ab40b664e991ef0",
+      "next": "52bb1b4b013bb380cab8c6e5cea2823ddecfc47cebf61b283c777db64227161d",
+      "case": "host",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "fe7b42719ac42a2fbfcebabe9b4ebb61b560e3146631413458b2c3fddc2e7ce8",
+      "next": "9bd2ddb2ea630768bacfa9251ebb45e4e0d6239c3761d51e3074ec1175703422",
+      "case": "host",
+      "changed": true,
+      "files": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "host": false
+    },
+    {
+      "previous": "9bd2ddb2ea630768bacfa9251ebb45e4e0d6239c3761d51e3074ec1175703422",
+      "next": "a5b7a53ff2370bfe6e196cf1d554dc6c4bf757e08016fff73d67859fd0a387bd",
+      "case": "host",
+      "changed": false,
+      "files": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "host": false
+    },
+    {
+      "previous": "a5b7a53ff2370bfe6e196cf1d554dc6c4bf757e08016fff73d67859fd0a387bd",
+      "next": "38b5a5642776c3aad37c11a4de5c47b07b7585f58d49396ec83e6946a84a9b91",
+      "case": "host",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "8aba980a40a043ec3a5e7c6dadb12368104192dce2d3ad6c4afa670f9fb0a19f",
+      "next": "41ba30dd03258a889a12fa712432a15265cd0c7608e5c2506932b3d83ff7dc72",
+      "case": "host",
+      "changed": true,
+      "files": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "host": false
+    },
+    {
+      "previous": "41ba30dd03258a889a12fa712432a15265cd0c7608e5c2506932b3d83ff7dc72",
+      "next": "bbedd1e056067a1548cd84fc2d1a5e894a995b5d14c94a9b1428d82934c4bfa4",
+      "case": "host",
+      "changed": false,
+      "files": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "host": false
+    },
+    {
+      "previous": "bbedd1e056067a1548cd84fc2d1a5e894a995b5d14c94a9b1428d82934c4bfa4",
+      "next": "77d8d906d8083eb6ad068ed3e6ac4fbb5896c9905de50138fb3d36cd96310412",
+      "case": "host",
+      "changed": false,
+      "files": [],
+      "host": false
+    },
+    {
+      "previous": "eed7f9fa5c5a34850b995d6ae552830cdb5699b5d0cc7aabb3841425f3d499d8",
+      "next": "fe7b42719ac42a2fbfcebabe9b4ebb61b560e3146631413458b2c3fddc2e7ce8",
+      "case": "host",
+      "changed": true,
+      "files": [],
+      "host": true
+    },
+    {
+      "previous": "fe7b42719ac42a2fbfcebabe9b4ebb61b560e3146631413458b2c3fddc2e7ce8",
+      "next": "8aba980a40a043ec3a5e7c6dadb12368104192dce2d3ad6c4afa670f9fb0a19f",
+      "case": "host",
+      "changed": false,
+      "files": [],
+      "host": true
+    },
+    {
+      "previous": "9e2c30a08083142bc9755f4eedbb80cd98cb9ab4a357ca65e1233327c5575fb6",
+      "next": "9bd2ddb2ea630768bacfa9251ebb45e4e0d6239c3761d51e3074ec1175703422",
+      "case": "host",
+      "changed": false,
+      "files": [],
+      "host": true
+    },
+    {
+      "previous": "9bd2ddb2ea630768bacfa9251ebb45e4e0d6239c3761d51e3074ec1175703422",
+      "next": "41ba30dd03258a889a12fa712432a15265cd0c7608e5c2506932b3d83ff7dc72",
+      "case": "host",
+      "changed": false,
+      "files": [],
+      "host": true
+    },
+    {
+      "previous": "f110c94e94b0f3d050acdedf6ff2f3d685f19f2ba7a15d1a3ab40b664e991ef0",
+      "next": "a5b7a53ff2370bfe6e196cf1d554dc6c4bf757e08016fff73d67859fd0a387bd",
+      "case": "host",
+      "changed": false,
+      "files": [],
+      "host": true
+    },
+    {
+      "previous": "a5b7a53ff2370bfe6e196cf1d554dc6c4bf757e08016fff73d67859fd0a387bd",
+      "next": "bbedd1e056067a1548cd84fc2d1a5e894a995b5d14c94a9b1428d82934c4bfa4",
+      "case": "host",
+      "changed": false,
+      "files": [],
+      "host": true
+    },
+    {
+      "previous": "52bb1b4b013bb380cab8c6e5cea2823ddecfc47cebf61b283c777db64227161d",
+      "next": "38b5a5642776c3aad37c11a4de5c47b07b7585f58d49396ec83e6946a84a9b91",
+      "case": "host",
+      "changed": false,
+      "files": [],
+      "host": true
+    },
+    {
+      "previous": "38b5a5642776c3aad37c11a4de5c47b07b7585f58d49396ec83e6946a84a9b91",
+      "next": "77d8d906d8083eb6ad068ed3e6ac4fbb5896c9905de50138fb3d36cd96310412",
+      "case": "host",
+      "changed": false,
+      "files": [],
+      "host": true
+    }
+  ],
+  "scores": {
+    "repeat": {
+      "comparisons": 120,
+      "changed": 9,
+      "stale_reuse": 9,
+      "paused_changes": 0,
+      "paused_stable": 0,
+      "reused_stable": 111
+    },
+    "commit": {
+      "comparisons": 120,
+      "changed": 9,
+      "stale_reuse": 1,
+      "paused_changes": 8,
+      "paused_stable": 104,
+      "reused_stable": 7
+    },
+    "files": {
+      "comparisons": 120,
+      "changed": 9,
+      "stale_reuse": 1,
+      "paused_changes": 8,
+      "paused_stable": 37,
+      "reused_stable": 74
+    },
+    "files_host": {
+      "comparisons": 120,
+      "changed": 9,
+      "stale_reuse": 0,
+      "paused_changes": 9,
+      "paused_stable": 44,
+      "reused_stable": 67
+    },
+    "replay_all": {
+      "comparisons": 120,
+      "changed": 9,
+      "stale_reuse": 0,
+      "paused_changes": 9,
+      "paused_stable": 111,
+      "reused_stable": 0
+    }
+  }
+}

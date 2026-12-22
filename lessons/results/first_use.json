@@ -1,0 +1,245 @@
+{
+  "scope": "disposable installation over the Git bundle",
+  "stages": [
+    {
+      "lesson": "finder_boundaries",
+      "before": "pending_review",
+      "after": "ready",
+      "held_bytes": 0,
+      "read_bytes": 1288,
+      "host": null,
+      "measurement": "all_passed"
+    },
+    {
+      "lesson": "plugin_0101",
+      "before": "pending_review",
+      "after": "ready",
+      "held_bytes": 0,
+      "read_bytes": 1242,
+      "host": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "measurement": "all_passed"
+    },
+    {
+      "lesson": "plugin_0190",
+      "before": "pending_review",
+      "after": "ready",
+      "held_bytes": 0,
+      "read_bytes": 1242,
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "measurement": "all_passed"
+    },
+    {
+      "lesson": "writer_boundaries",
+      "before": "pending_review",
+      "after": "ready",
+      "held_bytes": 0,
+      "read_bytes": 1362,
+      "host": null,
+      "measurement": "all_passed"
+    },
+    {
+      "lesson": "absent_root",
+      "before": "pending_review",
+      "after": "ready",
+      "held_bytes": 0,
+      "read_bytes": 1271,
+      "host": null,
+      "measurement": "absent_skipped"
+    },
+    {
+      "lesson": "continuity",
+      "before": "pending_review",
+      "after": "ready",
+      "held_bytes": 0,
+      "read_bytes": 1239,
+      "host": null,
+      "measurement": "note_recalled"
+    },
+    {
+      "lesson": "finder",
+      "before": "pending_review",
+      "after": "ready",
+      "held_bytes": 0,
+      "read_bytes": 1235,
+      "host": null,
+      "measurement": "regular_ignored"
+    },
+    {
+      "lesson": "host",
+      "before": "pending_review",
+      "after": "ready",
+      "held_bytes": 0,
+      "read_bytes": 1332,
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "measurement": "turn_delivered"
+    },
+    {
+      "lesson": "inferred_project",
+      "before": "pending_review",
+      "after": "ready",
+      "held_bytes": 0,
+      "read_bytes": 1325,
+      "host": null,
+      "measurement": "inferred_notes_returned"
+    },
+    {
+      "lesson": "local_root",
+      "before": "pending_review",
+      "after": "ready",
+      "held_bytes": 0,
+      "read_bytes": 1224,
+      "host": null,
+      "measurement": "relative_accepted"
+    },
+    {
+      "lesson": "owner_edit",
+      "before": "pending_review",
+      "after": "ready",
+      "held_bytes": 0,
+      "read_bytes": 1280,
+      "host": null,
+      "measurement": "configured-awaiting-proof"
+    },
+    {
+      "lesson": "same_name",
+      "before": "pending_review",
+      "after": "ready",
+      "held_bytes": 0,
+      "read_bytes": 1263,
+      "host": null,
+      "measurement": "collision_blocked"
+    }
+  ],
+  "question": "Did the unrelated note appear?",
+  "free": {
+    "lesson": "writer_boundaries",
+    "status": "ready",
+    "time": "current",
+    "trial": "1d5540a97facf602ad5b5aa531e65c9dc02c93fd2424fcdcbf2fd12fc200b368",
+    "checkout": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+    "tested": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+    "reader_host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+    "model_calls": 1,
+    "context_bytes": 638,
+    "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "prompt_tokens": 205,
+    "output_tokens": 10,
+    "observation": "1d5540a97facf602ad5b5aa531e65c9dc02c93fd2424fcdcbf2fd12fc200b368",
+    "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+    "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+    "contrast_id": null,
+    "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+    "explanation": null,
+    "cause_basis": "unknown",
+    "model_answer": "Yes, the unrelated note appeared in both projects.",
+    "review_note": "Generated interpretation. Compare it with the recorded observation before use."
+  },
+  "report": {
+    "binary": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+    "case": "writer_boundaries",
+    "host_revision": null,
+    "observed": "all_passed",
+    "observed_at": "2026-12-21T17:27:22.512903+00:00",
+    "ok": true,
+    "probe": "9f0a8d7e1c8af4004c4f64aa0b01eed2216dee84fc85e3b3a4324590599f62b8",
+    "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+    "tests": [
+      {
+        "measurements": {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        "passed": {
+          "decoy": true,
+          "explicit": true,
+          "implicit": true
+        }
+      },
+      {
+        "measurements": {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        "passed": {
+          "decoy": true,
+          "explicit": true,
+          "implicit": true
+        }
+      }
+    ]
+  },
+  "proof": {
+    "check": "trm.writer_boundaries",
+    "host_revision": null,
+    "inputs": {
+      "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+      "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+      "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+      "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+      "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+      "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+    },
+    "lesson": "writer_boundaries",
+    "measurement": "all_passed",
+    "observed_at": "2026-12-21T17:27:22.512903+00:00",
+    "outcome": "worked",
+    "probe": "9f0a8d7e1c8af4004c4f64aa0b01eed2216dee84fc85e3b3a4324590599f62b8",
+    "report": "34e7c15137a849a05f2443d91487a1a55cb52bd1facabae26f67ac856986930a",
+    "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+  },
+  "selected": {
+    "lesson": "writer_boundaries",
+    "status": "no_selection",
+    "time": "current",
+    "trial": "1d5540a97facf602ad5b5aa531e65c9dc02c93fd2424fcdcbf2fd12fc200b368",
+    "checkout": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+    "tested": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+    "reader_host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+    "model_calls": 1,
+    "context_bytes": 349,
+    "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "prompt_tokens": 180,
+    "output_tokens": 1,
+    "action": "No supported quotation selected. Inspect the checked observation with show."
+  },
+  "direct": {
+    "status": "ready",
+    "lesson": "writer_boundaries",
+    "time": "current",
+    "field": "observed",
+    "checkout": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+    "model_calls": 0,
+    "quotes": [
+      {
+        "time": "current",
+        "field": "observed",
+        "quote": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+        "id": "1d5540a97facf602ad5b5aa531e65c9dc02c93fd2424fcdcbf2fd12fc200b368",
+        "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+        "host_revision": null,
+        "observed_at": "2026-12-21T17:27:22.512903Z",
+        "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74"
+      }
+    ]
+  }
+}

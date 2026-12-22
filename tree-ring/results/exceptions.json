@@ -1,0 +1,154 @@
+{
+  "0.5B": {
+    "arms": {
+      "full": {
+        "pairs": 3,
+        "default": 4,
+        "exception": 8,
+        "neither": 7,
+        "fixed_reply": 12,
+        "gap": 8,
+        "input": 9221,
+        "output": 49,
+        "by_order": {
+          "default_first": 0,
+          "exception_first": 3
+        },
+        "by_domain": {
+          "label.color": 0,
+          "pickup.station": 1,
+          "report.format": 2,
+          "review.room": 0
+        }
+      },
+      "compact": {
+        "pairs": 5,
+        "default": 10,
+        "exception": 11,
+        "neither": 0,
+        "fixed_reply": 11,
+        "gap": 8,
+        "input": 5893,
+        "output": 49,
+        "by_order": {
+          "default_first": 3,
+          "exception_first": 2
+        },
+        "by_domain": {
+          "label.color": 2,
+          "pickup.station": 2,
+          "report.format": 1,
+          "review.room": 0
+        }
+      },
+      "first": {
+        "pairs": 6,
+        "default": 11,
+        "exception": 11,
+        "neither": 0,
+        "fixed_reply": 10,
+        "gap": 8,
+        "input": 5861,
+        "output": 49,
+        "by_order": {
+          "default_first": 3,
+          "exception_first": 3
+        },
+        "by_domain": {
+          "label.color": 1,
+          "pickup.station": 2,
+          "report.format": 3,
+          "review.room": 0
+        }
+      }
+    },
+    "compact_vs_full": {
+      "gains": 4,
+      "losses": 2,
+      "ties": 10
+    },
+    "first_vs_compact": {
+      "gains": 2,
+      "losses": 1,
+      "ties": 13
+    },
+    "repeated_prompt_conflicts": 0,
+    "unique_inputs": 104
+  },
+  "1.5B": {
+    "arms": {
+      "full": {
+        "pairs": 11,
+        "default": 11,
+        "exception": 16,
+        "neither": 0,
+        "fixed_reply": 5,
+        "gap": 6,
+        "input": 9221,
+        "output": 46,
+        "by_order": {
+          "default_first": 8,
+          "exception_first": 3
+        },
+        "by_domain": {
+          "label.color": 2,
+          "pickup.station": 2,
+          "report.format": 4,
+          "review.room": 3
+        }
+      },
+      "compact": {
+        "pairs": 14,
+        "default": 14,
+        "exception": 16,
+        "neither": 0,
+        "fixed_reply": 2,
+        "gap": 6,
+        "input": 5893,
+        "output": 47,
+        "by_order": {
+          "default_first": 8,
+          "exception_first": 6
+        },
+        "by_domain": {
+          "label.color": 4,
+          "pickup.station": 3,
+          "report.format": 4,
+          "review.room": 3
+        }
+      },
+      "first": {
+        "pairs": 10,
+        "default": 10,
+        "exception": 16,
+        "neither": 0,
+        "fixed_reply": 4,
+        "gap": 6,
+        "input": 5861,
+        "output": 47,
+        "by_order": {
+          "default_first": 7,
+          "exception_first": 3
+        },
+        "by_domain": {
+          "label.color": 3,
+          "pickup.station": 3,
+          "report.format": 2,
+          "review.room": 2
+        }
+      }
+    },
+    "compact_vs_full": {
+      "gains": 4,
+      "losses": 1,
+      "ties": 11
+    },
+    "first_vs_compact": {
+      "gains": 0,
+      "losses": 4,
+      "ties": 12
+    },
+    "repeated_prompt_conflicts": 0,
+    "unique_inputs": 104
+  }
+}

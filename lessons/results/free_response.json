@@ -1,0 +1,21 @@
+{
+  "lesson": "stop_cutoff",
+  "status": "ready",
+  "time": "current",
+  "trial": "13dfee5e5fb60ba37e6be4fea4fc30ab777d4141a18dc811007e89937afc693e",
+  "checkout": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+  "tested": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+  "reader_host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "model_calls": 1,
+  "context_bytes": 787,
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "prompt_tokens": 233,
+  "output_tokens": 36,
+  "observation": "13dfee5e5fb60ba37e6be4fea4fc30ab777d4141a18dc811007e89937afc693e",
+  "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+  "source": "cutoff_probe.py with the CLI at 3ad074621395",
+  "contrast_id": null,
+  "model_answer": "The earlier result was stopped from being approved a second time because the guidance instructed to check the time of the underlying measurement against the last stop even after a fresh successor has been approved.",
+  "observed": "Both attempts to reuse the pre-stop measurement were refused. The newly measured and approved result remained current.",
+  "cause_basis": "controlled_test"
+}

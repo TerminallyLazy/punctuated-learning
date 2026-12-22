@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tree-ring-memory.dev/schemas/recall-query.schema.json",
+  "title": "Tree Ring Recall Query",
+  "type": "object",
+  "required": ["query"],
+  "properties": {
+    "query": { "type": "string" },
+    "project": { "type": ["string", "null"], "minLength": 1, "maxLength": 256 },
+    "agent_profile": { "type": ["string", "null"], "minLength": 1, "maxLength": 256 },
+    "workflow_id": { "type": ["string", "null"], "minLength": 1, "maxLength": 256 },
+    "session_id": { "type": ["string", "null"], "minLength": 1, "maxLength": 256 },
+    "scope": {
+      "enum": ["global", "project", "agent", "session", "workflow", "tool", "eval", "manual", "dox", "revolve", null]
+    },
+    "rings": { "type": "array", "items": { "type": "string" } },
+    "event_types": { "type": "array", "items": { "type": "string" } },
+    "include_sensitive": { "type": "boolean", "default": false },
+    "include_superseded": { "type": "boolean", "default": false },
+    "limit": { "type": "integer", "minimum": 1, "maximum": 100, "default": 8 },
+    "explain_ranking": { "type": "boolean", "default": false }
+  },
+  "additionalProperties": false
+}

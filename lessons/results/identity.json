@@ -1,0 +1,1274 @@
+{
+  "counts": {
+    "explicit": 60,
+    "inferred": 18,
+    "changed_with_flag": 42
+  },
+  "names": [
+    "Delta-Repo",
+    "Acme Tools",
+    "Café.7"
+  ],
+  "rows": [
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": false,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": false,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": false,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "4b59c39945533dab3327101fab0a7b5ad597fed4a62b85a31242a5546a1f1af5",
+        "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+        "version": "0.15.5",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:16.704639+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "c91c158eba455890272a3dd22d2816340173d0f781547abd19b2609acd49ef0c"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080",
+        "revision": "c807d3f507bf15300e4f40449acca40001a6121e",
+        "version": "0.15.6",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:16.712749+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "a4779eeb444da00db46c02179794b16cdc1a1a9e544030992d142b4c4f9129a7"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080",
+        "revision": "889b7c62aa18fb8d80b4aa19de2e38d2f66445a1",
+        "version": "0.15.6",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:17.783315+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "d12912295226bd1323019db50246189219da18b4c983b0fb851e62806bdd6b48"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040",
+        "revision": "8319b40d848ac9d2da0df513bb54350b47e8f0bd",
+        "version": "0.15.7",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:17.792319+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "7c877ab33877d661e554c9657b2575c126c4b3969e3f02f2fd0d63a71bb8a043"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040",
+        "revision": "7d7e94336310c5f1a7a45fbd1bc7ef2ae95d368a",
+        "version": "0.15.7",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:18.879112+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "34d7bf848964feb1f22e8cd0efa832c4bf85bec8ae6af9b1dc37b3fb1b5fe9be"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+        "revision": "db2034ace4d1f7a027f0e67d38be4787e0028953",
+        "version": "0.15.8",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:18.820463+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "23957e3824929ec705f21b1201c379c2f3da4b3a98c2acb1e9fade7cf9dfec05"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+        "revision": "db98ef22403c9f63769859b310b81c23fc80d5a7",
+        "version": "0.15.8",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:19.860452+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "c4cf8ff4fc3b72531dca8397138fb2e3917a81e96bd7308a93b88f20770b32c3"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+        "revision": "5cb649d82d6e4ef6c200bb2c8552644fdd9a0375",
+        "version": "0.15.8",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:19.945684+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "c8a743b9aa7efb2e339dda97d2635a699d6ca99e562c22365cdd8e9c4853ccd8"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "77b9a3f23148b1e0ee9ae8c36888fba506f9c661fff79ae744429b65883e517b",
+        "revision": "c681eded0d30026b8ed7cc7620679cdcf3efa8ae",
+        "version": "0.15.9",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:20.972195+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "5d0af1f5717e5a684c09e6d7d9b843b0f9117ad32f0399db38aeda3f7c2ecfcd"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "111ff24cd28f44f35d645044f0c9aa6c2c93928da180148265e44bed8feb3d4e",
+        "revision": "fe7b6f01c490466a301b7367dbca587a10d05815",
+        "version": "0.15.10",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:21.034956+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "a0b742f319c0053031071f5cb726946dabba534c02c4783788ca1f0576a3baea"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "040ccee9152dec98fdfa2245ab678caa2ccd9851e6d5d6950a25c627f844c627",
+        "revision": "11879690ae34ea8d8c415d70692fba6918a24838",
+        "version": "0.15.11",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:22.117138+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "d68729cb6a407969c846199fbf47537fb3970321b88e1c830b18e75359c95d4d"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "1a8df6cb7d5d9855c76df472ed0b9344e33c8d1afb39596e498abbe89d2e2a94",
+        "revision": "e9433e281c9743988a194f5af36a8258f2b9cc68",
+        "version": "0.15.12",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:22.110566+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "814ebf355d8a5fe5db2051f86a851301af1b317e11419a22d2d106da069f7190"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "ad189ce92a216aaeace1a636727101044735cb36494b15a5b714f7ec237007e3",
+        "revision": "f719c34cfac06a483867b16c8a14e129833dbe9c",
+        "version": "0.15.13",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:23.088834+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "b048c5835ae2f2cfc93608b0258dea42a4a16fee98e22979c3c6ec9c8d375cc7"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+        "revision": "00591d469ea99631241b09a58e78a84b6c3a88b8",
+        "version": "0.15.13",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:23.182090+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "08590f543a62e5b3f62463e0deb914a2827d5957ce12d64f6ce86290b0c9ec67"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+        "revision": "31d7aaf5647b0325233fcf5551eed4ba23d37fce",
+        "version": "0.15.13",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:24.092680+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": false,
+        "observed": "project_label_missing",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "missing",
+            "found": false,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "40eacdd2276a2c1efee8b031bac939ba75eb7e2507034576fb05995fa2ae6ad9"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "622b68a4a6eee021c3af457da1301fc514dd8e1fe3b4f139688923feb60e7ad8",
+        "revision": "86b4cc0549b2734db86a3ca3034591dd392a0df1",
+        "version": "0.15.14",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:24.199940+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": true,
+        "observed": "inferred_notes_returned",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "literal",
+            "found": true,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "alias",
+            "found": true,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "alias",
+            "found": true,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "e2e7895d8849d0500774856ca7e8b9a8eab223370093531853ae104d659c5625"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "3ade596dde972190eea6f7cc6ce109ade45c84809b7913c4c4c6b72c2e703366",
+        "revision": "e1811b4093456e8db09df31e78390e8189046d44",
+        "version": "0.15.14",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:25.100954+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": true,
+        "observed": "inferred_notes_returned",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "literal",
+            "found": true,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "alias",
+            "found": true,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "alias",
+            "found": true,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "b28f6423300be3d3ce6b11c7d1ab3af1240ca460d0bd72e43d6a00a184afd872"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+        "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+        "version": "0.15.16",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:25.183859+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": true,
+        "observed": "inferred_notes_returned",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "literal",
+            "found": true,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "alias",
+            "found": true,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "alias",
+            "found": true,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "884236140eae30f54c974668a388d8119188874a83a18126ef44c9e8781cc159"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+        "revision": "d2e18b54a9093f6d72185576a946221413301089",
+        "version": "0.15.17",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:26.182083+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": true,
+        "observed": "inferred_notes_returned",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "literal",
+            "found": true,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "alias",
+            "found": true,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "alias",
+            "found": true,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "bff532bb491715ece291a55e16ef09b8c803be95f2e703b8994eac61869d4e2b"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251",
+        "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+        "version": "0.15.18",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:26.135555+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": true,
+        "observed": "inferred_notes_returned",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "literal",
+            "found": true,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "alias",
+            "found": true,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "alias",
+            "found": true,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "f6303242aff83903c0b593f632a8fca77fbb58681cf684375f22381e538967fd"
+      }
+    },
+    {
+      "explicit": [
+        {
+          "name": "Delta-Repo",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Acme Tools",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        },
+        {
+          "name": "Café.7",
+          "explicit": true,
+          "saved_as": "literal",
+          "found": true,
+          "decoy_hidden": true
+        }
+      ],
+      "inferred": {
+        "case": "inferred_project",
+        "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+        "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+        "version": "0.15.18",
+        "host_revision": null,
+        "observed_at": "2026-12-21T16:01:26.963677+00:00",
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "ok": true,
+        "observed": "inferred_notes_returned",
+        "details": [
+          {
+            "name": "Delta-Repo",
+            "explicit": false,
+            "saved_as": "literal",
+            "found": true,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Acme Tools",
+            "explicit": false,
+            "saved_as": "alias",
+            "found": true,
+            "decoy_hidden": true
+          },
+          {
+            "name": "Café.7",
+            "explicit": false,
+            "saved_as": "alias",
+            "found": true,
+            "decoy_hidden": true
+          }
+        ],
+        "digest": "70f89c80975d54be9d2b7b9ac11e33dc9436e1ac3b44784933c5c60ef96c15be"
+      }
+    }
+  ]
+}

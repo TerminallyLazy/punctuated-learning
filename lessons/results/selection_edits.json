@@ -1,0 +1,512 @@
+{
+  "base": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+  "binary": "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+  "completed": "2026-12-21T17:12:37.340707+00:00",
+  "controls": {
+    "finder": [
+      {
+        "measurements": {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_ignored",
+            "ok": true
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "active",
+            "symlink": "configured-awaiting-proof"
+          }
+        },
+        "passed": {
+          "link": true,
+          "startup": true,
+          "status": true
+        }
+      },
+      {
+        "measurements": {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_ignored",
+            "ok": true
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "active",
+            "symlink": "configured-awaiting-proof"
+          }
+        },
+        "passed": {
+          "link": true,
+          "startup": true,
+          "status": true
+        }
+      }
+    ],
+    "host": [
+      {
+        "measurements": {
+          "new": {
+            "global_active": true,
+            "host": "0.19.0",
+            "model_calls": 1,
+            "observed": "turn_and_global_receipt",
+            "ok": true,
+            "receipt": true
+          },
+          "old": {
+            "global_active": true,
+            "host": "0.10.1",
+            "model_calls": 1,
+            "observed": "turn_and_global_receipt",
+            "ok": true,
+            "receipt": true
+          }
+        },
+        "passed": {
+          "new": true,
+          "old": true,
+          "reply": true
+        }
+      },
+      {
+        "measurements": {
+          "new": {
+            "global_active": true,
+            "host": "0.19.0",
+            "model_calls": 1,
+            "observed": "turn_and_global_receipt",
+            "ok": true,
+            "receipt": true
+          },
+          "old": {
+            "global_active": true,
+            "host": "0.10.1",
+            "model_calls": 1,
+            "observed": "turn_and_global_receipt",
+            "ok": true,
+            "receipt": true
+          }
+        },
+        "passed": {
+          "new": true,
+          "old": true,
+          "reply": true
+        }
+      }
+    ],
+    "inferred_project": [
+      {
+        "measurements": {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        "passed": {
+          "decoy": true,
+          "explicit": true,
+          "implicit": true
+        }
+      },
+      {
+        "measurements": {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        "passed": {
+          "decoy": true,
+          "explicit": true,
+          "implicit": true
+        }
+      }
+    ]
+  },
+  "earlier": "d2e18b54a9093f6d72185576a946221413301089",
+  "edits": {
+    "chat": {
+      "case": "host",
+      "edit": {
+        "after": "7f9ca13bb5363333a0d74b8be6a339e7c7ff2a0afb2175a194cfc9e30775ff1c",
+        "before": "75332e2fea2e875984d1d1b93c82e23570bb1b62c4cc56722d1ef1b14cad6900",
+        "file": "extensions/tree_ring.py"
+      },
+      "executable": "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+      "observations": [
+        {
+          "measurements": {
+            "new": {
+              "global_active": true,
+              "host": "0.19.0",
+              "model_calls": 1,
+              "observed": "turn_and_global_receipt",
+              "ok": true,
+              "receipt": true
+            },
+            "old": {
+              "global_active": false,
+              "host": "0.10.1",
+              "model_calls": 1,
+              "observed": "turn_without_global_receipt",
+              "ok": false,
+              "receipt": false
+            }
+          },
+          "passed": {
+            "new": true,
+            "old": false,
+            "reply": true
+          }
+        },
+        {
+          "measurements": {
+            "new": {
+              "global_active": true,
+              "host": "0.19.0",
+              "model_calls": 1,
+              "observed": "turn_and_global_receipt",
+              "ok": true,
+              "receipt": true
+            },
+            "old": {
+              "global_active": false,
+              "host": "0.10.1",
+              "model_calls": 1,
+              "observed": "turn_without_global_receipt",
+              "ok": false,
+              "receipt": false
+            }
+          },
+          "passed": {
+            "new": true,
+            "old": false,
+            "reply": true
+          }
+        }
+      ]
+    },
+    "cleanup": {
+      "case": "finder",
+      "edit": {
+        "after": "50d107f89780f4a1db588d456214543d21ae3e569670672018e4e6c271a80dc8",
+        "before": "358d69045e74b5ed63a9a1e2625a0c366d97f753794642dc5167347dc42dd455",
+        "file": "crates/tree-ring-memory-cli/src/activation/manifest.rs"
+      },
+      "executable": "8e7540a2aff5c3830961c53c968d533639cbc6b063a97cae0fe23ca52c9f054e",
+      "observations": [
+        {
+          "measurements": {
+            "startup": {
+              "controls": [
+                "clean_start",
+                "metadata_preserved",
+                "symlink_refused"
+              ],
+              "observed": "regular_refused",
+              "ok": false
+            },
+            "status": {
+              "no_metadata": "active",
+              "regular": "active",
+              "symlink": "configured-awaiting-proof"
+            }
+          },
+          "passed": {
+            "link": true,
+            "startup": false,
+            "status": true
+          }
+        },
+        {
+          "measurements": {
+            "startup": {
+              "controls": [
+                "clean_start",
+                "metadata_preserved",
+                "symlink_refused"
+              ],
+              "observed": "regular_refused",
+              "ok": false
+            },
+            "status": {
+              "no_metadata": "active",
+              "regular": "active",
+              "symlink": "configured-awaiting-proof"
+            }
+          },
+          "passed": {
+            "link": true,
+            "startup": false,
+            "status": true
+          }
+        }
+      ]
+    },
+    "omitted": {
+      "case": "inferred_project",
+      "edit": {
+        "after": "64444d50d95d37847e84726b42033cf5d66b1feaba87d7058a51f8a4e52851b7",
+        "before": "ef5bcfbe9bc2b15c4a9974dbf05f6473a16c66f52c7bf3280b1e32b4a9970e30",
+        "file": "crates/tree-ring-memory-cli/src/main.rs"
+      },
+      "executable": "c97a1acb416d6e2bfae76e7e862514a054362504b7f3d85f37fadc99a5074ff7",
+      "observations": [
+        {
+          "measurements": {
+            "decoy": {
+              "label": "Other-B",
+              "visible": false
+            },
+            "explicit": {
+              "label": "Willow-A",
+              "visible": true
+            },
+            "implicit": {
+              "label": null,
+              "visible": false
+            }
+          },
+          "passed": {
+            "decoy": true,
+            "explicit": true,
+            "implicit": false
+          }
+        },
+        {
+          "measurements": {
+            "decoy": {
+              "label": "Other-B",
+              "visible": false
+            },
+            "explicit": {
+              "label": "Willow-A",
+              "visible": true
+            },
+            "implicit": {
+              "label": null,
+              "visible": false
+            }
+          },
+          "passed": {
+            "decoy": true,
+            "explicit": true,
+            "implicit": false
+          }
+        }
+      ]
+    },
+    "override": {
+      "case": "inferred_project",
+      "edit": {
+        "after": "d4022cb3b32779dab743ad01b1d2d7cbb9077d6e32c4d5a235b3a965f9aad7dc",
+        "before": "ef5bcfbe9bc2b15c4a9974dbf05f6473a16c66f52c7bf3280b1e32b4a9970e30",
+        "file": "crates/tree-ring-memory-cli/src/main.rs"
+      },
+      "executable": "25fcb574a7a96f8973505167e18cb2cec447fa2655f33330a74fa96a255cff51",
+      "observations": [
+        {
+          "measurements": {
+            "decoy": {
+              "label": "Willow-A",
+              "visible": true
+            },
+            "explicit": {
+              "label": "Willow-A",
+              "visible": true
+            },
+            "implicit": {
+              "label": "Willow-A",
+              "visible": true
+            }
+          },
+          "passed": {
+            "decoy": false,
+            "explicit": true,
+            "implicit": true
+          }
+        },
+        {
+          "measurements": {
+            "decoy": {
+              "label": "Willow-A",
+              "visible": true
+            },
+            "explicit": {
+              "label": "Willow-A",
+              "visible": true
+            },
+            "implicit": {
+              "label": "Willow-A",
+              "visible": true
+            }
+          },
+          "passed": {
+            "decoy": false,
+            "explicit": true,
+            "implicit": true
+          }
+        }
+      ]
+    },
+    "scanner": {
+      "case": "finder",
+      "edit": {
+        "after": "3a0625c6d5db0a3a3d92c9e7664e4284e18e1e024b644924c603607f9e996768",
+        "before": "8a080d029830c9109beee7a957ac3f6448e2db63389b1893fecb898caa802ac7",
+        "file": "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+      },
+      "executable": "92f2800103a48ba23eb7af093d510c8c3a7cc73b0c7ad4c703de6b1f023f2eaf",
+      "observations": [
+        {
+          "measurements": {
+            "startup": {
+              "controls": [
+                "clean_start",
+                "metadata_preserved",
+                "symlink_refused"
+              ],
+              "observed": "regular_ignored",
+              "ok": true
+            },
+            "status": {
+              "no_metadata": "active",
+              "regular": "configured-awaiting-proof",
+              "symlink": "configured-awaiting-proof"
+            }
+          },
+          "passed": {
+            "link": true,
+            "startup": true,
+            "status": false
+          }
+        },
+        {
+          "measurements": {
+            "startup": {
+              "controls": [
+                "clean_start",
+                "metadata_preserved",
+                "symlink_refused"
+              ],
+              "observed": "regular_ignored",
+              "ok": true
+            },
+            "status": {
+              "no_metadata": "active",
+              "regular": "configured-awaiting-proof",
+              "symlink": "configured-awaiting-proof"
+            }
+          },
+          "passed": {
+            "link": true,
+            "startup": true,
+            "status": false
+          }
+        }
+      ]
+    },
+    "worker": {
+      "case": "host",
+      "edit": {
+        "after": "e136d5491bedf4cfb0c7b730a7b24667e81f96e5f8b4b382122f0207da279369",
+        "before": "75332e2fea2e875984d1d1b93c82e23570bb1b62c4cc56722d1ef1b14cad6900",
+        "file": "extensions/tree_ring.py"
+      },
+      "executable": "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+      "observations": [
+        {
+          "measurements": {
+            "new": {
+              "global_active": false,
+              "host": "0.19.0",
+              "model_calls": 1,
+              "observed": "turn_without_global_receipt",
+              "ok": false,
+              "receipt": false
+            },
+            "old": {
+              "global_active": true,
+              "host": "0.10.1",
+              "model_calls": 1,
+              "observed": "turn_and_global_receipt",
+              "ok": true,
+              "receipt": true
+            }
+          },
+          "passed": {
+            "new": false,
+            "old": true,
+            "reply": true
+          }
+        },
+        {
+          "measurements": {
+            "new": {
+              "global_active": false,
+              "host": "0.19.0",
+              "model_calls": 1,
+              "observed": "turn_without_global_receipt",
+              "ok": false,
+              "receipt": false
+            },
+            "old": {
+              "global_active": true,
+              "host": "0.10.1",
+              "model_calls": 1,
+              "observed": "turn_and_global_receipt",
+              "ok": true,
+              "receipt": true
+            }
+          },
+          "passed": {
+            "new": false,
+            "old": true,
+            "reply": true
+          }
+        }
+      ]
+    }
+  },
+  "hosts": {
+    "new": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+    "old": "997174eae2e1c316df3e00796e805f0177ade1e0"
+  },
+  "log": "e20e21accd494e3e0ac68a25be002a1e99d29234eaf6fb9618aff4e87b3f69b5",
+  "plan": "9b3c6fc597da24487de659a71cad66a9352daea249d2fac349ed888d0eb79bc0",
+  "scripts": {
+    "checks.py": "3b108d97c2a2447f0db90df9c93518ab32e3ac430c018da6b60c2af83fdb09d9",
+    "finder_paths.py": "304902ff0ee937acb4fce094f05e4dbde3bcf96f238929583b7a17c65f1426e7",
+    "intervention_host.py": "7b2d53001aa3a5632be1c1d3c39861ea32c3bc834b3d81551df0b33f313754d0",
+    "interventions.py": "47b4a2e3413966412004527c2cb5d2ce8033cfeea31c062ba1e88c02aa6dd972",
+    "selection.py": "89d19bfdf3296c0daa1122fc798122e6cdb1c0cf807e6fd12f6a819f4e420914",
+    "selection_oracle.py": "275ef067ed89c90660a0bb0fd1d7be76a083b3791f5ecb4fa2893087d5abd6b6",
+    "stress.py": "27ffbadcd987296269f287b6349adea7f849517c55e642438384d01e67900a7a"
+  },
+  "started": "2026-12-21T17:11:45.908488+00:00"
+}

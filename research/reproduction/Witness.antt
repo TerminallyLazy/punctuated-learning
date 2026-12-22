@@ -1,0 +1,19 @@
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+
+pub same : {A : Type 0} (x y : A) → x ≡ y → x ≡ y
+same x y p = p
+
+pub reverse : {A : Type 0} (x y : A) → x ≡ y → y ≡ x
+reverse x y p = sym p
+
+pub reflex : {A : Type 0} (x : A) → x ≡ x
+reflex x = refl
+
+pub via : {A : Type 0} (x y z : A) → x ≡ y → y ≡ z → x ≡ z
+via x y z p q = p ∙ q
+
+pub congruent : {A : Type 0} (g : A → A) (x y : A) → x ≡ y → g x ≡ g y
+congruent g x y p = ap g p
+
+pub cc_try : {A : Type 0} (g : A → A) (x y : A) → x ≡ y → g y ≡ g x
+cc_try g x y p = cc

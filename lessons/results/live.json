@@ -1,0 +1,159 @@
+{
+  "absent_root": {
+    "bytes": 2200,
+    "contrast": "ea2054bd2cf3045ca32da0ddb933d524c11f45be755678e3d3fae69ce321f229",
+    "current": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+    "expires": "2027-03-21T16:05:37.825621Z",
+    "history_count": 5,
+    "host": null,
+    "id": "2739bfa4afe34a1b75ad344a011ff46097702e62d7f25c39cba92eebe8914a64",
+    "measurement": "absent_skipped",
+    "prior": "891a78364eb2a4037f2ce3768d02ddc43fabf5d20eace7ba74818a15e60f0dcc",
+    "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+    "receipt": "439f2ff0b60949420baf6dea61f54264ce6237d85ec9392a73244c7b030c032a",
+    "review_due": "2027-01-20T16:05:37.825621Z",
+    "tested_at": "2026-12-21T16:05:37.825621+00:00",
+    "watch": [
+      "crates/tree-ring-memory-cli/src/activation/lifecycle.rs",
+      "crates/tree-ring-memory-cli/src/main.rs"
+    ]
+  },
+  "continuity": {
+    "bytes": 2218,
+    "contrast": "88012c978fb00d3579659f945defc43e5d855a6b47b33874cbf590e80a4e6875",
+    "current": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+    "expires": "2027-03-21T16:05:36.642314Z",
+    "history_count": 4,
+    "host": null,
+    "id": "f39e6f08bd33fb6e0ea86975bd73fb5d568dcb253a9d33210821388a7e20d508",
+    "measurement": "note_recalled",
+    "prior": "5fa6ebdef46a9ab87185a19cd1f53499fe4075b44ced9c22dccbda035b142492",
+    "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+    "receipt": "4a97c0425968fe26a0ad83be7683719961eb3cabb34f2133dae458e1094c5829",
+    "review_due": "2027-01-20T16:05:36.642314Z",
+    "tested_at": "2026-12-21T16:05:36.642314+00:00",
+    "watch": [
+      "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+      "crates/tree-ring-memory-sqlite/src/lib.rs",
+      "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+      "crates/tree-ring-memory-cli/src/actions/remember.rs"
+    ]
+  },
+  "finder": {
+    "bytes": 2187,
+    "contrast": "889f348184ae95399b31a62fcb66860edcaa27efc63f8134e0ba17998705db62",
+    "current": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+    "expires": "2027-03-21T16:05:38.404123Z",
+    "history_count": 5,
+    "host": null,
+    "id": "5d6b2de9a1b0f09ba932ca2c4aa16a1a5dfcee35232f3fb71b2fb4ed3ae91e9f",
+    "measurement": "regular_ignored",
+    "prior": "de847cbb14b1bb6210a075a9ba76db2caca22a73834f2fad6de1a30e1297131d",
+    "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+    "receipt": "5eb5b0e1e8faacd3e3a26a5444110a9008ca9eebd0b611f696924d2a4e019b9f",
+    "review_due": "2027-01-20T16:05:38.404123Z",
+    "tested_at": "2026-12-21T16:05:38.404123+00:00",
+    "watch": [
+      "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+      "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+    ]
+  },
+  "host": {
+    "bytes": 2327,
+    "contrast": "e087956559a59cef8eff02ab9f1c92be8393f2c48ba542c8b7540b231ef92a5a",
+    "current": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+    "expires": "2027-03-21T16:05:39.222286Z",
+    "history_count": 6,
+    "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+    "id": "1cb9b2e016b67c11807a757ef3879cc3a8f5e73431cb3103939cbf9162d7548f",
+    "measurement": "turn_delivered",
+    "prior": "a5d7069d6c618dcf0ac3a345e1403ef932e0334832eee6263d718426c1d1f084",
+    "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+    "receipt": "6f7691b5bdd8f6636e84195e072d594d526c6089fd8288017b60233a87287666",
+    "review_due": "2027-01-20T16:05:39.222286Z",
+    "tested_at": "2026-12-21T16:05:39.222286+00:00",
+    "watch": [
+      "extensions/tree_ring.py",
+      "plugin.json"
+    ]
+  },
+  "inferred_project": {
+    "bytes": 2339,
+    "contrast": "bdd55b363db3dab4bde237fb7269349e15007c99a53a1ed8a8dad1c3c3d60c80",
+    "current": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+    "expires": "2027-03-21T16:05:39.808225Z",
+    "history_count": 5,
+    "host": null,
+    "id": "3a878fdbec9d62f68d2bc2c53e261d7eaef324a4b3926f91e71cbada166d25c0",
+    "measurement": "inferred_notes_returned",
+    "prior": "7b123c7e4599afe5e4db2cd5b6de19bef614cd8254df483690b9ca1aaa3883fd",
+    "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+    "receipt": "c007acfb09316359bf2d366ef9ff11a7e6307d578a1309870a0b729f3c9e0ca6",
+    "review_due": "2027-01-20T16:05:39.808225Z",
+    "tested_at": "2026-12-21T16:05:39.808225+00:00",
+    "watch": [
+      "crates/tree-ring-memory-cli/src/main.rs",
+      "crates/tree-ring-memory-cli/src/actions/remember.rs",
+      "crates/tree-ring-memory-cli/src/activation/mod.rs",
+      "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+      "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+    ]
+  },
+  "local_root": {
+    "bytes": 2111,
+    "contrast": "fec34080af3756b06dfd21e3e4dbfa00e6defd1e4f25d27f9274cb1442e33d14",
+    "current": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+    "expires": "2027-03-21T16:05:36.974693Z",
+    "history_count": 5,
+    "host": null,
+    "id": "d05d76b37169a1a61b6af76c751ca67cb1d5356ad5f7f48537adc5ae559142b6",
+    "measurement": "relative_accepted",
+    "prior": "9d59b9171687e7777b8e7f399a1fd50238d870b162676e178e56ef989abab96c",
+    "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+    "receipt": "ef9b043810834d43a0c0278e307507ba409848d48be5bf0f031bd35519f28c6d",
+    "review_due": "2027-01-20T16:05:36.974693Z",
+    "tested_at": "2026-12-21T16:05:36.974693+00:00",
+    "watch": [
+      "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+      "crates/tree-ring-memory-cli/src/actions/integrations.rs"
+    ]
+  },
+  "owner_edit": {
+    "bytes": 2198,
+    "contrast": "a7dac11f5764ca8737822f1607d49c4b3a1c48c5f0ce9c8e36260ff4d271f1d0",
+    "current": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+    "expires": "2027-03-21T16:05:37.257492Z",
+    "history_count": 5,
+    "host": null,
+    "id": "75413206a3eb4962000065ba189e4c1bd16273cd4800f1fb3d9d1d83703e3508",
+    "measurement": "configured-awaiting-proof",
+    "prior": "2ac453a0ec1d12374a4cb07898ef108b121e06fed613f2a9dac65001d623e36f",
+    "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+    "receipt": "d88055eb100e926c5274dd8753d879886c64bb2da1f4610142866f26c5bae1f5",
+    "review_due": "2027-01-20T16:05:37.257492Z",
+    "tested_at": "2026-12-21T16:05:37.257492+00:00",
+    "watch": [
+      "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+      "crates/tree-ring-memory-cli/src/agent_awareness.rs"
+    ]
+  },
+  "same_name": {
+    "bytes": 2245,
+    "contrast": "5a4a33b96fb895e17b28393ad937ddcc01c83851c695d3b4ff1a12eb6b0076e9",
+    "current": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+    "expires": "2027-03-21T16:05:37.536598Z",
+    "history_count": 5,
+    "host": null,
+    "id": "a212cd038605c42b98ca1a0ceba354aa79dd25ba88c29a7073972f2d722f4061",
+    "measurement": "collision_blocked",
+    "prior": "cccd31fcd4af706eef674faf06a032368d4c4cfb47f55832254e4fa3d32e8a9e",
+    "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+    "receipt": "46b3b3b738d0f3b698e3858c9feb048d798ec33f92b1847480177cb611d63785",
+    "review_due": "2027-01-20T16:05:37.536598Z",
+    "tested_at": "2026-12-21T16:05:37.536598+00:00",
+    "watch": [
+      "crates/tree-ring-memory-core/src/dox.rs",
+      "crates/tree-ring-memory-sqlite/src/lib.rs"
+    ]
+  }
+}

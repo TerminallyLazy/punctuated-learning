@@ -1,0 +1,66 @@
+{
+  "no_record": {
+    "robust": 2,
+    "correct": 15,
+    "items": {
+      "guide_version/current": 2,
+      "guide_version/past": 2,
+      "guide_version/reason": 2,
+      "guide_version/action": 1,
+      "guide_version/scope": 1,
+      "stop_cutoff/current": 1,
+      "stop_cutoff/past": 0,
+      "stop_cutoff/reason": 3,
+      "stop_cutoff/action": 3,
+      "stop_cutoff/scope": 0
+    },
+    "tokens": 129
+  },
+  "current_only": {
+    "robust": 6,
+    "correct": 22,
+    "items": {
+      "guide_version/current": 3,
+      "guide_version/past": 1,
+      "guide_version/reason": 3,
+      "guide_version/action": 3,
+      "guide_version/scope": 2,
+      "stop_cutoff/current": 3,
+      "stop_cutoff/past": 0,
+      "stop_cutoff/reason": 3,
+      "stop_cutoff/action": 3,
+      "stop_cutoff/scope": 1
+    },
+    "tokens": 284.5
+  },
+  "compact_pair": {
+    "robust": 7,
+    "correct": 23,
+    "items": {
+      "guide_version/current": 3,
+      "guide_version/past": 3,
+      "guide_version/reason": 3,
+      "guide_version/action": 3,
+      "guide_version/scope": 1,
+      "stop_cutoff/current": 3,
+      "stop_cutoff/past": 0,
+      "stop_cutoff/reason": 3,
+      "stop_cutoff/action": 3,
+      "stop_cutoff/scope": 1
+    },
+    "tokens": 389
+  },
+  "no_record_to_current_only": {
+    "gains": 9,
+    "losses": 2
+  },
+  "no_record_to_compact_pair": {
+    "gains": 8,
+    "losses": 0
+  },
+  "current_only_to_compact_pair": {
+    "gains": 2,
+    "losses": 1
+  },
+  "plan_sha256": "1ca96340bc8b01ed5632a429537ddf775cb5e46555205d52fabd21d711eb09c7"
+}

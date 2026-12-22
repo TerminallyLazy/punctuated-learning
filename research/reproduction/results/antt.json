@@ -1,0 +1,166 @@
+{
+  "revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "input_sha256": "7adecac2122370f3780a432f61220aa46ea097ba611416783e08f3cf7ffd9134",
+  "no_cache": {
+    "check": {
+      "exit": 0,
+      "last_lines": [
+        "src/Lib.antt: 6 declaration(s) admitted, 0 rejected, 0 with holes",
+        "antt-project.json: library `trial`: 1 module(s), 6 declaration(s) admitted, 0 not, with 1 module(s) of its dependencies (1 elaborated)",
+        "antt-project.json: 1 library checked together: 1 module(s), 6 declaration(s) admitted, 0 not, in [elapsed] s"
+      ]
+    },
+    "oantt": 0,
+    "core": {
+      "exit": 1,
+      "last_lines": [
+        "checked: 0 items",
+        "native extensions enabled: none; items that took an answer from native code: 0",
+        "antt-core: the inputs have no definition named \"trial.reverse\" (--show takes no data type or record); the inputs hold no item"
+      ]
+    }
+  },
+  "cold": {
+    "check": {
+      "exit": 0,
+      "last_lines": [
+        "src/Lib.antt: 6 declaration(s) admitted, 0 rejected, 0 with holes",
+        "antt-project.json: library `trial`: 1 module(s), 6 declaration(s) admitted, 0 not, with 1 module(s) of its dependencies (1 elaborated)",
+        "antt-project.json: 1 library checked together: 1 module(s), 6 declaration(s) admitted, 0 not, in [elapsed] s"
+      ]
+    },
+    "oantt": 4,
+    "core": {
+      "exit": 0,
+      "last_lines": [
+        "\"trial.reverse\" : (A : Type 0) \u2192 (x : A) \u2192 (y : A) \u2192 \"std.Path.\u25cc\u2261\u25cc\" {0} A x y \u2192 \"std.Path.\u25cc\u2261\u25cc\" {0} A y x",
+        "-- it rests on 4 other items; items that took an answer from native code: 0; axioms: none",
+        "passed"
+      ]
+    },
+    "target": [
+      "-- content hash of \"std.Path.\u25cc\u2261\u25cc\": bff6d27617f982b73b7d2f48375e18977d623f88249428b514c0e6f0675920db 224c9cfd24db926b8dd0c36dcddb8b0351fde308e1536ddfa8d3f3ca655b3344",
+      "-- content hash of the statement of \"trial.reverse\": 950587cc80e55902bdda5b6cf28697177f56ca9296d07db56f66d08c4e4547b8; 0 level parameters"
+    ]
+  },
+  "other_body": {
+    "check": {
+      "exit": 0,
+      "last_lines": [
+        "src/Lib.antt: 6 declaration(s) admitted, 0 rejected, 0 with holes",
+        "antt-project.json: library `trial`: 1 module(s), 6 declaration(s) admitted, 0 not, with 1 module(s) of its dependencies (1 elaborated)",
+        "antt-project.json: 1 library checked together: 1 module(s), 6 declaration(s) admitted, 0 not, in [elapsed] s"
+      ]
+    },
+    "matches_manifest": true,
+    "target": [
+      "-- content hash of \"std.Path.\u25cc\u2261\u25cc\": bff6d27617f982b73b7d2f48375e18977d623f88249428b514c0e6f0675920db 224c9cfd24db926b8dd0c36dcddb8b0351fde308e1536ddfa8d3f3ca655b3344",
+      "-- content hash of the statement of \"trial.reverse\": 950587cc80e55902bdda5b6cf28697177f56ca9296d07db56f66d08c4e4547b8; 0 level parameters"
+    ]
+  },
+  "wrong_goal": {
+    "check": {
+      "exit": 0,
+      "last_lines": [
+        "src/Lib.antt: 6 declaration(s) admitted, 0 rejected, 0 with holes",
+        "antt-project.json: library `trial`: 1 module(s), 6 declaration(s) admitted, 0 not, with 1 module(s) of its dependencies (1 elaborated)",
+        "antt-project.json: 1 library checked together: 1 module(s), 6 declaration(s) admitted, 0 not, in [elapsed] s"
+      ]
+    },
+    "core": {
+      "exit": 0,
+      "last_lines": [
+        "\"trial.reverse\" : (A : Type 0) \u2192 (x : A) \u2192 (y : A) \u2192 \"std.Path.\u25cc\u2261\u25cc\" {0} A x y \u2192 \"std.Path.\u25cc\u2261\u25cc\" {0} A x y",
+        "-- it rests on 3 other items; items that took an answer from native code: 0; axioms: none",
+        "passed"
+      ]
+    },
+    "matches_intended_type": false,
+    "matches_manifest": false,
+    "target": [
+      "-- content hash of \"std.Path.\u25cc\u2261\u25cc\": bff6d27617f982b73b7d2f48375e18977d623f88249428b514c0e6f0675920db 224c9cfd24db926b8dd0c36dcddb8b0351fde308e1536ddfa8d3f3ca655b3344",
+      "-- content hash of the statement of \"trial.reverse\": 097178e0be579ca73b912716de5c4b94da03ab5e3bbba6a1b2653af05a33d6ac; 0 level parameters"
+    ]
+  },
+  "toy": {
+    "exit": 0,
+    "keys": [
+      "antt",
+      "caught",
+      "counters",
+      "declarations",
+      "elaborated_this_run",
+      "file",
+      "holes",
+      "module",
+      "modules",
+      "origin",
+      "reused_declarations",
+      "stopped",
+      "trust",
+      "unused_use",
+      "verdict"
+    ],
+    "verdict": "accepted",
+    "decls": 28,
+    "top_steps": {
+      "elab_steps": 7411,
+      "generated_steps": 245,
+      "kernel_steps": 1495
+    }
+  },
+  "holes": {
+    "exit": 1,
+    "keys": [
+      "antt",
+      "caught",
+      "counters",
+      "declarations",
+      "elaborated_this_run",
+      "file",
+      "holes",
+      "module",
+      "modules",
+      "origin",
+      "reused_declarations",
+      "stopped",
+      "trust",
+      "unused_use",
+      "verdict"
+    ],
+    "verdict": "rejected:user",
+    "decls": 4,
+    "top_steps": {
+      "elab_steps": 2124,
+      "generated_steps": 0,
+      "kernel_steps": 16
+    }
+  },
+  "diagnostic": {
+    "exit": 0,
+    "keys": [
+      "antt",
+      "caught",
+      "counters",
+      "declarations",
+      "elaborated_this_run",
+      "file",
+      "holes",
+      "module",
+      "modules",
+      "origin",
+      "reused_declarations",
+      "stopped",
+      "trust",
+      "unused_use",
+      "verdict"
+    ],
+    "verdict": "accepted:with-holes",
+    "decls": 4,
+    "top_steps": {
+      "elab_steps": 2491,
+      "generated_steps": 0,
+      "kernel_steps": 35
+    }
+  }
+}

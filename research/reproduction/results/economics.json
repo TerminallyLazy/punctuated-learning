@@ -1,0 +1,1020 @@
+{
+  "pairs": {
+    "0-1": {
+      "misses": 167,
+      "peer_cost_on_misses": 173.90758425,
+      "conditional_cost_inflation": 1.3812862896851854,
+      "break_even_selection_accuracy": 0.1506849315068493,
+      "teacher_only": 62,
+      "protected": 11,
+      "incremental_model_spend_per_rescue": 2.804961036290323
+    },
+    "0-2": {
+      "misses": 167,
+      "peer_cost_on_misses": 140.09123805,
+      "conditional_cost_inflation": 1.2750785130522524,
+      "break_even_selection_accuracy": 0.26,
+      "teacher_only": 37,
+      "protected": 13,
+      "incremental_model_spend_per_rescue": 3.7862496770270266
+    },
+    "0-3": {
+      "misses": 167,
+      "peer_cost_on_misses": 140.2930425,
+      "conditional_cost_inflation": 1.523197836353563,
+      "break_even_selection_accuracy": 0.2077922077922078,
+      "teacher_only": 61,
+      "protected": 16,
+      "incremental_model_spend_per_rescue": 2.299885942622951
+    },
+    "0-4": {
+      "misses": 167,
+      "peer_cost_on_misses": 94.62345463,
+      "conditional_cost_inflation": 1.2651824167044499,
+      "break_even_selection_accuracy": 0.3559322033898305,
+      "teacher_only": 38,
+      "protected": 21,
+      "incremental_model_spend_per_rescue": 2.4900909113157894
+    },
+    "0-5": {
+      "misses": 167,
+      "peer_cost_on_misses": 67.9406824,
+      "conditional_cost_inflation": 1.1428972706284095,
+      "break_even_selection_accuracy": 0.17142857142857143,
+      "teacher_only": 58,
+      "protected": 12,
+      "incremental_model_spend_per_rescue": 1.171391075862069
+    },
+    "0-6": {
+      "misses": 167,
+      "peer_cost_on_misses": 123.29833968999999,
+      "conditional_cost_inflation": 1.3816025837273247,
+      "break_even_selection_accuracy": 0.29333333333333333,
+      "teacher_only": 53,
+      "protected": 22,
+      "incremental_model_spend_per_rescue": 2.326383767735849
+    },
+    "0-7": {
+      "misses": 167,
+      "peer_cost_on_misses": 108.24581739999999,
+      "conditional_cost_inflation": 1.368715563118046,
+      "break_even_selection_accuracy": 0.3037974683544304,
+      "teacher_only": 55,
+      "protected": 24,
+      "incremental_model_spend_per_rescue": 1.9681057709090908
+    },
+    "0-8": {
+      "misses": 167,
+      "peer_cost_on_misses": 9.66186685,
+      "conditional_cost_inflation": 1.2257202509364948,
+      "break_even_selection_accuracy": 0.76,
+      "teacher_only": 24,
+      "protected": 76,
+      "incremental_model_spend_per_rescue": 0.4025777854166666
+    },
+    "0-9": {
+      "misses": 167,
+      "peer_cost_on_misses": 35.242136996,
+      "conditional_cost_inflation": 1.4399547864405469,
+      "break_even_selection_accuracy": 0.3384615384615385,
+      "teacher_only": 43,
+      "protected": 22,
+      "incremental_model_spend_per_rescue": 0.8195845813023256
+    },
+    "0-10": {
+      "misses": 167,
+      "peer_cost_on_misses": 17.998194776,
+      "conditional_cost_inflation": 1.4705094731707846,
+      "break_even_selection_accuracy": 0.20512820512820512,
+      "teacher_only": 62,
+      "protected": 16,
+      "incremental_model_spend_per_rescue": 0.29029346412903223
+    },
+    "1-0": {
+      "misses": 116,
+      "peer_cost_on_misses": 51.864721,
+      "conditional_cost_inflation": 1.351092923394736,
+      "break_even_selection_accuracy": 0.8493150684931506,
+      "teacher_only": 11,
+      "protected": 62,
+      "incremental_model_spend_per_rescue": 4.714974636363636
+    },
+    "1-2": {
+      "misses": 116,
+      "peer_cost_on_misses": 99.16508895,
+      "conditional_cost_inflation": 1.2994011345926888,
+      "break_even_selection_accuracy": 0.7755102040816326,
+      "teacher_only": 11,
+      "protected": 38,
+      "incremental_model_spend_per_rescue": 9.015008086363636
+    },
+    "1-3": {
+      "misses": 116,
+      "peer_cost_on_misses": 109.1566225,
+      "conditional_cost_inflation": 1.7061953407777264,
+      "break_even_selection_accuracy": 0.5555555555555556,
+      "teacher_only": 24,
+      "protected": 30,
+      "incremental_model_spend_per_rescue": 4.548192604166666
+    },
+    "1-4": {
+      "misses": 116,
+      "peer_cost_on_misses": 63.39691879,
+      "conditional_cost_inflation": 1.220340376119831,
+      "break_even_selection_accuracy": 0.765625,
+      "teacher_only": 15,
+      "protected": 49,
+      "incremental_model_spend_per_rescue": 4.226461252666667
+    },
+    "1-5": {
+      "misses": 116,
+      "peer_cost_on_misses": 48.65630065,
+      "conditional_cost_inflation": 1.1783515005563414,
+      "break_even_selection_accuracy": 0.5471698113207547,
+      "teacher_only": 24,
+      "protected": 29,
+      "incremental_model_spend_per_rescue": 2.0273458604166668
+    },
+    "1-6": {
+      "misses": 116,
+      "peer_cost_on_misses": 90.2117511,
+      "conditional_cost_inflation": 1.4552831574828207,
+      "break_even_selection_accuracy": 0.6724137931034483,
+      "teacher_only": 19,
+      "protected": 39,
+      "incremental_model_spend_per_rescue": 4.7479869
+    },
+    "1-7": {
+      "misses": 116,
+      "peer_cost_on_misses": 82.6123361,
+      "conditional_cost_inflation": 1.5038532764924362,
+      "break_even_selection_accuracy": 0.6666666666666666,
+      "teacher_only": 20,
+      "protected": 40,
+      "incremental_model_spend_per_rescue": 4.130616805
+    },
+    "1-8": {
+      "misses": 116,
+      "peer_cost_on_misses": 6.6061824499999995,
+      "conditional_cost_inflation": 1.206533428432075,
+      "break_even_selection_accuracy": 0.905511811023622,
+      "teacher_only": 12,
+      "protected": 115,
+      "incremental_model_spend_per_rescue": 0.5505152041666667
+    },
+    "1-9": {
+      "misses": 116,
+      "peer_cost_on_misses": 24.998276382,
+      "conditional_cost_inflation": 1.4704666118341374,
+      "break_even_selection_accuracy": 0.7678571428571429,
+      "teacher_only": 13,
+      "protected": 43,
+      "incremental_model_spend_per_rescue": 1.922944337076923
+    },
+    "1-10": {
+      "misses": 116,
+      "peer_cost_on_misses": 12.963986676,
+      "conditional_cost_inflation": 1.5248809437036288,
+      "break_even_selection_accuracy": 0.5454545454545454,
+      "teacher_only": 25,
+      "protected": 30,
+      "incremental_model_spend_per_rescue": 0.51855946704
+    },
+    "2-0": {
+      "misses": 143,
+      "peer_cost_on_misses": 61.48385485,
+      "conditional_cost_inflation": 1.299260435373684,
+      "break_even_selection_accuracy": 0.74,
+      "teacher_only": 13,
+      "protected": 37,
+      "incremental_model_spend_per_rescue": 4.729527296153846
+    },
+    "2-1": {
+      "misses": 143,
+      "peer_cost_on_misses": 156.28713925,
+      "conditional_cost_inflation": 1.449669007413789,
+      "break_even_selection_accuracy": 0.22448979591836735,
+      "teacher_only": 38,
+      "protected": 11,
+      "incremental_model_spend_per_rescue": 4.112819453947369
+    },
+    "2-3": {
+      "misses": 143,
+      "peer_cost_on_misses": 126.42470525,
+      "conditional_cost_inflation": 1.6029964621010189,
+      "break_even_selection_accuracy": 0.3384615384615385,
+      "teacher_only": 43,
+      "protected": 22,
+      "incremental_model_spend_per_rescue": 2.940109424418605
+    },
+    "2-4": {
+      "misses": 143,
+      "peer_cost_on_misses": 80.7480229,
+      "conditional_cost_inflation": 1.2608594534604978,
+      "break_even_selection_accuracy": 0.5636363636363636,
+      "teacher_only": 24,
+      "protected": 31,
+      "incremental_model_spend_per_rescue": 3.3645009541666666
+    },
+    "2-5": {
+      "misses": 143,
+      "peer_cost_on_misses": 59.7468167,
+      "conditional_cost_inflation": 1.1737415959692727,
+      "break_even_selection_accuracy": 0.30357142857142855,
+      "teacher_only": 39,
+      "protected": 17,
+      "incremental_model_spend_per_rescue": 1.531969658974359
+    },
+    "2-6": {
+      "misses": 143,
+      "peer_cost_on_misses": 107.29996977,
+      "conditional_cost_inflation": 1.4041255483946466,
+      "break_even_selection_accuracy": 0.4426229508196721,
+      "teacher_only": 34,
+      "protected": 27,
+      "incremental_model_spend_per_rescue": 3.1558814638235297
+    },
+    "2-7": {
+      "misses": 143,
+      "peer_cost_on_misses": 95.6168843,
+      "conditional_cost_inflation": 1.411942799156303,
+      "break_even_selection_accuracy": 0.4426229508196721,
+      "teacher_only": 34,
+      "protected": 27,
+      "incremental_model_spend_per_rescue": 2.8122613029411765
+    },
+    "2-8": {
+      "misses": 143,
+      "peer_cost_on_misses": 8.42184045,
+      "conditional_cost_inflation": 1.2477217810003376,
+      "break_even_selection_accuracy": 0.8725490196078431,
+      "teacher_only": 13,
+      "protected": 89,
+      "incremental_model_spend_per_rescue": 0.6478338807692308
+    },
+    "2-9": {
+      "misses": 143,
+      "peer_cost_on_misses": 31.322280858,
+      "conditional_cost_inflation": 1.4945843617839591,
+      "break_even_selection_accuracy": 0.5283018867924528,
+      "teacher_only": 25,
+      "protected": 28,
+      "incremental_model_spend_per_rescue": 1.25289123432
+    },
+    "2-10": {
+      "misses": 143,
+      "peer_cost_on_misses": 16.021406632,
+      "conditional_cost_inflation": 1.5286918706257744,
+      "break_even_selection_accuracy": 0.3225806451612903,
+      "teacher_only": 42,
+      "protected": 20,
+      "incremental_model_spend_per_rescue": 0.3814620626666667
+    },
+    "3-0": {
+      "misses": 122,
+      "peer_cost_on_misses": 54.06932505,
+      "conditional_cost_inflation": 1.3392519275926213,
+      "break_even_selection_accuracy": 0.7922077922077922,
+      "teacher_only": 16,
+      "protected": 61,
+      "incremental_model_spend_per_rescue": 3.379332815625
+    },
+    "3-1": {
+      "misses": 122,
+      "peer_cost_on_misses": 131.86557275,
+      "conditional_cost_inflation": 1.4336833601857075,
+      "break_even_selection_accuracy": 0.4444444444444444,
+      "teacher_only": 30,
+      "protected": 24,
+      "incremental_model_spend_per_rescue": 4.395519091666667
+    },
+    "3-2": {
+      "misses": 122,
+      "peer_cost_on_misses": 102.06504795,
+      "conditional_cost_inflation": 1.2716267007395954,
+      "break_even_selection_accuracy": 0.6615384615384615,
+      "teacher_only": 22,
+      "protected": 43,
+      "incremental_model_spend_per_rescue": 4.6393203613636365
+    },
+    "3-4": {
+      "misses": 122,
+      "peer_cost_on_misses": 63.98059356,
+      "conditional_cost_inflation": 1.1710063578762382,
+      "break_even_selection_accuracy": 0.6891891891891891,
+      "teacher_only": 23,
+      "protected": 51,
+      "incremental_model_spend_per_rescue": 2.7817649373913045
+    },
+    "3-5": {
+      "misses": 122,
+      "peer_cost_on_misses": 50.60496645,
+      "conditional_cost_inflation": 1.165271360445773,
+      "break_even_selection_accuracy": 0.49230769230769234,
+      "teacher_only": 33,
+      "protected": 32,
+      "incremental_model_spend_per_rescue": 1.5334838318181818
+    },
+    "3-6": {
+      "misses": 122,
+      "peer_cost_on_misses": 89.68454591,
+      "conditional_cost_inflation": 1.3756253242166476,
+      "break_even_selection_accuracy": 0.5972222222222222,
+      "teacher_only": 29,
+      "protected": 43,
+      "incremental_model_spend_per_rescue": 3.0925705486206896
+    },
+    "3-7": {
+      "misses": 122,
+      "peer_cost_on_misses": 83.059375,
+      "conditional_cost_inflation": 1.4376308394255979,
+      "break_even_selection_accuracy": 0.5972222222222222,
+      "teacher_only": 29,
+      "protected": 43,
+      "incremental_model_spend_per_rescue": 2.864116379310345
+    },
+    "3-8": {
+      "misses": 122,
+      "peer_cost_on_misses": 7.0559676,
+      "conditional_cost_inflation": 1.225303098156632,
+      "break_even_selection_accuracy": 0.875968992248062,
+      "teacher_only": 16,
+      "protected": 113,
+      "incremental_model_spend_per_rescue": 0.440997975
+    },
+    "3-9": {
+      "misses": 122,
+      "peer_cost_on_misses": 27.145567736,
+      "conditional_cost_inflation": 1.5182461562850278,
+      "break_even_selection_accuracy": 0.6818181818181818,
+      "teacher_only": 21,
+      "protected": 45,
+      "incremental_model_spend_per_rescue": 1.2926460826666666
+    },
+    "3-10": {
+      "misses": 122,
+      "peer_cost_on_misses": 12.552988548,
+      "conditional_cost_inflation": 1.4039209417405012,
+      "break_even_selection_accuracy": 0.49230769230769234,
+      "teacher_only": 33,
+      "protected": 32,
+      "incremental_model_spend_per_rescue": 0.38039359236363635
+    },
+    "4-0": {
+      "misses": 150,
+      "peer_cost_on_misses": 65.0777393,
+      "conditional_cost_inflation": 1.3110291897641262,
+      "break_even_selection_accuracy": 0.6440677966101694,
+      "teacher_only": 21,
+      "protected": 38,
+      "incremental_model_spend_per_rescue": 3.098939966666667
+    },
+    "4-1": {
+      "misses": 150,
+      "peer_cost_on_misses": 162.28746075,
+      "conditional_cost_inflation": 1.4350775019037239,
+      "break_even_selection_accuracy": 0.234375,
+      "teacher_only": 49,
+      "protected": 15,
+      "incremental_model_spend_per_rescue": 3.3119889948979595
+    },
+    "4-2": {
+      "misses": 150,
+      "peer_cost_on_misses": 124.7270145,
+      "conditional_cost_inflation": 1.2638970294297585,
+      "break_even_selection_accuracy": 0.43636363636363634,
+      "teacher_only": 31,
+      "protected": 24,
+      "incremental_model_spend_per_rescue": 4.0234520806451615
+    },
+    "4-3": {
+      "misses": 150,
+      "peer_cost_on_misses": 130.7016625,
+      "conditional_cost_inflation": 1.579888741389052,
+      "break_even_selection_accuracy": 0.3108108108108108,
+      "teacher_only": 51,
+      "protected": 23,
+      "incremental_model_spend_per_rescue": 2.5627776960784314
+    },
+    "4-5": {
+      "misses": 150,
+      "peer_cost_on_misses": 62.650691099999996,
+      "conditional_cost_inflation": 1.1733521382093142,
+      "break_even_selection_accuracy": 0.27692307692307694,
+      "teacher_only": 47,
+      "protected": 18,
+      "incremental_model_spend_per_rescue": 1.3329934276595743
+    },
+    "4-6": {
+      "misses": 150,
+      "peer_cost_on_misses": 113.97057128,
+      "conditional_cost_inflation": 1.4218174678995223,
+      "break_even_selection_accuracy": 0.38333333333333336,
+      "teacher_only": 37,
+      "protected": 23,
+      "incremental_model_spend_per_rescue": 3.08028571027027
+    },
+    "4-7": {
+      "misses": 150,
+      "peer_cost_on_misses": 98.19129004999999,
+      "conditional_cost_inflation": 1.3822934787828094,
+      "break_even_selection_accuracy": 0.375,
+      "teacher_only": 35,
+      "protected": 21,
+      "incremental_model_spend_per_rescue": 2.80546543
+    },
+    "4-8": {
+      "misses": 150,
+      "peer_cost_on_misses": 9.140592999999999,
+      "conditional_cost_inflation": 1.291010864307669,
+      "break_even_selection_accuracy": 0.8053097345132744,
+      "teacher_only": 22,
+      "protected": 91,
+      "incremental_model_spend_per_rescue": 0.41548149999999995
+    },
+    "4-9": {
+      "misses": 150,
+      "peer_cost_on_misses": 32.788279774,
+      "conditional_cost_inflation": 1.4915247520600445,
+      "break_even_selection_accuracy": 0.46774193548387094,
+      "teacher_only": 33,
+      "protected": 29,
+      "incremental_model_spend_per_rescue": 0.9935842355757577
+    },
+    "4-10": {
+      "misses": 150,
+      "peer_cost_on_misses": 16.585142862,
+      "conditional_cost_inflation": 1.5086319746067718,
+      "break_even_selection_accuracy": 0.2898550724637681,
+      "teacher_only": 49,
+      "protected": 20,
+      "incremental_model_spend_per_rescue": 0.3384723033061225
+    },
+    "5-0": {
+      "misses": 121,
+      "peer_cost_on_misses": 50.36690345,
+      "conditional_cost_inflation": 1.2578563412205606,
+      "break_even_selection_accuracy": 0.8285714285714286,
+      "teacher_only": 12,
+      "protected": 58,
+      "incremental_model_spend_per_rescue": 4.197241954166667
+    },
+    "5-1": {
+      "misses": 121,
+      "peer_cost_on_misses": 128.48536725,
+      "conditional_cost_inflation": 1.408477617271114,
+      "break_even_selection_accuracy": 0.4528301886792453,
+      "teacher_only": 29,
+      "protected": 24,
+      "incremental_model_spend_per_rescue": 4.430529905172413
+    },
+    "5-2": {
+      "misses": 121,
+      "peer_cost_on_misses": 98.95874445,
+      "conditional_cost_inflation": 1.2431147835748084,
+      "break_even_selection_accuracy": 0.6964285714285714,
+      "teacher_only": 17,
+      "protected": 39,
+      "incremental_model_spend_per_rescue": 5.821102614705882
+    },
+    "5-3": {
+      "misses": 121,
+      "peer_cost_on_misses": 101.85220525,
+      "conditional_cost_inflation": 1.5262360862078697,
+      "break_even_selection_accuracy": 0.5076923076923077,
+      "teacher_only": 32,
+      "protected": 33,
+      "incremental_model_spend_per_rescue": 3.1828814140625
+    },
+    "5-4": {
+      "misses": 121,
+      "peer_cost_on_misses": 69.21463718,
+      "conditional_cost_inflation": 1.2772720102679935,
+      "break_even_selection_accuracy": 0.7230769230769231,
+      "teacher_only": 18,
+      "protected": 47,
+      "incremental_model_spend_per_rescue": 3.845257621111111
+    },
+    "5-6": {
+      "misses": 121,
+      "peer_cost_on_misses": 86.63688945999999,
+      "conditional_cost_inflation": 1.339861352672262,
+      "break_even_selection_accuracy": 0.631578947368421,
+      "teacher_only": 21,
+      "protected": 36,
+      "incremental_model_spend_per_rescue": 4.125566164761905
+    },
+    "5-7": {
+      "misses": 121,
+      "peer_cost_on_misses": 81.69073745,
+      "conditional_cost_inflation": 1.4256272847065885,
+      "break_even_selection_accuracy": 0.6271186440677966,
+      "teacher_only": 22,
+      "protected": 37,
+      "incremental_model_spend_per_rescue": 3.7132153386363638
+    },
+    "5-8": {
+      "misses": 121,
+      "peer_cost_on_misses": 6.959700399999999,
+      "conditional_cost_inflation": 1.218574143225189,
+      "break_even_selection_accuracy": 0.9083333333333333,
+      "teacher_only": 11,
+      "protected": 109,
+      "incremental_model_spend_per_rescue": 0.6327000363636363
+    },
+    "5-9": {
+      "misses": 121,
+      "peer_cost_on_misses": 24.786254030000002,
+      "conditional_cost_inflation": 1.3977471580607583,
+      "break_even_selection_accuracy": 0.6923076923076923,
+      "teacher_only": 20,
+      "protected": 45,
+      "incremental_model_spend_per_rescue": 1.2393127015
+    },
+    "5-10": {
+      "misses": 121,
+      "peer_cost_on_misses": 12.76856536,
+      "conditional_cost_inflation": 1.4398328701913956,
+      "break_even_selection_accuracy": 0.5,
+      "teacher_only": 28,
+      "protected": 28,
+      "incremental_model_spend_per_rescue": 0.4560201914285714
+    },
+    "6-0": {
+      "misses": 136,
+      "peer_cost_on_misses": 54.48665235,
+      "conditional_cost_inflation": 1.2106605192228441,
+      "break_even_selection_accuracy": 0.7066666666666667,
+      "teacher_only": 22,
+      "protected": 53,
+      "incremental_model_spend_per_rescue": 2.4766660159090907
+    },
+    "6-1": {
+      "misses": 136,
+      "peer_cost_on_misses": 133.58273125,
+      "conditional_cost_inflation": 1.3028459294530197,
+      "break_even_selection_accuracy": 0.3275862068965517,
+      "teacher_only": 39,
+      "protected": 19,
+      "incremental_model_spend_per_rescue": 3.425198237179487
+    },
+    "6-2": {
+      "misses": 136,
+      "peer_cost_on_misses": 108.84330915,
+      "conditional_cost_inflation": 1.2164807862311504,
+      "break_even_selection_accuracy": 0.5573770491803278,
+      "teacher_only": 27,
+      "protected": 34,
+      "incremental_model_spend_per_rescue": 4.031233672222222
+    },
+    "6-3": {
+      "misses": 136,
+      "peer_cost_on_misses": 106.5184465,
+      "conditional_cost_inflation": 1.420111901359164,
+      "break_even_selection_accuracy": 0.4027777777777778,
+      "teacher_only": 43,
+      "protected": 29,
+      "incremental_model_spend_per_rescue": 2.4771731744186045
+    },
+    "6-4": {
+      "misses": 136,
+      "peer_cost_on_misses": 75.25197395,
+      "conditional_cost_inflation": 1.2355200770620451,
+      "break_even_selection_accuracy": 0.6166666666666667,
+      "teacher_only": 23,
+      "protected": 37,
+      "incremental_model_spend_per_rescue": 3.2718249543478257
+    },
+    "6-5": {
+      "misses": 136,
+      "peer_cost_on_misses": 55.6526097,
+      "conditional_cost_inflation": 1.1495831462611414,
+      "break_even_selection_accuracy": 0.3684210526315789,
+      "teacher_only": 36,
+      "protected": 21,
+      "incremental_model_spend_per_rescue": 1.545905825
+    },
+    "6-7": {
+      "misses": 136,
+      "peer_cost_on_misses": 89.5006714,
+      "conditional_cost_inflation": 1.3896516173255105,
+      "break_even_selection_accuracy": 0.5,
+      "teacher_only": 29,
+      "protected": 29,
+      "incremental_model_spend_per_rescue": 3.086230048275862
+    },
+    "6-8": {
+      "misses": 136,
+      "peer_cost_on_misses": 7.833383949999999,
+      "conditional_cost_inflation": 1.2202738085012472,
+      "break_even_selection_accuracy": 0.8487394957983193,
+      "teacher_only": 18,
+      "protected": 101,
+      "incremental_model_spend_per_rescue": 0.4351879972222222
+    },
+    "6-9": {
+      "misses": 136,
+      "peer_cost_on_misses": 27.367246834,
+      "conditional_cost_inflation": 1.3730782654252474,
+      "break_even_selection_accuracy": 0.5757575757575758,
+      "teacher_only": 28,
+      "protected": 38,
+      "incremental_model_spend_per_rescue": 0.9774016726428572
+    },
+    "6-10": {
+      "misses": 136,
+      "peer_cost_on_misses": 14.764824738,
+      "conditional_cost_inflation": 1.4813058505412156,
+      "break_even_selection_accuracy": 0.3880597014925373,
+      "teacher_only": 41,
+      "protected": 26,
+      "incremental_model_spend_per_rescue": 0.3601176765365854
+    },
+    "7-0": {
+      "misses": 136,
+      "peer_cost_on_misses": 54.60900695,
+      "conditional_cost_inflation": 1.2133791645639782,
+      "break_even_selection_accuracy": 0.6962025316455697,
+      "teacher_only": 24,
+      "protected": 55,
+      "incremental_model_spend_per_rescue": 2.2753752895833332
+    },
+    "7-1": {
+      "misses": 136,
+      "peer_cost_on_misses": 140.8101125,
+      "conditional_cost_inflation": 1.373335311980655,
+      "break_even_selection_accuracy": 0.3333333333333333,
+      "teacher_only": 40,
+      "protected": 20,
+      "incremental_model_spend_per_rescue": 3.5202528125
+    },
+    "7-2": {
+      "misses": 136,
+      "peer_cost_on_misses": 110.13579779999999,
+      "conditional_cost_inflation": 1.2309262089349018,
+      "break_even_selection_accuracy": 0.5573770491803278,
+      "teacher_only": 27,
+      "protected": 34,
+      "incremental_model_spend_per_rescue": 4.079103622222222
+    },
+    "7-3": {
+      "misses": 136,
+      "peer_cost_on_misses": 113.52852625,
+      "conditional_cost_inflation": 1.5135708092719067,
+      "break_even_selection_accuracy": 0.4027777777777778,
+      "teacher_only": 43,
+      "protected": 29,
+      "incremental_model_spend_per_rescue": 2.640198284883721
+    },
+    "7-4": {
+      "misses": 136,
+      "peer_cost_on_misses": 77.51226121,
+      "conditional_cost_inflation": 1.2726304695616906,
+      "break_even_selection_accuracy": 0.625,
+      "teacher_only": 21,
+      "protected": 35,
+      "incremental_model_spend_per_rescue": 3.691060057619048
+    },
+    "7-5": {
+      "misses": 136,
+      "peer_cost_on_misses": 56.790793799999996,
+      "conditional_cost_inflation": 1.1730939441510453,
+      "break_even_selection_accuracy": 0.3728813559322034,
+      "teacher_only": 37,
+      "protected": 22,
+      "incremental_model_spend_per_rescue": 1.5348863189189188
+    },
+    "7-6": {
+      "misses": 136,
+      "peer_cost_on_misses": 98.41987247,
+      "conditional_cost_inflation": 1.3542107872674283,
+      "break_even_selection_accuracy": 0.5,
+      "teacher_only": 29,
+      "protected": 29,
+      "incremental_model_spend_per_rescue": 3.393788705862069
+    },
+    "7-8": {
+      "misses": 136,
+      "peer_cost_on_misses": 7.9418163999999996,
+      "conditional_cost_inflation": 1.2371652668506903,
+      "break_even_selection_accuracy": 0.8429752066115702,
+      "teacher_only": 19,
+      "protected": 102,
+      "incremental_model_spend_per_rescue": 0.41799033684210524
+    },
+    "7-9": {
+      "misses": 136,
+      "peer_cost_on_misses": 26.804900664,
+      "conditional_cost_inflation": 1.3448640534383534,
+      "break_even_selection_accuracy": 0.5675675675675675,
+      "teacher_only": 32,
+      "protected": 42,
+      "incremental_model_spend_per_rescue": 0.83765314575
+    },
+    "7-10": {
+      "misses": 136,
+      "peer_cost_on_misses": 14.418997422,
+      "conditional_cost_inflation": 1.4466101439847179,
+      "break_even_selection_accuracy": 0.39436619718309857,
+      "teacher_only": 43,
+      "protected": 28,
+      "incremental_model_spend_per_rescue": 0.33532552144186045
+    },
+    "8-0": {
+      "misses": 219,
+      "peer_cost_on_misses": 95.22383190000001,
+      "conditional_cost_inflation": 1.3139314307899161,
+      "break_even_selection_accuracy": 0.24,
+      "teacher_only": 76,
+      "protected": 24,
+      "incremental_model_spend_per_rescue": 1.2529451565789476
+    },
+    "8-1": {
+      "misses": 219,
+      "peer_cost_on_misses": 224.58585250000002,
+      "conditional_cost_inflation": 1.3602537443293454,
+      "break_even_selection_accuracy": 0.09448818897637795,
+      "teacher_only": 115,
+      "protected": 12,
+      "incremental_model_spend_per_rescue": 1.9529204565217393
+    },
+    "8-2": {
+      "misses": 219,
+      "peer_cost_on_misses": 177.86025645,
+      "conditional_cost_inflation": 1.2344605750314286,
+      "break_even_selection_accuracy": 0.12745098039215685,
+      "teacher_only": 89,
+      "protected": 13,
+      "incremental_model_spend_per_rescue": 1.998429847752809
+    },
+    "8-3": {
+      "misses": 219,
+      "peer_cost_on_misses": 173.45087125,
+      "conditional_cost_inflation": 1.4360482178363099,
+      "break_even_selection_accuracy": 0.12403100775193798,
+      "teacher_only": 113,
+      "protected": 16,
+      "incremental_model_spend_per_rescue": 1.5349634623893806
+    },
+    "8-4": {
+      "misses": 219,
+      "peer_cost_on_misses": 118.97446691,
+      "conditional_cost_inflation": 1.2130549423238262,
+      "break_even_selection_accuracy": 0.19469026548672566,
+      "teacher_only": 91,
+      "protected": 22,
+      "incremental_model_spend_per_rescue": 1.3074117242857144
+    },
+    "8-5": {
+      "misses": 219,
+      "peer_cost_on_misses": 87.496955,
+      "conditional_cost_inflation": 1.1223868932747105,
+      "break_even_selection_accuracy": 0.09166666666666666,
+      "teacher_only": 109,
+      "protected": 11,
+      "incremental_model_spend_per_rescue": 0.8027243577981651
+    },
+    "8-6": {
+      "misses": 219,
+      "peer_cost_on_misses": 155.67548791,
+      "conditional_cost_inflation": 1.3302047676084228,
+      "break_even_selection_accuracy": 0.15126050420168066,
+      "teacher_only": 101,
+      "protected": 18,
+      "incremental_model_spend_per_rescue": 1.5413414644554455
+    },
+    "8-7": {
+      "misses": 219,
+      "peer_cost_on_misses": 134.94234495,
+      "conditional_cost_inflation": 1.3011359914558729,
+      "break_even_selection_accuracy": 0.15702479338842976,
+      "teacher_only": 102,
+      "protected": 19,
+      "incremental_model_spend_per_rescue": 1.3229641661764706
+    },
+    "8-9": {
+      "misses": 219,
+      "peer_cost_on_misses": 44.161870598,
+      "conditional_cost_inflation": 1.3759619927550235,
+      "break_even_selection_accuracy": 0.14563106796116504,
+      "teacher_only": 88,
+      "protected": 15,
+      "incremental_model_spend_per_rescue": 0.5018394386136363
+    },
+    "8-10": {
+      "misses": 219,
+      "peer_cost_on_misses": 21.976400576,
+      "conditional_cost_inflation": 1.3692028615316627,
+      "break_even_selection_accuracy": 0.10483870967741936,
+      "teacher_only": 111,
+      "protected": 13,
+      "incremental_model_spend_per_rescue": 0.19798559077477476
+    },
+    "9-0": {
+      "misses": 146,
+      "peer_cost_on_misses": 61.52706975,
+      "conditional_cost_inflation": 1.2734577443883845,
+      "break_even_selection_accuracy": 0.6615384615384615,
+      "teacher_only": 22,
+      "protected": 43,
+      "incremental_model_spend_per_rescue": 2.796684988636364
+    },
+    "9-1": {
+      "misses": 146,
+      "peer_cost_on_misses": 153.65276425000002,
+      "conditional_cost_inflation": 1.3959477783509318,
+      "break_even_selection_accuracy": 0.23214285714285715,
+      "teacher_only": 43,
+      "protected": 13,
+      "incremental_model_spend_per_rescue": 3.57332009883721
+    },
+    "9-2": {
+      "misses": 146,
+      "peer_cost_on_misses": 121.460571,
+      "conditional_cost_inflation": 1.2645176273187504,
+      "break_even_selection_accuracy": 0.4716981132075472,
+      "teacher_only": 28,
+      "protected": 25,
+      "incremental_model_spend_per_rescue": 4.337877535714286
+    },
+    "9-3": {
+      "misses": 146,
+      "peer_cost_on_misses": 122.36412975,
+      "conditional_cost_inflation": 1.5196302202596617,
+      "break_even_selection_accuracy": 0.3181818181818182,
+      "teacher_only": 45,
+      "protected": 21,
+      "incremental_model_spend_per_rescue": 2.7192028833333333
+    },
+    "9-4": {
+      "misses": 146,
+      "peer_cost_on_misses": 78.23424209,
+      "conditional_cost_inflation": 1.1965058952273797,
+      "break_even_selection_accuracy": 0.532258064516129,
+      "teacher_only": 29,
+      "protected": 33,
+      "incremental_model_spend_per_rescue": 2.6977324858620686
+    },
+    "9-5": {
+      "misses": 146,
+      "peer_cost_on_misses": 59.1562255,
+      "conditional_cost_inflation": 1.13825970555438,
+      "break_even_selection_accuracy": 0.3076923076923077,
+      "teacher_only": 45,
+      "protected": 20,
+      "incremental_model_spend_per_rescue": 1.3145827888888888
+    },
+    "9-6": {
+      "misses": 146,
+      "peer_cost_on_misses": 104.09891655,
+      "conditional_cost_inflation": 1.3342454578758354,
+      "break_even_selection_accuracy": 0.42424242424242425,
+      "teacher_only": 38,
+      "protected": 28,
+      "incremental_model_spend_per_rescue": 2.739445172368421
+    },
+    "9-7": {
+      "misses": 146,
+      "peer_cost_on_misses": 92.2390273,
+      "conditional_cost_inflation": 1.334075507744215,
+      "break_even_selection_accuracy": 0.43243243243243246,
+      "teacher_only": 42,
+      "protected": 32,
+      "incremental_model_spend_per_rescue": 2.1961673166666666
+    },
+    "9-8": {
+      "misses": 146,
+      "peer_cost_on_misses": 8.213075049999999,
+      "conditional_cost_inflation": 1.1917899531249634,
+      "break_even_selection_accuracy": 0.8543689320388349,
+      "teacher_only": 15,
+      "protected": 88,
+      "incremental_model_spend_per_rescue": 0.5475383366666666
+    },
+    "9-10": {
+      "misses": 146,
+      "peer_cost_on_misses": 15.651649658,
+      "conditional_cost_inflation": 1.462724759587901,
+      "break_even_selection_accuracy": 0.2807017543859649,
+      "teacher_only": 41,
+      "protected": 16,
+      "incremental_model_spend_per_rescue": 0.38174755263414634
+    },
+    "10-0": {
+      "misses": 121,
+      "peer_cost_on_misses": 49.4397664,
+      "conditional_cost_inflation": 1.2347021439671848,
+      "break_even_selection_accuracy": 0.7948717948717948,
+      "teacher_only": 16,
+      "protected": 62,
+      "incremental_model_spend_per_rescue": 3.0899854
+    },
+    "10-1": {
+      "misses": 121,
+      "peer_cost_on_misses": 126.3923975,
+      "conditional_cost_inflation": 1.3855341404410666,
+      "break_even_selection_accuracy": 0.45454545454545453,
+      "teacher_only": 30,
+      "protected": 25,
+      "incremental_model_spend_per_rescue": 4.213079916666667
+    },
+    "10-2": {
+      "misses": 121,
+      "peer_cost_on_misses": 96.50048805,
+      "conditional_cost_inflation": 1.2122342899949672,
+      "break_even_selection_accuracy": 0.6774193548387096,
+      "teacher_only": 20,
+      "protected": 42,
+      "incremental_model_spend_per_rescue": 4.8250244025
+    },
+    "10-3": {
+      "misses": 121,
+      "peer_cost_on_misses": 103.617722,
+      "conditional_cost_inflation": 1.5526920217277778,
+      "break_even_selection_accuracy": 0.5076923076923077,
+      "teacher_only": 32,
+      "protected": 33,
+      "incremental_model_spend_per_rescue": 3.2380538125
+    },
+    "10-4": {
+      "misses": 121,
+      "peer_cost_on_misses": 65.25813521,
+      "conditional_cost_inflation": 1.2042595748822684,
+      "break_even_selection_accuracy": 0.7101449275362319,
+      "teacher_only": 20,
+      "protected": 49,
+      "incremental_model_spend_per_rescue": 3.2629067605000004
+    },
+    "10-5": {
+      "misses": 121,
+      "peer_cost_on_misses": 51.216715699999995,
+      "conditional_cost_inflation": 1.189104759508989,
+      "break_even_selection_accuracy": 0.5,
+      "teacher_only": 28,
+      "protected": 28,
+      "incremental_model_spend_per_rescue": 1.8291684178571426
+    },
+    "10-6": {
+      "misses": 121,
+      "peer_cost_on_misses": 89.70734571,
+      "conditional_cost_inflation": 1.3873467332080605,
+      "break_even_selection_accuracy": 0.6119402985074627,
+      "teacher_only": 26,
+      "protected": 41,
+      "incremental_model_spend_per_rescue": 3.4502825273076922
+    },
+    "10-7": {
+      "misses": 121,
+      "peer_cost_on_misses": 79.03237684999999,
+      "conditional_cost_inflation": 1.3792348597848696,
+      "break_even_selection_accuracy": 0.6056338028169014,
+      "teacher_only": 28,
+      "protected": 43,
+      "incremental_model_spend_per_rescue": 2.8225848874999997
+    },
+    "10-8": {
+      "misses": 121,
+      "peer_cost_on_misses": 7.07810695,
+      "conditional_cost_inflation": 1.2393059494705414,
+      "break_even_selection_accuracy": 0.8951612903225806,
+      "teacher_only": 13,
+      "protected": 111,
+      "incremental_model_spend_per_rescue": 0.5444697653846153
+    },
+    "10-9": {
+      "misses": 121,
+      "peer_cost_on_misses": 24.78245214,
+      "conditional_cost_inflation": 1.3975327617693167,
+      "break_even_selection_accuracy": 0.7192982456140351,
+      "teacher_only": 16,
+      "protected": 41,
+      "incremental_model_spend_per_rescue": 1.54890325875
+    }
+  },
+  "timing": {
+    "25": {
+      "uniform": 8.026634719212122,
+      "middle": 9.133609939636367,
+      "after_two_misses": 10.406477798327273,
+      "review_a_miss": 12.518915797072724,
+      "uniform_miss": 10.99128642846892,
+      "cluster_miss": 11.907554980872723
+    },
+    "10": {
+      "uniform": 19.80040912418181,
+      "middle": 19.1316786730909,
+      "after_two_misses": 20.914790185745424,
+      "review_a_miss": 26.56394684565453,
+      "uniform_miss": 26.673166220049076,
+      "cluster_miss": 26.242198336563618
+    },
+    "50": {
+      "uniform": 4.018650903901183,
+      "middle": 3.2400970938181803,
+      "after_two_misses": 4.301119372599998,
+      "review_a_miss": 5.393997627872724,
+      "uniform_miss": 5.426635216597423,
+      "cluster_miss": 5.00244060069091
+    }
+  }
+}

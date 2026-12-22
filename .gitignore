@@ -1,0 +1,27 @@
+# Local evidence, model files and credentials
+/.env*
+**/.env
+**/.env.*
+**/.tree-ring/
+**/.a0/
+/scratch/
+/lesson-pilot/
+/attachments/
+/private/
+/models/
+*.db
+*.db-*
+*.sqlite*
+*.gguf
+*.safetensors
+*.pem
+*.key
+
+# Local builds and test output
+target/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

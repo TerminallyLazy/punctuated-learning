@@ -1,0 +1,10 @@
+{
+  "differences": [],
+  "inputs": {
+    "frozen_quotes.py": "5fb528882fd2a305dc353b2ec6a48754ad372e4707f8b0be42043c7f3429a1f8",
+    "isolated.py": "e9339242552f8ecc176ea01f71deddcd86a857aecbd1ca10157e8464e014e2f2",
+    "quotation.jsonl": "2521d1bcf778af7bccd7c2aa9aa7333710aaa55ccf41c253cff468d6814fceec"
+  },
+  "order": "reverse of the live evaluation",
+  "questions": 40
+}

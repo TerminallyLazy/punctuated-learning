@@ -1,0 +1,62 @@
+{
+  "hybrid": {
+    "base": {
+      "all_turns": 358,
+      "all_sessions": 420,
+      "gains": 0,
+      "losses": 0,
+      "mean_used": 2044.64
+    },
+    "back": {
+      "all_turns": 325,
+      "all_sessions": 389,
+      "gains": 10,
+      "losses": 43,
+      "mean_used": 2044.42
+    },
+    "forward": {
+      "all_turns": 327,
+      "all_sessions": 391,
+      "gains": 16,
+      "losses": 47,
+      "mean_used": 2044.35
+    },
+    "exchange": {
+      "all_turns": 334,
+      "all_sessions": 390,
+      "gains": 14,
+      "losses": 38,
+      "mean_used": 2044.44
+    }
+  },
+  "diverse": {
+    "base": {
+      "all_turns": 164,
+      "all_sessions": 445,
+      "gains": 0,
+      "losses": 0,
+      "mean_used": 2044.42
+    },
+    "back": {
+      "all_turns": 199,
+      "all_sessions": 432,
+      "gains": 36,
+      "losses": 1,
+      "mean_used": 2044.5
+    },
+    "forward": {
+      "all_turns": 178,
+      "all_sessions": 420,
+      "gains": 16,
+      "losses": 2,
+      "mean_used": 2044.36
+    },
+    "exchange": {
+      "all_turns": 206,
+      "all_sessions": 426,
+      "gains": 44,
+      "losses": 2,
+      "mean_used": 2044.07
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# Interventions on three reported explanations
+
+Written after observing the original failures and source diffs, before measuring these variations. The original outcomes and author-supplied explanations make this a targeted mechanism check, with selection bias. These interventions use isolated copies of the repository. They change no installed host or source branch.
+
+1. **Missing project labels.** Cross the CLI from #73 or #74 with the #74 writer’s inference step off or on. For the earlier CLI, transplant only the assignment, label helper and the visibility needed to call the existing name resolver. For the later CLI, bypass only that assignment. Use explicit project scope in every test. Test with and without an explicit name for all three spellings. Keep the other-project decoy. Prediction — the implicit result follows the assignment. The explicit control should pass throughout. A mixed result counts as evidence of an interaction.
+2. **Finder metadata.** Hold the release and entry-validation support at #78. Cross the #77 or #78 startup enumeration with the #77 or #78 manifest operations. Where needed, supply the shared directory helper without changing its callers. Test startup with a regular metadata file, a symbolic link and no metadata. Prediction — the startup reader matters. Whether changed manifest operations are also required is open. A link must always be rejected.
+3. **Host compatibility.** Hold each version of the Tree Ring CLI and other plugin code fixed in turn. Switch only the access to the worker configuration between #76’s direct read and #77’s compatibility predicate. Test global startup, a scripted ordinary turn, provider count and global receipt on a0lite 0.10.1, 0.11.3 and 0.19.0. Prediction — both rules work on 0.10.1 here. The two newer hosts need the compatibility predicate. Nothing here tests read-only worker permissions or chat isolation.
+
+Run every cell twice with fresh homes. Compare the complete outputs. Preserve discrepancies or abort on unexpected setup failures. These are local measurements of particular inputs, never a proof across every platform, configuration or release.
+
+## Amendment after the initial host check stopped
+
+The first run stopped on the #77 base with direct reads restored, at a0lite 0.11.3. The message had completed once, but the Global layer was absent. The original test had no label for this result and raised an assertion. That is a real difference between message delivery and memory use, not a successful integration.
+
+Keep the original host probe unchanged. For a fresh intervention run, add a separately hashed probe recording global layer and receipt presence independently of a delivered turn. Cross the old narrow and new broad startup exception handlers as a second factor. Predict the broad handler permits delivery without global recall under the old field access on the two newer hosts. Re-run all combinations from the start, including the seven already completed. Exclude the partial discovery run from the counts. This amendment preceded the writer and Finder variations.

@@ -1,0 +1,1785 @@
+{
+  "budgets": {
+    "512": {
+      "recent": {
+        "n": 470,
+        "all_turns": 3,
+        "all_sessions": 11,
+        "mean_turn_recall": 0.011596,
+        "one_or_more": 9,
+        "mean_used": 508.52,
+        "median_turns": 6.0,
+        "fit_ceiling": 457,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 3,
+          "all_sessions": 11,
+          "mean_turn_recall": 0.012443,
+          "one_or_more": 9,
+          "mean_used": 508.57,
+          "median_turns": 6.0,
+          "fit_ceiling": 425
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 0,
+            "all_sessions": 0,
+            "mean_turn_recall": 0.020833,
+            "one_or_more": 3,
+            "mean_used": 508.82,
+            "median_turns": 6.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 0,
+            "all_sessions": 0,
+            "mean_turn_recall": 0.002066,
+            "one_or_more": 1,
+            "mean_used": 508.26,
+            "median_turns": 6,
+            "fit_ceiling": 119
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 0,
+            "all_sessions": 3,
+            "mean_turn_recall": 0.0,
+            "one_or_more": 0,
+            "mean_used": 508.16,
+            "median_turns": 7.0,
+            "fit_ceiling": 48
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 0,
+            "all_sessions": 3,
+            "mean_turn_recall": 0.0,
+            "one_or_more": 0,
+            "mean_used": 508.03,
+            "median_turns": 7.0,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 3,
+            "all_sessions": 5,
+            "mean_turn_recall": 0.046875,
+            "one_or_more": 3,
+            "mean_used": 508.69,
+            "median_turns": 5.5,
+            "fit_ceiling": 62
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 0,
+            "all_sessions": 0,
+            "mean_turn_recall": 0.005512,
+            "one_or_more": 2,
+            "mean_used": 508.8,
+            "median_turns": 6,
+            "fit_ceiling": 126
+          }
+        }
+      },
+      "bm25": {
+        "n": 470,
+        "all_turns": 273,
+        "all_sessions": 342,
+        "mean_turn_recall": 0.680035,
+        "one_or_more": 373,
+        "mean_used": 507.04,
+        "median_turns": 6.0,
+        "fit_ceiling": 457,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 262,
+          "all_sessions": 334,
+          "mean_turn_recall": 0.698516,
+          "one_or_more": 357,
+          "mean_used": 507.07,
+          "median_turns": 6.0,
+          "fit_ceiling": 425
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 56,
+            "all_sessions": 66,
+            "mean_turn_recall": 0.865741,
+            "one_or_more": 69,
+            "mean_used": 507.74,
+            "median_turns": 6.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 37,
+            "all_sessions": 51,
+            "mean_turn_recall": 0.520523,
+            "one_or_more": 94,
+            "mean_used": 506.93,
+            "median_turns": 5,
+            "fit_ceiling": 119
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 38,
+            "all_sessions": 55,
+            "mean_turn_recall": 0.678571,
+            "one_or_more": 38,
+            "mean_used": 507.75,
+            "median_turns": 5.0,
+            "fit_ceiling": 48
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 9,
+            "all_sessions": 21,
+            "mean_turn_recall": 0.377778,
+            "one_or_more": 13,
+            "mean_used": 506.43,
+            "median_turns": 6.5,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 58,
+            "all_sessions": 64,
+            "mean_turn_recall": 0.921875,
+            "one_or_more": 60,
+            "mean_used": 506.97,
+            "median_turns": 6.0,
+            "fit_ceiling": 62
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 75,
+            "all_sessions": 85,
+            "mean_turn_recall": 0.676903,
+            "one_or_more": 99,
+            "mean_used": 506.62,
+            "median_turns": 6,
+            "fit_ceiling": 126
+          }
+        }
+      },
+      "dense": {
+        "n": 470,
+        "all_turns": 214,
+        "all_sessions": 332,
+        "mean_turn_recall": 0.599574,
+        "one_or_more": 350,
+        "mean_used": 508.57,
+        "median_turns": 7.0,
+        "fit_ceiling": 457,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 208,
+          "all_sessions": 321,
+          "mean_turn_recall": 0.621689,
+          "one_or_more": 337,
+          "mean_used": 508.58,
+          "median_turns": 7.0,
+          "fit_ceiling": 425
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 36,
+            "all_sessions": 57,
+            "mean_turn_recall": 0.678241,
+            "one_or_more": 62,
+            "mean_used": 508.65,
+            "median_turns": 6.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 25,
+            "all_sessions": 62,
+            "mean_turn_recall": 0.485675,
+            "one_or_more": 92,
+            "mean_used": 508.84,
+            "median_turns": 6,
+            "fit_ceiling": 119
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 38,
+            "all_sessions": 56,
+            "mean_turn_recall": 0.678571,
+            "one_or_more": 38,
+            "mean_used": 508.04,
+            "median_turns": 7.0,
+            "fit_ceiling": 48
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 22,
+            "all_sessions": 27,
+            "mean_turn_recall": 0.766667,
+            "one_or_more": 24,
+            "mean_used": 507.9,
+            "median_turns": 9.0,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 50,
+            "all_sessions": 60,
+            "mean_turn_recall": 0.796875,
+            "one_or_more": 52,
+            "mean_used": 508.03,
+            "median_turns": 7.0,
+            "fit_ceiling": 62
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 43,
+            "all_sessions": 70,
+            "mean_turn_recall": 0.489764,
+            "one_or_more": 82,
+            "mean_used": 508.92,
+            "median_turns": 7,
+            "fit_ceiling": 126
+          }
+        }
+      },
+      "hybrid": {
+        "n": 470,
+        "all_turns": 272,
+        "all_sessions": 357,
+        "mean_turn_recall": 0.685674,
+        "one_or_more": 377,
+        "mean_used": 508.5,
+        "median_turns": 6.0,
+        "fit_ceiling": 457,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 262,
+          "all_sessions": 347,
+          "mean_turn_recall": 0.706659,
+          "one_or_more": 360,
+          "mean_used": 508.49,
+          "median_turns": 6.0,
+          "fit_ceiling": 425
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 46,
+            "all_sessions": 60,
+            "mean_turn_recall": 0.780093,
+            "one_or_more": 67,
+            "mean_used": 508.38,
+            "median_turns": 6.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 46,
+            "all_sessions": 66,
+            "mean_turn_recall": 0.582094,
+            "one_or_more": 98,
+            "mean_used": 508.74,
+            "median_turns": 6,
+            "fit_ceiling": 119
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 37,
+            "all_sessions": 56,
+            "mean_turn_recall": 0.660714,
+            "one_or_more": 37,
+            "mean_used": 508.61,
+            "median_turns": 6.0,
+            "fit_ceiling": 48
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 19,
+            "all_sessions": 28,
+            "mean_turn_recall": 0.694444,
+            "one_or_more": 22,
+            "mean_used": 508.47,
+            "median_turns": 8.0,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 54,
+            "all_sessions": 63,
+            "mean_turn_recall": 0.859375,
+            "one_or_more": 56,
+            "mean_used": 507.7,
+            "median_turns": 6.0,
+            "fit_ceiling": 62
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 70,
+            "all_sessions": 84,
+            "mean_turn_recall": 0.652231,
+            "one_or_more": 97,
+            "mean_used": 508.69,
+            "median_turns": 6,
+            "fit_ceiling": 126
+          }
+        }
+      },
+      "short": {
+        "n": 470,
+        "all_turns": 171,
+        "all_sessions": 311,
+        "mean_turn_recall": 0.515887,
+        "one_or_more": 315,
+        "mean_used": 508.42,
+        "median_turns": 6.5,
+        "fit_ceiling": 457,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 165,
+          "all_sessions": 301,
+          "mean_turn_recall": 0.53379,
+          "one_or_more": 304,
+          "mean_used": 508.45,
+          "median_turns": 6.5,
+          "fit_ceiling": 425
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 15,
+            "all_sessions": 48,
+            "mean_turn_recall": 0.425926,
+            "one_or_more": 46,
+            "mean_used": 508.22,
+            "median_turns": 6.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 18,
+            "all_sessions": 50,
+            "mean_turn_recall": 0.412672,
+            "one_or_more": 84,
+            "mean_used": 508.63,
+            "median_turns": 7,
+            "fit_ceiling": 119
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 36,
+            "all_sessions": 54,
+            "mean_turn_recall": 0.642857,
+            "one_or_more": 36,
+            "mean_used": 507.93,
+            "median_turns": 6.0,
+            "fit_ceiling": 48
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 22,
+            "all_sessions": 29,
+            "mean_turn_recall": 0.811111,
+            "one_or_more": 26,
+            "mean_used": 508.07,
+            "median_turns": 9.0,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 45,
+            "all_sessions": 63,
+            "mean_turn_recall": 0.71875,
+            "one_or_more": 47,
+            "mean_used": 508.02,
+            "median_turns": 6.5,
+            "fit_ceiling": 62
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 35,
+            "all_sessions": 67,
+            "mean_turn_recall": 0.43727,
+            "one_or_more": 76,
+            "mean_used": 508.84,
+            "median_turns": 6,
+            "fit_ceiling": 126
+          }
+        }
+      },
+      "short_hybrid": {
+        "n": 470,
+        "all_turns": 246,
+        "all_sessions": 344,
+        "mean_turn_recall": 0.64227,
+        "one_or_more": 361,
+        "mean_used": 508.32,
+        "median_turns": 6.0,
+        "fit_ceiling": 457,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 234,
+          "all_sessions": 330,
+          "mean_turn_recall": 0.660464,
+          "one_or_more": 347,
+          "mean_used": 508.33,
+          "median_turns": 6.0,
+          "fit_ceiling": 425
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 35,
+            "all_sessions": 55,
+            "mean_turn_recall": 0.657407,
+            "one_or_more": 60,
+            "mean_used": 507.97,
+            "median_turns": 6.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 38,
+            "all_sessions": 59,
+            "mean_turn_recall": 0.518733,
+            "one_or_more": 90,
+            "mean_used": 508.42,
+            "median_turns": 6,
+            "fit_ceiling": 119
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 38,
+            "all_sessions": 56,
+            "mean_turn_recall": 0.678571,
+            "one_or_more": 38,
+            "mean_used": 508.57,
+            "median_turns": 6.0,
+            "fit_ceiling": 48
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 19,
+            "all_sessions": 27,
+            "mean_turn_recall": 0.711111,
+            "one_or_more": 23,
+            "mean_used": 508.53,
+            "median_turns": 8.5,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 53,
+            "all_sessions": 62,
+            "mean_turn_recall": 0.84375,
+            "one_or_more": 55,
+            "mean_used": 507.86,
+            "median_turns": 6.0,
+            "fit_ceiling": 62
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 63,
+            "all_sessions": 85,
+            "mean_turn_recall": 0.617585,
+            "one_or_more": 95,
+            "mean_used": 508.5,
+            "median_turns": 6,
+            "fit_ceiling": 126
+          }
+        }
+      },
+      "diverse": {
+        "n": 470,
+        "all_turns": 156,
+        "all_sessions": 324,
+        "mean_turn_recall": 0.473652,
+        "one_or_more": 296,
+        "mean_used": 508.55,
+        "median_turns": 6.0,
+        "fit_ceiling": 457,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 152,
+          "all_sessions": 314,
+          "mean_turn_recall": 0.490753,
+          "one_or_more": 284,
+          "mean_used": 508.53,
+          "median_turns": 6.0,
+          "fit_ceiling": 425
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 22,
+            "all_sessions": 59,
+            "mean_turn_recall": 0.539352,
+            "one_or_more": 56,
+            "mean_used": 508.5,
+            "median_turns": 6.5,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 16,
+            "all_sessions": 59,
+            "mean_turn_recall": 0.400138,
+            "one_or_more": 84,
+            "mean_used": 508.5,
+            "median_turns": 6,
+            "fit_ceiling": 119
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 33,
+            "all_sessions": 50,
+            "mean_turn_recall": 0.589286,
+            "one_or_more": 33,
+            "mean_used": 508.14,
+            "median_turns": 5.0,
+            "fit_ceiling": 48
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 8,
+            "all_sessions": 21,
+            "mean_turn_recall": 0.333333,
+            "one_or_more": 12,
+            "mean_used": 509.17,
+            "median_turns": 7.0,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 39,
+            "all_sessions": 60,
+            "mean_turn_recall": 0.625,
+            "one_or_more": 41,
+            "mean_used": 508.94,
+            "median_turns": 6.0,
+            "fit_ceiling": 62
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 38,
+            "all_sessions": 75,
+            "mean_turn_recall": 0.412336,
+            "one_or_more": 70,
+            "mean_used": 508.45,
+            "median_turns": 6,
+            "fit_ceiling": 126
+          }
+        }
+      }
+    },
+    "2048": {
+      "recent": {
+        "n": 470,
+        "all_turns": 7,
+        "all_sessions": 15,
+        "mean_turn_recall": 0.025745,
+        "one_or_more": 18,
+        "mean_used": 2044.27,
+        "median_turns": 13.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 7,
+          "all_sessions": 15,
+          "mean_turn_recall": 0.027626,
+          "one_or_more": 18,
+          "mean_used": 2044.24,
+          "median_turns": 13.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 0,
+            "all_sessions": 0,
+            "mean_turn_recall": 0.027778,
+            "one_or_more": 4,
+            "mean_used": 2043.62,
+            "median_turns": 13.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 0,
+            "all_sessions": 0,
+            "mean_turn_recall": 0.012397,
+            "one_or_more": 3,
+            "mean_used": 2044.07,
+            "median_turns": 13,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 0,
+            "all_sessions": 5,
+            "mean_turn_recall": 0.0,
+            "one_or_more": 0,
+            "mean_used": 2044.91,
+            "median_turns": 12.0,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 2,
+            "all_sessions": 3,
+            "mean_turn_recall": 0.066667,
+            "one_or_more": 2,
+            "mean_used": 2044.5,
+            "median_turns": 13.5,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 5,
+            "all_sessions": 7,
+            "mean_turn_recall": 0.085938,
+            "one_or_more": 6,
+            "mean_used": 2044.53,
+            "median_turns": 13.0,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 0,
+            "all_sessions": 0,
+            "mean_turn_recall": 0.008661,
+            "one_or_more": 3,
+            "mean_used": 2044.35,
+            "median_turns": 12,
+            "fit_ceiling": 127
+          }
+        }
+      },
+      "bm25": {
+        "n": 470,
+        "all_turns": 337,
+        "all_sessions": 395,
+        "mean_turn_recall": 0.786667,
+        "one_or_more": 408,
+        "mean_used": 2042.88,
+        "median_turns": 12.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 323,
+          "all_sessions": 383,
+          "mean_turn_recall": 0.80723,
+          "one_or_more": 390,
+          "mean_used": 2042.98,
+          "median_turns": 12.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 64,
+            "all_sessions": 69,
+            "mean_turn_recall": 0.928241,
+            "one_or_more": 70,
+            "mean_used": 2043.04,
+            "median_turns": 11.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 59,
+            "all_sessions": 83,
+            "mean_turn_recall": 0.657851,
+            "one_or_more": 103,
+            "mean_used": 2042.93,
+            "median_turns": 11,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 51,
+            "all_sessions": 56,
+            "mean_turn_recall": 0.910714,
+            "one_or_more": 51,
+            "mean_used": 2043.5,
+            "median_turns": 12.0,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 14,
+            "all_sessions": 25,
+            "mean_turn_recall": 0.527778,
+            "one_or_more": 17,
+            "mean_used": 2043.87,
+            "median_turns": 14.5,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 60,
+            "all_sessions": 64,
+            "mean_turn_recall": 0.945312,
+            "one_or_more": 61,
+            "mean_used": 2042.52,
+            "median_turns": 12.0,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 89,
+            "all_sessions": 98,
+            "mean_turn_recall": 0.755643,
+            "one_or_more": 106,
+            "mean_used": 2042.43,
+            "median_turns": 11,
+            "fit_ceiling": 127
+          }
+        }
+      },
+      "dense": {
+        "n": 470,
+        "all_turns": 321,
+        "all_sessions": 400,
+        "mean_turn_recall": 0.78773,
+        "one_or_more": 419,
+        "mean_used": 2044.47,
+        "median_turns": 13.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 309,
+          "all_sessions": 386,
+          "mean_turn_recall": 0.81446,
+          "one_or_more": 404,
+          "mean_used": 2044.47,
+          "median_turns": 13.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 58,
+            "all_sessions": 69,
+            "mean_turn_recall": 0.881944,
+            "one_or_more": 69,
+            "mean_used": 2044.47,
+            "median_turns": 12.5,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 58,
+            "all_sessions": 90,
+            "mean_turn_recall": 0.688981,
+            "one_or_more": 109,
+            "mean_used": 2044.73,
+            "median_turns": 13,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 55,
+            "all_sessions": 56,
+            "mean_turn_recall": 0.982143,
+            "one_or_more": 55,
+            "mean_used": 2044.46,
+            "median_turns": 16.5,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 22,
+            "all_sessions": 28,
+            "mean_turn_recall": 0.794444,
+            "one_or_more": 25,
+            "mean_used": 2044.17,
+            "median_turns": 12.5,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 58,
+            "all_sessions": 61,
+            "mean_turn_recall": 0.914062,
+            "one_or_more": 59,
+            "mean_used": 2044.88,
+            "median_turns": 13.0,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 70,
+            "all_sessions": 96,
+            "mean_turn_recall": 0.677428,
+            "one_or_more": 102,
+            "mean_used": 2044.08,
+            "median_turns": 13,
+            "fit_ceiling": 127
+          }
+        }
+      },
+      "hybrid": {
+        "n": 470,
+        "all_turns": 358,
+        "all_sessions": 420,
+        "mean_turn_recall": 0.840816,
+        "one_or_more": 431,
+        "mean_used": 2044.64,
+        "median_turns": 11.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 343,
+          "all_sessions": 405,
+          "mean_turn_recall": 0.862291,
+          "one_or_more": 410,
+          "mean_used": 2044.75,
+          "median_turns": 11.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 65,
+            "all_sessions": 72,
+            "mean_turn_recall": 0.944444,
+            "one_or_more": 71,
+            "mean_used": 2045.18,
+            "median_turns": 11.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 65,
+            "all_sessions": 96,
+            "mean_turn_recall": 0.735675,
+            "one_or_more": 112,
+            "mean_used": 2044.57,
+            "median_turns": 11,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 55,
+            "all_sessions": 56,
+            "mean_turn_recall": 0.982143,
+            "one_or_more": 55,
+            "mean_used": 2044.61,
+            "median_turns": 13.0,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 19,
+            "all_sessions": 29,
+            "mean_turn_recall": 0.677778,
+            "one_or_more": 21,
+            "mean_used": 2044.97,
+            "median_turns": 13.0,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 60,
+            "all_sessions": 63,
+            "mean_turn_recall": 0.9375,
+            "one_or_more": 60,
+            "mean_used": 2044.12,
+            "median_turns": 11.0,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 94,
+            "all_sessions": 104,
+            "mean_turn_recall": 0.809711,
+            "one_or_more": 112,
+            "mean_used": 2044.58,
+            "median_turns": 11,
+            "fit_ceiling": 127
+          }
+        }
+      },
+      "short": {
+        "n": 470,
+        "all_turns": 264,
+        "all_sessions": 409,
+        "mean_turn_recall": 0.70383,
+        "one_or_more": 400,
+        "mean_used": 2044.27,
+        "median_turns": 13.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 255,
+          "all_sessions": 393,
+          "mean_turn_recall": 0.727473,
+          "one_or_more": 385,
+          "mean_used": 2044.27,
+          "median_turns": 13.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 38,
+            "all_sessions": 70,
+            "mean_turn_recall": 0.710648,
+            "one_or_more": 64,
+            "mean_used": 2043.97,
+            "median_turns": 13.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 45,
+            "all_sessions": 94,
+            "mean_turn_recall": 0.61157,
+            "one_or_more": 107,
+            "mean_used": 2044.79,
+            "median_turns": 12,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 55,
+            "all_sessions": 56,
+            "mean_turn_recall": 0.982143,
+            "one_or_more": 55,
+            "mean_used": 2043.5,
+            "median_turns": 16.0,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 23,
+            "all_sessions": 30,
+            "mean_turn_recall": 0.861111,
+            "one_or_more": 28,
+            "mean_used": 2044.57,
+            "median_turns": 12.0,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 54,
+            "all_sessions": 63,
+            "mean_turn_recall": 0.84375,
+            "one_or_more": 54,
+            "mean_used": 2043.91,
+            "median_turns": 13.0,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 49,
+            "all_sessions": 96,
+            "mean_turn_recall": 0.55748,
+            "one_or_more": 92,
+            "mean_used": 2044.39,
+            "median_turns": 11,
+            "fit_ceiling": 127
+          }
+        }
+      },
+      "short_hybrid": {
+        "n": 470,
+        "all_turns": 328,
+        "all_sessions": 416,
+        "mean_turn_recall": 0.800142,
+        "one_or_more": 427,
+        "mean_used": 2044.74,
+        "median_turns": 11.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 312,
+          "all_sessions": 398,
+          "mean_turn_recall": 0.819597,
+          "one_or_more": 408,
+          "mean_used": 2044.85,
+          "median_turns": 11.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 55,
+            "all_sessions": 69,
+            "mean_turn_recall": 0.884259,
+            "one_or_more": 72,
+            "mean_used": 2044.17,
+            "median_turns": 12.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 58,
+            "all_sessions": 94,
+            "mean_turn_recall": 0.696694,
+            "one_or_more": 112,
+            "mean_used": 2045.03,
+            "median_turns": 11,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 55,
+            "all_sessions": 56,
+            "mean_turn_recall": 0.982143,
+            "one_or_more": 55,
+            "mean_used": 2045.07,
+            "median_turns": 13.0,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 20,
+            "all_sessions": 29,
+            "mean_turn_recall": 0.727778,
+            "one_or_more": 23,
+            "mean_used": 2045.27,
+            "median_turns": 14.0,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 57,
+            "all_sessions": 63,
+            "mean_turn_recall": 0.890625,
+            "one_or_more": 57,
+            "mean_used": 2044.3,
+            "median_turns": 11.0,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 83,
+            "all_sessions": 105,
+            "mean_turn_recall": 0.742257,
+            "one_or_more": 108,
+            "mean_used": 2044.76,
+            "median_turns": 10,
+            "fit_ceiling": 127
+          }
+        }
+      },
+      "diverse": {
+        "n": 470,
+        "all_turns": 164,
+        "all_sessions": 445,
+        "mean_turn_recall": 0.501348,
+        "one_or_more": 315,
+        "mean_used": 2044.42,
+        "median_turns": 13.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 160,
+          "all_sessions": 423,
+          "mean_turn_recall": 0.519711,
+          "one_or_more": 302,
+          "mean_used": 2044.45,
+          "median_turns": 13.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 22,
+            "all_sessions": 72,
+            "mean_turn_recall": 0.539352,
+            "one_or_more": 56,
+            "mean_used": 2044.62,
+            "median_turns": 15.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 18,
+            "all_sessions": 109,
+            "mean_turn_recall": 0.435813,
+            "one_or_more": 91,
+            "mean_used": 2044.32,
+            "median_turns": 12,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 39,
+            "all_sessions": 56,
+            "mean_turn_recall": 0.696429,
+            "one_or_more": 39,
+            "mean_used": 2043.71,
+            "median_turns": 11.0,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 8,
+            "all_sessions": 29,
+            "mean_turn_recall": 0.333333,
+            "one_or_more": 12,
+            "mean_used": 2045.03,
+            "median_turns": 15.5,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 39,
+            "all_sessions": 64,
+            "mean_turn_recall": 0.625,
+            "one_or_more": 41,
+            "mean_used": 2044.3,
+            "median_turns": 13.5,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 38,
+            "all_sessions": 115,
+            "mean_turn_recall": 0.433596,
+            "one_or_more": 76,
+            "mean_used": 2044.64,
+            "median_turns": 12,
+            "fit_ceiling": 127
+          }
+        }
+      }
+    },
+    "8192": {
+      "recent": {
+        "n": 470,
+        "all_turns": 20,
+        "all_sessions": 23,
+        "mean_turn_recall": 0.093511,
+        "one_or_more": 74,
+        "mean_used": 8188.24,
+        "median_turns": 38.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 16,
+          "all_sessions": 22,
+          "mean_turn_recall": 0.09121,
+          "one_or_more": 70,
+          "mean_used": 8188.27,
+          "median_turns": 39.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 1,
+            "all_sessions": 1,
+            "mean_turn_recall": 0.168981,
+            "one_or_more": 24,
+            "mean_used": 8188.44,
+            "median_turns": 39.5,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 0,
+            "all_sessions": 0,
+            "mean_turn_recall": 0.07011,
+            "one_or_more": 21,
+            "mean_used": 8187.92,
+            "median_turns": 38,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 6,
+            "all_sessions": 9,
+            "mean_turn_recall": 0.107143,
+            "one_or_more": 6,
+            "mean_used": 8188.07,
+            "median_turns": 37.5,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 3,
+            "all_sessions": 3,
+            "mean_turn_recall": 0.1,
+            "one_or_more": 3,
+            "mean_used": 8188.87,
+            "median_turns": 41.5,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 6,
+            "all_sessions": 7,
+            "mean_turn_recall": 0.09375,
+            "one_or_more": 6,
+            "mean_used": 8188.73,
+            "median_turns": 40.0,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 4,
+            "all_sessions": 3,
+            "mean_turn_recall": 0.065354,
+            "one_or_more": 14,
+            "mean_used": 8188.11,
+            "median_turns": 38,
+            "fit_ceiling": 127
+          }
+        }
+      },
+      "bm25": {
+        "n": 470,
+        "all_turns": 382,
+        "all_sessions": 440,
+        "mean_turn_recall": 0.875567,
+        "one_or_more": 442,
+        "mean_used": 8186.91,
+        "median_turns": 35.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 363,
+          "all_sessions": 418,
+          "mean_turn_recall": 0.892352,
+          "one_or_more": 419,
+          "mean_used": 8186.88,
+          "median_turns": 35.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 68,
+            "all_sessions": 71,
+            "mean_turn_recall": 0.972222,
+            "one_or_more": 72,
+            "mean_used": 8186.33,
+            "median_turns": 37.5,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 76,
+            "all_sessions": 104,
+            "mean_turn_recall": 0.79876,
+            "one_or_more": 117,
+            "mean_used": 8187.17,
+            "median_turns": 33,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 53,
+            "all_sessions": 56,
+            "mean_turn_recall": 0.946429,
+            "one_or_more": 53,
+            "mean_used": 8187.02,
+            "median_turns": 35.5,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 20,
+            "all_sessions": 29,
+            "mean_turn_recall": 0.716667,
+            "one_or_more": 23,
+            "mean_used": 8187.57,
+            "median_turns": 48.5,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 62,
+            "all_sessions": 64,
+            "mean_turn_recall": 0.96875,
+            "one_or_more": 62,
+            "mean_used": 8186.72,
+            "median_turns": 37.0,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 103,
+            "all_sessions": 116,
+            "mean_turn_recall": 0.853281,
+            "one_or_more": 115,
+            "mean_used": 8186.9,
+            "median_turns": 33,
+            "fit_ceiling": 127
+          }
+        }
+      },
+      "dense": {
+        "n": 470,
+        "all_turns": 407,
+        "all_sessions": 455,
+        "mean_turn_recall": 0.921312,
+        "one_or_more": 453,
+        "mean_used": 8188.33,
+        "median_turns": 41.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 387,
+          "all_sessions": 427,
+          "mean_turn_recall": 0.937253,
+          "one_or_more": 428,
+          "mean_used": 8188.38,
+          "median_turns": 40.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 71,
+            "all_sessions": 72,
+            "mean_turn_recall": 0.993056,
+            "one_or_more": 72,
+            "mean_used": 8188.86,
+            "median_turns": 39.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 91,
+            "all_sessions": 113,
+            "mean_turn_recall": 0.878099,
+            "one_or_more": 117,
+            "mean_used": 8188.3,
+            "median_turns": 38,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 56,
+            "all_sessions": 56,
+            "mean_turn_recall": 1.0,
+            "one_or_more": 56,
+            "mean_used": 8188.23,
+            "median_turns": 49.5,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 25,
+            "all_sessions": 29,
+            "mean_turn_recall": 0.894444,
+            "one_or_more": 28,
+            "mean_used": 8188.6,
+            "median_turns": 36.0,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 62,
+            "all_sessions": 63,
+            "mean_turn_recall": 0.96875,
+            "one_or_more": 62,
+            "mean_used": 8188.45,
+            "median_turns": 43.5,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 102,
+            "all_sessions": 122,
+            "mean_turn_recall": 0.869554,
+            "one_or_more": 118,
+            "mean_used": 8187.99,
+            "median_turns": 41,
+            "fit_ceiling": 127
+          }
+        }
+      },
+      "hybrid": {
+        "n": 470,
+        "all_turns": 413,
+        "all_sessions": 453,
+        "mean_turn_recall": 0.929433,
+        "one_or_more": 455,
+        "mean_used": 8188.53,
+        "median_turns": 35.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 393,
+          "all_sessions": 429,
+          "mean_turn_recall": 0.947298,
+          "one_or_more": 431,
+          "mean_used": 8188.59,
+          "median_turns": 35.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 72,
+            "all_sessions": 72,
+            "mean_turn_recall": 1.0,
+            "one_or_more": 72,
+            "mean_used": 8188.08,
+            "median_turns": 36.5,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 87,
+            "all_sessions": 113,
+            "mean_turn_recall": 0.864187,
+            "one_or_more": 118,
+            "mean_used": 8188.9,
+            "median_turns": 34,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 56,
+            "all_sessions": 56,
+            "mean_turn_recall": 1.0,
+            "one_or_more": 56,
+            "mean_used": 8187.98,
+            "median_turns": 38.5,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 24,
+            "all_sessions": 29,
+            "mean_turn_recall": 0.838889,
+            "one_or_more": 26,
+            "mean_used": 8189.2,
+            "median_turns": 41.5,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 64,
+            "all_sessions": 64,
+            "mean_turn_recall": 1.0,
+            "one_or_more": 64,
+            "mean_used": 8188.72,
+            "median_turns": 37.5,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 110,
+            "all_sessions": 119,
+            "mean_turn_recall": 0.906299,
+            "one_or_more": 119,
+            "mean_used": 8188.4,
+            "median_turns": 34,
+            "fit_ceiling": 127
+          }
+        }
+      },
+      "short": {
+        "n": 470,
+        "all_turns": 374,
+        "all_sessions": 459,
+        "mean_turn_recall": 0.876206,
+        "one_or_more": 445,
+        "mean_used": 8188.24,
+        "median_turns": 40.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 357,
+          "all_sessions": 431,
+          "mean_turn_recall": 0.894939,
+          "one_or_more": 422,
+          "mean_used": 8188.28,
+          "median_turns": 40.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 61,
+            "all_sessions": 71,
+            "mean_turn_recall": 0.916667,
+            "one_or_more": 71,
+            "mean_used": 8188.36,
+            "median_turns": 40.5,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 82,
+            "all_sessions": 113,
+            "mean_turn_recall": 0.832369,
+            "one_or_more": 117,
+            "mean_used": 8188.3,
+            "median_turns": 38,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 56,
+            "all_sessions": 56,
+            "mean_turn_recall": 1.0,
+            "one_or_more": 56,
+            "mean_used": 8188.39,
+            "median_turns": 48.5,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 28,
+            "all_sessions": 30,
+            "mean_turn_recall": 0.955556,
+            "one_or_more": 29,
+            "mean_used": 8188.2,
+            "median_turns": 40.0,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 59,
+            "all_sessions": 64,
+            "mean_turn_recall": 0.921875,
+            "one_or_more": 59,
+            "mean_used": 8188.45,
+            "median_turns": 42.5,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 88,
+            "all_sessions": 125,
+            "mean_turn_recall": 0.798688,
+            "one_or_more": 113,
+            "mean_used": 8187.96,
+            "median_turns": 38,
+            "fit_ceiling": 127
+          }
+        }
+      },
+      "short_hybrid": {
+        "n": 470,
+        "all_turns": 407,
+        "all_sessions": 460,
+        "mean_turn_recall": 0.925674,
+        "one_or_more": 456,
+        "mean_used": 8188.27,
+        "median_turns": 36.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 385,
+          "all_sessions": 433,
+          "mean_turn_recall": 0.938699,
+          "one_or_more": 430,
+          "mean_used": 8188.26,
+          "median_turns": 36.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 71,
+            "all_sessions": 72,
+            "mean_turn_recall": 0.993056,
+            "one_or_more": 72,
+            "mean_used": 8188.47,
+            "median_turns": 37.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 84,
+            "all_sessions": 117,
+            "mean_turn_recall": 0.858678,
+            "one_or_more": 119,
+            "mean_used": 8188.39,
+            "median_turns": 34,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 56,
+            "all_sessions": 56,
+            "mean_turn_recall": 1.0,
+            "one_or_more": 56,
+            "mean_used": 8187.66,
+            "median_turns": 37.5,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 24,
+            "all_sessions": 30,
+            "mean_turn_recall": 0.855556,
+            "one_or_more": 27,
+            "mean_used": 8188.9,
+            "median_turns": 43.5,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 64,
+            "all_sessions": 64,
+            "mean_turn_recall": 1.0,
+            "one_or_more": 64,
+            "mean_used": 8188.06,
+            "median_turns": 38.0,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 108,
+            "all_sessions": 121,
+            "mean_turn_recall": 0.897638,
+            "one_or_more": 118,
+            "mean_used": 8188.27,
+            "median_turns": 32,
+            "fit_ceiling": 127
+          }
+        }
+      },
+      "diverse": {
+        "n": 470,
+        "all_turns": 214,
+        "all_sessions": 469,
+        "mean_turn_recall": 0.597092,
+        "one_or_more": 354,
+        "mean_used": 8188.39,
+        "median_turns": 40.0,
+        "fit_ceiling": 470,
+        "unanswerable_with_text": 30,
+        "aligned": {
+          "n": 438,
+          "all_turns": 206,
+          "all_sessions": 437,
+          "mean_turn_recall": 0.61484,
+          "one_or_more": 339,
+          "mean_used": 8188.38,
+          "median_turns": 40.0,
+          "fit_ceiling": 438
+        },
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "all_turns": 33,
+            "all_sessions": 72,
+            "mean_turn_recall": 0.666667,
+            "one_or_more": 63,
+            "mean_used": 8188.67,
+            "median_turns": 43.0,
+            "fit_ceiling": 72
+          },
+          "multi-session": {
+            "n": 121,
+            "all_turns": 25,
+            "all_sessions": 120,
+            "mean_turn_recall": 0.489532,
+            "one_or_more": 96,
+            "mean_used": 8188.37,
+            "median_turns": 37,
+            "fit_ceiling": 121
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "all_turns": 42,
+            "all_sessions": 56,
+            "mean_turn_recall": 0.75,
+            "one_or_more": 42,
+            "mean_used": 8188.32,
+            "median_turns": 36.5,
+            "fit_ceiling": 56
+          },
+          "single-session-preference": {
+            "n": 30,
+            "all_turns": 17,
+            "all_sessions": 30,
+            "mean_turn_recall": 0.594444,
+            "one_or_more": 19,
+            "mean_used": 8188.33,
+            "median_turns": 48.5,
+            "fit_ceiling": 30
+          },
+          "single-session-user": {
+            "n": 64,
+            "all_turns": 48,
+            "all_sessions": 64,
+            "mean_turn_recall": 0.757812,
+            "one_or_more": 49,
+            "mean_used": 8188.22,
+            "median_turns": 44.0,
+            "fit_ceiling": 64
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "all_turns": 49,
+            "all_sessions": 127,
+            "mean_turn_recall": 0.512336,
+            "one_or_more": 85,
+            "mean_used": 8188.36,
+            "median_turns": 37,
+            "fit_ceiling": 127
+          }
+        }
+      }
+    }
+  },
+  "primary_paired": {
+    "hybrid minus bm25": {
+      "gains": 36,
+      "losses": 15,
+      "ties": 419,
+      "difference_pp": 4.468,
+      "interval_pp": [
+        1.702,
+        7.447
+      ]
+    },
+    "short_hybrid minus hybrid": {
+      "gains": 13,
+      "losses": 43,
+      "ties": 414,
+      "difference_pp": -6.383,
+      "interval_pp": [
+        -9.574,
+        -3.404
+      ]
+    },
+    "diverse minus hybrid": {
+      "gains": 2,
+      "losses": 196,
+      "ties": 272,
+      "difference_pp": -41.277,
+      "interval_pp": [
+        -45.745,
+        -36.809
+      ]
+    }
+  }
+}

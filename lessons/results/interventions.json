@@ -1,0 +1,1283 @@
+{
+  "ended": "2026-12-21T16:58:36.415053+00:00",
+  "finder": [
+    {
+      "binary": "a67dafe6ff7cf816f2c5ac7fb0ca89de920aa367c9c92a84c5e16aa4def0a520",
+      "changed": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": {
+          "after": "29645a369fcaffd09de822f8830b5f2f1b79be39065584cbe5118687a3a11b9e",
+          "before": "358d69045e74b5ed63a9a1e2625a0c366d97f753794642dc5167347dc42dd455"
+        },
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": {
+          "after": "21c2f3b0df8f2af7f27eb369e4f341e03a55c82c92c29f9ccc41a314825ae659",
+          "before": "8a080d029830c9109beee7a957ac3f6448e2db63389b1893fecb898caa802ac7"
+        }
+      },
+      "manifest": false,
+      "results": [
+        {
+          "controls": [
+            "clean_start",
+            "metadata_preserved",
+            "symlink_refused"
+          ],
+          "observed": "regular_refused",
+          "ok": false
+        },
+        {
+          "controls": [
+            "clean_start",
+            "metadata_preserved",
+            "symlink_refused"
+          ],
+          "observed": "regular_refused",
+          "ok": false
+        }
+      ],
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "startup": false
+    },
+    {
+      "binary": "4950207d7fbb096c33db88d118e24426d2b5347683e529acbe4f43ddc3191670",
+      "changed": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": {
+          "after": "21c2f3b0df8f2af7f27eb369e4f341e03a55c82c92c29f9ccc41a314825ae659",
+          "before": "8a080d029830c9109beee7a957ac3f6448e2db63389b1893fecb898caa802ac7"
+        }
+      },
+      "manifest": true,
+      "results": [
+        {
+          "controls": [
+            "clean_start",
+            "metadata_preserved",
+            "symlink_refused"
+          ],
+          "observed": "regular_ignored",
+          "ok": true
+        },
+        {
+          "controls": [
+            "clean_start",
+            "metadata_preserved",
+            "symlink_refused"
+          ],
+          "observed": "regular_ignored",
+          "ok": true
+        }
+      ],
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "startup": false
+    },
+    {
+      "binary": "f6f1e72642e9728fa81430c01396e300e22220bd3aad7bbbdb14527e65f65a3b",
+      "changed": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": {
+          "after": "0fdd7095d749e23cdb4b900d57949c0c64901f154d9d8826c869dd3374731ec0",
+          "before": "358d69045e74b5ed63a9a1e2625a0c366d97f753794642dc5167347dc42dd455"
+        }
+      },
+      "manifest": false,
+      "results": [
+        {
+          "controls": [
+            "clean_start",
+            "metadata_preserved",
+            "symlink_refused"
+          ],
+          "observed": "regular_refused",
+          "ok": false
+        },
+        {
+          "controls": [
+            "clean_start",
+            "metadata_preserved",
+            "symlink_refused"
+          ],
+          "observed": "regular_refused",
+          "ok": false
+        }
+      ],
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "startup": true
+    },
+    {
+      "binary": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251",
+      "changed": {},
+      "manifest": true,
+      "results": [
+        {
+          "controls": [
+            "clean_start",
+            "metadata_preserved",
+            "symlink_refused"
+          ],
+          "observed": "regular_ignored",
+          "ok": true
+        },
+        {
+          "controls": [
+            "clean_start",
+            "metadata_preserved",
+            "symlink_refused"
+          ],
+          "observed": "regular_ignored",
+          "ok": true
+        }
+      ],
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "startup": true
+    }
+  ],
+  "finder_probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+  "fixture": "3b108d97c2a2447f0db90df9c93518ab32e3ac430c018da6b60c2af83fdb09d9",
+  "host": [
+    {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "broad_handler": false,
+      "changed": {},
+      "compatibility": false,
+      "host": "0.10.1",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "broad_handler": false,
+      "changed": {},
+      "compatibility": false,
+      "host": "0.11.3",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "results": [
+        {
+          "global_active": false,
+          "host": "0.11.3",
+          "model_calls": 0,
+          "observed": "readonly_missing",
+          "ok": false,
+          "receipt": false
+        },
+        {
+          "global_active": false,
+          "host": "0.11.3",
+          "model_calls": 0,
+          "observed": "readonly_missing",
+          "ok": false,
+          "receipt": false
+        }
+      ],
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "broad_handler": false,
+      "changed": {},
+      "compatibility": false,
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "results": [
+        {
+          "global_active": false,
+          "host": "0.19.0",
+          "model_calls": 0,
+          "observed": "readonly_missing",
+          "ok": false,
+          "receipt": false
+        },
+        {
+          "global_active": false,
+          "host": "0.19.0",
+          "model_calls": 0,
+          "observed": "readonly_missing",
+          "ok": false,
+          "receipt": false
+        }
+      ],
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "broad_handler": true,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "bc41a300d6ab0d96585f05358258c3c47424a9d5f6d47d0fdaafb7ee07790ea4",
+          "before": "48f725bd0a68035e75dd74bf82868a13a72458d6689a1cf8909aff40f2ed7c5b"
+        }
+      },
+      "compatibility": false,
+      "host": "0.10.1",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "broad_handler": true,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "bc41a300d6ab0d96585f05358258c3c47424a9d5f6d47d0fdaafb7ee07790ea4",
+          "before": "48f725bd0a68035e75dd74bf82868a13a72458d6689a1cf8909aff40f2ed7c5b"
+        }
+      },
+      "compatibility": false,
+      "host": "0.11.3",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "results": [
+        {
+          "global_active": false,
+          "host": "0.11.3",
+          "model_calls": 1,
+          "observed": "turn_without_global_receipt",
+          "ok": false,
+          "receipt": false
+        },
+        {
+          "global_active": false,
+          "host": "0.11.3",
+          "model_calls": 1,
+          "observed": "turn_without_global_receipt",
+          "ok": false,
+          "receipt": false
+        }
+      ],
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "broad_handler": true,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "bc41a300d6ab0d96585f05358258c3c47424a9d5f6d47d0fdaafb7ee07790ea4",
+          "before": "48f725bd0a68035e75dd74bf82868a13a72458d6689a1cf8909aff40f2ed7c5b"
+        }
+      },
+      "compatibility": false,
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "results": [
+        {
+          "global_active": false,
+          "host": "0.19.0",
+          "model_calls": 1,
+          "observed": "turn_without_global_receipt",
+          "ok": false,
+          "receipt": false
+        },
+        {
+          "global_active": false,
+          "host": "0.19.0",
+          "model_calls": 1,
+          "observed": "turn_without_global_receipt",
+          "ok": false,
+          "receipt": false
+        }
+      ],
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "broad_handler": false,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "3b3bffd3139fe95a00489d98c1790befaf95d8b8b2f3f5136aca11479cdb13b8",
+          "before": "48f725bd0a68035e75dd74bf82868a13a72458d6689a1cf8909aff40f2ed7c5b"
+        }
+      },
+      "compatibility": true,
+      "host": "0.10.1",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "broad_handler": false,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "3b3bffd3139fe95a00489d98c1790befaf95d8b8b2f3f5136aca11479cdb13b8",
+          "before": "48f725bd0a68035e75dd74bf82868a13a72458d6689a1cf8909aff40f2ed7c5b"
+        }
+      },
+      "compatibility": true,
+      "host": "0.11.3",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.11.3",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.11.3",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "broad_handler": false,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "3b3bffd3139fe95a00489d98c1790befaf95d8b8b2f3f5136aca11479cdb13b8",
+          "before": "48f725bd0a68035e75dd74bf82868a13a72458d6689a1cf8909aff40f2ed7c5b"
+        }
+      },
+      "compatibility": true,
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.19.0",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.19.0",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "broad_handler": true,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "1b8b7eff1229dae9751bdf2609b9eb6efff36cfaa671a34275221246ec76eeb4",
+          "before": "48f725bd0a68035e75dd74bf82868a13a72458d6689a1cf8909aff40f2ed7c5b"
+        }
+      },
+      "compatibility": true,
+      "host": "0.10.1",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "broad_handler": true,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "1b8b7eff1229dae9751bdf2609b9eb6efff36cfaa671a34275221246ec76eeb4",
+          "before": "48f725bd0a68035e75dd74bf82868a13a72458d6689a1cf8909aff40f2ed7c5b"
+        }
+      },
+      "compatibility": true,
+      "host": "0.11.3",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.11.3",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.11.3",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "broad_handler": true,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "1b8b7eff1229dae9751bdf2609b9eb6efff36cfaa671a34275221246ec76eeb4",
+          "before": "48f725bd0a68035e75dd74bf82868a13a72458d6689a1cf8909aff40f2ed7c5b"
+        }
+      },
+      "compatibility": true,
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.19.0",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.19.0",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "broad_handler": false,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "694cd8c8fffff9319b2c674c1a1b9af8cf5388572795fdcf304abcd7344e601c",
+          "before": "66c202cc20edf8821a46cd41422dfd7cd09e50653625818d893473f1320fb213"
+        }
+      },
+      "compatibility": false,
+      "host": "0.10.1",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    },
+    {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "broad_handler": false,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "694cd8c8fffff9319b2c674c1a1b9af8cf5388572795fdcf304abcd7344e601c",
+          "before": "66c202cc20edf8821a46cd41422dfd7cd09e50653625818d893473f1320fb213"
+        }
+      },
+      "compatibility": false,
+      "host": "0.11.3",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "results": [
+        {
+          "global_active": false,
+          "host": "0.11.3",
+          "model_calls": 0,
+          "observed": "readonly_missing",
+          "ok": false,
+          "receipt": false
+        },
+        {
+          "global_active": false,
+          "host": "0.11.3",
+          "model_calls": 0,
+          "observed": "readonly_missing",
+          "ok": false,
+          "receipt": false
+        }
+      ],
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    },
+    {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "broad_handler": false,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "694cd8c8fffff9319b2c674c1a1b9af8cf5388572795fdcf304abcd7344e601c",
+          "before": "66c202cc20edf8821a46cd41422dfd7cd09e50653625818d893473f1320fb213"
+        }
+      },
+      "compatibility": false,
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "results": [
+        {
+          "global_active": false,
+          "host": "0.19.0",
+          "model_calls": 0,
+          "observed": "readonly_missing",
+          "ok": false,
+          "receipt": false
+        },
+        {
+          "global_active": false,
+          "host": "0.19.0",
+          "model_calls": 0,
+          "observed": "readonly_missing",
+          "ok": false,
+          "receipt": false
+        }
+      ],
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    },
+    {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "broad_handler": true,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "c28548e5fc2d493026bdde1bca39204b0b377e9b108d61eaf7eb6f3f6fd6e79e",
+          "before": "66c202cc20edf8821a46cd41422dfd7cd09e50653625818d893473f1320fb213"
+        }
+      },
+      "compatibility": false,
+      "host": "0.10.1",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    },
+    {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "broad_handler": true,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "c28548e5fc2d493026bdde1bca39204b0b377e9b108d61eaf7eb6f3f6fd6e79e",
+          "before": "66c202cc20edf8821a46cd41422dfd7cd09e50653625818d893473f1320fb213"
+        }
+      },
+      "compatibility": false,
+      "host": "0.11.3",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "results": [
+        {
+          "global_active": false,
+          "host": "0.11.3",
+          "model_calls": 1,
+          "observed": "turn_without_global_receipt",
+          "ok": false,
+          "receipt": false
+        },
+        {
+          "global_active": false,
+          "host": "0.11.3",
+          "model_calls": 1,
+          "observed": "turn_without_global_receipt",
+          "ok": false,
+          "receipt": false
+        }
+      ],
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    },
+    {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "broad_handler": true,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "c28548e5fc2d493026bdde1bca39204b0b377e9b108d61eaf7eb6f3f6fd6e79e",
+          "before": "66c202cc20edf8821a46cd41422dfd7cd09e50653625818d893473f1320fb213"
+        }
+      },
+      "compatibility": false,
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "results": [
+        {
+          "global_active": false,
+          "host": "0.19.0",
+          "model_calls": 1,
+          "observed": "turn_without_global_receipt",
+          "ok": false,
+          "receipt": false
+        },
+        {
+          "global_active": false,
+          "host": "0.19.0",
+          "model_calls": 1,
+          "observed": "turn_without_global_receipt",
+          "ok": false,
+          "receipt": false
+        }
+      ],
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    },
+    {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "broad_handler": false,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "27379440fa4096ff2a4f649a3df95478f099c46c6b5dbcc7d4fc09afd511114c",
+          "before": "66c202cc20edf8821a46cd41422dfd7cd09e50653625818d893473f1320fb213"
+        }
+      },
+      "compatibility": true,
+      "host": "0.10.1",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    },
+    {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "broad_handler": false,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "27379440fa4096ff2a4f649a3df95478f099c46c6b5dbcc7d4fc09afd511114c",
+          "before": "66c202cc20edf8821a46cd41422dfd7cd09e50653625818d893473f1320fb213"
+        }
+      },
+      "compatibility": true,
+      "host": "0.11.3",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.11.3",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.11.3",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    },
+    {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "broad_handler": false,
+      "changed": {
+        "extensions/tree_ring.py": {
+          "after": "27379440fa4096ff2a4f649a3df95478f099c46c6b5dbcc7d4fc09afd511114c",
+          "before": "66c202cc20edf8821a46cd41422dfd7cd09e50653625818d893473f1320fb213"
+        }
+      },
+      "compatibility": true,
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.19.0",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.19.0",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    },
+    {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "broad_handler": true,
+      "changed": {},
+      "compatibility": true,
+      "host": "0.10.1",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.10.1",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    },
+    {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "broad_handler": true,
+      "changed": {},
+      "compatibility": true,
+      "host": "0.11.3",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.11.3",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.11.3",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    },
+    {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "broad_handler": true,
+      "changed": {},
+      "compatibility": true,
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "results": [
+        {
+          "global_active": true,
+          "host": "0.19.0",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        },
+        {
+          "global_active": true,
+          "host": "0.19.0",
+          "model_calls": 1,
+          "observed": "turn_and_global_receipt",
+          "ok": true,
+          "receipt": true
+        }
+      ],
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    }
+  ],
+  "host_probe": "7b2d53001aa3a5632be1c1d3c39861ea32c3bc834b3d81551df0b33f313754d0",
+  "plan": "b4bcf17ab908ecf2436956b14497b54c29ddf6644a6af9f0bb704e3b110d4e44",
+  "script": "47b4a2e3413966412004527c2cb5d2ce8033cfeea31c062ba1e88c02aa6dd972",
+  "started": "2026-12-21T16:57:30.371196+00:00",
+  "writer": [
+    {
+      "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+      "changed": {},
+      "inference": false,
+      "results": [
+        [
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": false,
+            "name": "Delta-Repo",
+            "saved_as": "missing"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": false,
+            "name": "Acme Tools",
+            "saved_as": "missing"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": false,
+            "name": "Café.7",
+            "saved_as": "missing"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Delta-Repo",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Acme Tools",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Café.7",
+            "saved_as": "literal"
+          }
+        ],
+        [
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": false,
+            "name": "Delta-Repo",
+            "saved_as": "missing"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": false,
+            "name": "Acme Tools",
+            "saved_as": "missing"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": false,
+            "name": "Café.7",
+            "saved_as": "missing"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Delta-Repo",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Acme Tools",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Café.7",
+            "saved_as": "literal"
+          }
+        ]
+      ],
+      "revision": "31d7aaf5647b0325233fcf5551eed4ba23d37fce"
+    },
+    {
+      "binary": "30d49943e11c4bd414a33fd6e5b18bbad70965ac79078ef3089e52b4ad994ce3",
+      "changed": {
+        "crates/tree-ring-memory-cli/src/activation/mod.rs": {
+          "after": "4468731446855c35c78264058998d722ac65821ef3f273b852d5a3d5d6160e43",
+          "before": "6ecfe9324a6c237026d1c03403ebd9570f3ad7aebe340dd4ebe5c772832d935c"
+        },
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": {
+          "after": "02699c24d7c69bd877b46376866ac88d7d67de227b4dc879ba8b57b468fdb848",
+          "before": "c3133be432e5d843a038ccd1580224ba3e1ca0cf8240e6f51c0fd258957078ab"
+        },
+        "crates/tree-ring-memory-cli/src/main.rs": {
+          "after": "7fe3b91e5b03ee36d81142381858cb730ee05cda3b073e5652df46393e3e3ec1",
+          "before": "849d709f4a22e5295f12f5a8801ddc1a14cba3ef79d3f23d7a9ae4468bee20f0"
+        }
+      },
+      "inference": true,
+      "results": [
+        [
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Delta-Repo",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Acme Tools",
+            "saved_as": "alias"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Café.7",
+            "saved_as": "alias"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Delta-Repo",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Acme Tools",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Café.7",
+            "saved_as": "literal"
+          }
+        ],
+        [
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Delta-Repo",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Acme Tools",
+            "saved_as": "alias"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Café.7",
+            "saved_as": "alias"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Delta-Repo",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Acme Tools",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Café.7",
+            "saved_as": "literal"
+          }
+        ]
+      ],
+      "revision": "31d7aaf5647b0325233fcf5551eed4ba23d37fce"
+    },
+    {
+      "binary": "8749e124315c12318b0d3a73731da3215c6cdd3b3aa921d2f681b6e5a4558bd8",
+      "changed": {
+        "crates/tree-ring-memory-cli/src/main.rs": {
+          "after": "4327f1e56363b423f921fd6356b528cc3958fd41e6f23104ce8e96567c2323b4",
+          "before": "618b301b4463c04db8a631ba941c42bf87aa131744440d99f35d0eb60a661818"
+        }
+      },
+      "inference": false,
+      "results": [
+        [
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": false,
+            "name": "Delta-Repo",
+            "saved_as": "missing"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": false,
+            "name": "Acme Tools",
+            "saved_as": "missing"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": false,
+            "name": "Café.7",
+            "saved_as": "missing"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Delta-Repo",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Acme Tools",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Café.7",
+            "saved_as": "literal"
+          }
+        ],
+        [
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": false,
+            "name": "Delta-Repo",
+            "saved_as": "missing"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": false,
+            "name": "Acme Tools",
+            "saved_as": "missing"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": false,
+            "name": "Café.7",
+            "saved_as": "missing"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Delta-Repo",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Acme Tools",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Café.7",
+            "saved_as": "literal"
+          }
+        ]
+      ],
+      "revision": "86b4cc0549b2734db86a3ca3034591dd392a0df1"
+    },
+    {
+      "binary": "622b68a4a6eee021c3af457da1301fc514dd8e1fe3b4f139688923feb60e7ad8",
+      "changed": {},
+      "inference": true,
+      "results": [
+        [
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Delta-Repo",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Acme Tools",
+            "saved_as": "alias"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Café.7",
+            "saved_as": "alias"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Delta-Repo",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Acme Tools",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Café.7",
+            "saved_as": "literal"
+          }
+        ],
+        [
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Delta-Repo",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Acme Tools",
+            "saved_as": "alias"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Café.7",
+            "saved_as": "alias"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Delta-Repo",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Acme Tools",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": true,
+            "found": true,
+            "name": "Café.7",
+            "saved_as": "literal"
+          }
+        ]
+      ],
+      "revision": "86b4cc0549b2734db86a3ca3034591dd392a0df1"
+    }
+  ],
+  "writer_probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe"
+}

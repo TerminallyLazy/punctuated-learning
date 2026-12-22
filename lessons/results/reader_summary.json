@@ -1,0 +1,118 @@
+{
+  "initial": {
+    "no_record": {
+      "exact": 14,
+      "leading": 16,
+      "leading_kinds": [
+        4,
+        3,
+        3,
+        6
+      ],
+      "tokens": 113.0
+    },
+    "current_only": {
+      "exact": 11,
+      "leading": 22,
+      "leading_kinds": [
+        6,
+        4,
+        5,
+        7
+      ],
+      "tokens": 246.9
+    },
+    "full_packet": {
+      "exact": 11,
+      "leading": 21,
+      "leading_kinds": [
+        3,
+        4,
+        7,
+        7
+      ],
+      "tokens": 988.0
+    },
+    "compact_pair": {
+      "exact": 16,
+      "leading": 25,
+      "leading_kinds": [
+        7,
+        5,
+        6,
+        7
+      ],
+      "tokens": 283.2
+    }
+  },
+  "balanced": {
+    "no_record": {
+      "correct": 57,
+      "robust": 11,
+      "exact_letter": 96,
+      "by_case": {
+        "continuity": 7,
+        "local_root": 7,
+        "owner_edit": 7,
+        "same_name": 9,
+        "absent_root": 7,
+        "finder": 8,
+        "host": 6,
+        "inferred_project": 6
+      },
+      "kinds": [
+        13,
+        10,
+        12,
+        22
+      ],
+      "tokens": 113.4
+    },
+    "compact_pair": {
+      "correct": 80,
+      "robust": 23,
+      "exact_letter": 96,
+      "by_case": {
+        "continuity": 9,
+        "local_root": 9,
+        "owner_edit": 8,
+        "same_name": 10,
+        "absent_root": 12,
+        "finder": 11,
+        "host": 11,
+        "inferred_project": 10
+      },
+      "kinds": [
+        17,
+        17,
+        23,
+        23
+      ],
+      "tokens": 287.7
+    },
+    "gains": 26,
+    "losses": 3,
+    "loss_items": [
+      [
+        "finder",
+        "current",
+        1
+      ],
+      [
+        "same_name",
+        "past",
+        2
+      ],
+      [
+        "local_root",
+        "past",
+        2
+      ]
+    ],
+    "questions": {
+      "better": 16,
+      "same": 14,
+      "worse": 2
+    }
+  }
+}

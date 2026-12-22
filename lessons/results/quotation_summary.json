@@ -1,0 +1,40 @@
+{
+  "answerable": 36,
+  "inputs": {
+    "latest.json": "87e80d561a4bf8c276ebee3de8fae9b31e6713a21a9c4555a6ff0a5d90f83b62",
+    "quotation_plan.md": "053d6f3c368fbace74fa9207ed4093373b85c73e9b2d4974713a9c35dce1fa08",
+    "quotation_questions.json": "79a84b02ef3e47a3ca3854c5818f0985451e4fac8d81aee42728e0a92d308089",
+    "quote_eval.py": "51d3faffd666984f05451db67d7f8f0a21b2968a2aae39904d8dace89aa82ca0",
+    "quote_reader.py": "1a259b31c17be98feed13f14c4a4b216de5e5a1d177d210b29f42fd2ea6492ff",
+    "recipient.py": "4bccb4ce7727a6060480dec88e6760ad4075d1817f4898ed111036fafcdb4fd2"
+  },
+  "integrity": "All returned quotation digests matched the selected source.",
+  "missed": 11,
+  "per_request": {
+    "observed": {
+      "other_field": 1,
+      "questions": 16,
+      "refused": 5,
+      "requested": 10
+    },
+    "tried": {
+      "other_field": 1,
+      "questions": 10,
+      "refused": 6,
+      "requested": 3
+    },
+    "unsupported": {
+      "correct_refusal": 4,
+      "questions": 4
+    },
+    "why": {
+      "other_field": 1,
+      "questions": 10,
+      "requested": 9
+    }
+  },
+  "questions": 40,
+  "requested": 22,
+  "shown_quotes": 25,
+  "wrong_field": 3
+}

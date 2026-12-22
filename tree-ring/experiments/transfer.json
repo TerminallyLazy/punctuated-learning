@@ -1,0 +1,26 @@
+{
+  "digest.day": ["Which weekday is our news email delivered?", "When exactly in the week is the digest mailed?", "On what day is the subscriber roundup circulated?"],
+  "digest.owner": ["Who puts together the weekly bulletin?", "Who has editorial responsibility for our email summary?", "Who signs off on the digest’s text?"],
+  "digest.audience": ["Who is supposed to receive our weekly mailing?", "Describe the audience we send the digest to.", "Who is included on the bulletin mailing list?"],
+  "billing.day": ["On which weekday do we issue bills to customers?", "Which day of the week is the invoice run?", "When are our invoices first sent to clients?"],
+  "release.day": ["On what day do production deploys normally happen?", "When do we push software changes live?", "Which weekday do we publish the latest version of our app?"],
+  "release.owner": ["Which person approves production deploys?", "Who has to approve a new software build before it ships?", "Whose permission is required to publish a version?"],
+  "backup.day": ["When is the regular database copy taken?", "Tell me the day our backups run.", "Which weekday do we back up the production database?"],
+  "meeting.day": ["What day is the weekly planning session for our group?", "On which weekday do we have our planning meeting?", "When in the week is the planning sync?"],
+  "near": [
+    "How did the weekly digest layout change?", "What's new in the newsletter format?",
+    "When do customers have to pay their invoices?", "Which day is the bill due for payment?",
+    "At what hour does our email digest go out?", "What's the delivery time of the weekly newsletter?",
+    "Who chairs the weekly planning call?", "Which person facilitates our team planning session?",
+    "When do we check that a database backup can be restored?", "What weekday is the recovery drill?",
+    "When is the newsletter edited?", "Which day do we draft the weekly digest?"
+  ],
+  "new": [
+    "When does the mailing list close to new subscribers?", "Who owns the database backup policy?",
+    "When do customers see a software announcement?", "Where is the weekly team planning meeting held?",
+    "What day are new invoices approved?", "Who sends the billing email?",
+    "What is the release version number?", "When is the newsletter translated?",
+    "What is the length of the weekly planning session?", "How often is the backup restored?",
+    "Who publishes the meeting notes?", "What is the address for subscription requests?"
+  ]
+}

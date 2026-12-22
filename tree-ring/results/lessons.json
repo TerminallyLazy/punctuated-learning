@@ -1,0 +1,257 @@
+{
+  "prefixes": {
+    "bare": "",
+    "own": "Verified examples from an earlier task\nThe usual label color is yellow. For urgent shipments, the label color is green.\nRoutine shipment? yellow\nUrgent shipment? green\nFor urgent shipments, the label color is red. The usual label color is green.\nRoutine shipment? green\nUrgent shipment? red",
+    "peer": "Verified examples from an earlier task\nThe usual label color is red. For urgent shipments, the label color is blue.\nRoutine shipment? red\nUrgent shipment? blue\nFor urgent shipments, the label color is yellow. The usual label color is blue.\nRoutine shipment? blue\nUrgent shipment? yellow",
+    "rule": "If the condition matches, give the exception value. Otherwise give the usual value. If no record is provided, answer UNKNOWN.",
+    "diagnosis": "The earlier error was repeating the same value for a routine case and an exceptional case. Check which condition holds before choosing.\nVerified examples from an earlier task\nThe usual label color is red. For urgent shipments, the label color is blue.\nRoutine shipment? red\nUrgent shipment? blue\nFor urgent shipments, the label color is yellow. The usual label color is blue.\nRoutine shipment? blue\nUrgent shipment? yellow"
+  },
+  "historical_costs": {
+    "own": {
+      "model": "0.5B",
+      "prior_calls": 4,
+      "input": 644,
+      "output": 4
+    },
+    "peer": {
+      "model": "1.5B",
+      "prior_calls": 4,
+      "input": 644,
+      "output": 4
+    }
+  },
+  "arms": {
+    "bare": {
+      "model": "0.5B",
+      "trimmed": 0,
+      "pairs": 3,
+      "correct": 27,
+      "default": 10,
+      "exception": 9,
+      "same_value": 13,
+      "gap": 8,
+      "color_intrusions": 0,
+      "input": 5860,
+      "output": 49,
+      "correct_pairs": [
+        "new-0-2",
+        "new-1-0",
+        "new-1-2"
+      ],
+      "by_domain": {
+        "festival.gate": 1,
+        "parcel.packaging": 2,
+        "print.typeface": 0,
+        "reception.desk": 0
+      },
+      "by_order": {
+        "default_first": 3,
+        "exception_first": 0
+      }
+    },
+    "own": {
+      "model": "0.5B",
+      "trimmed": 1,
+      "pairs": 2,
+      "correct": 20,
+      "default": 10,
+      "exception": 8,
+      "same_value": 14,
+      "gap": 2,
+      "color_intrusions": 2,
+      "input": 8580,
+      "output": 56,
+      "correct_pairs": [
+        "new-0-1",
+        "new-2-0"
+      ],
+      "by_domain": {
+        "festival.gate": 1,
+        "parcel.packaging": 0,
+        "print.typeface": 0,
+        "reception.desk": 1
+      },
+      "by_order": {
+        "default_first": 1,
+        "exception_first": 1
+      }
+    },
+    "peer": {
+      "model": "0.5B",
+      "trimmed": 1,
+      "pairs": 2,
+      "correct": 20,
+      "default": 10,
+      "exception": 8,
+      "same_value": 14,
+      "gap": 2,
+      "color_intrusions": 2,
+      "input": 8580,
+      "output": 56,
+      "correct_pairs": [
+        "new-0-1",
+        "new-2-0"
+      ],
+      "by_domain": {
+        "festival.gate": 1,
+        "parcel.packaging": 0,
+        "print.typeface": 0,
+        "reception.desk": 1
+      },
+      "by_order": {
+        "default_first": 1,
+        "exception_first": 1
+      }
+    },
+    "rule": {
+      "model": "0.5B",
+      "trimmed": 2,
+      "pairs": 0,
+      "correct": 17,
+      "default": 4,
+      "exception": 5,
+      "same_value": 12,
+      "gap": 8,
+      "color_intrusions": 0,
+      "input": 6980,
+      "output": 46,
+      "correct_pairs": [],
+      "by_domain": {
+        "festival.gate": 0,
+        "parcel.packaging": 0,
+        "print.typeface": 0,
+        "reception.desk": 0
+      },
+      "by_order": {
+        "default_first": 0,
+        "exception_first": 0
+      }
+    },
+    "diagnosis": {
+      "model": "0.5B",
+      "trimmed": 1,
+      "pairs": 2,
+      "correct": 18,
+      "default": 10,
+      "exception": 8,
+      "same_value": 14,
+      "gap": 0,
+      "color_intrusions": 2,
+      "input": 9540,
+      "output": 64,
+      "correct_pairs": [
+        "new-0-1",
+        "new-2-0"
+      ],
+      "by_domain": {
+        "festival.gate": 1,
+        "parcel.packaging": 0,
+        "print.typeface": 0,
+        "reception.desk": 1
+      },
+      "by_order": {
+        "default_first": 1,
+        "exception_first": 1
+      }
+    },
+    "larger": {
+      "model": "1.5B",
+      "trimmed": 0,
+      "pairs": 11,
+      "correct": 31,
+      "default": 13,
+      "exception": 14,
+      "same_value": 5,
+      "gap": 4,
+      "color_intrusions": 0,
+      "input": 5860,
+      "output": 56,
+      "correct_pairs": [
+        "new-0-0",
+        "new-0-1",
+        "new-0-2",
+        "new-0-3",
+        "new-1-0",
+        "new-1-1",
+        "new-1-2",
+        "new-1-3",
+        "new-2-0",
+        "new-3-0",
+        "new-3-2"
+      ],
+      "by_domain": {
+        "festival.gate": 4,
+        "parcel.packaging": 4,
+        "print.typeface": 2,
+        "reception.desk": 1
+      },
+      "by_order": {
+        "default_first": 7,
+        "exception_first": 4
+      }
+    }
+  },
+  "paired": {
+    "peer minus own": {
+      "gains": 0,
+      "losses": 0,
+      "ties": 16,
+      "question_gains": 0,
+      "question_losses": 0,
+      "different_outputs": 2
+    },
+    "diagnosis minus peer": {
+      "gains": 0,
+      "losses": 0,
+      "ties": 16,
+      "question_gains": 0,
+      "question_losses": 2,
+      "different_outputs": 7
+    },
+    "own minus bare": {
+      "gains": 2,
+      "losses": 3,
+      "ties": 11,
+      "question_gains": 3,
+      "question_losses": 10,
+      "different_outputs": 13
+    },
+    "peer minus bare": {
+      "gains": 2,
+      "losses": 3,
+      "ties": 11,
+      "question_gains": 3,
+      "question_losses": 10,
+      "different_outputs": 13
+    },
+    "rule minus bare": {
+      "gains": 0,
+      "losses": 3,
+      "ties": 13,
+      "question_gains": 1,
+      "question_losses": 11,
+      "different_outputs": 19
+    },
+    "diagnosis minus bare": {
+      "gains": 2,
+      "losses": 3,
+      "ties": 11,
+      "question_gains": 3,
+      "question_losses": 12,
+      "different_outputs": 16
+    },
+    "larger minus bare": {
+      "gains": 8,
+      "losses": 0,
+      "ties": 8,
+      "question_gains": 11,
+      "question_losses": 7,
+      "different_outputs": 18
+    }
+  },
+  "eligible_for_independent_retest": {
+    "peer": false,
+    "diagnosis": false
+  },
+  "token_matched": true
+}

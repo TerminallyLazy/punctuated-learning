@@ -1,0 +1,517 @@
+{
+  "revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "outcomes": {
+    "42e68e320a5993c4b7309927a0ba9824ff3b043e5b0ce942e512ceac123c180d": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 90,
+        "generated_steps": 0,
+        "kernel_steps": 12
+      },
+      "core_exit": 0
+    },
+    "9158a21852ca1bd8d0210060a193c0f4838a593999e6220049c1aeb4f5c3a9f3": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 190,
+        "generated_steps": 0,
+        "kernel_steps": 7
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "e8c64be54cacb0c1b6789b7f44b6d3113848f6ca6a647dfe8c75ae8c4ad550f6": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 130,
+        "generated_steps": 0,
+        "kernel_steps": 15
+      },
+      "core_exit": 0
+    },
+    "cd5d1c51670a6a1001cb2524993519a5d1642ddf683ee23261a0a91aaabdcd81": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 180,
+        "generated_steps": 0,
+        "kernel_steps": 6
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "435fa85531cf82f95f2fb90939753ca1944080bba2032cdb1dd7730f83963e67": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 100,
+        "generated_steps": 0,
+        "kernel_steps": 12
+      },
+      "core_exit": 0
+    },
+    "c9b2a6662da56de65ea12694de527b6e1bc6c1b995e4845a69ef8649a234f637": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 148,
+        "generated_steps": 0,
+        "kernel_steps": 20
+      },
+      "core_exit": 0
+    },
+    "0a7fe44529217571111f956405df32e2c7327e7c0da9269d3f63b64aaf53d623": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 180,
+        "generated_steps": 0,
+        "kernel_steps": 6
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "5b174443c137c037b3339c8890cc4b4a7595c86ff2015d2103ede767e6bc0ac0": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 100,
+        "generated_steps": 0,
+        "kernel_steps": 12
+      },
+      "core_exit": 0
+    },
+    "ab9a1cca79b0c43cda9df9d88889c55c280e0b3a03325ac3605c47a0bd596c24": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 148,
+        "generated_steps": 0,
+        "kernel_steps": 20
+      },
+      "core_exit": 0
+    },
+    "a2951af6f07650ffef643f83c755d4a556fbe761b06d5f6536d117b4b313f707": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 90,
+        "generated_steps": 0,
+        "kernel_steps": 12
+      },
+      "core_exit": 0
+    },
+    "bd178b7a967389b28e209d7f2f1e03cb66cdeb6c4278f71efef5af5b9f351441": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 190,
+        "generated_steps": 0,
+        "kernel_steps": 7
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "21d23d386432d3bf41933d3e840487e3987ce9bc0e2d262d1fe873fcc78765f6": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 130,
+        "generated_steps": 0,
+        "kernel_steps": 15
+      },
+      "core_exit": 0
+    },
+    "914fb635ccc9e2db8d326d797aa887200f7c165e21bd305f3154d1d34e016aef": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 148,
+        "generated_steps": 0,
+        "kernel_steps": 14
+      },
+      "core_exit": 0
+    },
+    "0039b67c4ed06bf873d2e6e94bdc4218b61fa92145ff94c069d2ed2ff4268662": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 385,
+        "generated_steps": 0,
+        "kernel_steps": 11
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "70b552cca0af932d1b5595de285201acfbf660696beb356643ad74a9314b6857": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 208,
+        "generated_steps": 0,
+        "kernel_steps": 18
+      },
+      "core_exit": 0
+    },
+    "67116257952d27a69eec279d2bafd4d8042580219019ea76fb73e752409acbad": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 293,
+        "generated_steps": 0,
+        "kernel_steps": 9
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "47f5f288d321d122ba812253b153b3fe928c6a0c22da25bbc10ce0ee38f9ba2e": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 195,
+        "generated_steps": 0,
+        "kernel_steps": 15
+      },
+      "core_exit": 0
+    },
+    "dd1cb80813993669650ca3b156cb3088556b1e5134119a601dd79ca182321444": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 232,
+        "generated_steps": 0,
+        "kernel_steps": 23
+      },
+      "core_exit": 0
+    },
+    "f466e4e522a5b9bb5c3dac8ad9b859864f9a38f1b3d8f7f4e3a0c1028469a368": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 293,
+        "generated_steps": 0,
+        "kernel_steps": 9
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "63606f70ee6ca95e24411280962f6d5d47c65f7768f13c075e073a0d6c188a9b": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 195,
+        "generated_steps": 0,
+        "kernel_steps": 15
+      },
+      "core_exit": 0
+    },
+    "b04a2d1b0442eb31cd2da525d489f1a171b9740e9edfa7e5776addc864cc1f1b": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 232,
+        "generated_steps": 0,
+        "kernel_steps": 23
+      },
+      "core_exit": 0
+    },
+    "c95714fce5097234b9a00a0f2bd5fe9bd42ae0de1ba3ef25d95f999c3da1f1cc": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 148,
+        "generated_steps": 0,
+        "kernel_steps": 14
+      },
+      "core_exit": 0
+    },
+    "e53b461106dea8a7bd2baf6b1d98c88c97d127218902c8b5d20dd5223a8b0a6c": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 385,
+        "generated_steps": 0,
+        "kernel_steps": 11
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "804d301b975b3ec7e0c8cb57273d3416ce36bea9af3b2a71e13d8c992bbc491a": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 208,
+        "generated_steps": 0,
+        "kernel_steps": 18
+      },
+      "core_exit": 0
+    },
+    "482e0fee6dd2449122c8de5774b42581eb54cd5faccf575db989ab819fb5df01": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 228,
+        "generated_steps": 0,
+        "kernel_steps": 17
+      },
+      "core_exit": 0
+    },
+    "b95c8cb89c28e0ae74236c2d55505bb3b13d0baf500f278b89992c5840cc86d9": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 545,
+        "generated_steps": 0,
+        "kernel_steps": 16
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "992001e1ca284e0b7843a0960f1a15224b568a051aa67966dbd6852641186d8a": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 280,
+        "generated_steps": 0,
+        "kernel_steps": 20
+      },
+      "core_exit": 0
+    },
+    "9b847efeb29ebd4dc615ad006552f8cf9222b93324da088d058a32769d8c5ba9": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 440,
+        "generated_steps": 0,
+        "kernel_steps": 13
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "88747038928753bf744a23abbe58c0d41cd2f0b87b64b58bdd5256f610a1cb75": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 280,
+        "generated_steps": 0,
+        "kernel_steps": 19
+      },
+      "core_exit": 0
+    },
+    "abcba1ec5b0f0555a9024fd2753b8880d816b65e26bad6810e40143d45ea916f": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 308,
+        "generated_steps": 0,
+        "kernel_steps": 26
+      },
+      "core_exit": 0
+    },
+    "78a858ed4f54b47fdc6c6bc1635ba417b0b15cfa3491e403b6396ee0dd4db720": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 440,
+        "generated_steps": 0,
+        "kernel_steps": 13
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "7b1f20657d8feb3365b8c23f07186558c2b11f32e0b010f439ee3a9ff605ef5a": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 280,
+        "generated_steps": 0,
+        "kernel_steps": 19
+      },
+      "core_exit": 0
+    },
+    "eab5af581d770efa2b6ec42be61b81e496b66eacbb164c24175b3df9cabc243c": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 308,
+        "generated_steps": 0,
+        "kernel_steps": 26
+      },
+      "core_exit": 0
+    },
+    "2b04ab47e70004722c66b20da49d17fe9efab33d09bfa5670d83519513bfd45f": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 228,
+        "generated_steps": 0,
+        "kernel_steps": 17
+      },
+      "core_exit": 0
+    },
+    "3e1bf186214a9d59a9e700f308ec337ed2f9fb4e0a28e60e6ca1b434b2116a1c": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 545,
+        "generated_steps": 0,
+        "kernel_steps": 16
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "cd8d5c54ac32ab075585aff2535d282e77370504e7186f1fd8acfbb9193173d8": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 280,
+        "generated_steps": 0,
+        "kernel_steps": 20
+      },
+      "core_exit": 0
+    },
+    "8706c9a5f3cb47599ec048f540c19e95c9fe5652d3589cda54dc3cd2e60e8ac9": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 308,
+        "generated_steps": 0,
+        "kernel_steps": 20
+      },
+      "core_exit": 0
+    },
+    "ccdc27f946cf15c036d4c72a8391654fa6baad0f948bd4e575c194abdce44c9c": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 705,
+        "generated_steps": 0,
+        "kernel_steps": 21
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "88b525e8e16e927a9e8f806aa382fa53199785c24e978b254b25ce2bbb0fe3c9": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 348,
+        "generated_steps": 0,
+        "kernel_steps": 22
+      },
+      "core_exit": 0
+    },
+    "e7f3e25bf767c69f2a38166edbb59a7e637d07a233831425b150003538c425e4": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 588,
+        "generated_steps": 0,
+        "kernel_steps": 18
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "e002d6c64ae78a58dfa90f396798f2649209bc0797131163fc09bb8f80ab799e": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 365,
+        "generated_steps": 0,
+        "kernel_steps": 24
+      },
+      "core_exit": 0
+    },
+    "36bea95dc3c32d240bfbb905c4df737542a066d622f6d489ed13efe87699949c": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 386,
+        "generated_steps": 0,
+        "kernel_steps": 29
+      },
+      "core_exit": 0
+    },
+    "6f6d55df49a982e7269871dfd9e404dea7a6d744c0d68b27f6eec04b1253415c": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 588,
+        "generated_steps": 0,
+        "kernel_steps": 18
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "0f0105162801b64b6241a5a75f891218dd8d092172d57f2414e09fb1905f81ac": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 365,
+        "generated_steps": 0,
+        "kernel_steps": 24
+      },
+      "core_exit": 0
+    },
+    "d8885093605117139a83deb79f79ee54c6de702a66e647c09400eefebf7b9b3c": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 386,
+        "generated_steps": 0,
+        "kernel_steps": 29
+      },
+      "core_exit": 0
+    },
+    "76fc25297a495dcbd659760367dcc79bc3c88957f0741fa9f0dc5c9ddf26fd13": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 308,
+        "generated_steps": 0,
+        "kernel_steps": 20
+      },
+      "core_exit": 0
+    },
+    "8ae4cdb28b3e8a5694db807c96ca3087bbb421b148745bd39a1e29ed660d7cdb": {
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 705,
+        "generated_steps": 0,
+        "kernel_steps": 21
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    "ebe17dbee34886de58dcc74b560ccc01d0cbf7796183b86a74c19c6c4b6e846a": {
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 348,
+        "generated_steps": 0,
+        "kernel_steps": 22
+      },
+      "core_exit": 0
+    }
+  }
+}

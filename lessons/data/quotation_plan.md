@@ -1,0 +1,9 @@
+# Can an agent answer without inventing an event?
+
+After the controlled delivery tests, a fresh installation received a question about the writer control. The free answer said the unrelated note appeared even though the measurement showed it stayed hidden. This is the discovery example. It does not count as new evidence for the solution.
+
+Change only the optional reader channel. A fresh a0lite reader can select the type of record that would help. The rendering code can reproduce whole, approved fields for the caller's selected time. No model-authored text may become an answer or enter memory. A missing selection, unavailable field, unknown time, invalid evidence or interrupted delivery cannot fall back to the earlier model sentence. The current reason must retain its evidence label. Historical recommendations remain unavailable.
+
+Compare on the same checked writer observation that exposed the problem. Then run previously unscored questions on the ten reviewed cases and inspect the requested-time labels. Include unrelated questions, current observations, procedures and explanations. Count correct selections, misplaced selections and refusals separately. Check every returned string against the selected source. A verbatim field can be irrelevant or wrong. Quote integrity does not imply answer correctness.
+
+Use the pinned 1.5B local reader with two threads, one fresh tool-free a0lite 0.19.0 pipe per question, greedy one-token field selection and a reset between prompts. Retain only selection metadata and digests for the question set. Repeat the one-token-short and exact-budget checks. Test a stop before a call and after the prompt has arrived. Keep the original delivery trace including the incorrect free response separately. This is a local development exercise. No claim that the prompt generalizes to other teams, cases or languages.

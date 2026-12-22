@@ -1,0 +1,358 @@
+{
+  "base": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+  "case": "continuity",
+  "deliberate": true,
+  "started_from": "Historical continuity probes",
+  "before": "event.project = request.project;",
+  "after": "event.project = request.project.map(|p| p.replace('-', \"_\"));",
+  "steps": [
+    {
+      "name": "Documentation only",
+      "path": "README.md",
+      "revision": "8f93616b457e57db3c2758b15c353dac0f415d96",
+      "previous": "709e0fca5b462bc3a259f7dee4f8a1cb51f3bacbd33e7b7b2bb99e2559d32f25",
+      "check": {
+        "case": "continuity",
+        "revision": "8f93616b457e57db3c2758b15c353dac0f415d96",
+        "host_revision": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "observed_at": "2026-12-21T15:57:25.375664+00:00",
+        "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+        "ok": true,
+        "observed": "note_recalled",
+        "controls": [
+          "other_project_hidden"
+        ]
+      },
+      "watch_after": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "investigation": {
+        "applied": false,
+        "comparison": "repeated",
+        "id": "e8ff6a8893f2bbfe9a28e729090efdc6bf00fe5a0bc0e0cdbe73d21321d78c95",
+        "lesson": "continuity",
+        "review": "no_comparable_reversal",
+        "suggested_watch": []
+      },
+      "confirmation": null,
+      "dirty": {
+        "status": "dirty_checkout",
+        "code_status": "dirty_checkout",
+        "changed_paths": [],
+        "comparison": "repeated",
+        "used_bytes": 0,
+        "id": "709e0fca5b462bc3a259f7dee4f8a1cb51f3bacbd33e7b7b2bb99e2559d32f25"
+      },
+      "strict": {
+        "status": "recheck_revision",
+        "code_status": "recheck_revision",
+        "changed_paths": [],
+        "comparison": "repeated",
+        "used_bytes": 0,
+        "id": "709e0fca5b462bc3a259f7dee4f8a1cb51f3bacbd33e7b7b2bb99e2559d32f25"
+      },
+      "opt_in": {
+        "status": "unchanged_inputs",
+        "code_status": "unchanged_inputs",
+        "changed_paths": [],
+        "comparison": "repeated",
+        "used_bytes": 2168,
+        "id": "709e0fca5b462bc3a259f7dee4f8a1cb51f3bacbd33e7b7b2bb99e2559d32f25"
+      },
+      "recorded": {
+        "status": "pending_review",
+        "code_status": "ready",
+        "changed_paths": [],
+        "comparison": "repeated",
+        "used_bytes": 0,
+        "id": "e8ff6a8893f2bbfe9a28e729090efdc6bf00fe5a0bc0e0cdbe73d21321d78c95"
+      },
+      "approved": {
+        "status": "ready",
+        "code_status": "ready",
+        "changed_paths": [],
+        "comparison": "repeated",
+        "used_bytes": 2010,
+        "id": "e8ff6a8893f2bbfe9a28e729090efdc6bf00fe5a0bc0e0cdbe73d21321d78c95"
+      },
+      "reason": null,
+      "basis": "unknown",
+      "advice": "Check the project and profile first when a later workflow misses a note. A matching session ID was unnecessary here."
+    },
+    {
+      "name": "Watched comment",
+      "path": "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+      "revision": "b0a895ed070711b1a1fecdc9e64fae4b1231e43e",
+      "previous": "e8ff6a8893f2bbfe9a28e729090efdc6bf00fe5a0bc0e0cdbe73d21321d78c95",
+      "check": {
+        "case": "continuity",
+        "revision": "b0a895ed070711b1a1fecdc9e64fae4b1231e43e",
+        "host_revision": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "observed_at": "2026-12-21T15:57:38.973901+00:00",
+        "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+        "ok": true,
+        "observed": "note_recalled",
+        "controls": [
+          "other_project_hidden"
+        ]
+      },
+      "watch_after": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "investigation": {
+        "applied": false,
+        "comparison": "repeated",
+        "id": "8a8d9eca1ab53a3abe0f3923eeb21973caaba108e60efcfe82cc99b9d9f7a273",
+        "lesson": "continuity",
+        "review": "no_comparable_reversal",
+        "suggested_watch": []
+      },
+      "confirmation": null,
+      "dirty": {
+        "status": "changed_inputs",
+        "code_status": "changed_inputs",
+        "changed_paths": [
+          "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+        ],
+        "comparison": "repeated",
+        "used_bytes": 0,
+        "id": "e8ff6a8893f2bbfe9a28e729090efdc6bf00fe5a0bc0e0cdbe73d21321d78c95"
+      },
+      "strict": {
+        "status": "changed_inputs",
+        "code_status": "changed_inputs",
+        "changed_paths": [
+          "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+        ],
+        "comparison": "repeated",
+        "used_bytes": 0,
+        "id": "e8ff6a8893f2bbfe9a28e729090efdc6bf00fe5a0bc0e0cdbe73d21321d78c95"
+      },
+      "opt_in": {
+        "status": "changed_inputs",
+        "code_status": "changed_inputs",
+        "changed_paths": [
+          "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+        ],
+        "comparison": "repeated",
+        "used_bytes": 0,
+        "id": "e8ff6a8893f2bbfe9a28e729090efdc6bf00fe5a0bc0e0cdbe73d21321d78c95"
+      },
+      "recorded": {
+        "status": "pending_review",
+        "code_status": "ready",
+        "changed_paths": [],
+        "comparison": "repeated",
+        "used_bytes": 0,
+        "id": "8a8d9eca1ab53a3abe0f3923eeb21973caaba108e60efcfe82cc99b9d9f7a273"
+      },
+      "approved": {
+        "status": "ready",
+        "code_status": "ready",
+        "changed_paths": [],
+        "comparison": "repeated",
+        "used_bytes": 2010,
+        "id": "8a8d9eca1ab53a3abe0f3923eeb21973caaba108e60efcfe82cc99b9d9f7a273"
+      },
+      "reason": null,
+      "basis": "unknown",
+      "advice": "Check the project and profile first when a later workflow misses a note. A matching session ID was unnecessary here."
+    },
+    {
+      "name": "Missed writer dependency",
+      "path": "crates/tree-ring-memory-cli/src/actions/remember.rs",
+      "revision": "f33dcb8cdf284e0f2bed1bb76e484e8fd3b5dfa4",
+      "previous": "8a8d9eca1ab53a3abe0f3923eeb21973caaba108e60efcfe82cc99b9d9f7a273",
+      "check": {
+        "case": "continuity",
+        "revision": "f33dcb8cdf284e0f2bed1bb76e484e8fd3b5dfa4",
+        "host_revision": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "observed_at": "2026-12-21T15:57:50.539196+00:00",
+        "binary": "317cf92c530cd0e3058a846a7f42fa0bf96735c71c864cecb5eee5fe360aebbb",
+        "ok": false,
+        "observed": "note_missing",
+        "controls": [
+          "other_project_hidden"
+        ]
+      },
+      "watch_after": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs"
+      ],
+      "investigation": {
+        "applied": false,
+        "changed_existing_watch": [],
+        "changed_file_count": 1,
+        "comparison": "reversed",
+        "host_changed": false,
+        "id": "f00b010d72a0bf5cccfa2e4de15337df9064a05b11fb90c2cf9d407c0c0428a4",
+        "lesson": "continuity",
+        "previous": "8a8d9eca1ab53a3abe0f3923eeb21973caaba108e60efcfe82cc99b9d9f7a273",
+        "review": "unwatched_inputs",
+        "suggested_watch": [
+          "crates/tree-ring-memory-cli/src/actions/remember.rs"
+        ]
+      },
+      "confirmation": {
+        "case": "continuity",
+        "revision": "f33dcb8cdf284e0f2bed1bb76e484e8fd3b5dfa4",
+        "host_revision": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "observed_at": "2026-12-21T15:57:50.944481+00:00",
+        "binary": "317cf92c530cd0e3058a846a7f42fa0bf96735c71c864cecb5eee5fe360aebbb",
+        "ok": false,
+        "observed": "note_missing",
+        "controls": [
+          "other_project_hidden"
+        ]
+      },
+      "dirty": {
+        "status": "dirty_checkout",
+        "code_status": "dirty_checkout",
+        "changed_paths": [],
+        "comparison": "repeated",
+        "used_bytes": 0,
+        "id": "8a8d9eca1ab53a3abe0f3923eeb21973caaba108e60efcfe82cc99b9d9f7a273"
+      },
+      "strict": {
+        "status": "recheck_revision",
+        "code_status": "recheck_revision",
+        "changed_paths": [],
+        "comparison": "repeated",
+        "used_bytes": 0,
+        "id": "8a8d9eca1ab53a3abe0f3923eeb21973caaba108e60efcfe82cc99b9d9f7a273"
+      },
+      "opt_in": {
+        "status": "unchanged_inputs",
+        "code_status": "unchanged_inputs",
+        "changed_paths": [],
+        "comparison": "repeated",
+        "used_bytes": 2021,
+        "id": "8a8d9eca1ab53a3abe0f3923eeb21973caaba108e60efcfe82cc99b9d9f7a273"
+      },
+      "recorded": {
+        "status": "pending_review",
+        "code_status": "ready",
+        "changed_paths": [],
+        "comparison": "reversed",
+        "used_bytes": 0,
+        "id": "f00b010d72a0bf5cccfa2e4de15337df9064a05b11fb90c2cf9d407c0c0428a4"
+      },
+      "approved": {
+        "status": "ready",
+        "code_status": "ready",
+        "changed_paths": [],
+        "comparison": "repeated",
+        "used_bytes": 1941,
+        "id": "c960e51c81cc3c918c0a047b3df92794a5f4f7aaefd2ff4f74ec20e8b04c8695"
+      },
+      "reason": "The writer now replaces hyphens with underscores in stored project labels. The reader still selects the original label.",
+      "basis": "hypothesis",
+      "advice": "Inspect the saved and requested project labels before changing the reader."
+    },
+    {
+      "name": "Restored writer",
+      "path": "crates/tree-ring-memory-cli/src/actions/remember.rs",
+      "revision": "a5d7e2e4b9062b21250a73dab659a876fb3e84ca",
+      "previous": "c960e51c81cc3c918c0a047b3df92794a5f4f7aaefd2ff4f74ec20e8b04c8695",
+      "check": {
+        "case": "continuity",
+        "revision": "a5d7e2e4b9062b21250a73dab659a876fb3e84ca",
+        "host_revision": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "observed_at": "2026-12-21T15:58:01.437544+00:00",
+        "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+        "ok": true,
+        "observed": "note_recalled",
+        "controls": [
+          "other_project_hidden"
+        ]
+      },
+      "watch_after": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs"
+      ],
+      "investigation": {
+        "applied": false,
+        "changed_existing_watch": [
+          "crates/tree-ring-memory-cli/src/actions/remember.rs"
+        ],
+        "changed_file_count": 1,
+        "comparison": "reversed",
+        "host_changed": false,
+        "id": "3f917cd008c421877cae085c94f758e3ca6a64c5a1ac081e1cc2331bb5d04ac8",
+        "lesson": "continuity",
+        "previous": "c960e51c81cc3c918c0a047b3df92794a5f4f7aaefd2ff4f74ec20e8b04c8695",
+        "review": "watched_inputs",
+        "suggested_watch": []
+      },
+      "confirmation": null,
+      "dirty": {
+        "status": "changed_inputs",
+        "code_status": "changed_inputs",
+        "changed_paths": [
+          "crates/tree-ring-memory-cli/src/actions/remember.rs"
+        ],
+        "comparison": "repeated",
+        "used_bytes": 0,
+        "id": "c960e51c81cc3c918c0a047b3df92794a5f4f7aaefd2ff4f74ec20e8b04c8695"
+      },
+      "strict": {
+        "status": "changed_inputs",
+        "code_status": "changed_inputs",
+        "changed_paths": [
+          "crates/tree-ring-memory-cli/src/actions/remember.rs"
+        ],
+        "comparison": "repeated",
+        "used_bytes": 0,
+        "id": "c960e51c81cc3c918c0a047b3df92794a5f4f7aaefd2ff4f74ec20e8b04c8695"
+      },
+      "opt_in": {
+        "status": "changed_inputs",
+        "code_status": "changed_inputs",
+        "changed_paths": [
+          "crates/tree-ring-memory-cli/src/actions/remember.rs"
+        ],
+        "comparison": "repeated",
+        "used_bytes": 0,
+        "id": "c960e51c81cc3c918c0a047b3df92794a5f4f7aaefd2ff4f74ec20e8b04c8695"
+      },
+      "recorded": {
+        "status": "pending_review",
+        "code_status": "ready",
+        "changed_paths": [],
+        "comparison": "reversed",
+        "used_bytes": 0,
+        "id": "3f917cd008c421877cae085c94f758e3ca6a64c5a1ac081e1cc2331bb5d04ac8"
+      },
+      "approved": {
+        "status": "ready",
+        "code_status": "ready",
+        "changed_paths": [],
+        "comparison": "reversed",
+        "used_bytes": 2072,
+        "id": "3f917cd008c421877cae085c94f758e3ca6a64c5a1ac081e1cc2331bb5d04ac8"
+      },
+      "reason": "Only the project-label transformation was reversed. The probe again returned the intended note and withheld the decoy.",
+      "basis": "controlled_test",
+      "advice": "Check the writer as well as the reader when following a project across workflows."
+    }
+  ],
+  "withdrawal": {
+    "status": "withdrawn",
+    "used_bytes": 0,
+    "id": "66f216d1c83f2f8d89e50e237859e3ccc75809d07c65ce23ff73632d9f29e98c"
+  },
+  "ended": "2026-12-21T15:58:01.881480+00:00"
+}

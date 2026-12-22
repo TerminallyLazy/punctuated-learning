@@ -1,0 +1,58 @@
+{
+  "continuity": [
+    "A teammate opened tomorrow's work and the project decision vanished.",
+    "The session ID keeps changing and I cannot see yesterday's note.",
+    "Why is a fresh workflow missing shared context from this agent profile?",
+    "After a handoff our prior decision is gone."
+  ],
+  "local_root": [
+    "Do we need to pass a fully qualified directory when enabling the existing bridge?",
+    "Activation only works after I expand dot to an absolute path.",
+    "Changing .tree-ring to ./.tree-ring breaks setup.",
+    "Equivalent filesystem locations cause the project-local error."
+  ],
+  "owner_edit": [
+    "Can I put build rules around the generated project reference?",
+    "AGENTS.md asks for review when I edit an unrelated paragraph.",
+    "Adding a heading above a managed marker breaks link.",
+    "Does the tool own the surrounding instructions?"
+  ],
+  "same_name": [
+    "Two folders named app wrote different instructions into one database.",
+    "How do we keep two projects with identical directory names apart?",
+    "The second DOX sync reports a source identity conflict.",
+    "A file in the other checkout has the same relative name and section title."
+  ],
+  "absent_root": [
+    "Inherited lifecycle commands fire in a new Git worktree before setup.",
+    "Startup says activation.json does not exist in a freshly checked out branch.",
+    "Should we silently skip an uninitialized installation?",
+    "A hook runs from a linked checkout with no local memory directory."
+  ],
+  "finder": [
+    "A hidden file created by macOS appeared under receipts.",
+    "Finder breaks startup on my Mac after I browse the proof directory.",
+    "Should the receipt scan follow a .DS_Store symlink?",
+    "Storage unavailable after opening a folder with Apple’s file manager."
+  ],
+  "host": [
+    "The plugin stops the first chat before any model reply after an a0lite update.",
+    "An attribute error mentions core.config.readonly.",
+    "After upgrading the host the conversation cannot reach the model.",
+    "My message fails inside the Python integration before the provider runs."
+  ],
+  "none": [
+    "Should we use a different vector dimension for search?",
+    "How many seconds should a SQL lock wait?",
+    "Can I translate the readme to French?",
+    "What is our code signing key rotation policy?",
+    "How do I change the font size in the terminal?",
+    "Which version of Rust is required?",
+    "My macOS keyboard shortcut does not paste into the terminal.",
+    "How does the receipt expiration timer work?",
+    "What is the daily retention period for an agent note?",
+    "Can I enable an unrelated search plugin in a0lite?",
+    "What is the installer checksum?",
+    "Can a user run two model providers at once?"
+  ]
+}

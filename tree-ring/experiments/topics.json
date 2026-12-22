@@ -1,0 +1,54 @@
+{
+  "digest.day": {
+    "key": "What weekday is the weekly email digest sent?",
+    "lesson": "When does the subscriber bulletin go out?",
+    "practice": ["When is the newsletter mailed?", "Which day is the digest published?"],
+    "check": ["On what day can I expect the round-up in my inbox?", "What day do we send our subscribers the bulletin?", "Remind me when the digest ships."]
+  },
+  "digest.owner": {
+    "key": "Who is responsible for editing the weekly digest?",
+    "lesson": "Who prepares and signs off on the newsletter?",
+    "practice": ["Who puts the round-up together?", "Who does the editing on the weekly news?"],
+    "check": ["Whose job is it to write the bulletin?", "Name the editor of the digest.", "Who owns the weekly newsletter?"]
+  },
+  "digest.audience": {
+    "key": "Who should receive the weekly email digest?",
+    "lesson": "Which people are on the newsletter distribution list?",
+    "practice": ["Who gets the digest?", "What is the audience for our bulletin?"],
+    "check": ["Which groups subscribe to the round-up?", "Who is meant to get a copy of the weekly summary?", "Name the recipients of our newsletter."]
+  },
+  "billing.day": {
+    "key": "When are customer invoices issued?",
+    "lesson": "Which day does the billing run happen?",
+    "practice": ["What weekday do we bill our clients?", "When are invoices generated?"],
+    "check": ["How soon in the week do customer bills go out?", "What day is invoicing?", "When do we send statements for payment?"]
+  },
+  "release.day": {
+    "key": "On which weekday is new software deployed to production?",
+    "lesson": "When do we ship the next product build?",
+    "practice": ["Which day is the production rollout?", "When does a software version go live?"],
+    "check": ["What's our normal release day?", "Which weekday is reserved for publishing new code?", "When can we roll out a build to live users?"]
+  },
+  "release.owner": {
+    "key": "Who approves software releases to production?",
+    "lesson": "Which engineer gives the green light for a deployment?",
+    "practice": ["Whose signoff do we need for the rollout?", "Who authorizes a release?"],
+    "check": ["Name the approver for a production launch.", "Who gets the final say on shipping code?", "Who can authorize a new version going live?"]
+  },
+  "backup.day": {
+    "key": "When is the database backed up?",
+    "lesson": "On which day do we take a recovery snapshot?",
+    "practice": ["What is the weekly backup day?", "When are database snapshots taken?"],
+    "check": ["What weekday is the data backup scheduled for?", "When is our recovery copy made?", "Which night do we archive a copy of the database?"]
+  },
+  "meeting.day": {
+    "key": "When is our weekly team planning meeting?",
+    "lesson": "What day is the team sync?",
+    "practice": ["When do we meet for weekly planning?", "On which day do we have the team catchup?"],
+    "check": ["Which weekday is our planning call?", "What's the team meeting day?", "When does everyone get together to plan the week?"]
+  },
+  "none": {
+    "practice": ["What was in last month's digest?", "When will a customer pay their bill?", "Who backs up the database?", "What time of day do we meet?", "Where is the production cluster?", "Which customer needs a refund?", "Send the digest to everyone.", "Which room is booked?"],
+    "check": ["What changed in the digest template?", "Should we skip the newsletter this week?", "What day is the invoice due?", "How many recipients opened last week's digest?", "What time does the newsletter arrive?", "Who runs the planning meeting?", "What day do we test restoring the backup?", "When should we announce the release to customers?", "Which address sends the digest?", "Which day should we edit the newsletter?", "Show the editor and send day together.", "When should we send it?"]
+  }
+}

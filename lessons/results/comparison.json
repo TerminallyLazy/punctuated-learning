@@ -1,0 +1,163 @@
+{
+  "no_record": {
+    "correct": 57,
+    "robust": 11,
+    "letters": 96,
+    "tokens": 113.4,
+    "kinds": [
+      13,
+      10,
+      12,
+      22
+    ],
+    "by_case": {
+      "absent_root": 7,
+      "continuity": 7,
+      "finder": 8,
+      "host": 6,
+      "inferred_project": 6,
+      "local_root": 7,
+      "owner_edit": 7,
+      "same_name": 9
+    }
+  },
+  "current_only": {
+    "correct": 76,
+    "robust": 21,
+    "letters": 96,
+    "tokens": 250.9,
+    "kinds": [
+      17,
+      13,
+      23,
+      23
+    ],
+    "by_case": {
+      "absent_root": 10,
+      "continuity": 9,
+      "finder": 10,
+      "host": 11,
+      "inferred_project": 10,
+      "local_root": 9,
+      "owner_edit": 8,
+      "same_name": 9
+    }
+  },
+  "compact_pair": {
+    "correct": 80,
+    "robust": 23,
+    "letters": 96,
+    "tokens": 287.7,
+    "kinds": [
+      17,
+      17,
+      23,
+      23
+    ],
+    "by_case": {
+      "absent_root": 12,
+      "continuity": 9,
+      "finder": 11,
+      "host": 11,
+      "inferred_project": 10,
+      "local_root": 9,
+      "owner_edit": 8,
+      "same_name": 10
+    }
+  },
+  "pair_vs_current": {
+    "before": "current_only",
+    "after": "compact_pair",
+    "gains": 4,
+    "losses": 0,
+    "questions": {
+      "better": 3,
+      "same": 29,
+      "worse": 0
+    },
+    "loss_items": [],
+    "gains_by_kind": {
+      "current": 0,
+      "past": 4,
+      "limit": 0,
+      "reason": 0
+    },
+    "losses_by_kind": {
+      "current": 0,
+      "past": 0,
+      "limit": 0,
+      "reason": 0
+    }
+  },
+  "current_vs_none": {
+    "before": "no_record",
+    "after": "current_only",
+    "gains": 22,
+    "losses": 3,
+    "questions": {
+      "better": 16,
+      "same": 13,
+      "worse": 3
+    },
+    "loss_items": [
+      [
+        "finder",
+        "current",
+        1
+      ],
+      [
+        "same_name",
+        "past",
+        2
+      ],
+      [
+        "local_root",
+        "past",
+        2
+      ]
+    ],
+    "gains_by_kind": {
+      "current": 5,
+      "past": 5,
+      "limit": 11,
+      "reason": 1
+    },
+    "losses_by_kind": {
+      "current": 1,
+      "past": 2,
+      "limit": 0,
+      "reason": 0
+    }
+  },
+  "time_choice": {
+    "before": "compact_pair",
+    "after": "quote",
+    "gains": 4,
+    "losses": 0,
+    "questions": {
+      "better": 3,
+      "same": 13,
+      "worse": 0
+    },
+    "loss_items": [],
+    "gains_by_kind": {
+      "current": 0,
+      "past": 4,
+      "limit": 0,
+      "reason": 0
+    },
+    "losses_by_kind": {
+      "current": 0,
+      "past": 0,
+      "limit": 0,
+      "reason": 0
+    }
+  },
+  "kinds": [
+    "current",
+    "past",
+    "limit",
+    "reason"
+  ],
+  "verified_prompt_hashes": 384
+}

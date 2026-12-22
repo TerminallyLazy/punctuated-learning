@@ -1,0 +1,62 @@
+{
+  "revision": "9e1744df7e551e7b6285a642825a338b761d918b",
+  "backend": "scripted loopback fixture, no LLM",
+  "cases": [
+    {
+      "case": "text",
+      "status": "allowed",
+      "process_exit": 0,
+      "events": [
+        [
+          "session"
+        ],
+        [
+          "code"
+        ],
+        [
+          "delta"
+        ],
+        [
+          "assistant"
+        ],
+        [
+          "done"
+        ]
+      ],
+      "requests": [
+        {
+          "path": "/v1/chat/completions",
+          "used_key": false,
+          "tools": 0,
+          "stream": true,
+          "task": "Return a proposed action for an order-preserving list operation."
+        }
+      ]
+    },
+    {
+      "case": "tool",
+      "status": "denied",
+      "process_exit": 0,
+      "events": [
+        [
+          "session"
+        ],
+        [
+          "code"
+        ],
+        [
+          "error"
+        ]
+      ],
+      "requests": [
+        {
+          "path": "/v1/chat/completions",
+          "used_key": false,
+          "tools": 0,
+          "stream": true,
+          "task": "Return a proposed action for an order-preserving list operation."
+        }
+      ]
+    }
+  ]
+}

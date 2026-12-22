@@ -1,0 +1,68 @@
+{
+  "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "record": "ordinary project decision",
+  "method": "scripted completion, explicit copy in A0 Lite compaction",
+  "controller_blocked": 3,
+  "provider_saw": {
+    "first": {
+      "new_attachment": true,
+      "new_record": true,
+      "prior_record": false,
+      "from_summary": false
+    },
+    "other": {
+      "new_attachment": true,
+      "new_record": true,
+      "prior_record": false,
+      "from_summary": false
+    },
+    "third": {
+      "new_attachment": true,
+      "new_record": true,
+      "prior_record": false,
+      "from_summary": false
+    },
+    "compact_before": {
+      "new_attachment": true,
+      "new_record": true,
+      "prior_record": true,
+      "from_summary": true
+    },
+    "after_new": {
+      "new_attachment": true,
+      "new_record": false,
+      "prior_record": false,
+      "from_summary": false
+    },
+    "after_resume": {
+      "new_attachment": true,
+      "new_record": false,
+      "prior_record": true,
+      "from_summary": false
+    },
+    "after_resume_compacted": {
+      "new_attachment": true,
+      "new_record": false,
+      "prior_record": true,
+      "from_summary": true
+    },
+    "after_late_compaction": {
+      "new_attachment": true,
+      "new_record": false,
+      "prior_record": true,
+      "from_summary": true
+    },
+    "after_gate": {
+      "new_attachment": true,
+      "new_record": false,
+      "prior_record": false,
+      "from_summary": false
+    },
+    "after_gate_compacted": {
+      "new_attachment": true,
+      "new_record": false,
+      "prior_record": false,
+      "from_summary": false
+    }
+  }
+}

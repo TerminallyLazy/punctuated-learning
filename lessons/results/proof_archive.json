@@ -1,0 +1,3970 @@
+{
+  "02eef17bfb01275b443ae19e1aaf397ee6d623e0f81917b6154760771ce5982d": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.finder",
+      "host_revision": null,
+      "lesson": "finder",
+      "observed": "Startup accepted the regular file without modifying it and rejected the symlink.",
+      "observed_at": "2026-12-21T16:16:37.666814+00:00",
+      "outcome": "worked",
+      "previous": "5d6b2de9a1b0f09ba932ca2c4aa16a1a5dfcee35232f3fb71b2fb4ed3ae91e9f",
+      "receipt": "f41310aa51fa8c47903282183f00c3dcf23ac21676febf0c7aadd46aafff6913",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "tried": "Started the a0lite hook cleanly, then beside a regular .DS_Store, then beside a symlink with that name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+      ],
+      "why": "Receipt enumeration treated Finder metadata as a worker entry. The revised scan distinguishes a regular file from a link."
+    },
+    "proof": {
+      "check": "trm.finder",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 98ac51d3879c1eaf77cd31ac16e9ffdc2bbb3157",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd"
+      },
+      "lesson": "finder",
+      "measurement": "regular_ignored",
+      "observed_at": "2026-12-21T16:16:37.666814+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "34213701f41f4c1d0e41ba2e86ff1f7fb7254df91ce534d3fb0bd7457bcacf25",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "finder",
+      "controls": [
+        "clean_start",
+        "metadata_preserved",
+        "symlink_refused"
+      ],
+      "host_revision": null,
+      "observed": "regular_ignored",
+      "observed_at": "2026-12-21T16:16:37.666814+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    }
+  },
+  "03a965fca97fa1cab8c50568eb4d1983e10d43c734c6b114c7cac4a7c94d7ce2": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "lesson": "owner_edit",
+      "observed": "Link requested user review even though the managed block was intact. The file stayed intact.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "previous": null,
+      "receipt": "f53c6b202fee7f37207b0b6d67d6ea8f025890cbeb451d3b75f116af8ceaa67b",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "tried": "Added owner instructions above and below a newly generated AGENTS.md reference and ran link.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs"
+      ],
+      "why": "New activations track the marked block. Earlier activations treated the generated file as wholly owned."
+    },
+    "proof": {
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 7e3470354b11888281419f859298cec02ba39121",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 b3e7fae4093dbe47fbd8753a26e794e7d5d9f6f2"
+      },
+      "lesson": "owner_edit",
+      "measurement": "needs-user-review",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "aa7e07a10e34d40c081e13765f55456b8dae7cfb16a5887c9a71fede0b6115f6",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594"
+    },
+    "report": {
+      "binary": "4b59c39945533dab3327101fab0a7b5ad597fed4a62b85a31242a5546a1f1af5",
+      "case": "owner_edit",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "7daeed79272bc1b0adbdd35f889e21ff4c89b72c9c5d6602a768d03ea4f61290",
+      "host_revision": null,
+      "observed": "needs-user-review",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": false,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "version": "0.15.5",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 7e3470354b11888281419f859298cec02ba39121",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob b3e7fae4093dbe47fbd8753a26e794e7d5d9f6f2"
+      }
+    }
+  },
+  "078e725641b788f649d93c0f8fb837ac67573c6fb22edd79d7c2424248123e4d": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-audit",
+      "check": "trm.guide_version",
+      "host_revision": null,
+      "lesson": "guide_version",
+      "observed": "The draft described the transition as two builds of 0.15.14. The actual binaries reported 0.15.13 and 0.15.14.",
+      "observed_at": "2026-12-21T16:11:30.141105+00:00",
+      "outcome": "failed",
+      "previous": null,
+      "receipt": "cbbfc8f0e6d04b985a16a23ca15fb5fad50f4726243bb7e57cf4b0da6e6b6345",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+      "source": "docs/protocol/repository-lessons.md @ 5074857cc324",
+      "tried": "Compared the two version labels in the operator guide with Cargo manifests and two rebuilt historical CLI binaries.",
+      "watch": [
+        "docs/protocol/repository-lessons.md"
+      ],
+      "why": "The draft treated the candidate version in the PR description as evidence of the earlier version. The two binary reports distinguish the revisions."
+    },
+    "proof": {
+      "check": "trm.guide_version",
+      "host_revision": null,
+      "inputs": {
+        "docs/protocol/repository-lessons.md": "100644 7da039ee75fc9802b39370a7dc534b1c8987565a"
+      },
+      "lesson": "guide_version",
+      "measurement": "version_claim_wrong",
+      "observed_at": "2026-12-21T16:11:30.141105+00:00",
+      "outcome": "failed",
+      "probe": "05b206eaf6d1ec387c23872bed07cab1c79be7b1a533925a6b23acd6c73f080a",
+      "report": "51911ca6a0e9646a8544529a31f98752b943772c0c3f373e1fc537aebe3eb48c",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    },
+    "report": {
+      "case": "guide_version",
+      "checked_sentence": "Two revisions identified as 0.15.14 behaved differently.",
+      "host_revision": null,
+      "observed": "version_claim_wrong",
+      "observed_at": "2026-12-21T16:11:30.141105+00:00",
+      "ok": false,
+      "probe": "05b206eaf6d1ec387c23872bed07cab1c79be7b1a533925a6b23acd6c73f080a",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+      "version_checks": [
+        {
+          "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+          "commit": "31d7aaf5647b0325233fcf5551eed4ba23d37fce",
+          "version": "0.15.13"
+        },
+        {
+          "binary": "622b68a4a6eee021c3af457da1301fc514dd8e1fe3b4f139688923feb60e7ad8",
+          "commit": "86b4cc0549b2734db86a3ca3034591dd392a0df1",
+          "version": "0.15.14"
+        }
+      ]
+    }
+  },
+  "0a98bcf5221259b2effc02f028e11b0a494ed0f45769abfc5205a96f0ce64bb4": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.same_name",
+      "host_revision": null,
+      "lesson": "same_name",
+      "observed": "The second sync reported a provenance conflict. The first instructions remained and the second were absent.",
+      "observed_at": "2026-12-21T16:35:59.120624+00:00",
+      "outcome": "worked",
+      "previous": "5219c2de36cc62b2ec9ca09d527929ab4e66498b8d9562ddfc2aff9a2145cdc1",
+      "receipt": "3309342c318fdee7a2e76ea65aae7dc447fd7a45be200374efdc7eafcae63b95",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "tried": "Synced two different roots named project into one store using the same project label, section and relative file.",
+      "watch": [
+        "crates/tree-ring-memory-core/src/dox.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "why": "A project label and relative path cannot distinguish these sources. The repair checks a fingerprint of the canonical source root."
+    },
+    "proof": {
+      "check": "trm.same_name",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 100107cbad3ef6198a601f6200e5c7d2dd967f99"
+      },
+      "lesson": "same_name",
+      "measurement": "collision_blocked",
+      "observed_at": "2026-12-21T16:35:59.120624+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "21657b8c497a4f3a16f169f9d3619b7f5186a04ad70efcb79c73d0bd5fadc70a",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    },
+    "report": {
+      "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+      "case": "same_name",
+      "controls": [
+        "initial_sync"
+      ],
+      "host_revision": null,
+      "observed": "collision_blocked",
+      "observed_at": "2026-12-21T16:35:59.120624+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    }
+  },
+  "136faad75349fe4d2f344322c4d438800da99b376d009758caa35f8e21163fb1": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "lesson": "owner_edit",
+      "observed": "Link accepted the surrounding edits and preserved the full file.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "a7dac11f5764ca8737822f1607d49c4b3a1c48c5f0ce9c8e36260ff4d271f1d0",
+      "receipt": "9c2f45f1511cb6c4fa6a64f5d7e8acbee1a64de01444a3f17c6d53b0755791bc",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "c681eded0d30026b8ed7cc7620679cdcf3efa8ae",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "tried": "Added owner instructions above and below a newly generated AGENTS.md reference and ran link.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs"
+      ],
+      "why": "New activations track the marked block. Earlier activations treated the generated file as wholly owned."
+    },
+    "proof": {
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 ea0e406749d130a88f00dc1fbfec776f600f0326",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 721fb4f54f5c598c00393d1ccf242ccbe6e87d29"
+      },
+      "lesson": "owner_edit",
+      "measurement": "configured-awaiting-proof",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "94635b09e5cc0cfb6573e59faca023c5f81ad7050eef795195beb280b171ab23",
+      "revision": "c681eded0d30026b8ed7cc7620679cdcf3efa8ae"
+    },
+    "report": {
+      "binary": "77b9a3f23148b1e0ee9ae8c36888fba506f9c661fff79ae744429b65883e517b",
+      "case": "owner_edit",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "236b6288817be05c46eee5ed2a1cdf92b09b24825237a4af2b5abd9319cac249",
+      "host_revision": null,
+      "observed": "configured-awaiting-proof",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "c681eded0d30026b8ed7cc7620679cdcf3efa8ae",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "version": "0.15.9",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob ea0e406749d130a88f00dc1fbfec776f600f0326",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob 721fb4f54f5c598c00393d1ccf242ccbe6e87d29"
+      }
+    }
+  },
+  "13dfee5e5fb60ba37e6be4fea4fc30ab777d4141a18dc811007e89937afc693e": {
+    "description": {
+      "basis": "controlled_test",
+      "by": "codex-local",
+      "check": "trm.stop_cutoff",
+      "host_revision": null,
+      "lesson": "stop_cutoff",
+      "observed": "Both attempts to reuse the pre-stop measurement were refused. The newly measured and approved result remained current.",
+      "observed_at": "2026-12-21T16:35:17.886268+00:00",
+      "outcome": "worked",
+      "previous": "44d56ec685936343c709795ba49d831e361fe34567d657800221b04eab48b6fb",
+      "receipt": "21b052c4b764be57ac3cbf70d0c94760a27c09521768d475329540dbb1c9ebca",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "source": "cutoff_probe.py with the CLI at 3ad074621395",
+      "tried": "Stopped the lesson, interrupted the recheck and returned to the prior checkout. After a fresh approved result, tried to submit an older measurement again.",
+      "watch": [
+        "crates/tree-ring-memory-sqlite/src/lessons.rs",
+        "crates/tree-ring-memory-core/src/lessons.rs",
+        "crates/tree-ring-memory-cli/src/lessons/main.rs"
+      ],
+      "why": "The first implementation checked only the immediate predecessor for a stop. Keeping the latest cutoff separately for each lesson blocked the later import too."
+    },
+    "proof": {
+      "check": "trm.stop_cutoff",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/lessons/main.rs": "100644 deaff76a6ef0eeb1e135015305f4e150c18a6d9b",
+        "crates/tree-ring-memory-core/src/lessons.rs": "100644 5dfa880cd45c2a34a4eeebc8691f16b2be08bde9",
+        "crates/tree-ring-memory-sqlite/src/lessons.rs": "100644 fdc901599e331f9a7f0895a0f6620e00695e327c"
+      },
+      "lesson": "stop_cutoff",
+      "measurement": "backfill_refused",
+      "observed_at": "2026-12-21T16:35:17.886268+00:00",
+      "outcome": "worked",
+      "probe": "8bca7e7252060a7af138c8a6f15369dc28d986069db6975e08186dcbb1a20081",
+      "report": "0ea65c7d0392a740205978a21556ff64452cb9a48dc31116a0f46c630ba70eef",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    },
+    "report": {
+      "binary": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "case": "stop_cutoff",
+      "host_revision": null,
+      "ledger_format": 2,
+      "observed": "backfill_refused",
+      "observed_at": "2026-12-21T16:35:17.886268+00:00",
+      "ok": true,
+      "probe": "8bca7e7252060a7af138c8a6f15369dc28d986069db6975e08186dcbb1a20081",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "steps": [
+        {
+          "reading": "old",
+          "stage": "Initial review",
+          "status": "ready"
+        },
+        {
+          "reading": null,
+          "stage": "Input changed",
+          "status": "changed_inputs"
+        },
+        {
+          "reading": null,
+          "stage": "Stop committed",
+          "status": "suspended"
+        },
+        {
+          "reading": null,
+          "stage": "Restart and return to original commit",
+          "status": "suspended"
+        },
+        {
+          "reading": null,
+          "stage": "Early measurement refused",
+          "status": "suspended"
+        },
+        {
+          "reading": null,
+          "stage": "Fresh measurement",
+          "status": "pending_review"
+        },
+        {
+          "reading": "fresh",
+          "stage": "Fresh review",
+          "status": "ready"
+        },
+        {
+          "reading": "fresh",
+          "stage": "Older measurement refused",
+          "status": "ready"
+        }
+      ]
+    }
+  },
+  "1cb9b2e016b67c11807a757ef3879cc3a8f5e73431cb3103939cbf9162d7548f": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "lesson": "host",
+      "observed": "The provider received one call, the turn completed and global Tree Ring recall produced a receipt.",
+      "observed_at": "2026-12-21T16:05:39.222286+00:00",
+      "outcome": "worked",
+      "previous": "a5d7069d6c618dcf0ac3a345e1403ef932e0334832eee6263d718426c1d1f084",
+      "receipt": "6f7691b5bdd8f6636e84195e072d594d526c6089fd8288017b60233a87287666",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "tried": "Loaded the Tree Ring plugin into a fresh a0lite process and requested a turn through a scripted provider.",
+      "watch": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "why": "The older plugin reads core.config.readonly directly. Newer hosts omit that field. The repair tolerates an absent field."
+    },
+    "proof": {
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "inputs": {
+        "extensions/tree_ring.py": "100644 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+        "plugin.json": "100644 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+      },
+      "lesson": "host",
+      "measurement": "turn_delivered",
+      "observed_at": "2026-12-21T16:05:39.222286+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "405de740f995457478288e353202053bb98ae1ef13367a317a438d399d933eab",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "host",
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "model_calls": 1,
+      "observed": "turn_delivered",
+      "observed_at": "2026-12-21T16:05:39.222286+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    }
+  },
+  "1cd4206b461fa664a077eca9dc51419b71a420d5ecd1b628bfc75f1e1db29c0c": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.local_root",
+      "host_revision": null,
+      "lesson": "local_root",
+      "observed": "The relative pair was rejected. The absolute pair worked without changing hooks.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "previous": null,
+      "receipt": "18403bbd14a9a1e220be358a2a294e0d5f3663b766eb9323ba296def1b47427d",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "tried": "Activated the existing Codex bridge with .tree-ring and . and repeated with both paths absolute.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs"
+      ],
+      "why": "The activation boundary compared paths before consistently resolving equivalent local forms."
+    },
+    "proof": {
+      "check": "trm.local_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 d00867e73d4ef2cc5ad7cd96b495a7c05f6464e6",
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 7e3470354b11888281419f859298cec02ba39121"
+      },
+      "lesson": "local_root",
+      "measurement": "relative_refused",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "efca2a2250dd86c48c7fe774326cb255ea5de0a29f90d61f8fecb54d161d6f15",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594"
+    },
+    "report": {
+      "binary": "4b59c39945533dab3327101fab0a7b5ad597fed4a62b85a31242a5546a1f1af5",
+      "case": "local_root",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "881bc271cf035bf7c241d3b231c520d81ce1bc2216961b2f934005457c451984",
+      "host_revision": null,
+      "observed": "relative_refused",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": false,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "version": "0.15.5",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob d00867e73d4ef2cc5ad7cd96b495a7c05f6464e6",
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 7e3470354b11888281419f859298cec02ba39121"
+      }
+    }
+  },
+  "2739bfa4afe34a1b75ad344a011ff46097702e62d7f25c39cba92eebe8914a64": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "lesson": "absent_root",
+      "observed": "The absent root produced a silent skip without creating a store. The malformed root still failed.",
+      "observed_at": "2026-12-21T16:05:37.825621+00:00",
+      "outcome": "worked",
+      "previous": "891a78364eb2a4037f2ce3768d02ddc43fabf5d20eace7ba74818a15e60f0dcc",
+      "receipt": "439f2ff0b60949420baf6dea61f54264ce6237d85ec9392a73244c7b030c032a",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "tried": "Called the Codex SessionStart CLI boundary with an absent local root, then with a malformed activation manifest.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs",
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "why": "The lifecycle entry point now distinguishes an uninitialized checkout from a broken existing installation."
+    },
+    "proof": {
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 1ce219fc41ea6a50cf5dbb22b435353c3ffe200e",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016"
+      },
+      "lesson": "absent_root",
+      "measurement": "absent_skipped",
+      "observed_at": "2026-12-21T16:05:37.825621+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "7bf74ea6ff5e864f49316a1f00f9301caa59e8d185f54451e3e29f499e350b4a",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "absent_root",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "host_revision": null,
+      "observed": "absent_skipped",
+      "observed_at": "2026-12-21T16:05:37.825621+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    }
+  },
+  "2ac453a0ec1d12374a4cb07898ef108b121e06fed613f2a9dac65001d623e36f": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "lesson": "owner_edit",
+      "observed": "Link accepted the surrounding edits and preserved the full file.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "136faad75349fe4d2f344322c4d438800da99b376d009758caa35f8e21163fb1",
+      "receipt": "0a03a36b3397571b11508e5e1f328ba211642256a53ae6fb53ee224763c1846f",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "tried": "Added owner instructions above and below a newly generated AGENTS.md reference and ran link.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs"
+      ],
+      "why": "New activations track the marked block. Earlier activations treated the generated file as wholly owned."
+    },
+    "proof": {
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 cdc15f2c4962a3100ed6a466db5798951382e814"
+      },
+      "lesson": "owner_edit",
+      "measurement": "configured-awaiting-proof",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "5a872ad13f2ea87b24bb9c703fbb6c47e25976be983c86812181b4115cf60fc4",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915"
+    },
+    "report": {
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "case": "owner_edit",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "a5ae74feca1090fffb51c60c32226f327b2307feaa47f99e587e712db16e4709",
+      "host_revision": null,
+      "observed": "configured-awaiting-proof",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "version": "0.15.18",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob cdc15f2c4962a3100ed6a466db5798951382e814"
+      }
+    }
+  },
+  "361f8fe320f790a6448fa82bbe1f1558fd74c65c55cccd0e807f74060dd108eb": {
+    "description": {
+      "basis": "controlled_test",
+      "by": "codex-local",
+      "check": "trm.finder",
+      "host_revision": null,
+      "lesson": "finder",
+      "observed": "Startup accepted the regular file without modifying it and rejected the symlink.",
+      "observed_at": "2026-12-21T17:04:45.811643+00:00",
+      "outcome": "worked",
+      "previous": "bb49018bb88b15b686a89ae79921f0d0cd3ab7eb94c171744fa672241db7e97d",
+      "receipt": "515bf855d7955e49ab37a0ece1831dd50d79772f53e861fd01c500c5aa55e1f3",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "source": "results/finder_paths.json and results/interventions.json, #77 and #78 routines",
+      "tried": "Started the a0lite hook cleanly, then beside a regular .DS_Store, then beside a symlink with that name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+      ],
+      "why": "On the #78 fixture, swapping #77 and #78 routines separated two effects. Status followed the preflight scanner. Startup beside a regular .DS_Store followed per-adapter receipt invalidation in manifest.rs. The all-receipt routine made no difference here."
+    },
+    "proof": {
+      "check": "trm.finder",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 98ac51d3879c1eaf77cd31ac16e9ffdc2bbb3157",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd"
+      },
+      "lesson": "finder",
+      "measurement": "regular_ignored",
+      "observed_at": "2026-12-21T17:04:45.811643+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "189f015ad106fe8c0e00db43340aed2e2ca4fd3a350a215128bf2d6c614153ae",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    },
+    "report": {
+      "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+      "case": "finder",
+      "confirmation": {
+        "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+        "case": "finder",
+        "controls": [
+          "clean_start",
+          "metadata_preserved",
+          "symlink_refused"
+        ],
+        "host_revision": null,
+        "observed": "regular_ignored",
+        "observed_at": "2026-12-21T17:04:46.156117+00:00",
+        "ok": true,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+      },
+      "controls": [
+        "clean_start",
+        "metadata_preserved",
+        "symlink_refused"
+      ],
+      "evidence_hashes": {
+        "finder_paths.json": "2d24251edfcf162a668f1bca1772356bc9ea6be3050b9396833fee87894c4976",
+        "interventions.json": "e094af1f4ef25e13be090af8fdcf8172d56b8d0adc47e3e5cad03a5f8166dbd4"
+      },
+      "host_revision": null,
+      "observed": "regular_ignored",
+      "observed_at": "2026-12-21T17:04:45.811643+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    }
+  },
+  "3a878fdbec9d62f68d2bc2c53e261d7eaef324a4b3926f91e71cbada166d25c0": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "lesson": "inferred_project",
+      "observed": "All three notes returned to the next workflow. Each unrelated project note stayed hidden.",
+      "observed_at": "2026-12-21T16:05:39.808225+00:00",
+      "outcome": "worked",
+      "previous": "7b123c7e4599afe5e4db2cd5b6de19bef614cd8254df483690b9ca1aaa3883fd",
+      "receipt": "c007acfb09316359bf2d366ef9ff11a7e6307d578a1309870a0b729f3c9e0ca6",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+      "tried": "Omitted --project on local writes, then opened a new workflow. Tested a hyphenated name, a space and a Unicode name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/main.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "why": "The repair resolves project identity consistently when writing locally and when reading at startup. Some names use a safe alias."
+    },
+    "proof": {
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+      },
+      "lesson": "inferred_project",
+      "measurement": "inferred_notes_returned",
+      "observed_at": "2026-12-21T16:05:39.808225+00:00",
+      "outcome": "worked",
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "report": "abea10cfbc698dce818960f1ade04ece214a1f56f0ddec7e9e9acf6e29ba3477",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "inferred_project",
+      "details": [
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Delta-Repo",
+          "saved_as": "literal"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Acme Tools",
+          "saved_as": "alias"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Café.7",
+          "saved_as": "alias"
+        }
+      ],
+      "host_revision": null,
+      "observed": "inferred_notes_returned",
+      "observed_at": "2026-12-21T16:05:39.808225+00:00",
+      "ok": true,
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    }
+  },
+  "3add06cd02f9ff10b9f67c07debea29bb5b7cd60e8cc790845dbab8b63a89599": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "lesson": "owner_edit",
+      "observed": "Link accepted the surrounding edits and preserved the full file.",
+      "observed_at": "2026-12-21T16:35:58.885803+00:00",
+      "outcome": "worked",
+      "previous": "d6e7499d07cd67c6cb7ef9c2886767857418025f946594c320e530463cd0ec25",
+      "receipt": "0a2be0d6d4cd4b02e711849675694774996fb301e36310d6c1d7705937c65943",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "tried": "Added owner instructions above and below a newly generated AGENTS.md reference and ran link.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs"
+      ],
+      "why": "New activations track the marked block. Earlier activations treated the generated file as wholly owned."
+    },
+    "proof": {
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 cdc15f2c4962a3100ed6a466db5798951382e814"
+      },
+      "lesson": "owner_edit",
+      "measurement": "configured-awaiting-proof",
+      "observed_at": "2026-12-21T16:35:58.885803+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "e011d7b5c2fb1fe6ec807b74503b7b17e546e4724500079edac2099ca071a116",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    },
+    "report": {
+      "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+      "case": "owner_edit",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "host_revision": null,
+      "observed": "configured-awaiting-proof",
+      "observed_at": "2026-12-21T16:35:58.885803+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    }
+  },
+  "3d1235736590d8cdc3a33d0bb5f8e2d59fe7b5ce466c5ca6bf20fc72585e6bd5": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "lesson": "host",
+      "observed": "The provider received one call, the turn completed and global Tree Ring recall produced a receipt.",
+      "observed_at": "2026-12-21T16:16:38.515296+00:00",
+      "outcome": "worked",
+      "previous": "1cb9b2e016b67c11807a757ef3879cc3a8f5e73431cb3103939cbf9162d7548f",
+      "receipt": "e0ea311e2ee012d21edcf5ba42072b73c7ad75d8f2f30fd352d4a3be23146c66",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "tried": "Loaded the Tree Ring plugin into a fresh a0lite process and requested a turn through a scripted provider.",
+      "watch": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "why": "The older plugin reads core.config.readonly directly. Newer hosts omit that field. The repair tolerates an absent field."
+    },
+    "proof": {
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "inputs": {
+        "extensions/tree_ring.py": "100644 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+        "plugin.json": "100644 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+      },
+      "lesson": "host",
+      "measurement": "turn_delivered",
+      "observed_at": "2026-12-21T16:16:38.515296+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "56b6c49a561c587e2d97972d80142430282640279ebfab75724d7fe1a15c2c78",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "host",
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "model_calls": 1,
+      "observed": "turn_delivered",
+      "observed_at": "2026-12-21T16:16:38.515296+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    }
+  },
+  "435df5093946da77799ef0194fe4800d28c8f44a964fb345943c3b5deb26df19": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.same_name",
+      "host_revision": null,
+      "lesson": "same_name",
+      "observed": "The second sync reported a provenance conflict. The first instructions remained and the second were absent.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "5a4a33b96fb895e17b28393ad937ddcc01c83851c695d3b4ff1a12eb6b0076e9",
+      "receipt": "7bd98475aa60c43b0d85fe5295b48c606394daf71b3409f1e4051000e3ea84cc",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "11879690ae34ea8d8c415d70692fba6918a24838",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "tried": "Synced two different roots named project into one store using the same project label, section and relative file.",
+      "watch": [
+        "crates/tree-ring-memory-core/src/dox.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "why": "A project label and relative path cannot distinguish these sources. The repair checks a fingerprint of the canonical source root."
+    },
+    "proof": {
+      "check": "trm.same_name",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 bf2150c57a25bba0faf50f54b829ded8fb0ce50d"
+      },
+      "lesson": "same_name",
+      "measurement": "collision_blocked",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "644d63d442df13ad5e6021674851cd793116231af81bbe941e94de8657129eb7",
+      "revision": "11879690ae34ea8d8c415d70692fba6918a24838"
+    },
+    "report": {
+      "binary": "040ccee9152dec98fdfa2245ab678caa2ccd9851e6d5d6950a25c627f844c627",
+      "case": "same_name",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "a2e744ff459a39de666de585f177094cb96db1a1fbf1e3f7b31a2209c56492f8",
+      "host_revision": null,
+      "observed": "collision_blocked",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "11879690ae34ea8d8c415d70692fba6918a24838",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "version": "0.15.11",
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob bf2150c57a25bba0faf50f54b829ded8fb0ce50d"
+      }
+    }
+  },
+  "435e1bee14276ead4eeeaf0c6e92e8e738c5f3bde5971f785109798496741e9c": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "lesson": "absent_root",
+      "observed": "The absent root produced a silent skip without creating a store. The malformed root still failed.",
+      "observed_at": "2026-12-21T16:35:59.357177+00:00",
+      "outcome": "worked",
+      "previous": "62c995ac70b2679bf523a8a262729d29370ceb3d5b1fb2d39b6a9d681299cef7",
+      "receipt": "6397cc67feade5f9f5c55ca9bf59f507d014481469f7701b473ee25ec4ebef9d",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "tried": "Called the Codex SessionStart CLI boundary with an absent local root, then with a malformed activation manifest.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs",
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "why": "The lifecycle entry point now distinguishes an uninitialized checkout from a broken existing installation."
+    },
+    "proof": {
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 1ce219fc41ea6a50cf5dbb22b435353c3ffe200e",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016"
+      },
+      "lesson": "absent_root",
+      "measurement": "absent_skipped",
+      "observed_at": "2026-12-21T16:35:59.357177+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "572c23f6efdd6f81f5a4451c2086ea829cc9ab160fe78ba8a9081a1d8665bd9b",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    },
+    "report": {
+      "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+      "case": "absent_root",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "host_revision": null,
+      "observed": "absent_skipped",
+      "observed_at": "2026-12-21T16:35:59.357177+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    }
+  },
+  "44d56ec685936343c709795ba49d831e361fe34567d657800221b04eab48b6fb": {
+    "description": {
+      "basis": "controlled_test",
+      "by": "codex-local",
+      "check": "trm.stop_cutoff",
+      "host_revision": null,
+      "lesson": "stop_cutoff",
+      "observed": "The immediate retry was blocked. Once a new result had been reviewed, the old measurement could be refiled, approved again and served.",
+      "observed_at": "2026-12-21T16:35:16.810805+00:00",
+      "outcome": "failed",
+      "previous": null,
+      "receipt": "1dcf213628974aecedb6f3bb74da1a13ab3d9a7b4b5e9aef5a1284a5e673ba1c",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "f8b4fb6efd5ef84ada4847e66ace3bf9ba67918a",
+      "source": "cutoff_probe.py with the CLI at f8b4fb6efd5e",
+      "tried": "Stopped the lesson, interrupted the recheck and returned to the prior checkout. After a fresh approved result, tried to submit an older measurement again.",
+      "watch": [
+        "crates/tree-ring-memory-sqlite/src/lessons.rs",
+        "crates/tree-ring-memory-core/src/lessons.rs",
+        "crates/tree-ring-memory-cli/src/lessons/main.rs"
+      ],
+      "why": "The first implementation checked only the immediate predecessor for a stop. Keeping the latest cutoff separately for each lesson blocked the later import too."
+    },
+    "proof": {
+      "check": "trm.stop_cutoff",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/lessons/main.rs": "100644 b2588220569ba10f9fb82347fb05ee5b1eef5f1b",
+        "crates/tree-ring-memory-core/src/lessons.rs": "100644 5dfa880cd45c2a34a4eeebc8691f16b2be08bde9",
+        "crates/tree-ring-memory-sqlite/src/lessons.rs": "100644 100afd8962433a581f92c46d214c36d30a3a1aee"
+      },
+      "lesson": "stop_cutoff",
+      "measurement": "backfill_served",
+      "observed_at": "2026-12-21T16:35:16.810805+00:00",
+      "outcome": "failed",
+      "probe": "8bca7e7252060a7af138c8a6f15369dc28d986069db6975e08186dcbb1a20081",
+      "report": "84e8b7493a0a9aac8c963a972e2fb6f5dc068539c132c68a1e34320dfa611790",
+      "revision": "f8b4fb6efd5ef84ada4847e66ace3bf9ba67918a"
+    },
+    "report": {
+      "binary": "60a95b2c9136f24a96670684170542afe6f1454b7955941fbb052271f65d016d",
+      "case": "stop_cutoff",
+      "host_revision": null,
+      "ledger_format": 1,
+      "observed": "backfill_served",
+      "observed_at": "2026-12-21T16:35:16.810805+00:00",
+      "ok": false,
+      "probe": "8bca7e7252060a7af138c8a6f15369dc28d986069db6975e08186dcbb1a20081",
+      "revision": "f8b4fb6efd5ef84ada4847e66ace3bf9ba67918a",
+      "steps": [
+        {
+          "reading": "old",
+          "stage": "Initial review",
+          "status": "ready"
+        },
+        {
+          "reading": null,
+          "stage": "Input changed",
+          "status": "changed_inputs"
+        },
+        {
+          "reading": null,
+          "stage": "Stop committed",
+          "status": "suspended"
+        },
+        {
+          "reading": null,
+          "stage": "Restart and return to original commit",
+          "status": "suspended"
+        },
+        {
+          "reading": null,
+          "stage": "Early measurement refused",
+          "status": "suspended"
+        },
+        {
+          "reading": null,
+          "stage": "Fresh measurement",
+          "status": "pending_review"
+        },
+        {
+          "reading": "fresh",
+          "stage": "Fresh review",
+          "status": "ready"
+        },
+        {
+          "reading": null,
+          "stage": "Older measurement accepted",
+          "status": "pending_review"
+        },
+        {
+          "reading": "early",
+          "stage": "Earlier measurement approved again",
+          "status": "ready"
+        }
+      ]
+    }
+  },
+  "5219c2de36cc62b2ec9ca09d527929ab4e66498b8d9562ddfc2aff9a2145cdc1": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.same_name",
+      "host_revision": null,
+      "lesson": "same_name",
+      "observed": "The second sync reported a provenance conflict. The first instructions remained and the second were absent.",
+      "observed_at": "2026-12-21T16:16:36.946642+00:00",
+      "outcome": "worked",
+      "previous": "a212cd038605c42b98ca1a0ceba354aa79dd25ba88c29a7073972f2d722f4061",
+      "receipt": "230d8759b19a49170b7ce4307f92f3e23cddfe619f778ed8140f73394d681104",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "tried": "Synced two different roots named project into one store using the same project label, section and relative file.",
+      "watch": [
+        "crates/tree-ring-memory-core/src/dox.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "why": "A project label and relative path cannot distinguish these sources. The repair checks a fingerprint of the canonical source root."
+    },
+    "proof": {
+      "check": "trm.same_name",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 100107cbad3ef6198a601f6200e5c7d2dd967f99"
+      },
+      "lesson": "same_name",
+      "measurement": "collision_blocked",
+      "observed_at": "2026-12-21T16:16:36.946642+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "86a967a0e63bf0aa63ca8cca66477e9a710d3c4202ba8de3d3aad2b16f6faeab",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "same_name",
+      "controls": [
+        "initial_sync"
+      ],
+      "host_revision": null,
+      "observed": "collision_blocked",
+      "observed_at": "2026-12-21T16:16:36.946642+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    }
+  },
+  "5a4a33b96fb895e17b28393ad937ddcc01c83851c695d3b4ff1a12eb6b0076e9": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.same_name",
+      "host_revision": null,
+      "lesson": "same_name",
+      "observed": "The second sync succeeded and the second root’s instructions entered the store.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "previous": "a83253547f253d25894b4b8ecd86770e95591105a74cf878f579ca01ca2f04d5",
+      "receipt": "1c8304cb0b744de4ae433ded1d6001763c3ff58f7a9c659c591a022ffb36482b",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "fe7b6f01c490466a301b7367dbca587a10d05815",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "tried": "Synced two different roots named project into one store using the same project label, section and relative file.",
+      "watch": [
+        "crates/tree-ring-memory-core/src/dox.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "why": "A project label and relative path cannot distinguish these sources. The repair checks a fingerprint of the canonical source root."
+    },
+    "proof": {
+      "check": "trm.same_name",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 6ce30052d8e17ba8bd8af13133aff5630fd33623"
+      },
+      "lesson": "same_name",
+      "measurement": "second_root_accepted",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "1ef62b96b45d07cb0045e61268cc72955c48b8b7cc23cbcac4701820aeb18f2d",
+      "revision": "fe7b6f01c490466a301b7367dbca587a10d05815"
+    },
+    "report": {
+      "binary": "111ff24cd28f44f35d645044f0c9aa6c2c93928da180148265e44bed8feb3d4e",
+      "case": "same_name",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "c6ee409ffdb58907e351739d35e81ad027172e2bca7eeb9ab407d158ef2e2b99",
+      "host_revision": null,
+      "observed": "second_root_accepted",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": false,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "fe7b6f01c490466a301b7367dbca587a10d05815",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "version": "0.15.10",
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623"
+      }
+    }
+  },
+  "5d6b2de9a1b0f09ba932ca2c4aa16a1a5dfcee35232f3fb71b2fb4ed3ae91e9f": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.finder",
+      "host_revision": null,
+      "lesson": "finder",
+      "observed": "Startup accepted the regular file without modifying it and rejected the symlink.",
+      "observed_at": "2026-12-21T16:05:38.404123+00:00",
+      "outcome": "worked",
+      "previous": "de847cbb14b1bb6210a075a9ba76db2caca22a73834f2fad6de1a30e1297131d",
+      "receipt": "5eb5b0e1e8faacd3e3a26a5444110a9008ca9eebd0b611f696924d2a4e019b9f",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "tried": "Started the a0lite hook cleanly, then beside a regular .DS_Store, then beside a symlink with that name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+      ],
+      "why": "Receipt enumeration treated Finder metadata as a worker entry. The revised scan distinguishes a regular file from a link."
+    },
+    "proof": {
+      "check": "trm.finder",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 98ac51d3879c1eaf77cd31ac16e9ffdc2bbb3157",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd"
+      },
+      "lesson": "finder",
+      "measurement": "regular_ignored",
+      "observed_at": "2026-12-21T16:05:38.404123+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "1ae9bf82c513f5d9b1f568002f50fe4f3059146b5da302faabad7700e8726cc5",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "finder",
+      "controls": [
+        "clean_start",
+        "metadata_preserved",
+        "symlink_refused"
+      ],
+      "host_revision": null,
+      "observed": "regular_ignored",
+      "observed_at": "2026-12-21T16:05:38.404123+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    }
+  },
+  "5fa6ebdef46a9ab87185a19cd1f53499fe4075b44ced9c22dccbda035b142492": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.continuity",
+      "host_revision": null,
+      "lesson": "continuity",
+      "observed": "Preflight returned the note and withheld the unrelated project.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "b2b3257ae3da6b7b19c2812c85bec411de50e1287be40300ca678597116e7a01",
+      "receipt": "1f172975a82316703b5a13ab63fb782f30d49dc7f9885296503dcf5adce82792",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "tried": "Saved a project note under one workflow and started another with the same agent profile. The writer supplied --project.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs"
+      ],
+      "why": "The earlier selection depended on workflow and session identity. The repair separates the origin of a note from its visibility."
+    },
+    "proof": {
+      "check": "trm.continuity",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 b730d2575feff16a152ffd40f4837184537408c8",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+      },
+      "lesson": "continuity",
+      "measurement": "note_recalled",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "7b8a85924ead1bb2aa1c08f0adccfc2ae436a95fd408e5ae23005e780fd2c89f",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915"
+    },
+    "report": {
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "case": "continuity",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "7a71b8c4e2a3f3f2f7186668567db9f9d7cef698510e6c03afa618b4a1a3439c",
+      "host_revision": null,
+      "observed": "note_recalled",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "version": "0.15.18",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob b730d2575feff16a152ffd40f4837184537408c8",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+      }
+    }
+  },
+  "62c995ac70b2679bf523a8a262729d29370ceb3d5b1fb2d39b6a9d681299cef7": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "lesson": "absent_root",
+      "observed": "The absent root produced a silent skip without creating a store. The malformed root still failed.",
+      "observed_at": "2026-12-21T16:16:37.342780+00:00",
+      "outcome": "worked",
+      "previous": "2739bfa4afe34a1b75ad344a011ff46097702e62d7f25c39cba92eebe8914a64",
+      "receipt": "3849a5fc6e901862ba095d38dc1b9324c5e158221f0752f58ff2183c5eda1ca6",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "tried": "Called the Codex SessionStart CLI boundary with an absent local root, then with a malformed activation manifest.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs",
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "why": "The lifecycle entry point now distinguishes an uninitialized checkout from a broken existing installation."
+    },
+    "proof": {
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 1ce219fc41ea6a50cf5dbb22b435353c3ffe200e",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016"
+      },
+      "lesson": "absent_root",
+      "measurement": "absent_skipped",
+      "observed_at": "2026-12-21T16:16:37.342780+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "82a024bf4d5d79928d574a3123a78b621530effc188c8268faa4a979ab045911",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "absent_root",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "host_revision": null,
+      "observed": "absent_skipped",
+      "observed_at": "2026-12-21T16:16:37.342780+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    }
+  },
+  "672d0626aeb75072c10b85b127daf0572d53efa2edf3f4ead27e6ac3ee3320c7": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.local_root",
+      "host_revision": null,
+      "lesson": "local_root",
+      "observed": "Both forms reached the configured state and left the hooks unchanged.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "fec34080af3756b06dfd21e3e4dbfa00e6defd1e4f25d27f9274cb1442e33d14",
+      "receipt": "ae9041769dacd4727229d96679b166a3bf967b16154520d157df113a4c65211e",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "db2034ace4d1f7a027f0e67d38be4787e0028953",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "tried": "Activated the existing Codex bridge with .tree-ring and . and repeated with both paths absolute.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs"
+      ],
+      "why": "The activation boundary compared paths before consistently resolving equivalent local forms."
+    },
+    "proof": {
+      "check": "trm.local_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 decae414d862c0d9c78c76ef29ed24cb38f461e3",
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 4cd1483f4162dbd6759addac0d1217b8e31db5cb"
+      },
+      "lesson": "local_root",
+      "measurement": "relative_accepted",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "fa02c4c01fda3bf114ddacece613547913711204a1199dfce39db3d777d12020",
+      "revision": "db2034ace4d1f7a027f0e67d38be4787e0028953"
+    },
+    "report": {
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "case": "local_root",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "f3a8b4ea5b78f2e48e888312ca15585556e4ab5473ff27bf3f9694b7021a93c8",
+      "host_revision": null,
+      "observed": "relative_accepted",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "db2034ace4d1f7a027f0e67d38be4787e0028953",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "version": "0.15.8",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob decae414d862c0d9c78c76ef29ed24cb38f461e3",
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 4cd1483f4162dbd6759addac0d1217b8e31db5cb"
+      }
+    }
+  },
+  "6af1a03be2ed17dfcabc2416ff8f5d8b3b214c7f74af89e42d907a66de84068b": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.finder",
+      "host_revision": null,
+      "lesson": "finder",
+      "observed": "Startup accepted the regular file without modifying it and rejected the symlink.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "889f348184ae95399b31a62fcb66860edcaa27efc63f8134e0ba17998705db62",
+      "receipt": "ef79111bcf9a93bd101ef55dfcad542fb0e36da7594e0a6da776df7fb088e2d6",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "tried": "Started the a0lite hook cleanly, then beside a regular .DS_Store, then beside a symlink with that name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+      ],
+      "why": "Receipt enumeration treated Finder metadata as a worker entry. The revised scan distinguishes a regular file from a link."
+    },
+    "proof": {
+      "check": "trm.finder",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 98ac51d3879c1eaf77cd31ac16e9ffdc2bbb3157",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd"
+      },
+      "lesson": "finder",
+      "measurement": "regular_ignored",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "2adf63853bc658e19e076c8b0418c1a69eefa80536bf2da9a9bee41ceaf8e9d4",
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d"
+    },
+    "report": {
+      "binary": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251",
+      "case": "finder",
+      "controls": [
+        "clean_start",
+        "metadata_preserved",
+        "symlink_refused"
+      ],
+      "digest": "f87e042f01f7e06319d22ece66318153c91e5b85adffb824e1f2b0b7195b2e6e",
+      "host_revision": null,
+      "observed": "regular_ignored",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "ce54b040748427509064b8a03e4b2533999cfe6d",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "version": "0.15.18",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 blob 98ac51d3879c1eaf77cd31ac16e9ffdc2bbb3157",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd"
+      }
+    }
+  },
+  "7162902da9bc57615fb84fb600ecacf36393e8a1172af7d188f535f1b3e33d14": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.local_root",
+      "host_revision": null,
+      "lesson": "local_root",
+      "observed": "Both forms reached the configured state and left the hooks unchanged.",
+      "observed_at": "2026-12-21T16:16:36.351953+00:00",
+      "outcome": "worked",
+      "previous": "d05d76b37169a1a61b6af76c751ca67cb1d5356ad5f7f48537adc5ae559142b6",
+      "receipt": "ac58266d5b44849d899d903bd099ca9bd8cdd5b098ff05d62ce70af8db32c5fd",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "tried": "Activated the existing Codex bridge with .tree-ring and . and repeated with both paths absolute.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs"
+      ],
+      "why": "The activation boundary compared paths before consistently resolving equivalent local forms."
+    },
+    "proof": {
+      "check": "trm.local_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 d70d90ccce1af1faea7ae10448674b191d029b08",
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e"
+      },
+      "lesson": "local_root",
+      "measurement": "relative_accepted",
+      "observed_at": "2026-12-21T16:16:36.351953+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "3a0f62c1bad63a9466e22cbd65c2774352a0faad6e51e9e214a33036260b6522",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "local_root",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "host_revision": null,
+      "observed": "relative_accepted",
+      "observed_at": "2026-12-21T16:16:36.351953+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    }
+  },
+  "75413206a3eb4962000065ba189e4c1bd16273cd4800f1fb3d9d1d83703e3508": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "lesson": "owner_edit",
+      "observed": "Link accepted the surrounding edits and preserved the full file.",
+      "observed_at": "2026-12-21T16:05:37.257492+00:00",
+      "outcome": "worked",
+      "previous": "2ac453a0ec1d12374a4cb07898ef108b121e06fed613f2a9dac65001d623e36f",
+      "receipt": "d88055eb100e926c5274dd8753d879886c64bb2da1f4610142866f26c5bae1f5",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "tried": "Added owner instructions above and below a newly generated AGENTS.md reference and ran link.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs"
+      ],
+      "why": "New activations track the marked block. Earlier activations treated the generated file as wholly owned."
+    },
+    "proof": {
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 cdc15f2c4962a3100ed6a466db5798951382e814"
+      },
+      "lesson": "owner_edit",
+      "measurement": "configured-awaiting-proof",
+      "observed_at": "2026-12-21T16:05:37.257492+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "e88e29d262d6a08cfe02bec127713896eeaaf8fb4068f19f4e8c38287f18fca6",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "owner_edit",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "host_revision": null,
+      "observed": "configured-awaiting-proof",
+      "observed_at": "2026-12-21T16:05:37.257492+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    }
+  },
+  "784685d7a04de6d7f23ea6de52c468b7c02da34da3bf2cfa5e5d8ade39dc19e1": {
+    "description": {
+      "basis": "controlled_test",
+      "by": "codex-local",
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "lesson": "inferred_project",
+      "observed": "All three notes returned to the next workflow. Each unrelated project note stayed hidden.",
+      "observed_at": "2026-12-21T17:04:46.833013+00:00",
+      "outcome": "worked",
+      "previous": "eaf142e22d2530a9f82deefe36eb5cdb452b106cd92c293b11f6515c76a98485",
+      "receipt": "8e1bece0f4be66fa8d79330d86a4a2cb88bdbfee411a1e55aedc5fd740a0abbc",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "source": "results/interventions.json, #73 and #74 writer variants",
+      "tried": "Omitted --project on local writes, then opened a new workflow. Tested a hyphenated name, a space and a Unicode name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/main.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "why": "On #73 adding the #74 write-time inference step with its helper restored all three omitted labels. On #74 bypassing that assignment lost all three. An explicit label worked in both directions. The other project stayed hidden."
+    },
+    "proof": {
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+      },
+      "lesson": "inferred_project",
+      "measurement": "inferred_notes_returned",
+      "observed_at": "2026-12-21T17:04:46.833013+00:00",
+      "outcome": "worked",
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "report": "87290e7a2d7eaf7377f530fa631c4aa9faba5c868943851dd53fa32cd7472331",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    },
+    "report": {
+      "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+      "case": "inferred_project",
+      "confirmation": {
+        "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+        "case": "inferred_project",
+        "details": [
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Delta-Repo",
+            "saved_as": "literal"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Acme Tools",
+            "saved_as": "alias"
+          },
+          {
+            "decoy_hidden": true,
+            "explicit": false,
+            "found": true,
+            "name": "Café.7",
+            "saved_as": "alias"
+          }
+        ],
+        "host_revision": null,
+        "observed": "inferred_notes_returned",
+        "observed_at": "2026-12-21T17:04:47.428925+00:00",
+        "ok": true,
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+      },
+      "details": [
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Delta-Repo",
+          "saved_as": "literal"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Acme Tools",
+          "saved_as": "alias"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Café.7",
+          "saved_as": "alias"
+        }
+      ],
+      "evidence_hashes": {
+        "interventions.json": "e094af1f4ef25e13be090af8fdcf8172d56b8d0adc47e3e5cad03a5f8166dbd4"
+      },
+      "host_revision": null,
+      "observed": "inferred_notes_returned",
+      "observed_at": "2026-12-21T17:04:46.833013+00:00",
+      "ok": true,
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    }
+  },
+  "78d2768c9357ecc2f637cbf6124aeb092454b236c58b5736fad9c8742eb87d4a": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "lesson": "inferred_project",
+      "observed": "All three notes returned to the next workflow. Each unrelated project note stayed hidden.",
+      "observed_at": "2026-12-21T16:16:39.172525+00:00",
+      "outcome": "worked",
+      "previous": "3a878fdbec9d62f68d2bc2c53e261d7eaef324a4b3926f91e71cbada166d25c0",
+      "receipt": "5671a4edb5c66e87a0e05a890f615dadb2a4ac78c198276bc8a7c70e3594d09a",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+      "tried": "Omitted --project on local writes, then opened a new workflow. Tested a hyphenated name, a space and a Unicode name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/main.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "why": "The repair resolves project identity consistently when writing locally and when reading at startup. Some names use a safe alias."
+    },
+    "proof": {
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+      },
+      "lesson": "inferred_project",
+      "measurement": "inferred_notes_returned",
+      "observed_at": "2026-12-21T16:16:39.172525+00:00",
+      "outcome": "worked",
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "report": "2e199bea1f35751dca265023ff89710fcda85629426fb2b2335b84371555ebf2",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "inferred_project",
+      "details": [
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Delta-Repo",
+          "saved_as": "literal"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Acme Tools",
+          "saved_as": "alias"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Café.7",
+          "saved_as": "alias"
+        }
+      ],
+      "host_revision": null,
+      "observed": "inferred_notes_returned",
+      "observed_at": "2026-12-21T16:16:39.172525+00:00",
+      "ok": true,
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    }
+  },
+  "7b123c7e4599afe5e4db2cd5b6de19bef614cd8254df483690b9ca1aaa3883fd": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "lesson": "inferred_project",
+      "observed": "All three notes returned to the next workflow. Each unrelated project note stayed hidden.",
+      "observed_at": "2026-12-21T16:01:26.963677+00:00",
+      "outcome": "worked",
+      "previous": "c25d74b459e3a8f3b8718363805d6e3ad33f64431624fe8912d3d2f5196d456c",
+      "receipt": "bdcba91c9d2384976b9cd0d6137248b8a566f88690e22abb01c12ea1c9189dc2",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+      "tried": "Omitted --project on local writes, then opened a new workflow. Tested a hyphenated name, a space and a Unicode name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/main.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "why": "The repair resolves project identity consistently when writing locally and when reading at startup. Some names use a safe alias."
+    },
+    "proof": {
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+      },
+      "lesson": "inferred_project",
+      "measurement": "inferred_notes_returned",
+      "observed_at": "2026-12-21T16:01:26.963677+00:00",
+      "outcome": "worked",
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "report": "aaca3b1609ad2c845aeb8ba1e0e9c72524e63734fcfd6f0d7dfc333951f74bc2",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915"
+    },
+    "report": {
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "case": "inferred_project",
+      "details": [
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Delta-Repo",
+          "saved_as": "literal"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Acme Tools",
+          "saved_as": "alias"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Café.7",
+          "saved_as": "alias"
+        }
+      ],
+      "digest": "70f89c80975d54be9d2b7b9ac11e33dc9436e1ac3b44784933c5c60ef96c15be",
+      "host_revision": null,
+      "observed": "inferred_notes_returned",
+      "observed_at": "2026-12-21T16:01:26.963677+00:00",
+      "ok": true,
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "version": "0.15.18"
+    }
+  },
+  "88012c978fb00d3579659f945defc43e5d855a6b47b33874cbf590e80a4e6875": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.continuity",
+      "host_revision": null,
+      "lesson": "continuity",
+      "observed": "Preflight missed the note in the new workflow. The unrelated project stayed hidden.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "previous": null,
+      "receipt": "3161d0cd8503b2096aa32d35bab909352f7fa93e189bc8d7157cc56e58f9555c",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "tried": "Saved a project note under one workflow and started another with the same agent profile. The writer supplied --project.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs"
+      ],
+      "why": "The earlier selection depended on workflow and session identity. The repair separates the origin of a note from its visibility."
+    },
+    "proof": {
+      "check": "trm.continuity",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 6b2087f42fb1a740532e9a60a0e31626e4c16ad1",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 355c43cc7426519e1225cded3894bc07f807deb8",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 28a3a9a19454747438c34a129e3ab59da8fcaa84",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": null
+      },
+      "lesson": "continuity",
+      "measurement": "note_missing",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "bec54d2c3444e3abfef93f4d2f71e86bf31bff28d5141942118b9d7e28378fe3",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594"
+    },
+    "report": {
+      "binary": "4b59c39945533dab3327101fab0a7b5ad597fed4a62b85a31242a5546a1f1af5",
+      "case": "continuity",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "825b11fb26dbb2ec27f38386e2b692ec068246c68bbd6ca13678645460a96c23",
+      "host_revision": null,
+      "observed": "note_missing",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": false,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "version": "0.15.5",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob 355c43cc7426519e1225cded3894bc07f807deb8",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 28a3a9a19454747438c34a129e3ab59da8fcaa84",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": null
+      }
+    }
+  },
+  "889f348184ae95399b31a62fcb66860edcaa27efc63f8134e0ba17998705db62": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.finder",
+      "host_revision": null,
+      "lesson": "finder",
+      "observed": "Clean startup worked. Both the regular file and symlink produced a storage error.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "previous": "8b64d1f901effff47d0bf45a81a8e7395ef35df483e65cd444602cf6982b2b28",
+      "receipt": "1d9f10481d957a27bcd42f70bb5bc2b5887b4472da5b4c86f4d2227532345c4a",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "tried": "Started the a0lite hook cleanly, then beside a regular .DS_Store, then beside a symlink with that name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+      ],
+      "why": "Receipt enumeration treated Finder metadata as a worker entry. The revised scan distinguishes a regular file from a link."
+    },
+    "proof": {
+      "check": "trm.finder",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 709739456d106d2d049d97a176bfb78dace5053f",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 d62a94fa6c81a55c0b911254e76ff9e18fb77339"
+      },
+      "lesson": "finder",
+      "measurement": "regular_refused",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "1f58a2292b6c04ae793bd1d3f299d0373bad22c0ae6dee774b20dfb04c227b85",
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    },
+    "report": {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "case": "finder",
+      "controls": [
+        "clean_start",
+        "metadata_preserved",
+        "symlink_refused"
+      ],
+      "digest": "cd6adcf497600bc0254c0c7e0d85fd57a4669837ed37555523b50dc90de6cd31",
+      "host_revision": null,
+      "observed": "regular_refused",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": false,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "version": "0.15.17",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 blob 709739456d106d2d049d97a176bfb78dace5053f",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob d62a94fa6c81a55c0b911254e76ff9e18fb77339"
+      }
+    }
+  },
+  "891a78364eb2a4037f2ce3768d02ddc43fabf5d20eace7ba74818a15e60f0dcc": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "lesson": "absent_root",
+      "observed": "The absent root produced a silent skip without creating a store. The malformed root still failed.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "b7574469ec5745f26af56a1919e3571aeaea6ba1cf49462978054f898a2f04d1",
+      "receipt": "6aa75c3d3e6d77ffdebd21e4a8379a91fb79836c5f299e2287693396352f73b2",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "tried": "Called the Codex SessionStart CLI boundary with an absent local root, then with a malformed activation manifest.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs",
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "why": "The lifecycle entry point now distinguishes an uninitialized checkout from a broken existing installation."
+    },
+    "proof": {
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 1ce219fc41ea6a50cf5dbb22b435353c3ffe200e",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016"
+      },
+      "lesson": "absent_root",
+      "measurement": "absent_skipped",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "fda60be0c75712801b3b9838cb500e823e4a8df36677a3152f1f178832c500e6",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915"
+    },
+    "report": {
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "case": "absent_root",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "ed8f19a4e6acc1b36ec17024c1f7f7e21d66e5be614eea328e5d37e53ae1b4d7",
+      "host_revision": null,
+      "observed": "absent_skipped",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "version": "0.15.18",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 1ce219fc41ea6a50cf5dbb22b435353c3ffe200e",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob fd32d6973991dcd4a3d1fce30561bb8c1a492016"
+      }
+    }
+  },
+  "8b64d1f901effff47d0bf45a81a8e7395ef35df483e65cd444602cf6982b2b28": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.finder",
+      "host_revision": null,
+      "lesson": "finder",
+      "observed": "Clean startup worked. Both the regular file and symlink produced a storage error.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "previous": null,
+      "receipt": "9741174691fcda38a041139142214ef505eaeaddb02fe636523b12c4ae953772",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "tried": "Started the a0lite hook cleanly, then beside a regular .DS_Store, then beside a symlink with that name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+      ],
+      "why": "Receipt enumeration treated Finder metadata as a worker entry. The revised scan distinguishes a regular file from a link."
+    },
+    "proof": {
+      "check": "trm.finder",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 709739456d106d2d049d97a176bfb78dace5053f",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 d62a94fa6c81a55c0b911254e76ff9e18fb77339"
+      },
+      "lesson": "finder",
+      "measurement": "regular_refused",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "7c56aadb759d56edfbd5bb1054daace5c3567bf021b3a79dc1ae7b5815a8f83a",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    "report": {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "case": "finder",
+      "controls": [
+        "clean_start",
+        "metadata_preserved",
+        "symlink_refused"
+      ],
+      "digest": "8359e5f03df112df5e37e04fe4abca205911a117be141ed0dcdd10a67b678937",
+      "host_revision": null,
+      "observed": "regular_refused",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": false,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "version": "0.15.16",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 blob 709739456d106d2d049d97a176bfb78dace5053f",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob d62a94fa6c81a55c0b911254e76ff9e18fb77339"
+      }
+    }
+  },
+  "9afa23c0b18afa73a664100c0c2dc85396b3254b7c416de9a2ba4bda6bd2ed0b": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-audit",
+      "check": "trm.guide_version",
+      "host_revision": null,
+      "lesson": "guide_version",
+      "observed": "The corrected guide and both Cargo manifests agree with the measured CLI versions for 31d7aaf and 86b4cc0.",
+      "observed_at": "2026-12-21T16:16:34.773637+00:00",
+      "outcome": "worked",
+      "previous": "078e725641b788f649d93c0f8fb837ac67573c6fb22edd79d7c2424248123e4d",
+      "receipt": "7715c9dccc12c2f419cbde994662799f7cfa9e6faf490711eb2b98a2f4192dd8",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659",
+      "source": "docs/protocol/repository-lessons.md @ 2c34f6e2d9a0",
+      "tried": "Compared the two version labels in the operator guide with Cargo manifests and two rebuilt historical CLI binaries.",
+      "watch": [
+        "docs/protocol/repository-lessons.md"
+      ],
+      "why": "The draft treated the candidate version in the PR description as evidence of the earlier version. The two binary reports distinguish the revisions."
+    },
+    "proof": {
+      "check": "trm.guide_version",
+      "host_revision": null,
+      "inputs": {
+        "docs/protocol/repository-lessons.md": "100644 8d4094a4afa6afe7f20288b500ab89e6cb65b300"
+      },
+      "lesson": "guide_version",
+      "measurement": "versions_agree",
+      "observed_at": "2026-12-21T16:16:34.773637+00:00",
+      "outcome": "worked",
+      "probe": "05b206eaf6d1ec387c23872bed07cab1c79be7b1a533925a6b23acd6c73f080a",
+      "report": "eff82365e01008f15b4e18175f1f68b080dd7e2bcef19402c37eae994e603dd3",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    },
+    "report": {
+      "case": "guide_version",
+      "checked_sentence": "In this replay 31d7aaf reported 0.15.13 and 86b4cc0 reported 0.15.14.",
+      "host_revision": null,
+      "observed": "versions_agree",
+      "observed_at": "2026-12-21T16:16:34.773637+00:00",
+      "ok": true,
+      "probe": "05b206eaf6d1ec387c23872bed07cab1c79be7b1a533925a6b23acd6c73f080a",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659",
+      "version_checks": [
+        {
+          "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+          "commit": "31d7aaf5647b0325233fcf5551eed4ba23d37fce",
+          "version": "0.15.13"
+        },
+        {
+          "binary": "622b68a4a6eee021c3af457da1301fc514dd8e1fe3b4f139688923feb60e7ad8",
+          "commit": "86b4cc0549b2734db86a3ca3034591dd392a0df1",
+          "version": "0.15.14"
+        }
+      ]
+    }
+  },
+  "9d59b9171687e7777b8e7f399a1fd50238d870b162676e178e56ef989abab96c": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.local_root",
+      "host_revision": null,
+      "lesson": "local_root",
+      "observed": "Both forms reached the configured state and left the hooks unchanged.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "672d0626aeb75072c10b85b127daf0572d53efa2edf3f4ead27e6ac3ee3320c7",
+      "receipt": "8279fd535bed20a53048376a4f08542cbdfc8cebcec2a0c3a3f3cd06c7ba05f2",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "tried": "Activated the existing Codex bridge with .tree-ring and . and repeated with both paths absolute.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs"
+      ],
+      "why": "The activation boundary compared paths before consistently resolving equivalent local forms."
+    },
+    "proof": {
+      "check": "trm.local_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 d70d90ccce1af1faea7ae10448674b191d029b08",
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e"
+      },
+      "lesson": "local_root",
+      "measurement": "relative_accepted",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "2f034cf257d18b8dd1b0963e69ae827759136ec1c1a6ee3fa74c80ab2ea13bfa",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915"
+    },
+    "report": {
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "case": "local_root",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "3b583dafc6913748c90466d5db64d378ad5b77b29eb4133d6ae0d36824d1488c",
+      "host_revision": null,
+      "observed": "relative_accepted",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "version": "0.15.18",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob d70d90ccce1af1faea7ae10448674b191d029b08",
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 956f5dfd350b894f63f3dc0bf463425abcffc15e"
+      }
+    }
+  },
+  "9e8fcba50dea63a1aa42e65b438ebad590df8350a0ce39971253ac5c0d513423": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.continuity",
+      "host_revision": null,
+      "lesson": "continuity",
+      "observed": "Preflight returned the note and withheld the unrelated project.",
+      "observed_at": "2026-12-21T16:35:58.132330+00:00",
+      "outcome": "worked",
+      "previous": "f77a493881b0f1b41c26a3d039d4d73e80ed50a3f3b0e748a1b369f0992f81db",
+      "receipt": "af590130e7edac60421ae82acf83a54d21e555323a2aa230811c9d5e037a6f13",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "tried": "Saved a project note under one workflow and started another with the same agent profile. The writer supplied --project.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs"
+      ],
+      "why": "The earlier selection depended on workflow and session identity. The repair separates the origin of a note from its visibility."
+    },
+    "proof": {
+      "check": "trm.continuity",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 100107cbad3ef6198a601f6200e5c7d2dd967f99",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+      },
+      "lesson": "continuity",
+      "measurement": "note_recalled",
+      "observed_at": "2026-12-21T16:35:58.132330+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "4ff567f47f5efde8e03ee3ffd6fe6ef08d27b3519c8f3a7b2f37d7ac1dca57d5",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    },
+    "report": {
+      "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+      "case": "continuity",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "host_revision": null,
+      "observed": "note_recalled",
+      "observed_at": "2026-12-21T16:35:58.132330+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    }
+  },
+  "a03c4953baacfff41da1990c8d6d11fa859a20d1574159ae82503464b31ab6d2": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.host",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "lesson": "host",
+      "observed": "The provider received one call, the turn completed and global Tree Ring recall produced a receipt.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": null,
+      "receipt": "c66c20b342935f342608c444c9bad9c6d09ec1cb9ee7b25c4bdd95b3107f8659",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "tried": "Loaded the Tree Ring plugin into a fresh a0lite process and requested a turn through a scripted provider.",
+      "watch": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "why": "The older plugin reads core.config.readonly directly. Newer hosts omit that field. The repair tolerates an absent field."
+    },
+    "proof": {
+      "check": "trm.host",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "inputs": {
+        "extensions/tree_ring.py": "100644 68528fa89a03e1e381aaad6b3e4c4b2130b5b6be",
+        "plugin.json": "100644 057117db121636f29dec3494c202ad3539c4d306"
+      },
+      "lesson": "host",
+      "measurement": "turn_delivered",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "099eff1f75be87c857458c302c341abd5211c2251da75d61ea018104aecadabd",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    "report": {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "case": "host",
+      "digest": "eed7f9fa5c5a34850b995d6ae552830cdb5699b5d0cc7aabb3841425f3d499d8",
+      "host": "0.10.1",
+      "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+      "model_calls": 1,
+      "observed": "turn_delivered",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "version": "0.15.16",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 68528fa89a03e1e381aaad6b3e4c4b2130b5b6be",
+        "plugin.json": "100644 blob 057117db121636f29dec3494c202ad3539c4d306"
+      }
+    }
+  },
+  "a212cd038605c42b98ca1a0ceba354aa79dd25ba88c29a7073972f2d722f4061": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.same_name",
+      "host_revision": null,
+      "lesson": "same_name",
+      "observed": "The second sync reported a provenance conflict. The first instructions remained and the second were absent.",
+      "observed_at": "2026-12-21T16:05:37.536598+00:00",
+      "outcome": "worked",
+      "previous": "cccd31fcd4af706eef674faf06a032368d4c4cfb47f55832254e4fa3d32e8a9e",
+      "receipt": "46b3b3b738d0f3b698e3858c9feb048d798ec33f92b1847480177cb611d63785",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "tried": "Synced two different roots named project into one store using the same project label, section and relative file.",
+      "watch": [
+        "crates/tree-ring-memory-core/src/dox.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "why": "A project label and relative path cannot distinguish these sources. The repair checks a fingerprint of the canonical source root."
+    },
+    "proof": {
+      "check": "trm.same_name",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 100107cbad3ef6198a601f6200e5c7d2dd967f99"
+      },
+      "lesson": "same_name",
+      "measurement": "collision_blocked",
+      "observed_at": "2026-12-21T16:05:37.536598+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "726f8b4ebf0c2d2e2da0f8cc75401b5baca5799395524635809c78abd4582ff2",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "same_name",
+      "controls": [
+        "initial_sync"
+      ],
+      "host_revision": null,
+      "observed": "collision_blocked",
+      "observed_at": "2026-12-21T16:05:37.536598+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    }
+  },
+  "a5d7069d6c618dcf0ac3a345e1403ef932e0334832eee6263d718426c1d1f084": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "lesson": "host",
+      "observed": "The provider received one call, the turn completed and global Tree Ring recall produced a receipt.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "c272a145cf8cfab5c1fd420d51b922ee7f6248847abad7eeef5253b3d5237bc3",
+      "receipt": "aae866ace46f0ec75a081fc5c3c437cd5d9f46a788e4aea8dda2494f54a64c61",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "tried": "Loaded the Tree Ring plugin into a fresh a0lite process and requested a turn through a scripted provider.",
+      "watch": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "why": "The older plugin reads core.config.readonly directly. Newer hosts omit that field. The repair tolerates an absent field."
+    },
+    "proof": {
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "inputs": {
+        "extensions/tree_ring.py": "100644 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+        "plugin.json": "100644 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+      },
+      "lesson": "host",
+      "measurement": "turn_delivered",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "4eac8ae65d9530c3100ad09ba0b70f4dfc7ab86b57b55f06433ea71497d0a6be",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915"
+    },
+    "report": {
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "case": "host",
+      "digest": "77d8d906d8083eb6ad068ed3e6ac4fbb5896c9905de50138fb3d36cd96310412",
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "model_calls": 1,
+      "observed": "turn_delivered",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "version": "0.15.18",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+        "plugin.json": "100644 blob 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+      }
+    }
+  },
+  "a7dac11f5764ca8737822f1607d49c4b3a1c48c5f0ce9c8e36260ff4d271f1d0": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "lesson": "owner_edit",
+      "observed": "Link requested user review even though the managed block was intact. The file stayed intact.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "previous": "03a965fca97fa1cab8c50568eb4d1983e10d43c734c6b114c7cac4a7c94d7ce2",
+      "receipt": "119ff843541540534106c8c96b9a343ceaa960987ade098469504cf88d6625b4",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "5cb649d82d6e4ef6c200bb2c8552644fdd9a0375",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "tried": "Added owner instructions above and below a newly generated AGENTS.md reference and ran link.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs"
+      ],
+      "why": "New activations track the marked block. Earlier activations treated the generated file as wholly owned."
+    },
+    "proof": {
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 4cd1483f4162dbd6759addac0d1217b8e31db5cb",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 b3e7fae4093dbe47fbd8753a26e794e7d5d9f6f2"
+      },
+      "lesson": "owner_edit",
+      "measurement": "needs-user-review",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "521eecaed8efba1375f1c85ce76cf0ea4d4e90a2e37b1ae3c59a6414d6b5a307",
+      "revision": "5cb649d82d6e4ef6c200bb2c8552644fdd9a0375"
+    },
+    "report": {
+      "binary": "333c915a5f4694ea3b2eb1f3e1481e82e06f1325454d71900221504bca5009df",
+      "case": "owner_edit",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "digest": "679c3f467ad3d1a82b688354b13346d9116b786e6760fa3637544e82f76bd1ef",
+      "host_revision": null,
+      "observed": "needs-user-review",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": false,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "5cb649d82d6e4ef6c200bb2c8552644fdd9a0375",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "version": "0.15.8",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 4cd1483f4162dbd6759addac0d1217b8e31db5cb",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 blob b3e7fae4093dbe47fbd8753a26e794e7d5d9f6f2"
+      }
+    }
+  },
+  "a83253547f253d25894b4b8ecd86770e95591105a74cf878f579ca01ca2f04d5": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.same_name",
+      "host_revision": null,
+      "lesson": "same_name",
+      "observed": "The second sync succeeded and the second root’s instructions entered the store.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "previous": null,
+      "receipt": "91839fa93e7e6457405a5520eaad8b6a69922ec51a16fb0294c3588ac76da227",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "tried": "Synced two different roots named project into one store using the same project label, section and relative file.",
+      "watch": [
+        "crates/tree-ring-memory-core/src/dox.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "why": "A project label and relative path cannot distinguish these sources. The repair checks a fingerprint of the canonical source root."
+    },
+    "proof": {
+      "check": "trm.same_name",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 28a3a9a19454747438c34a129e3ab59da8fcaa84"
+      },
+      "lesson": "same_name",
+      "measurement": "second_root_accepted",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "82315379605da061aa233c924447cd8c9fe3f5b5768d812663936153fab113ab",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594"
+    },
+    "report": {
+      "binary": "4b59c39945533dab3327101fab0a7b5ad597fed4a62b85a31242a5546a1f1af5",
+      "case": "same_name",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "7ccfabd9aaa356f00a783736b1461f14da80cf36ea913cbb905893470246713a",
+      "host_revision": null,
+      "observed": "second_root_accepted",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": false,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "version": "0.15.5",
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob b7c1b7d1c971644bf252456ca6647d0aa9722eb9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 28a3a9a19454747438c34a129e3ab59da8fcaa84"
+      }
+    }
+  },
+  "adf11ca1a5ada04d1d2aa21b6c0d1dc9471c4879ad84d5008b9ad566150d454d": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.guide_version",
+      "host_revision": null,
+      "lesson": "guide_version",
+      "observed": "The corrected guide and both Cargo manifests agree with the measured CLI versions for 31d7aaf and 86b4cc0.",
+      "observed_at": "2026-12-21T16:37:16.447039+00:00",
+      "outcome": "worked",
+      "previous": "9afa23c0b18afa73a664100c0c2dc85396b3254b7c416de9a2ba4bda6bd2ed0b",
+      "receipt": "6284e71f8f68720ed8aef4263c87fc594dc1a9819b318d5aeb56e27b50a697c3",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "source": "docs/protocol/repository-lessons.md 3ad074621395",
+      "tried": "Compared the two version labels in the operator guide with Cargo manifests and two rebuilt historical CLI binaries.",
+      "watch": [
+        "docs/protocol/repository-lessons.md"
+      ],
+      "why": "The draft treated the candidate version in the PR description as evidence of the earlier version. The two binary reports distinguish the revisions."
+    },
+    "proof": {
+      "check": "trm.guide_version",
+      "host_revision": null,
+      "inputs": {
+        "docs/protocol/repository-lessons.md": "100644 466fba7d7a140d006b92ad91b464f274dbeddfb0"
+      },
+      "lesson": "guide_version",
+      "measurement": "versions_agree",
+      "observed_at": "2026-12-21T16:37:16.447039+00:00",
+      "outcome": "worked",
+      "probe": "05b206eaf6d1ec387c23872bed07cab1c79be7b1a533925a6b23acd6c73f080a",
+      "report": "bd96b1dfa57ea4a61a846b6db510c9d7e0bdcdbfce6e9d1224bab1588c2d8588",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    },
+    "report": {
+      "case": "guide_version",
+      "checked_sentence": "In this replay 31d7aaf reported 0.15.13 and 86b4cc0 reported 0.15.14.",
+      "host_revision": null,
+      "observed": "versions_agree",
+      "observed_at": "2026-12-21T16:37:16.447039+00:00",
+      "ok": true,
+      "probe": "05b206eaf6d1ec387c23872bed07cab1c79be7b1a533925a6b23acd6c73f080a",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "version_checks": [
+        {
+          "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+          "commit": "31d7aaf5647b0325233fcf5551eed4ba23d37fce",
+          "version": "0.15.13"
+        },
+        {
+          "binary": "622b68a4a6eee021c3af457da1301fc514dd8e1fe3b4f139688923feb60e7ad8",
+          "commit": "86b4cc0549b2734db86a3ca3034591dd392a0df1",
+          "version": "0.15.14"
+        }
+      ]
+    }
+  },
+  "b2b3257ae3da6b7b19c2812c85bec411de50e1287be40300ca678597116e7a01": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.continuity",
+      "host_revision": null,
+      "lesson": "continuity",
+      "observed": "Preflight returned the note and withheld the unrelated project.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "88012c978fb00d3579659f945defc43e5d855a6b47b33874cbf590e80a4e6875",
+      "receipt": "6b95dba6d01a0c54bff4da3a952df6b57d83fc05160bdedf8ea11c6e88a1582f",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "c807d3f507bf15300e4f40449acca40001a6121e",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "tried": "Saved a project note under one workflow and started another with the same agent profile. The writer supplied --project.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs"
+      ],
+      "why": "The earlier selection depended on workflow and session identity. The repair separates the origin of a note from its visibility."
+    },
+    "proof": {
+      "check": "trm.continuity",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 6b2087f42fb1a740532e9a60a0e31626e4c16ad1",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 6ce30052d8e17ba8bd8af13133aff5630fd33623",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "lesson": "continuity",
+      "measurement": "note_recalled",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "fc8a0ea392138257476e86c6d76135fb65a49ac10cb271abaa1d4b6d2713946d",
+      "revision": "c807d3f507bf15300e4f40449acca40001a6121e"
+    },
+    "report": {
+      "binary": "1b99f11705dc1167b204a25f4612d20942421c97f4b4166683b3355b75af7080",
+      "case": "continuity",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "digest": "e492478a0426db93b86c73ca053dda548e2eedbed3f32a797d1073d3033ec843",
+      "host_revision": null,
+      "observed": "note_recalled",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "c807d3f507bf15300e4f40449acca40001a6121e",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "version": "0.15.6",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob 6ce30052d8e17ba8bd8af13133aff5630fd33623",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 blob 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      }
+    }
+  },
+  "b6f5c75282dc0f32fc64638d61ca237a8afd0c3d8c9a8b57ae3e7d83ae5bad83": {
+    "description": {
+      "basis": "controlled_test",
+      "by": "codex-local",
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "lesson": "host",
+      "observed": "The provider received one call, the turn completed and global Tree Ring recall produced a receipt.",
+      "observed_at": "2026-12-21T17:04:48.353695+00:00",
+      "outcome": "worked",
+      "previous": "cb965c51f361212ddafe07bc77768924b4f14ffb2189609be971decaf932df6e",
+      "receipt": "2dab5fc3495b95fe2a9068288b8db2944ceeaf10cbbd04afb2a7aec7f0470bbd",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "source": "results/interventions.json, #76 and #77 plugin variants on three a0lite hosts",
+      "tried": "Loaded the Tree Ring plugin into a fresh a0lite process and requested a turn through a scripted provider.",
+      "watch": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "why": "On #76 and #77 variants with a0lite 0.11.3 or 0.19.0, direct readonly access failed. A broad exception handler let the turn finish without global memory. The compatibility check restored the global receipt. All variants worked on 0.10.1 in this test."
+    },
+    "proof": {
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "inputs": {
+        "extensions/tree_ring.py": "100644 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+        "plugin.json": "100644 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+      },
+      "lesson": "host",
+      "measurement": "turn_delivered",
+      "observed_at": "2026-12-21T17:04:48.353695+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "b90f9b42e27dbbe075f4f5ad5e8199bb6ffdb88b9506983ba120492790e9793c",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    },
+    "report": {
+      "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+      "case": "host",
+      "confirmation": {
+        "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+        "case": "host",
+        "host": "0.19.0",
+        "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+        "model_calls": 1,
+        "observed": "turn_delivered",
+        "observed_at": "2026-12-21T17:04:48.995722+00:00",
+        "ok": true,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+      },
+      "evidence_hashes": {
+        "interventions.json": "e094af1f4ef25e13be090af8fdcf8172d56b8d0adc47e3e5cad03a5f8166dbd4"
+      },
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "model_calls": 1,
+      "observed": "turn_delivered",
+      "observed_at": "2026-12-21T17:04:48.353695+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    }
+  },
+  "b7574469ec5745f26af56a1919e3571aeaea6ba1cf49462978054f898a2f04d1": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "lesson": "absent_root",
+      "observed": "The absent root produced a silent skip without creating a store. The malformed root still failed.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "ea2054bd2cf3045ca32da0ddb933d524c11f45be755678e3d3fae69ce321f229",
+      "receipt": "df3c3459de4bdddf1e22ed4eeba56dfecb12da8b8332dd9557e0c128cce18f75",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "f719c34cfac06a483867b16c8a14e129833dbe9c",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "tried": "Called the Codex SessionStart CLI boundary with an absent local root, then with a malformed activation manifest.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs",
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "why": "The lifecycle entry point now distinguishes an uninitialized checkout from a broken existing installation."
+    },
+    "proof": {
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 daf4d22446e09c0eef0aa517558f5d06b64e78d6",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 b50aa96f87f971f7fb42db2cbf729f9c784f6bdf"
+      },
+      "lesson": "absent_root",
+      "measurement": "absent_skipped",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "fc1affe06c4c805a8035b1c1ad8280512ba3d08a78ce7642ad822a034f5fd485",
+      "revision": "f719c34cfac06a483867b16c8a14e129833dbe9c"
+    },
+    "report": {
+      "binary": "ad189ce92a216aaeace1a636727101044735cb36494b15a5b714f7ec237007e3",
+      "case": "absent_root",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "0400064a151b0650692d17a4fb46b734219dbea62ad3b9c49913068322be7fec",
+      "host_revision": null,
+      "observed": "absent_skipped",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "f719c34cfac06a483867b16c8a14e129833dbe9c",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "version": "0.15.13",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob daf4d22446e09c0eef0aa517558f5d06b64e78d6",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob b50aa96f87f971f7fb42db2cbf729f9c784f6bdf"
+      }
+    }
+  },
+  "bb49018bb88b15b686a89ae79921f0d0cd3ab7eb94c171744fa672241db7e97d": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.finder",
+      "host_revision": null,
+      "lesson": "finder",
+      "observed": "Startup accepted the regular file without modifying it and rejected the symlink.",
+      "observed_at": "2026-12-21T16:35:59.676346+00:00",
+      "outcome": "worked",
+      "previous": "02eef17bfb01275b443ae19e1aaf397ee6d623e0f81917b6154760771ce5982d",
+      "receipt": "b5e4eaa0b1e3fd028ac1820534f0e645de815f2f8506a2bc18fb8b71a4a741e4",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "tried": "Started the a0lite hook cleanly, then beside a regular .DS_Store, then beside a symlink with that name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+      ],
+      "why": "Receipt enumeration treated Finder metadata as a worker entry. The revised scan distinguishes a regular file from a link."
+    },
+    "proof": {
+      "check": "trm.finder",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 98ac51d3879c1eaf77cd31ac16e9ffdc2bbb3157",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd"
+      },
+      "lesson": "finder",
+      "measurement": "regular_ignored",
+      "observed_at": "2026-12-21T16:35:59.676346+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "0e37d06f78e7e5a07d76ffe1b9a41a978e03cdf9c9c9b36631e0bb687f54782b",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    },
+    "report": {
+      "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+      "case": "finder",
+      "controls": [
+        "clean_start",
+        "metadata_preserved",
+        "symlink_refused"
+      ],
+      "host_revision": null,
+      "observed": "regular_ignored",
+      "observed_at": "2026-12-21T16:35:59.676346+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    }
+  },
+  "bdd55b363db3dab4bde237fb7269349e15007c99a53a1ed8a8dad1c3c3d60c80": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "lesson": "inferred_project",
+      "observed": "All three writes lacked a project label and the next workflow missed the notes. The unrelated note was hidden.",
+      "observed_at": "2026-12-21T16:01:24.092680+00:00",
+      "outcome": "failed",
+      "previous": "cb3c629fe872cb68430a982457caf83b5a755265a756e408191ee7164d874935",
+      "receipt": "340fa2c07f8edea05690202c54ea6bde94e0d2977c7afd561bcd61a93e9f3568",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "31d7aaf5647b0325233fcf5551eed4ba23d37fce",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+      "tried": "Omitted --project on local writes, then opened a new workflow. Tested a hyphenated name, a space and a Unicode name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/main.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "why": "The repair resolves project identity consistently when writing locally and when reading at startup. Some names use a safe alias."
+    },
+    "proof": {
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 6b2087f42fb1a740532e9a60a0e31626e4c16ad1",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 17d6acea12d736cb12beb66bce3d0375afedace3",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 df9370a15d8445854b9dc37ca3987831a5220db3",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 b50aa96f87f971f7fb42db2cbf729f9c784f6bdf",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 8b1c715ad1a352262b9e762b138ce62cb8966951"
+      },
+      "lesson": "inferred_project",
+      "measurement": "project_label_missing",
+      "observed_at": "2026-12-21T16:01:24.092680+00:00",
+      "outcome": "failed",
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "report": "9f738189e221ade9cd73ce937000e17f9f3c930f26707823719fc8483b643a93",
+      "revision": "31d7aaf5647b0325233fcf5551eed4ba23d37fce"
+    },
+    "report": {
+      "binary": "8a033455086c5486dc5513d9443413ab3cbc5e9b54db86746940cb3bf532a72b",
+      "case": "inferred_project",
+      "details": [
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": false,
+          "name": "Delta-Repo",
+          "saved_as": "missing"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": false,
+          "name": "Acme Tools",
+          "saved_as": "missing"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": false,
+          "name": "Café.7",
+          "saved_as": "missing"
+        }
+      ],
+      "digest": "40eacdd2276a2c1efee8b031bac939ba75eb7e2507034576fb05995fa2ae6ad9",
+      "host_revision": null,
+      "observed": "project_label_missing",
+      "observed_at": "2026-12-21T16:01:24.092680+00:00",
+      "ok": false,
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "revision": "31d7aaf5647b0325233fcf5551eed4ba23d37fce",
+      "version": "0.15.13"
+    }
+  },
+  "c25d74b459e3a8f3b8718363805d6e3ad33f64431624fe8912d3d2f5196d456c": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "lesson": "inferred_project",
+      "observed": "All three notes returned to the next workflow. Each unrelated project note stayed hidden.",
+      "observed_at": "2026-12-21T16:01:24.199940+00:00",
+      "outcome": "worked",
+      "previous": "bdd55b363db3dab4bde237fb7269349e15007c99a53a1ed8a8dad1c3c3d60c80",
+      "receipt": "ce97ec7b5499ee3fd79f43701dad01890377b70e197804c25f242a0a6868ca84",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "86b4cc0549b2734db86a3ca3034591dd392a0df1",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+      "tried": "Omitted --project on local writes, then opened a new workflow. Tested a hyphenated name, a space and a Unicode name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/main.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "why": "The repair resolves project identity consistently when writing locally and when reading at startup. Some names use a safe alias."
+    },
+    "proof": {
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 6b2087f42fb1a740532e9a60a0e31626e4c16ad1",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 c8ddc49cde3c529463c0bb9959bb2e1191ff2db3",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 51e9f47855c783a4ad214690f96172c69d525483",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 447fc6853c3c568878a99868bcdb0d48f7fe1378"
+      },
+      "lesson": "inferred_project",
+      "measurement": "inferred_notes_returned",
+      "observed_at": "2026-12-21T16:01:24.199940+00:00",
+      "outcome": "worked",
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "report": "b79ce64882eb3466bc5edf9e5be1b2572119d65ebf30c3ce98d124bfc9d64824",
+      "revision": "86b4cc0549b2734db86a3ca3034591dd392a0df1"
+    },
+    "report": {
+      "binary": "622b68a4a6eee021c3af457da1301fc514dd8e1fe3b4f139688923feb60e7ad8",
+      "case": "inferred_project",
+      "details": [
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Delta-Repo",
+          "saved_as": "literal"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Acme Tools",
+          "saved_as": "alias"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Café.7",
+          "saved_as": "alias"
+        }
+      ],
+      "digest": "e2e7895d8849d0500774856ca7e8b9a8eab223370093531853ae104d659c5625",
+      "host_revision": null,
+      "observed": "inferred_notes_returned",
+      "observed_at": "2026-12-21T16:01:24.199940+00:00",
+      "ok": true,
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "revision": "86b4cc0549b2734db86a3ca3034591dd392a0df1",
+      "version": "0.15.14"
+    }
+  },
+  "c272a145cf8cfab5c1fd420d51b922ee7f6248847abad7eeef5253b3d5237bc3": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "lesson": "host",
+      "observed": "The provider received one call, the turn completed and global Tree Ring recall produced a receipt.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "e087956559a59cef8eff02ab9f1c92be8393f2c48ba542c8b7540b231ef92a5a",
+      "receipt": "8690a32defeda99415300b2d6454c1961dd31c79c10524e5bb29c28e1ab82057",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "tried": "Loaded the Tree Ring plugin into a fresh a0lite process and requested a turn through a scripted provider.",
+      "watch": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "why": "The older plugin reads core.config.readonly directly. Newer hosts omit that field. The repair tolerates an absent field."
+    },
+    "proof": {
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "inputs": {
+        "extensions/tree_ring.py": "100644 45c99954b67ed52dffae4fa70be547ee3cac51ba",
+        "plugin.json": "100644 d56ef897b63221c22444778358dccad58927904b"
+      },
+      "lesson": "host",
+      "measurement": "turn_delivered",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "7ddf3a87f9052192c6992cd65f02953cadfc6f6974167a42b5fc60a7f319aa63",
+      "revision": "d2e18b54a9093f6d72185576a946221413301089"
+    },
+    "report": {
+      "binary": "74241a5c4b7ecfc4025fd1fb5eaeba3f35f88ecb397531738609739f3bf99f8a",
+      "case": "host",
+      "digest": "41ba30dd03258a889a12fa712432a15265cd0c7608e5c2506932b3d83ff7dc72",
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "model_calls": 1,
+      "observed": "turn_delivered",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "d2e18b54a9093f6d72185576a946221413301089",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "version": "0.15.17",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 45c99954b67ed52dffae4fa70be547ee3cac51ba",
+        "plugin.json": "100644 blob d56ef897b63221c22444778358dccad58927904b"
+      }
+    }
+  },
+  "c83d8de1f529cb2b073cf7e659c2ffd47139505c381074423622c81231e32677": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.host",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "lesson": "host",
+      "observed": "The turn hit a missing core.config.readonly attribute before the provider was called.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "previous": "a03c4953baacfff41da1990c8d6d11fa859a20d1574159ae82503464b31ab6d2",
+      "receipt": "3921fccb94b604043d38cbdb7f523f599374113b000232d87530e75ceb81339e",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "tried": "Loaded the Tree Ring plugin into a fresh a0lite process and requested a turn through a scripted provider.",
+      "watch": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "why": "The older plugin reads core.config.readonly directly. Newer hosts omit that field. The repair tolerates an absent field."
+    },
+    "proof": {
+      "check": "trm.host",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "inputs": {
+        "extensions/tree_ring.py": "100644 68528fa89a03e1e381aaad6b3e4c4b2130b5b6be",
+        "plugin.json": "100644 057117db121636f29dec3494c202ad3539c4d306"
+      },
+      "lesson": "host",
+      "measurement": "readonly_missing",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "641b350c916c339c0a0a61b0811ff449da97652076b4c3c09f7fcfc8678689fb",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    "report": {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "case": "host",
+      "digest": "fe7b42719ac42a2fbfcebabe9b4ebb61b560e3146631413458b2c3fddc2e7ce8",
+      "host": "0.11.3",
+      "host_revision": "9cef947a44a320ef8fb9f8816305d604319eb384",
+      "model_calls": 0,
+      "observed": "readonly_missing",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": false,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "version": "0.15.16",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 68528fa89a03e1e381aaad6b3e4c4b2130b5b6be",
+        "plugin.json": "100644 blob 057117db121636f29dec3494c202ad3539c4d306"
+      }
+    }
+  },
+  "cb3c629fe872cb68430a982457caf83b5a755265a756e408191ee7164d874935": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "lesson": "inferred_project",
+      "observed": "All three writes lacked a project label and the next workflow missed the notes. The unrelated note was hidden.",
+      "observed_at": "2026-12-21T16:01:16.704639+00:00",
+      "outcome": "failed",
+      "previous": null,
+      "receipt": "10fb0de1e3cdbfe4f984bd6c0353937240743374bb8a1698c80d0a0cb04bb5ca",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+      "tried": "Omitted --project on local writes, then opened a new workflow. Tested a hyphenated name, a space and a Unicode name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/main.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "why": "The repair resolves project identity consistently when writing locally and when reading at startup. Some names use a safe alias."
+    },
+    "proof": {
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 6b2087f42fb1a740532e9a60a0e31626e4c16ad1",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 17d6acea12d736cb12beb66bce3d0375afedace3",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 355c43cc7426519e1225cded3894bc07f807deb8",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 83e5eb3b16a0cbc1afbcc454eb1c971f6aff2d74",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": null
+      },
+      "lesson": "inferred_project",
+      "measurement": "project_label_missing",
+      "observed_at": "2026-12-21T16:01:16.704639+00:00",
+      "outcome": "failed",
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "report": "aa901e2b4303f2e1ffeff038d8d6a16951e1d528e4c2815b12caf4a542581d29",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594"
+    },
+    "report": {
+      "binary": "4b59c39945533dab3327101fab0a7b5ad597fed4a62b85a31242a5546a1f1af5",
+      "case": "inferred_project",
+      "details": [
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": false,
+          "name": "Delta-Repo",
+          "saved_as": "missing"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": false,
+          "name": "Acme Tools",
+          "saved_as": "missing"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": false,
+          "name": "Café.7",
+          "saved_as": "missing"
+        }
+      ],
+      "digest": "c91c158eba455890272a3dd22d2816340173d0f781547abd19b2609acd49ef0c",
+      "host_revision": null,
+      "observed": "project_label_missing",
+      "observed_at": "2026-12-21T16:01:16.704639+00:00",
+      "ok": false,
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "version": "0.15.5"
+    }
+  },
+  "cb965c51f361212ddafe07bc77768924b4f14ffb2189609be971decaf932df6e": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "lesson": "host",
+      "observed": "The provider received one call, the turn completed and global Tree Ring recall produced a receipt.",
+      "observed_at": "2026-12-21T16:36:00.710530+00:00",
+      "outcome": "worked",
+      "previous": "3d1235736590d8cdc3a33d0bb5f8e2d59fe7b5ce466c5ca6bf20fc72585e6bd5",
+      "receipt": "a68497f0e9c670385f02e16ad4127cce2ae90ccb4874b2d51fc054caad7d6d4a",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "tried": "Loaded the Tree Ring plugin into a fresh a0lite process and requested a turn through a scripted provider.",
+      "watch": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "why": "The older plugin reads core.config.readonly directly. Newer hosts omit that field. The repair tolerates an absent field."
+    },
+    "proof": {
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "inputs": {
+        "extensions/tree_ring.py": "100644 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+        "plugin.json": "100644 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+      },
+      "lesson": "host",
+      "measurement": "turn_delivered",
+      "observed_at": "2026-12-21T16:36:00.710530+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "28003a0629b613297e91c582ac6278ba93e630a8869f16849866aa69c64b116f",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    },
+    "report": {
+      "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+      "case": "host",
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "model_calls": 1,
+      "observed": "turn_delivered",
+      "observed_at": "2026-12-21T16:36:00.710530+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    }
+  },
+  "cccd31fcd4af706eef674faf06a032368d4c4cfb47f55832254e4fa3d32e8a9e": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.same_name",
+      "host_revision": null,
+      "lesson": "same_name",
+      "observed": "The second sync reported a provenance conflict. The first instructions remained and the second were absent.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "435df5093946da77799ef0194fe4800d28c8f44a964fb345943c3b5deb26df19",
+      "receipt": "9861fd28a7b262f436b7b4cb404562cbd43039f011b7f9f8d0851bb4b7832a84",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "tried": "Synced two different roots named project into one store using the same project label, section and relative file.",
+      "watch": [
+        "crates/tree-ring-memory-core/src/dox.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs"
+      ],
+      "why": "A project label and relative path cannot distinguish these sources. The repair checks a fingerprint of the canonical source root."
+    },
+    "proof": {
+      "check": "trm.same_name",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 b730d2575feff16a152ffd40f4837184537408c8"
+      },
+      "lesson": "same_name",
+      "measurement": "collision_blocked",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "fed892bfa4716da2193231a77de9568f29fd021929b2b7fa583ba9761b7b670d",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915"
+    },
+    "report": {
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "case": "same_name",
+      "controls": [
+        "initial_sync"
+      ],
+      "digest": "1c825a73b6621f8ddcd6608b4d095c1cb2e701a851b9fe057a5b16d1b5e2ff62",
+      "host_revision": null,
+      "observed": "collision_blocked",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/69",
+      "version": "0.15.18",
+      "watch": {
+        "crates/tree-ring-memory-core/src/dox.rs": "100644 blob 56fdc6fb24f5f5e599e23dc02baa6f4f74edb3b9",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 blob b730d2575feff16a152ffd40f4837184537408c8"
+      }
+    }
+  },
+  "d05d76b37169a1a61b6af76c751ca67cb1d5356ad5f7f48537adc5ae559142b6": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.local_root",
+      "host_revision": null,
+      "lesson": "local_root",
+      "observed": "Both forms reached the configured state and left the hooks unchanged.",
+      "observed_at": "2026-12-21T16:05:36.974693+00:00",
+      "outcome": "worked",
+      "previous": "9d59b9171687e7777b8e7f399a1fd50238d870b162676e178e56ef989abab96c",
+      "receipt": "ef9b043810834d43a0c0278e307507ba409848d48be5bf0f031bd35519f28c6d",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "tried": "Activated the existing Codex bridge with .tree-ring and . and repeated with both paths absolute.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs"
+      ],
+      "why": "The activation boundary compared paths before consistently resolving equivalent local forms."
+    },
+    "proof": {
+      "check": "trm.local_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 d70d90ccce1af1faea7ae10448674b191d029b08",
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e"
+      },
+      "lesson": "local_root",
+      "measurement": "relative_accepted",
+      "observed_at": "2026-12-21T16:05:36.974693+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "71f2306a5ed06a2a2b1c995033ee6490278426f1bbf966c2c56b8a6c9c8ec84f",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "local_root",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "host_revision": null,
+      "observed": "relative_accepted",
+      "observed_at": "2026-12-21T16:05:36.974693+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    }
+  },
+  "d6e7499d07cd67c6cb7ef9c2886767857418025f946594c320e530463cd0ec25": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "lesson": "owner_edit",
+      "observed": "Link accepted the surrounding edits and preserved the full file.",
+      "observed_at": "2026-12-21T16:16:36.627340+00:00",
+      "outcome": "worked",
+      "previous": "75413206a3eb4962000065ba189e4c1bd16273cd4800f1fb3d9d1d83703e3508",
+      "receipt": "6c613bc2be0cf74e45d0b197428969cf09deb704f8948ad4925a2e5fd4051dfc",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/67",
+      "tried": "Added owner instructions above and below a newly generated AGENTS.md reference and ran link.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs"
+      ],
+      "why": "New activations track the marked block. Earlier activations treated the generated file as wholly owned."
+    },
+    "proof": {
+      "check": "trm.owner_edit",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+        "crates/tree-ring-memory-cli/src/agent_awareness.rs": "100644 cdc15f2c4962a3100ed6a466db5798951382e814"
+      },
+      "lesson": "owner_edit",
+      "measurement": "configured-awaiting-proof",
+      "observed_at": "2026-12-21T16:16:36.627340+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "11f452c55c7fd687532c49f912240067896f93265b8a7c5f66b05f0fa9c530f9",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "owner_edit",
+      "controls": [
+        "owner_text_intact"
+      ],
+      "host_revision": null,
+      "observed": "configured-awaiting-proof",
+      "observed_at": "2026-12-21T16:16:36.627340+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    }
+  },
+  "d73fed83c5076f2d472ae5f1b990c431c7bdb7232b520079f80f11b1662f0cf9": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "lesson": "absent_root",
+      "observed": "The absent root produced a missing-manifest error. The malformed root also failed.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "previous": null,
+      "receipt": "a30ef52833f521e6b22203521ca6d5942670b2d713ca307fb3629a570e4d7993",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "tried": "Called the Codex SessionStart CLI boundary with an absent local root, then with a malformed activation manifest.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs",
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "why": "The lifecycle entry point now distinguishes an uninitialized checkout from a broken existing installation."
+    },
+    "proof": {
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 f6f44d2ed8d0c5f9eb5242bd2189042a30ddf93a",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 83e5eb3b16a0cbc1afbcc454eb1c971f6aff2d74"
+      },
+      "lesson": "absent_root",
+      "measurement": "absent_error",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "f4a0e97068351ebdf718662501f9fb3e00a6edf6548b8eab834f59cf93df720b",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594"
+    },
+    "report": {
+      "binary": "4b59c39945533dab3327101fab0a7b5ad597fed4a62b85a31242a5546a1f1af5",
+      "case": "absent_root",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "9d0f7b6b8801310ee3584b4de88d4b6737fe1b27883e51b41b59497e3e20e260",
+      "host_revision": null,
+      "observed": "absent_error",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": false,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "ca17b0ec984dac9367561be97fa488ccd52ec594",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "version": "0.15.5",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob f6f44d2ed8d0c5f9eb5242bd2189042a30ddf93a",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 83e5eb3b16a0cbc1afbcc454eb1c971f6aff2d74"
+      }
+    }
+  },
+  "d9b707555a2373a49ad497eba01845c3496c946180c4cd60e6713668f17ccaa4": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.local_root",
+      "host_revision": null,
+      "lesson": "local_root",
+      "observed": "Both forms reached the configured state and left the hooks unchanged.",
+      "observed_at": "2026-12-21T16:35:58.611008+00:00",
+      "outcome": "worked",
+      "previous": "7162902da9bc57615fb84fb600ecacf36393e8a1172af7d188f535f1b3e33d14",
+      "receipt": "02d74c50ab1815482ce66e64989f0fcef3de206e6d3b5978c1917b360c30c50b",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "tried": "Activated the existing Codex bridge with .tree-ring and . and repeated with both paths absolute.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs"
+      ],
+      "why": "The activation boundary compared paths before consistently resolving equivalent local forms."
+    },
+    "proof": {
+      "check": "trm.local_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 d70d90ccce1af1faea7ae10448674b191d029b08",
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e"
+      },
+      "lesson": "local_root",
+      "measurement": "relative_accepted",
+      "observed_at": "2026-12-21T16:35:58.611008+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "7c4843fc7e1207c63f86ad8a13065994f3288cba0b3e25079eb4bdc005f12d08",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    },
+    "report": {
+      "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+      "case": "local_root",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "host_revision": null,
+      "observed": "relative_accepted",
+      "observed_at": "2026-12-21T16:35:58.611008+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    }
+  },
+  "de847cbb14b1bb6210a075a9ba76db2caca22a73834f2fad6de1a30e1297131d": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.finder",
+      "host_revision": null,
+      "lesson": "finder",
+      "observed": "Startup accepted the regular file without modifying it and rejected the symlink.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "previous": "6af1a03be2ed17dfcabc2416ff8f5d8b3b214c7f74af89e42d907a66de84068b",
+      "receipt": "5cb1fbdb2dbc52ea9cd2f0b39d198a1c66e9303f39bdf04cc2b272210990ad9f",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "tried": "Started the a0lite hook cleanly, then beside a regular .DS_Store, then beside a symlink with that name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+      ],
+      "why": "Receipt enumeration treated Finder metadata as a worker entry. The revised scan distinguishes a regular file from a link."
+    },
+    "proof": {
+      "check": "trm.finder",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 98ac51d3879c1eaf77cd31ac16e9ffdc2bbb3157",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd"
+      },
+      "lesson": "finder",
+      "measurement": "regular_ignored",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "50411c140f2d9b2a291d0a68668f954c96d3800ced0e7fc21f06fa54c1459be3",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915"
+    },
+    "report": {
+      "binary": "458eaa1600f8cf2e3b8a85dcd31acea31c618cb87671942186776dd83756a502",
+      "case": "finder",
+      "controls": [
+        "clean_start",
+        "metadata_preserved",
+        "symlink_refused"
+      ],
+      "digest": "94d4452b3134f3ec26af00c8bfd8eadae539ef0442cb447d6ab5ede4b05b1e47",
+      "host_revision": null,
+      "observed": "regular_ignored",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "c51ec74d8fd7d828456272c3b8f0214bbdb81915",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+      "version": "0.15.18",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 blob 98ac51d3879c1eaf77cd31ac16e9ffdc2bbb3157",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 blob 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd"
+      }
+    }
+  },
+  "e087956559a59cef8eff02ab9f1c92be8393f2c48ba542c8b7540b231ef92a5a": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "lesson": "host",
+      "observed": "The turn hit a missing core.config.readonly attribute before the provider was called.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "previous": "c83d8de1f529cb2b073cf7e659c2ffd47139505c381074423622c81231e32677",
+      "receipt": "634725b881c74364fbc6696fc3a3727300478302e5bdb251e98b7ad29ccd4969",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "tried": "Loaded the Tree Ring plugin into a fresh a0lite process and requested a turn through a scripted provider.",
+      "watch": [
+        "extensions/tree_ring.py",
+        "plugin.json"
+      ],
+      "why": "The older plugin reads core.config.readonly directly. Newer hosts omit that field. The repair tolerates an absent field."
+    },
+    "proof": {
+      "check": "trm.host",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "inputs": {
+        "extensions/tree_ring.py": "100644 68528fa89a03e1e381aaad6b3e4c4b2130b5b6be",
+        "plugin.json": "100644 057117db121636f29dec3494c202ad3539c4d306"
+      },
+      "lesson": "host",
+      "measurement": "readonly_missing",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "848dbf7012bef43ddce5eb3696b006c4a4afe75ea684b27f62958eb7e6cb9816",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4"
+    },
+    "report": {
+      "binary": "b6d96357d1163377fff8cc54890cbda73465faee376dcdc2c11ef2b3d33e3944",
+      "case": "host",
+      "digest": "8aba980a40a043ec3a5e7c6dadb12368104192dce2d3ad6c4afa670f9fb0a19f",
+      "host": "0.19.0",
+      "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "model_calls": 0,
+      "observed": "readonly_missing",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": false,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+      "version": "0.15.16",
+      "watch": {
+        "extensions/tree_ring.py": "100644 blob 68528fa89a03e1e381aaad6b3e4c4b2130b5b6be",
+        "plugin.json": "100644 blob 057117db121636f29dec3494c202ad3539c4d306"
+      }
+    }
+  },
+  "ea2054bd2cf3045ca32da0ddb933d524c11f45be755678e3d3fae69ce321f229": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "lesson": "absent_root",
+      "observed": "The absent root produced a missing-manifest error. The malformed root also failed.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "previous": "d73fed83c5076f2d472ae5f1b990c431c7bdb7232b520079f80f11b1662f0cf9",
+      "receipt": "092a6980f4d1f33bfd738a2e7f3a2f27a54c37f642accdd9670bd55b4c9368b3",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "e9433e281c9743988a194f5af36a8258f2b9cc68",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "tried": "Called the Codex SessionStart CLI boundary with an absent local root, then with a malformed activation manifest.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs",
+        "crates/tree-ring-memory-cli/src/main.rs"
+      ],
+      "why": "The lifecycle entry point now distinguishes an uninitialized checkout from a broken existing installation."
+    },
+    "proof": {
+      "check": "trm.absent_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 3804183942f61e8af20f38e19a02d186368006ab",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 66987b3faa144a6070bf953a3f441b85d98246a2"
+      },
+      "lesson": "absent_root",
+      "measurement": "absent_error",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "abfd552a292f0c421a2854b7975bf00dab47e6d5b88ffe84a46a708c5407de4f",
+      "revision": "e9433e281c9743988a194f5af36a8258f2b9cc68"
+    },
+    "report": {
+      "binary": "1a8df6cb7d5d9855c76df472ed0b9344e33c8d1afb39596e498abbe89d2e2a94",
+      "case": "absent_root",
+      "controls": [
+        "malformed_refused",
+        "no_store_created"
+      ],
+      "digest": "80346146b2b9acbded175174683ec61f4ac8349e4b8d248a24292061f77909a2",
+      "host_revision": null,
+      "observed": "absent_error",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": false,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "e9433e281c9743988a194f5af36a8258f2b9cc68",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/71",
+      "version": "0.15.12",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/activation/lifecycle.rs": "100644 blob 3804183942f61e8af20f38e19a02d186368006ab",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 blob 66987b3faa144a6070bf953a3f441b85d98246a2"
+      }
+    }
+  },
+  "eaf142e22d2530a9f82deefe36eb5cdb452b106cd92c293b11f6515c76a98485": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "lesson": "inferred_project",
+      "observed": "All three notes returned to the next workflow. Each unrelated project note stayed hidden.",
+      "observed_at": "2026-12-21T16:36:01.353232+00:00",
+      "outcome": "worked",
+      "previous": "78d2768c9357ecc2f637cbf6124aeb092454b236c58b5736fad9c8742eb87d4a",
+      "receipt": "901a9365e9bf9007892b18b36044a812e4645acf42550ad1baddda0abebc495d",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+      "tried": "Omitted --project on local writes, then opened a new workflow. Tested a hyphenated name, a space and a Unicode name.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/main.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs"
+      ],
+      "why": "The repair resolves project identity consistently when writing locally and when reading at startup. Some names use a safe alias."
+    },
+    "proof": {
+      "check": "trm.inferred_project",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+        "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+        "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+      },
+      "lesson": "inferred_project",
+      "measurement": "inferred_notes_returned",
+      "observed_at": "2026-12-21T16:36:01.353232+00:00",
+      "outcome": "worked",
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "report": "82f1e30f00b17dbae85eebc2bccae56aafa80cb6a56779a5a5214ba9e7e50091",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    },
+    "report": {
+      "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+      "case": "inferred_project",
+      "details": [
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Delta-Repo",
+          "saved_as": "literal"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Acme Tools",
+          "saved_as": "alias"
+        },
+        {
+          "decoy_hidden": true,
+          "explicit": false,
+          "found": true,
+          "name": "Café.7",
+          "saved_as": "alias"
+        }
+      ],
+      "host_revision": null,
+      "observed": "inferred_notes_returned",
+      "observed_at": "2026-12-21T16:36:01.353232+00:00",
+      "ok": true,
+      "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+    }
+  },
+  "f39e6f08bd33fb6e0ea86975bd73fb5d568dcb253a9d33210821388a7e20d508": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.continuity",
+      "host_revision": null,
+      "lesson": "continuity",
+      "observed": "Preflight returned the note and withheld the unrelated project.",
+      "observed_at": "2026-12-21T16:05:36.642314+00:00",
+      "outcome": "worked",
+      "previous": "5fa6ebdef46a9ab87185a19cd1f53499fe4075b44ced9c22dccbda035b142492",
+      "receipt": "4a97c0425968fe26a0ad83be7683719961eb3cabb34f2133dae458e1094c5829",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "tried": "Saved a project note under one workflow and started another with the same agent profile. The writer supplied --project.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs"
+      ],
+      "why": "The earlier selection depended on workflow and session identity. The repair separates the origin of a note from its visibility."
+    },
+    "proof": {
+      "check": "trm.continuity",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 100107cbad3ef6198a601f6200e5c7d2dd967f99",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+      },
+      "lesson": "continuity",
+      "measurement": "note_recalled",
+      "observed_at": "2026-12-21T16:05:36.642314+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "bbfdd48a92a2a3884c5a9336eed913cfd0beb319f8484801b03aaca4df56252b",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "continuity",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "host_revision": null,
+      "observed": "note_recalled",
+      "observed_at": "2026-12-21T16:05:36.642314+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "5074857cc3240a04f89d1b9b59d6df736018c36b"
+    }
+  },
+  "f77a493881b0f1b41c26a3d039d4d73e80ed50a3f3b0e748a1b369f0992f81db": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-local",
+      "check": "trm.continuity",
+      "host_revision": null,
+      "lesson": "continuity",
+      "observed": "Preflight returned the note and withheld the unrelated project.",
+      "observed_at": "2026-12-21T16:16:36.055494+00:00",
+      "outcome": "worked",
+      "previous": "f39e6f08bd33fb6e0ea86975bd73fb5d568dcb253a9d33210821388a7e20d508",
+      "receipt": "aedf8a75d19f65b6bb48fd160a6534374515a4b9d61fb929e965ed4b090d6b46",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+      "tried": "Saved a project note under one workflow and started another with the same agent profile. The writer supplied --project.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+        "crates/tree-ring-memory-sqlite/src/lib.rs",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+        "crates/tree-ring-memory-cli/src/actions/remember.rs"
+      ],
+      "why": "The earlier selection depended on workflow and session identity. The repair separates the origin of a note from its visibility."
+    },
+    "proof": {
+      "check": "trm.continuity",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+        "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+        "crates/tree-ring-memory-sqlite/src/lib.rs": "100644 100107cbad3ef6198a601f6200e5c7d2dd967f99",
+        "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+      },
+      "lesson": "continuity",
+      "measurement": "note_recalled",
+      "observed_at": "2026-12-21T16:16:36.055494+00:00",
+      "outcome": "worked",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "9bffb04ed98be4843e524ef5b7c72d9c7064d08da6c084f539c7f56020419d99",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    },
+    "report": {
+      "binary": "9e01e6a9c7fc44b0d50188ce42b86d839076e009cb688b4baf973d725b0d686f",
+      "case": "continuity",
+      "controls": [
+        "other_project_hidden"
+      ],
+      "host_revision": null,
+      "observed": "note_recalled",
+      "observed_at": "2026-12-21T16:16:36.055494+00:00",
+      "ok": true,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "2c34f6e2d9a06b7ba1e6d0120427fc31e8a58659"
+    }
+  },
+  "fec34080af3756b06dfd21e3e4dbfa00e6defd1e4f25d27f9274cb1442e33d14": {
+    "description": {
+      "basis": "source_report",
+      "by": "codex-replay",
+      "check": "trm.local_root",
+      "host_revision": null,
+      "lesson": "local_root",
+      "observed": "The relative pair was rejected. The absolute pair worked without changing hooks.",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "previous": "1cd4206b461fa664a077eca9dc51419b71a420d5ecd1b628bfc75f1e1db29c0c",
+      "receipt": "4d2a2ecb5131e9aab42303d39bc1a1ed577feb0fd6a5e2020f51e1e523c4d69b",
+      "retain_days": 90,
+      "review_days": 30,
+      "revision": "7d7e94336310c5f1a7a45fbd1bc7ef2ae95d368a",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "tried": "Activated the existing Codex bridge with .tree-ring and . and repeated with both paths absolute.",
+      "watch": [
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs",
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs"
+      ],
+      "why": "The activation boundary compared paths before consistently resolving equivalent local forms."
+    },
+    "proof": {
+      "check": "trm.local_root",
+      "host_revision": null,
+      "inputs": {
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 67ab35dbba22492458abd37cc3d8a815bc1ec90d",
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 7b3b80b946b8f1d27b7533f068eda84c25427061"
+      },
+      "lesson": "local_root",
+      "measurement": "relative_refused",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "outcome": "failed",
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "report": "cb64690310bff64eafe88841951027375fa32b10517d08a89001a82d9fefb62c",
+      "revision": "7d7e94336310c5f1a7a45fbd1bc7ef2ae95d368a"
+    },
+    "report": {
+      "binary": "301378e7731e425e3cc9ff216721606de3bb28213f43b3c191e0132db80ba040",
+      "case": "local_root",
+      "controls": [
+        "absolute_accepted",
+        "hooks_unchanged"
+      ],
+      "digest": "7fd2f1e39576b66e63bc7dad3ff2735a743362513c1f95787a657a1a3262e3f3",
+      "host_revision": null,
+      "observed": "relative_refused",
+      "observed_at": "2026-12-21T15:52:26.926362+00:00",
+      "ok": false,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "revision": "7d7e94336310c5f1a7a45fbd1bc7ef2ae95d368a",
+      "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/64",
+      "version": "0.15.7",
+      "watch": {
+        "crates/tree-ring-memory-cli/src/actions/integrations.rs": "100644 blob 67ab35dbba22492458abd37cc3d8a815bc1ec90d",
+        "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 blob 7b3b80b946b8f1d27b7533f068eda84c25427061"
+      }
+    }
+  }
+}

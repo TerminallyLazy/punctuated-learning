@@ -1,0 +1,204 @@
+{
+  "checks": [
+    {
+      "actual": "missing",
+      "exit": 2,
+      "model_calls": 0,
+      "quote_count": 0,
+      "request": [
+        "absent",
+        "show",
+        "continuity",
+        "current",
+        "observed"
+      ]
+    },
+    {
+      "actual": "pending_review",
+      "exit": 2,
+      "model_calls": 0,
+      "quote_count": 0,
+      "request": [
+        "absent",
+        "show",
+        "continuity",
+        "current",
+        "observed"
+      ]
+    },
+    {
+      "actual": "ready",
+      "exit": 0,
+      "model_calls": 0,
+      "quote_count": 1,
+      "request": [
+        "absent",
+        "show",
+        "continuity",
+        "current",
+        "observed"
+      ]
+    },
+    {
+      "actual": "ready",
+      "exit": 0,
+      "model_calls": 0,
+      "quote_count": 1,
+      "request": [
+        "absent",
+        "show",
+        "continuity",
+        "current",
+        "tried"
+      ]
+    },
+    {
+      "actual": "missing_field",
+      "exit": 2,
+      "model_calls": 0,
+      "quote_count": 0,
+      "request": [
+        "absent",
+        "show",
+        "continuity",
+        "current",
+        "why"
+      ]
+    },
+    {
+      "actual": "no_reviewed_contrast",
+      "exit": 2,
+      "model_calls": 0,
+      "quote_count": 0,
+      "request": [
+        "absent",
+        "show",
+        "continuity",
+        "past",
+        "observed"
+      ]
+    },
+    {
+      "actual": "missing_host",
+      "exit": 2,
+      "model_calls": 0,
+      "quote_count": 0,
+      "request": [
+        "absent",
+        "ask",
+        "continuity",
+        "current",
+        null
+      ]
+    },
+    {
+      "actual": "pending_review",
+      "exit": 2,
+      "model_calls": 0,
+      "quote_count": 0,
+      "request": [
+        "matching",
+        "show",
+        "host",
+        "current",
+        "observed"
+      ]
+    },
+    {
+      "actual": "missing_host",
+      "exit": 2,
+      "model_calls": 0,
+      "quote_count": 0,
+      "request": [
+        "absent",
+        "show",
+        "host",
+        "current",
+        "observed"
+      ]
+    },
+    {
+      "actual": "changed_host",
+      "exit": 2,
+      "model_calls": 0,
+      "quote_count": 0,
+      "request": [
+        "other",
+        "show",
+        "host",
+        "current",
+        "observed"
+      ]
+    },
+    {
+      "actual": "ready",
+      "exit": 0,
+      "model_calls": 0,
+      "quote_count": 1,
+      "request": [
+        "matching",
+        "show",
+        "host",
+        "current",
+        "observed"
+      ]
+    },
+    {
+      "actual": "ready",
+      "exit": 0,
+      "model_calls": 0,
+      "quote_count": 1,
+      "request": [
+        "other",
+        "show",
+        "continuity",
+        "current",
+        "observed"
+      ]
+    },
+    {
+      "actual": "suspended",
+      "exit": 2,
+      "model_calls": 0,
+      "quote_count": 0,
+      "request": [
+        "matching",
+        "show",
+        "continuity",
+        "current",
+        "observed"
+      ]
+    },
+    {
+      "actual": "suspended",
+      "exit": 2,
+      "model_calls": 0,
+      "quote_count": 0,
+      "request": [
+        "absent",
+        "show",
+        "continuity",
+        "current",
+        "observed"
+      ]
+    },
+    {
+      "actual": "ready",
+      "exit": 0,
+      "model_calls": 0,
+      "quote_count": 1,
+      "request": [
+        "matching",
+        "show",
+        "host",
+        "current",
+        "observed"
+      ]
+    }
+  ],
+  "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "list_no_host": "ready",
+  "other": "997174eae2e1c316df3e00796e805f0177ade1e0",
+  "repo": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+  "shortcut": "9bfba191128cc6abde95c60b2da321c8dd853fc90b766abce5354e21847e14f1"
+}

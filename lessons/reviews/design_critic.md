@@ -1,0 +1,7 @@
+# Design critic · Brainstorm
+
+Read in full: scratch/sources/egm/agents/design_critic.md (1–63), lessons/working_hypothesis.md (1–19), Tree-Ring-Memory/docs/protocol/repository-lessons.md (1–109), lessons/results/reader_summary.json (1–118).
+
+- **Major · Cost and capacity.** A commit can invalidate all eight cases. Each capture rebuilds two binaries, and approval depends on one operator (hypothesis 15–19, protocol 26, 36–44, 48–59, 81–86). Coalesce identical pending checks by checkout, revision, host, test digest and inputs. Bound concurrent builds and measure queue age, CPU time and operator minutes per accepted lesson. Keep advice withheld while queued.
+- **Major · Token budget.** The compact pair increased balanced correct responses from 57 to 80 with three losses. Reported tokens rose from 113.4 to 287.7. The 6,000-byte limit omits the envelope and cannot cap model tokens (hypothesis 15–17, protocol 88, summary 48–116). Budget the complete rendered prompt with the recipient tokenizer. Withhold the whole brief on overflow and count resulting missed help and regressions.
+- **Major · Storage and query limits.** A scan is capped at 256 series and history fails past 512 attempts per key. Expiry needs manual pruning and leaves markers. Separate evidence files also accumulate (hypothesis 15–17, protocol 95–97). Track series, attempts, ledger and evidence bytes. Warn before either ceiling, test overflow and define operator retention before increasing capture frequency.

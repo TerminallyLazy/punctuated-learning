@@ -1,0 +1,704 @@
+{
+  "revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "distinct_sources": 32,
+  "stats": {
+    "local": {
+      "total": 6,
+      "passed": 3,
+      "forward": 3,
+      "reverse": 0,
+      "elab": 684,
+      "kernel": 51
+    },
+    "copy": {
+      "total": 6,
+      "passed": 3,
+      "forward": 0,
+      "reverse": 3,
+      "elab": 840,
+      "kernel": 58
+    },
+    "scoped": {
+      "total": 6,
+      "passed": 6,
+      "forward": 3,
+      "reverse": 3,
+      "elab": 1524,
+      "kernel": 109
+    },
+    "builtin": {
+      "total": 6,
+      "passed": 6,
+      "forward": 3,
+      "reverse": 3,
+      "elab": 1762,
+      "kernel": 138
+    },
+    "retry": {
+      "total": 6,
+      "passed": 6,
+      "forward": 3,
+      "reverse": 3,
+      "elab": 2166,
+      "kernel": 138
+    }
+  },
+  "rows": [
+    {
+      "depth": 0,
+      "direction": "forward",
+      "policy": "local",
+      "goal": "{A : Type 0} (x y : A) → x ≡ y → x ≡ y",
+      "proof": "p",
+      "source_sha256": "42e68e320a5993c4b7309927a0ba9824ff3b043e5b0ce942e512ceac123c180d",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 90,
+        "generated_steps": 0,
+        "kernel_steps": 12
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 0,
+      "direction": "forward",
+      "policy": "copy",
+      "goal": "{A : Type 0} (x y : A) → x ≡ y → x ≡ y",
+      "proof": "sym p",
+      "source_sha256": "9158a21852ca1bd8d0210060a193c0f4838a593999e6220049c1aeb4f5c3a9f3",
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 190,
+        "generated_steps": 0,
+        "kernel_steps": 7
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    {
+      "depth": 0,
+      "direction": "forward",
+      "policy": "scoped",
+      "goal": "{A : Type 0} (x y : A) → x ≡ y → x ≡ y",
+      "proof": "p",
+      "source_sha256": "42e68e320a5993c4b7309927a0ba9824ff3b043e5b0ce942e512ceac123c180d",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 90,
+        "generated_steps": 0,
+        "kernel_steps": 12
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 0,
+      "direction": "forward",
+      "policy": "builtin",
+      "goal": "{A : Type 0} (x y : A) → x ≡ y → x ≡ y",
+      "proof": "cc",
+      "source_sha256": "e8c64be54cacb0c1b6789b7f44b6d3113848f6ca6a647dfe8c75ae8c4ad550f6",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 130,
+        "generated_steps": 0,
+        "kernel_steps": 15
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 0,
+      "direction": "forward",
+      "policy": "retry",
+      "goal": "{A : Type 0} (x y : A) → x ≡ y → x ≡ y",
+      "proof": "first_of (assumption, cc)",
+      "source_sha256": "38c48829cf35704f142ee933261f235acca95f2068ab844f6053a5acd06eafdd",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 113,
+        "generated_steps": 0,
+        "kernel_steps": 12
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 0,
+      "direction": "reverse",
+      "policy": "local",
+      "goal": "{A : Type 0} (x y : A) → x ≡ y → y ≡ x",
+      "proof": "p",
+      "source_sha256": "cd5d1c51670a6a1001cb2524993519a5d1642ddf683ee23261a0a91aaabdcd81",
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 180,
+        "generated_steps": 0,
+        "kernel_steps": 6
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    {
+      "depth": 0,
+      "direction": "reverse",
+      "policy": "copy",
+      "goal": "{A : Type 0} (x y : A) → x ≡ y → y ≡ x",
+      "proof": "sym p",
+      "source_sha256": "435fa85531cf82f95f2fb90939753ca1944080bba2032cdb1dd7730f83963e67",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 100,
+        "generated_steps": 0,
+        "kernel_steps": 12
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 0,
+      "direction": "reverse",
+      "policy": "scoped",
+      "goal": "{A : Type 0} (x y : A) → x ≡ y → y ≡ x",
+      "proof": "sym p",
+      "source_sha256": "435fa85531cf82f95f2fb90939753ca1944080bba2032cdb1dd7730f83963e67",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 100,
+        "generated_steps": 0,
+        "kernel_steps": 12
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 0,
+      "direction": "reverse",
+      "policy": "builtin",
+      "goal": "{A : Type 0} (x y : A) → x ≡ y → y ≡ x",
+      "proof": "cc",
+      "source_sha256": "c9b2a6662da56de65ea12694de527b6e1bc6c1b995e4845a69ef8649a234f637",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 148,
+        "generated_steps": 0,
+        "kernel_steps": 20
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 0,
+      "direction": "reverse",
+      "policy": "retry",
+      "goal": "{A : Type 0} (x y : A) → x ≡ y → y ≡ x",
+      "proof": "first_of (assumption, cc)",
+      "source_sha256": "48741ed0f241e5c696bee7e60e11520d70e315e8fffc41c7812e8c0ed9daa057",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 184,
+        "generated_steps": 0,
+        "kernel_steps": 20
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 1,
+      "direction": "forward",
+      "policy": "local",
+      "goal": "{A : Type 0} (f : A → A) (u v : A) → u ≡ v → (f u) ≡ (f v)",
+      "proof": "(ap f h)",
+      "source_sha256": "914fb635ccc9e2db8d326d797aa887200f7c165e21bd305f3154d1d34e016aef",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 148,
+        "generated_steps": 0,
+        "kernel_steps": 14
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 1,
+      "direction": "forward",
+      "policy": "copy",
+      "goal": "{A : Type 0} (f : A → A) (u v : A) → u ≡ v → (f u) ≡ (f v)",
+      "proof": "sym (ap f h)",
+      "source_sha256": "0039b67c4ed06bf873d2e6e94bdc4218b61fa92145ff94c069d2ed2ff4268662",
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 385,
+        "generated_steps": 0,
+        "kernel_steps": 11
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    {
+      "depth": 1,
+      "direction": "forward",
+      "policy": "scoped",
+      "goal": "{A : Type 0} (f : A → A) (u v : A) → u ≡ v → (f u) ≡ (f v)",
+      "proof": "(ap f h)",
+      "source_sha256": "914fb635ccc9e2db8d326d797aa887200f7c165e21bd305f3154d1d34e016aef",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 148,
+        "generated_steps": 0,
+        "kernel_steps": 14
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 1,
+      "direction": "forward",
+      "policy": "builtin",
+      "goal": "{A : Type 0} (f : A → A) (u v : A) → u ≡ v → (f u) ≡ (f v)",
+      "proof": "cc",
+      "source_sha256": "70b552cca0af932d1b5595de285201acfbf660696beb356643ad74a9314b6857",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 208,
+        "generated_steps": 0,
+        "kernel_steps": 18
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 1,
+      "direction": "forward",
+      "policy": "retry",
+      "goal": "{A : Type 0} (f : A → A) (u v : A) → u ≡ v → (f u) ≡ (f v)",
+      "proof": "first_of (assumption, cc)",
+      "source_sha256": "73af528023e45f8afcc17ee12ac772d1bae29ad5eaa651aa103816d4140f3314",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 261,
+        "generated_steps": 0,
+        "kernel_steps": 18
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 1,
+      "direction": "reverse",
+      "policy": "local",
+      "goal": "{A : Type 0} (f : A → A) (u v : A) → u ≡ v → (f v) ≡ (f u)",
+      "proof": "(ap f h)",
+      "source_sha256": "67116257952d27a69eec279d2bafd4d8042580219019ea76fb73e752409acbad",
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 293,
+        "generated_steps": 0,
+        "kernel_steps": 9
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    {
+      "depth": 1,
+      "direction": "reverse",
+      "policy": "copy",
+      "goal": "{A : Type 0} (f : A → A) (u v : A) → u ≡ v → (f v) ≡ (f u)",
+      "proof": "sym (ap f h)",
+      "source_sha256": "47f5f288d321d122ba812253b153b3fe928c6a0c22da25bbc10ce0ee38f9ba2e",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 195,
+        "generated_steps": 0,
+        "kernel_steps": 15
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 1,
+      "direction": "reverse",
+      "policy": "scoped",
+      "goal": "{A : Type 0} (f : A → A) (u v : A) → u ≡ v → (f v) ≡ (f u)",
+      "proof": "sym (ap f h)",
+      "source_sha256": "47f5f288d321d122ba812253b153b3fe928c6a0c22da25bbc10ce0ee38f9ba2e",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 195,
+        "generated_steps": 0,
+        "kernel_steps": 15
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 1,
+      "direction": "reverse",
+      "policy": "builtin",
+      "goal": "{A : Type 0} (f : A → A) (u v : A) → u ≡ v → (f v) ≡ (f u)",
+      "proof": "cc",
+      "source_sha256": "dd1cb80813993669650ca3b156cb3088556b1e5134119a601dd79ca182321444",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 232,
+        "generated_steps": 0,
+        "kernel_steps": 23
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 1,
+      "direction": "reverse",
+      "policy": "retry",
+      "goal": "{A : Type 0} (f : A → A) (u v : A) → u ≡ v → (f v) ≡ (f u)",
+      "proof": "first_of (assumption, cc)",
+      "source_sha256": "f3987330f7802776c695f8c5d2abe3b6b15f32dea5c9b73acd3e60e5c7e9fd0a",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 285,
+        "generated_steps": 0,
+        "kernel_steps": 23
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 2,
+      "direction": "forward",
+      "policy": "local",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (u v : A) → u ≡ v → (g (f u)) ≡ (g (f v))",
+      "proof": "(ap g (ap f h))",
+      "source_sha256": "482e0fee6dd2449122c8de5774b42581eb54cd5faccf575db989ab819fb5df01",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 228,
+        "generated_steps": 0,
+        "kernel_steps": 17
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 2,
+      "direction": "forward",
+      "policy": "copy",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (u v : A) → u ≡ v → (g (f u)) ≡ (g (f v))",
+      "proof": "sym (ap g (ap f h))",
+      "source_sha256": "b95c8cb89c28e0ae74236c2d55505bb3b13d0baf500f278b89992c5840cc86d9",
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 545,
+        "generated_steps": 0,
+        "kernel_steps": 16
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    {
+      "depth": 2,
+      "direction": "forward",
+      "policy": "scoped",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (u v : A) → u ≡ v → (g (f u)) ≡ (g (f v))",
+      "proof": "(ap g (ap f h))",
+      "source_sha256": "482e0fee6dd2449122c8de5774b42581eb54cd5faccf575db989ab819fb5df01",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 228,
+        "generated_steps": 0,
+        "kernel_steps": 17
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 2,
+      "direction": "forward",
+      "policy": "builtin",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (u v : A) → u ≡ v → (g (f u)) ≡ (g (f v))",
+      "proof": "cc",
+      "source_sha256": "992001e1ca284e0b7843a0960f1a15224b568a051aa67966dbd6852641186d8a",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 280,
+        "generated_steps": 0,
+        "kernel_steps": 20
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 2,
+      "direction": "forward",
+      "policy": "retry",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (u v : A) → u ≡ v → (g (f u)) ≡ (g (f v))",
+      "proof": "first_of (assumption, cc)",
+      "source_sha256": "154b6bfe661fd26e689fcaeeb6c2ac65f98a87433373deba351a8065b07883c7",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 348,
+        "generated_steps": 0,
+        "kernel_steps": 20
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 2,
+      "direction": "reverse",
+      "policy": "local",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (u v : A) → u ≡ v → (g (f v)) ≡ (g (f u))",
+      "proof": "(ap g (ap f h))",
+      "source_sha256": "9b847efeb29ebd4dc615ad006552f8cf9222b93324da088d058a32769d8c5ba9",
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 440,
+        "generated_steps": 0,
+        "kernel_steps": 13
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    {
+      "depth": 2,
+      "direction": "reverse",
+      "policy": "copy",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (u v : A) → u ≡ v → (g (f v)) ≡ (g (f u))",
+      "proof": "sym (ap g (ap f h))",
+      "source_sha256": "88747038928753bf744a23abbe58c0d41cd2f0b87b64b58bdd5256f610a1cb75",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 280,
+        "generated_steps": 0,
+        "kernel_steps": 19
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 2,
+      "direction": "reverse",
+      "policy": "scoped",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (u v : A) → u ≡ v → (g (f v)) ≡ (g (f u))",
+      "proof": "sym (ap g (ap f h))",
+      "source_sha256": "88747038928753bf744a23abbe58c0d41cd2f0b87b64b58bdd5256f610a1cb75",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 280,
+        "generated_steps": 0,
+        "kernel_steps": 19
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 2,
+      "direction": "reverse",
+      "policy": "builtin",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (u v : A) → u ≡ v → (g (f v)) ≡ (g (f u))",
+      "proof": "cc",
+      "source_sha256": "abcba1ec5b0f0555a9024fd2753b8880d816b65e26bad6810e40143d45ea916f",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 308,
+        "generated_steps": 0,
+        "kernel_steps": 26
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 2,
+      "direction": "reverse",
+      "policy": "retry",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (u v : A) → u ≡ v → (g (f v)) ≡ (g (f u))",
+      "proof": "first_of (assumption, cc)",
+      "source_sha256": "df5540a868c5cb6e38ffe8fd4174e92bfaa8eef774d1ecae5b5f4e650294ef1d",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 376,
+        "generated_steps": 0,
+        "kernel_steps": 26
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 3,
+      "direction": "forward",
+      "policy": "local",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (k : A → A) (u v : A) → u ≡ v → (k (g (f u))) ≡ (k (g (f v)))",
+      "proof": "(ap k (ap g (ap f h)))",
+      "source_sha256": "8706c9a5f3cb47599ec048f540c19e95c9fe5652d3589cda54dc3cd2e60e8ac9",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 308,
+        "generated_steps": 0,
+        "kernel_steps": 20
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 3,
+      "direction": "forward",
+      "policy": "copy",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (k : A → A) (u v : A) → u ≡ v → (k (g (f u))) ≡ (k (g (f v)))",
+      "proof": "sym (ap k (ap g (ap f h)))",
+      "source_sha256": "ccdc27f946cf15c036d4c72a8391654fa6baad0f948bd4e575c194abdce44c9c",
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 705,
+        "generated_steps": 0,
+        "kernel_steps": 21
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    {
+      "depth": 3,
+      "direction": "forward",
+      "policy": "scoped",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (k : A → A) (u v : A) → u ≡ v → (k (g (f u))) ≡ (k (g (f v)))",
+      "proof": "(ap k (ap g (ap f h)))",
+      "source_sha256": "8706c9a5f3cb47599ec048f540c19e95c9fe5652d3589cda54dc3cd2e60e8ac9",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 308,
+        "generated_steps": 0,
+        "kernel_steps": 20
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 3,
+      "direction": "forward",
+      "policy": "builtin",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (k : A → A) (u v : A) → u ≡ v → (k (g (f u))) ≡ (k (g (f v)))",
+      "proof": "cc",
+      "source_sha256": "88b525e8e16e927a9e8f806aa382fa53199785c24e978b254b25ce2bbb0fe3c9",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 348,
+        "generated_steps": 0,
+        "kernel_steps": 22
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 3,
+      "direction": "forward",
+      "policy": "retry",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (k : A → A) (u v : A) → u ≡ v → (k (g (f u))) ≡ (k (g (f v)))",
+      "proof": "first_of (assumption, cc)",
+      "source_sha256": "47921daffafa6552a2fa0b937d79cdc8e7e068af0a36ce1b0fdc20bb89a5a43c",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 429,
+        "generated_steps": 0,
+        "kernel_steps": 22
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 3,
+      "direction": "reverse",
+      "policy": "local",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (k : A → A) (u v : A) → u ≡ v → (k (g (f v))) ≡ (k (g (f u)))",
+      "proof": "(ap k (ap g (ap f h)))",
+      "source_sha256": "e7f3e25bf767c69f2a38166edbb59a7e637d07a233831425b150003538c425e4",
+      "reported_exit": 1,
+      "verdict": "rejected:user",
+      "steps": {
+        "elab_steps": 588,
+        "generated_steps": 0,
+        "kernel_steps": 18
+      },
+      "diagnostic": [
+        "TypeMismatch"
+      ]
+    },
+    {
+      "depth": 3,
+      "direction": "reverse",
+      "policy": "copy",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (k : A → A) (u v : A) → u ≡ v → (k (g (f v))) ≡ (k (g (f u)))",
+      "proof": "sym (ap k (ap g (ap f h)))",
+      "source_sha256": "e002d6c64ae78a58dfa90f396798f2649209bc0797131163fc09bb8f80ab799e",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 365,
+        "generated_steps": 0,
+        "kernel_steps": 24
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 3,
+      "direction": "reverse",
+      "policy": "scoped",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (k : A → A) (u v : A) → u ≡ v → (k (g (f v))) ≡ (k (g (f u)))",
+      "proof": "sym (ap k (ap g (ap f h)))",
+      "source_sha256": "e002d6c64ae78a58dfa90f396798f2649209bc0797131163fc09bb8f80ab799e",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 365,
+        "generated_steps": 0,
+        "kernel_steps": 24
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 3,
+      "direction": "reverse",
+      "policy": "builtin",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (k : A → A) (u v : A) → u ≡ v → (k (g (f v))) ≡ (k (g (f u)))",
+      "proof": "cc",
+      "source_sha256": "36bea95dc3c32d240bfbb905c4df737542a066d622f6d489ed13efe87699949c",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 386,
+        "generated_steps": 0,
+        "kernel_steps": 29
+      },
+      "core_exit": 0
+    },
+    {
+      "depth": 3,
+      "direction": "reverse",
+      "policy": "retry",
+      "goal": "{A : Type 0} (f : A → A) (g : A → A) (k : A → A) (u v : A) → u ≡ v → (k (g (f v))) ≡ (k (g (f u)))",
+      "proof": "first_of (assumption, cc)",
+      "source_sha256": "edd7045a212d1ce128846ffe085100d6273cdd1c05fff4a2ca96fdde33acd222",
+      "reported_exit": 0,
+      "verdict": "accepted",
+      "steps": {
+        "elab_steps": 467,
+        "generated_steps": 0,
+        "kernel_steps": 29
+      },
+      "core_exit": 0
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Keep the archived byte digests stable even on checkouts with autocrlf enabled.
+* -text
+*.pdf binary
+*.bundle binary
+*.zip binary

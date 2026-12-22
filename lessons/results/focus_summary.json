@@ -1,0 +1,18 @@
+{
+  "compact_pair": {
+    "correct": 34,
+    "robust": 9,
+    "tokens": 288.9,
+    "current": 17,
+    "past": 17
+  },
+  "quote": {
+    "correct": 38,
+    "robust": 10,
+    "tokens": 190.2,
+    "current": 17,
+    "past": 21
+  },
+  "gains": 4,
+  "losses": 0
+}

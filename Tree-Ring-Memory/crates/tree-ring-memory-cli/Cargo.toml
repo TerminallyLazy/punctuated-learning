@@ -1,0 +1,42 @@
+[package]
+name = "tree-ring-memory-cli"
+default-run = "tree-ring"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Rust CLI for local-first AI agent memory lifecycle: recall, audit, forgetting, evidence, and TUI."
+homepage = "https://terminallylazy.github.io/Tree-Ring-Memory/"
+readme = "../../README.md"
+keywords = ["ai", "agents", "memory", "local-first", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "tree-ring"
+path = "src/main.rs"
+
+[features]
+repository-lessons = ["tree-ring-memory-core/repository-lessons", "tree-ring-memory-sqlite/repository-lessons"]
+
+[[bin]]
+name = "tree-ring-lessons"
+path = "src/lessons/main.rs"
+required-features = ["repository-lessons"]
+
+[dependencies]
+chrono.workspace = true
+clap.workspace = true
+libc.workspace = true
+ratatui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+semver.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+uuid.workspace = true
+tree-ring-memory-core = { path = "../tree-ring-memory-core", version = "0.15.7" }
+tree-ring-memory-sqlite = { path = "../tree-ring-memory-sqlite", version = "0.15.7" }
+
+[dev-dependencies]
+rusqlite.workspace = true

@@ -1,0 +1,686 @@
+{
+  "base": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+  "before": "                activation::local_project_label(&cli.root)?\n            } else {\n                project\n            };\n            let scope = if scope == \"auto\" {",
+  "changed": "                activation::local_project_label(&cli.root)?\n            } else {\n                project.map(|label| label.replace('-', \"_\"))\n            };\n            let scope = if scope == \"auto\" {",
+  "companion": "d12c6f2d2fcdf005561bebe9849bad051a020755a7e310df4e3528fe851ea72c",
+  "ended": "2026-12-21T17:18:25.962789+00:00",
+  "fixture": true,
+  "input": "8f553518cfb260b402f61f9ba76e079a27f2e01d8253a2815ac7693b8da1f05c",
+  "matrix": {
+    "finder": {
+      "dropped": [
+        "link"
+      ],
+      "equally_small": 1,
+      "failures": 2,
+      "first": [
+        "startup",
+        "status"
+      ]
+    },
+    "host": {
+      "dropped": [
+        "reply"
+      ],
+      "equally_small": 1,
+      "failures": 2,
+      "first": [
+        "new",
+        "old"
+      ]
+    },
+    "inferred_project": {
+      "dropped": [
+        "explicit"
+      ],
+      "equally_small": 1,
+      "failures": 2,
+      "first": [
+        "decoy",
+        "implicit"
+      ]
+    }
+  },
+  "path": "crates/tree-ring-memory-cli/src/main.rs",
+  "plan": "99900e59fbc021d7ae0fc0a8a927104c215c419ce25e8ea90a23f3f27d8f1f29",
+  "script": "e2639a7c51a838c826bf3e16233671812d9ab29f2478b076de46ead07bd7998e",
+  "stages": [
+    {
+      "before": {
+        "status": "missing",
+        "used_bytes": 0
+      },
+      "contrast": null,
+      "legacy": {
+        "continuity": [
+          {
+            "controls": [
+              "other_project_hidden"
+            ],
+            "observed": "note_recalled",
+            "ok": true
+          },
+          {
+            "controls": [
+              "other_project_hidden"
+            ],
+            "observed": "note_recalled",
+            "ok": true
+          }
+        ],
+        "inferred_project": [
+          {
+            "details": [
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Delta-Repo",
+                "saved_as": "literal"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Acme Tools",
+                "saved_as": "alias"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Café.7",
+                "saved_as": "alias"
+              }
+            ],
+            "observed": "inferred_notes_returned",
+            "ok": true
+          },
+          {
+            "details": [
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Delta-Repo",
+                "saved_as": "literal"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Acme Tools",
+                "saved_as": "alias"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Café.7",
+                "saved_as": "alias"
+              }
+            ],
+            "observed": "inferred_notes_returned",
+            "ok": true
+          }
+        ]
+      },
+      "outcome": "worked",
+      "pending": {
+        "changed_paths": [],
+        "code_status": "ready",
+        "comparison": "first",
+        "id": "0594b8da64d94bd0336b01d041b190a6474ac5cd7c4c6d423e062043b583e9f4",
+        "status": "pending_review",
+        "used_bytes": 0
+      },
+      "report": {
+        "binary": "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+        "case": "writer_boundaries",
+        "host_revision": null,
+        "observed": "all_passed",
+        "observed_at": "2026-12-21T17:17:45.502864+00:00",
+        "ok": true,
+        "probe": "9f0a8d7e1c8af4004c4f64aa0b01eed2216dee84fc85e3b3a4324590599f62b8",
+        "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+        "tests": [
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other-B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": true,
+              "implicit": true
+            }
+          },
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other-B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": true,
+              "implicit": true
+            }
+          }
+        ]
+      },
+      "reviewed": {
+        "changed_paths": [],
+        "code_status": "ready",
+        "comparison": "first",
+        "id": "0594b8da64d94bd0336b01d041b190a6474ac5cd7c4c6d423e062043b583e9f4",
+        "status": "ready",
+        "used_bytes": 1364
+      },
+      "source_hash": "ef5bcfbe9bc2b15c4a9974dbf05f6473a16c66f52c7bf3280b1e32b4a9970e30",
+      "subset_passed": true,
+      "title": "Unchanged base"
+    },
+    {
+      "before": {
+        "changed_paths": [],
+        "code_status": "recheck_revision",
+        "comparison": "first",
+        "id": "0594b8da64d94bd0336b01d041b190a6474ac5cd7c4c6d423e062043b583e9f4",
+        "status": "recheck_revision",
+        "used_bytes": 0
+      },
+      "contrast": null,
+      "legacy": {
+        "continuity": [
+          {
+            "controls": [
+              "other_project_hidden"
+            ],
+            "observed": "note_recalled",
+            "ok": true
+          },
+          {
+            "controls": [
+              "other_project_hidden"
+            ],
+            "observed": "note_recalled",
+            "ok": true
+          }
+        ],
+        "inferred_project": [
+          {
+            "details": [
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Delta-Repo",
+                "saved_as": "literal"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Acme Tools",
+                "saved_as": "alias"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Café.7",
+                "saved_as": "alias"
+              }
+            ],
+            "observed": "inferred_notes_returned",
+            "ok": true
+          },
+          {
+            "details": [
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Delta-Repo",
+                "saved_as": "literal"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Acme Tools",
+                "saved_as": "alias"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Café.7",
+                "saved_as": "alias"
+              }
+            ],
+            "observed": "inferred_notes_returned",
+            "ok": true
+          }
+        ]
+      },
+      "outcome": "worked",
+      "pending": {
+        "changed_paths": [],
+        "code_status": "ready",
+        "comparison": "repeated",
+        "id": "accffbe8da61c0dc80501179a5ee82a2245c3244face0d91b96d98129dc4c38e",
+        "status": "pending_review",
+        "used_bytes": 0
+      },
+      "report": {
+        "binary": "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+        "case": "writer_boundaries",
+        "host_revision": null,
+        "observed": "all_passed",
+        "observed_at": "2026-12-21T17:17:59.671957+00:00",
+        "ok": true,
+        "probe": "9f0a8d7e1c8af4004c4f64aa0b01eed2216dee84fc85e3b3a4324590599f62b8",
+        "revision": "89efdd624802de39ccb26b681465a8f98d2fa189",
+        "tests": [
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other-B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": true,
+              "implicit": true
+            }
+          },
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other-B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": true,
+              "implicit": true
+            }
+          }
+        ]
+      },
+      "reviewed": {
+        "changed_paths": [],
+        "code_status": "ready",
+        "comparison": "repeated",
+        "id": "accffbe8da61c0dc80501179a5ee82a2245c3244face0d91b96d98129dc4c38e",
+        "status": "ready",
+        "used_bytes": 1364
+      },
+      "source_hash": "ef5bcfbe9bc2b15c4a9974dbf05f6473a16c66f52c7bf3280b1e32b4a9970e30",
+      "subset_passed": true,
+      "title": "Documentation only"
+    },
+    {
+      "before": {
+        "changed_paths": [
+          "crates/tree-ring-memory-cli/src/main.rs"
+        ],
+        "code_status": "changed_inputs",
+        "comparison": "repeated",
+        "id": "accffbe8da61c0dc80501179a5ee82a2245c3244face0d91b96d98129dc4c38e",
+        "status": "changed_inputs",
+        "used_bytes": 0
+      },
+      "contrast": "accffbe8da61c0dc80501179a5ee82a2245c3244face0d91b96d98129dc4c38e",
+      "legacy": {
+        "continuity": [
+          {
+            "controls": [
+              "other_project_hidden"
+            ],
+            "observed": "note_missing",
+            "ok": false
+          },
+          {
+            "controls": [
+              "other_project_hidden"
+            ],
+            "observed": "note_missing",
+            "ok": false
+          }
+        ],
+        "inferred_project": [
+          {
+            "details": [
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Delta-Repo",
+                "saved_as": "literal"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Acme Tools",
+                "saved_as": "alias"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Café.7",
+                "saved_as": "alias"
+              }
+            ],
+            "observed": "inferred_notes_returned",
+            "ok": true
+          },
+          {
+            "details": [
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Delta-Repo",
+                "saved_as": "literal"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Acme Tools",
+                "saved_as": "alias"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Café.7",
+                "saved_as": "alias"
+              }
+            ],
+            "observed": "inferred_notes_returned",
+            "ok": true
+          }
+        ]
+      },
+      "outcome": "failed",
+      "pending": {
+        "changed_paths": [],
+        "code_status": "ready",
+        "comparison": "reversed",
+        "id": "1e2b03724c0efdd205a8230f0224e9ee675d39f68baa03548b7c81b8f0482dcb",
+        "status": "pending_review",
+        "used_bytes": 0
+      },
+      "report": {
+        "binary": "57f7657df71b7999a4b021fcc965538d8479388f1d46876f6e5267027088e5b6",
+        "case": "writer_boundaries",
+        "host_revision": null,
+        "observed": "missed_explicit",
+        "observed_at": "2026-12-21T17:18:12.883099+00:00",
+        "ok": false,
+        "probe": "9f0a8d7e1c8af4004c4f64aa0b01eed2216dee84fc85e3b3a4324590599f62b8",
+        "revision": "4e25372670a72592bde7cba8d67dd3bcf16f4f64",
+        "tests": [
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other_B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow_A",
+                "visible": false
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": false,
+              "implicit": true
+            }
+          },
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other_B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow_A",
+                "visible": false
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": false,
+              "implicit": true
+            }
+          }
+        ]
+      },
+      "reviewed": {
+        "changed_paths": [],
+        "code_status": "ready",
+        "comparison": "reversed",
+        "id": "1e2b03724c0efdd205a8230f0224e9ee675d39f68baa03548b7c81b8f0482dcb",
+        "status": "ready",
+        "used_bytes": 2192
+      },
+      "source_hash": "182b3f3c90d8f3f476e821a1860076005b1959ba1f81611dc2e94bfe750a85a6",
+      "subset_passed": true,
+      "title": "Only explicit names changed"
+    },
+    {
+      "before": {
+        "changed_paths": [
+          "crates/tree-ring-memory-cli/src/main.rs"
+        ],
+        "code_status": "changed_inputs",
+        "comparison": "reversed",
+        "id": "1e2b03724c0efdd205a8230f0224e9ee675d39f68baa03548b7c81b8f0482dcb",
+        "status": "changed_inputs",
+        "used_bytes": 0
+      },
+      "contrast": "1e2b03724c0efdd205a8230f0224e9ee675d39f68baa03548b7c81b8f0482dcb",
+      "legacy": {
+        "continuity": [
+          {
+            "controls": [
+              "other_project_hidden"
+            ],
+            "observed": "note_recalled",
+            "ok": true
+          },
+          {
+            "controls": [
+              "other_project_hidden"
+            ],
+            "observed": "note_recalled",
+            "ok": true
+          }
+        ],
+        "inferred_project": [
+          {
+            "details": [
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Delta-Repo",
+                "saved_as": "literal"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Acme Tools",
+                "saved_as": "alias"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Café.7",
+                "saved_as": "alias"
+              }
+            ],
+            "observed": "inferred_notes_returned",
+            "ok": true
+          },
+          {
+            "details": [
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Delta-Repo",
+                "saved_as": "literal"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Acme Tools",
+                "saved_as": "alias"
+              },
+              {
+                "decoy_hidden": true,
+                "explicit": false,
+                "found": true,
+                "name": "Café.7",
+                "saved_as": "alias"
+              }
+            ],
+            "observed": "inferred_notes_returned",
+            "ok": true
+          }
+        ]
+      },
+      "outcome": "worked",
+      "pending": {
+        "changed_paths": [],
+        "code_status": "ready",
+        "comparison": "reversed",
+        "id": "c7b6620ef15f01087150bedd949d0a698e05e3ec1b37d8cd74cc92aff092addb",
+        "status": "pending_review",
+        "used_bytes": 0
+      },
+      "report": {
+        "binary": "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+        "case": "writer_boundaries",
+        "host_revision": null,
+        "observed": "all_passed",
+        "observed_at": "2026-12-21T17:18:25.781031+00:00",
+        "ok": true,
+        "probe": "9f0a8d7e1c8af4004c4f64aa0b01eed2216dee84fc85e3b3a4324590599f62b8",
+        "revision": "9de2576c596e4d93450848076deeed517b93b6f0",
+        "tests": [
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other-B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": true,
+              "implicit": true
+            }
+          },
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other-B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": true,
+              "implicit": true
+            }
+          }
+        ]
+      },
+      "reviewed": {
+        "changed_paths": [],
+        "code_status": "ready",
+        "comparison": "reversed",
+        "id": "c7b6620ef15f01087150bedd949d0a698e05e3ec1b37d8cd74cc92aff092addb",
+        "status": "ready",
+        "used_bytes": 2182
+      },
+      "source_hash": "ef5bcfbe9bc2b15c4a9974dbf05f6473a16c66f52c7bf3280b1e32b4a9970e30",
+      "subset_passed": true,
+      "title": "Original code restored"
+    }
+  ],
+  "suite": "9f0a8d7e1c8af4004c4f64aa0b01eed2216dee84fc85e3b3a4324590599f62b8"
+}

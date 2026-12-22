@@ -1,0 +1,48 @@
+{
+  "binary": "d12c6f2d2fcdf005561bebe9849bad051a020755a7e310df4e3528fe851ea72c",
+  "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "platform": "x86_64",
+  "results": {
+    "check_eight": {
+      "median": 3919.12,
+      "milliseconds": [
+        4453.58,
+        3919.12,
+        3982.77,
+        3460.3,
+        3496.94
+      ]
+    },
+    "check_one": {
+      "median": 802.37,
+      "milliseconds": [
+        812.29,
+        576.19,
+        852.95,
+        802.37,
+        547.61
+      ]
+    },
+    "recall_one": {
+      "median": 40.4,
+      "milliseconds": [
+        50.01,
+        36.74,
+        40.4,
+        40.51,
+        37.19
+      ]
+    },
+    "scan_ten": {
+      "median": 101.6,
+      "milliseconds": [
+        108.62,
+        101.5,
+        88.18,
+        104.23,
+        101.6
+      ]
+    }
+  },
+  "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+}

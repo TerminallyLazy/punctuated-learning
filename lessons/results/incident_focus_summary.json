@@ -1,0 +1,24 @@
+{
+  "compact_pair": {
+    "items": {
+      "stop_cutoff/current": 3,
+      "stop_cutoff/past": 0,
+      "guide_version/current": 3,
+      "guide_version/past": 3
+    },
+    "correct": 9,
+    "tokens": 392.5
+  },
+  "quote": {
+    "items": {
+      "stop_cutoff/current": 3,
+      "stop_cutoff/past": 3,
+      "guide_version/current": 3,
+      "guide_version/past": 3
+    },
+    "correct": 12,
+    "tokens": 222.0
+  },
+  "gains": 3,
+  "losses": 0
+}

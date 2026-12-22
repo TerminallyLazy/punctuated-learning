@@ -1,0 +1,12 @@
+{
+  "session_pass_message_fail": 281,
+  "missing": 422,
+  "missing_assistant": 18,
+  "back_all": 36,
+  "back_any": 74,
+  "forward_all": 16,
+  "forward_any": 23,
+  "adjacent_all": 55,
+  "adjacent_any": 92,
+  "missing_user": 404
+}

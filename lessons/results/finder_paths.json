@@ -1,0 +1,346 @@
+{
+  "base": "ce54b040748427509064b8a03e4b2533999cfe6d",
+  "cells": [
+    {
+      "adapter": false,
+      "all_receipts": false,
+      "binary": "24cd9057196b816eaba3b467573f4f13284de33e42151118ebd1807e337d862b",
+      "manifest": "c355ff5a451d7a3939d012639397135ca9e7aff054ee77865f46ec5b23b97406",
+      "preflight": "21c2f3b0df8f2af7f27eb369e4f341e03a55c82c92c29f9ccc41a314825ae659",
+      "scanner": false,
+      "tests": [
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_refused",
+            "ok": false
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "configured-awaiting-proof",
+            "symlink": "configured-awaiting-proof"
+          }
+        },
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_refused",
+            "ok": false
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "configured-awaiting-proof",
+            "symlink": "configured-awaiting-proof"
+          }
+        }
+      ]
+    },
+    {
+      "adapter": false,
+      "all_receipts": true,
+      "binary": "0f53964dc9be996c3c7d25ef52c37d906a9ea5416c4c9861473097a4ab50fd61",
+      "manifest": "50d107f89780f4a1db588d456214543d21ae3e569670672018e4e6c271a80dc8",
+      "preflight": "21c2f3b0df8f2af7f27eb369e4f341e03a55c82c92c29f9ccc41a314825ae659",
+      "scanner": false,
+      "tests": [
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_refused",
+            "ok": false
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "configured-awaiting-proof",
+            "symlink": "configured-awaiting-proof"
+          }
+        },
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_refused",
+            "ok": false
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "configured-awaiting-proof",
+            "symlink": "configured-awaiting-proof"
+          }
+        }
+      ]
+    },
+    {
+      "adapter": true,
+      "all_receipts": false,
+      "binary": "c6015ff271fbf37bcd8211340956466521cf9a0dc09307ac92b551c53032b3a9",
+      "manifest": "516f81def596f61912f9988a20eecf37d4b686617b3f7fdde0b531932ab359f2",
+      "preflight": "21c2f3b0df8f2af7f27eb369e4f341e03a55c82c92c29f9ccc41a314825ae659",
+      "scanner": false,
+      "tests": [
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_ignored",
+            "ok": true
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "configured-awaiting-proof",
+            "symlink": "configured-awaiting-proof"
+          }
+        },
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_ignored",
+            "ok": true
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "configured-awaiting-proof",
+            "symlink": "configured-awaiting-proof"
+          }
+        }
+      ]
+    },
+    {
+      "adapter": true,
+      "all_receipts": true,
+      "binary": "4950207d7fbb096c33db88d118e24426d2b5347683e529acbe4f43ddc3191670",
+      "manifest": "358d69045e74b5ed63a9a1e2625a0c366d97f753794642dc5167347dc42dd455",
+      "preflight": "21c2f3b0df8f2af7f27eb369e4f341e03a55c82c92c29f9ccc41a314825ae659",
+      "scanner": false,
+      "tests": [
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_ignored",
+            "ok": true
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "configured-awaiting-proof",
+            "symlink": "configured-awaiting-proof"
+          }
+        },
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_ignored",
+            "ok": true
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "configured-awaiting-proof",
+            "symlink": "configured-awaiting-proof"
+          }
+        }
+      ]
+    },
+    {
+      "adapter": false,
+      "all_receipts": false,
+      "binary": "f6f1e72642e9728fa81430c01396e300e22220bd3aad7bbbdb14527e65f65a3b",
+      "manifest": "c355ff5a451d7a3939d012639397135ca9e7aff054ee77865f46ec5b23b97406",
+      "preflight": "8a080d029830c9109beee7a957ac3f6448e2db63389b1893fecb898caa802ac7",
+      "scanner": true,
+      "tests": [
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_refused",
+            "ok": false
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "active",
+            "symlink": "configured-awaiting-proof"
+          }
+        },
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_refused",
+            "ok": false
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "active",
+            "symlink": "configured-awaiting-proof"
+          }
+        }
+      ]
+    },
+    {
+      "adapter": false,
+      "all_receipts": true,
+      "binary": "b7cf0384f82fc5a7bf22f9b4096d769a1955d7ce2e736eb263682b021a607838",
+      "manifest": "50d107f89780f4a1db588d456214543d21ae3e569670672018e4e6c271a80dc8",
+      "preflight": "8a080d029830c9109beee7a957ac3f6448e2db63389b1893fecb898caa802ac7",
+      "scanner": true,
+      "tests": [
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_refused",
+            "ok": false
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "active",
+            "symlink": "configured-awaiting-proof"
+          }
+        },
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_refused",
+            "ok": false
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "active",
+            "symlink": "configured-awaiting-proof"
+          }
+        }
+      ]
+    },
+    {
+      "adapter": true,
+      "all_receipts": false,
+      "binary": "1ebc983cbe1840c41a93b2d717a66caafe64f3250ada502d6cf9849f94fe02ed",
+      "manifest": "516f81def596f61912f9988a20eecf37d4b686617b3f7fdde0b531932ab359f2",
+      "preflight": "8a080d029830c9109beee7a957ac3f6448e2db63389b1893fecb898caa802ac7",
+      "scanner": true,
+      "tests": [
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_ignored",
+            "ok": true
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "active",
+            "symlink": "configured-awaiting-proof"
+          }
+        },
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_ignored",
+            "ok": true
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "active",
+            "symlink": "configured-awaiting-proof"
+          }
+        }
+      ]
+    },
+    {
+      "adapter": true,
+      "all_receipts": true,
+      "binary": "863e739ce0171792aa6a1825b3fd6cf133298ece9f7a6b5d13c151dd8d106251",
+      "manifest": "358d69045e74b5ed63a9a1e2625a0c366d97f753794642dc5167347dc42dd455",
+      "preflight": "8a080d029830c9109beee7a957ac3f6448e2db63389b1893fecb898caa802ac7",
+      "scanner": true,
+      "tests": [
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_ignored",
+            "ok": true
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "active",
+            "symlink": "configured-awaiting-proof"
+          }
+        },
+        {
+          "startup": {
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "observed": "regular_ignored",
+            "ok": true
+          },
+          "status": {
+            "no_metadata": "active",
+            "regular": "active",
+            "symlink": "configured-awaiting-proof"
+          }
+        }
+      ]
+    }
+  ],
+  "completed": "2026-12-21T17:00:49.638949+00:00",
+  "fixture": "3b108d97c2a2447f0db90df9c93518ab32e3ac430c018da6b60c2af83fdb09d9",
+  "intervention": "47b4a2e3413966412004527c2cb5d2ce8033cfeea31c062ba1e88c02aa6dd972",
+  "previous": "d2e18b54a9093f6d72185576a946221413301089",
+  "script": "304902ff0ee937acb4fce094f05e4dbde3bcf96f238929583b7a17c65f1426e7"
+}

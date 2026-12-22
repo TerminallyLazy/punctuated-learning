@@ -1,0 +1,28 @@
+{
+  "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "mode": "new pipe process per session, scripted completions",
+  "tool_capture": "scripted project capture via a0lite",
+  "model_inference": false,
+  "tests": [
+    {
+      "saw_at_provider": "none",
+      "action": "capture",
+      "receipt": true
+    },
+    {
+      "saw_at_provider": "blue",
+      "action": "capture",
+      "receipt": true
+    },
+    {
+      "saw_at_provider": "green",
+      "action": "recall",
+      "receipt": true
+    },
+    {
+      "saw_at_provider": "none",
+      "action": "recall",
+      "receipt": true
+    }
+  ]
+}

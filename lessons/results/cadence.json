@@ -1,0 +1,1888 @@
+{
+  "arrival_ids": [
+    "c807d3f507bf15300e4f40449acca40001a6121e",
+    "889b7c62aa18fb8d80b4aa19de2e38d2f66445a1",
+    "8319b40d848ac9d2da0df513bb54350b47e8f0bd",
+    "7d7e94336310c5f1a7a45fbd1bc7ef2ae95d368a",
+    "db2034ace4d1f7a027f0e67d38be4787e0028953",
+    "db98ef22403c9f63769859b310b81c23fc80d5a7",
+    "5cb649d82d6e4ef6c200bb2c8552644fdd9a0375",
+    "c681eded0d30026b8ed7cc7620679cdcf3efa8ae",
+    "fe7b6f01c490466a301b7367dbca587a10d05815",
+    "11879690ae34ea8d8c415d70692fba6918a24838",
+    "e9433e281c9743988a194f5af36a8258f2b9cc68",
+    "f719c34cfac06a483867b16c8a14e129833dbe9c",
+    "00591d469ea99631241b09a58e78a84b6c3a88b8",
+    "31d7aaf5647b0325233fcf5551eed4ba23d37fce",
+    "86b4cc0549b2734db86a3ca3034591dd392a0df1",
+    "e1811b4093456e8db09df31e78390e8189046d44",
+    "65494a68a1ce0e0628c72b3a5936c5120328bce4",
+    "d2e18b54a9093f6d72185576a946221413301089",
+    "ce54b040748427509064b8a03e4b2533999cfe6d",
+    "c51ec74d8fd7d828456272c3b8f0214bbdb81915"
+  ],
+  "changes": [
+    {
+      "start": 1,
+      "stream": "continuity",
+      "until": 21
+    },
+    {
+      "start": 5,
+      "stream": "local_root",
+      "until": 21
+    },
+    {
+      "start": 8,
+      "stream": "owner_edit",
+      "until": 21
+    },
+    {
+      "start": 10,
+      "stream": "same_name",
+      "until": 21
+    },
+    {
+      "start": 12,
+      "stream": "absent_root",
+      "until": 21
+    },
+    {
+      "start": 18,
+      "stream": "host@0.11.3",
+      "until": 21
+    },
+    {
+      "start": 18,
+      "stream": "host@0.19.0",
+      "until": 21
+    },
+    {
+      "start": 19,
+      "stream": "finder",
+      "until": 21
+    }
+  ],
+  "hashes": {
+    "data/cadence_plan.md": "0b9da1bc1f30c8a644f7f32edf02352a6d6ceacc62772f9e5bf7c5adb12f7f30",
+    "experiments/cadence.py": "5757b7befa1bf88211bc6fc84c01ddd5abf24226120d6f2aa716124595b3c426",
+    "results/repeat.json": "a3e5a827724f7dca575edc984a64c78ceeaab03d6cd66672164a8b97d9ea6495",
+    "results/replay.json": "2e7adbf40d7e8c0c29f2bcef0991f337cad88a586501f6afbf58b3fb71c996c3"
+  },
+  "horizon": 20,
+  "orders": 256,
+  "paired": {
+    "triggered_minus_immediate": {
+      "same_revision": {
+        "equal": 47,
+        "less": 0,
+        "more": 209
+      },
+      "waiting": {
+        "equal": 42,
+        "less": 131,
+        "more": 83
+      }
+    },
+    "triggered_minus_periodic": {
+      "same_revision": {
+        "equal": 16,
+        "less": 0,
+        "more": 240
+      },
+      "waiting": {
+        "equal": 0,
+        "less": 249,
+        "more": 7
+      }
+    }
+  },
+  "primary": {
+    "immediate": {
+      "batches": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "eventually": {
+        "high": 5,
+        "low": 5,
+        "mean": 5
+      },
+      "groups_on_time": {
+        "high": 4,
+        "low": 1,
+        "mean": 2.4219
+      },
+      "same_revision": {
+        "high": 4,
+        "low": 1,
+        "mean": 2.4219
+      },
+      "unused": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "used": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "waiting": {
+        "high": 16,
+        "low": 9,
+        "mean": 12.2148
+      }
+    },
+    "periodic": {
+      "batches": {
+        "high": 5,
+        "low": 5,
+        "mean": 5
+      },
+      "eventually": {
+        "high": 5,
+        "low": 5,
+        "mean": 5
+      },
+      "groups_on_time": {
+        "high": 2,
+        "low": 1,
+        "mean": 1.7773
+      },
+      "same_revision": {
+        "high": 2,
+        "low": 1,
+        "mean": 1.7773
+      },
+      "unused": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "used": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "waiting": {
+        "high": 20,
+        "low": 16,
+        "mean": 18.2344
+      }
+    },
+    "triggered": {
+      "batches": {
+        "high": 11,
+        "low": 11,
+        "mean": 11
+      },
+      "eventually": {
+        "high": 5,
+        "low": 5,
+        "mean": 5
+      },
+      "groups_on_time": {
+        "high": 5,
+        "low": 2,
+        "mean": 3.8555
+      },
+      "same_revision": {
+        "high": 5,
+        "low": 2,
+        "mean": 3.8555
+      },
+      "unused": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "used": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "waiting": {
+        "high": 18,
+        "low": 8,
+        "mean": 12.0312
+      }
+    }
+  },
+  "references": {
+    "full": {
+      "batches": 20,
+      "eventually": 8,
+      "groups_on_time": 7,
+      "same_revision": 8,
+      "unused": 68,
+      "used": 112,
+      "waiting": 0
+    },
+    "no_budget": {
+      "batches": 0,
+      "eventually": 0,
+      "groups_on_time": 0,
+      "same_revision": 0,
+      "unused": 0,
+      "used": 0,
+      "waiting": 77
+    }
+  },
+  "scope": "112 within-stream revision comparisons, nine calibration results outside the common budget",
+  "seed_zero": {
+    "immediate": {
+      "detected": [
+        3,
+        6,
+        9,
+        11,
+        12,
+        null,
+        null,
+        null
+      ],
+      "score": {
+        "batches": 20,
+        "eventually": 5,
+        "groups_on_time": 1,
+        "same_revision": 1,
+        "unused": 0,
+        "used": 20,
+        "waiting": 13
+      },
+      "steps": [
+        [
+          "local_root"
+        ],
+        [
+          "owner_edit"
+        ],
+        [
+          "continuity"
+        ],
+        [
+          "same_name"
+        ],
+        [
+          "absent_root"
+        ],
+        [
+          "local_root"
+        ],
+        [
+          "owner_edit"
+        ],
+        [
+          "local_root"
+        ],
+        [
+          "owner_edit"
+        ],
+        [
+          "continuity"
+        ],
+        [
+          "same_name"
+        ],
+        [
+          "absent_root"
+        ],
+        [
+          "local_root"
+        ],
+        [
+          "owner_edit"
+        ],
+        [
+          "continuity"
+        ],
+        [
+          "same_name"
+        ],
+        [
+          "absent_root"
+        ],
+        [
+          "local_root"
+        ],
+        [
+          "owner_edit"
+        ],
+        [
+          "continuity"
+        ]
+      ]
+    },
+    "periodic": {
+      "detected": [
+        4,
+        8,
+        8,
+        12,
+        16,
+        null,
+        null,
+        null
+      ],
+      "score": {
+        "batches": 5,
+        "eventually": 5,
+        "groups_on_time": 1,
+        "same_revision": 1,
+        "unused": 0,
+        "used": 20,
+        "waiting": 20
+      },
+      "steps": [
+        [],
+        [],
+        [],
+        [
+          "local_root",
+          "owner_edit",
+          "continuity",
+          "same_name"
+        ],
+        [],
+        [],
+        [],
+        [
+          "absent_root",
+          "local_root",
+          "owner_edit",
+          "continuity"
+        ],
+        [],
+        [],
+        [],
+        [
+          "same_name",
+          "local_root",
+          "owner_edit",
+          "continuity"
+        ],
+        [],
+        [],
+        [],
+        [
+          "absent_root",
+          "local_root",
+          "owner_edit",
+          "continuity"
+        ],
+        [],
+        [],
+        [],
+        [
+          "same_name",
+          "local_root",
+          "owner_edit",
+          "continuity"
+        ]
+      ]
+    },
+    "triggered": {
+      "detected": [
+        5,
+        8,
+        8,
+        10,
+        12,
+        null,
+        null,
+        null
+      ],
+      "score": {
+        "batches": 11,
+        "eventually": 5,
+        "groups_on_time": 3,
+        "same_revision": 3,
+        "unused": 0,
+        "used": 20,
+        "waiting": 15
+      },
+      "steps": [
+        [
+          "local_root"
+        ],
+        [],
+        [],
+        [],
+        [
+          "owner_edit",
+          "continuity",
+          "same_name",
+          "absent_root"
+        ],
+        [],
+        [],
+        [
+          "local_root",
+          "owner_edit",
+          "continuity"
+        ],
+        [],
+        [
+          "same_name",
+          "local_root"
+        ],
+        [],
+        [
+          "absent_root",
+          "owner_edit"
+        ],
+        [
+          "continuity"
+        ],
+        [],
+        [
+          "local_root",
+          "same_name"
+        ],
+        [],
+        [
+          "owner_edit",
+          "absent_root"
+        ],
+        [
+          "continuity"
+        ],
+        [
+          "local_root"
+        ],
+        [
+          "same_name"
+        ]
+      ]
+    }
+  },
+  "sensitivity": {
+    "immediate_age": {
+      "batches": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "eventually": {
+        "high": 5,
+        "low": 5,
+        "mean": 5
+      },
+      "groups_on_time": {
+        "high": 4,
+        "low": 0,
+        "mean": 0.9375
+      },
+      "same_revision": {
+        "high": 4,
+        "low": 0,
+        "mean": 0.9375
+      },
+      "unused": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "used": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "waiting": {
+        "high": 27,
+        "low": 12,
+        "mean": 18.0547
+      }
+    },
+    "immediate_double": {
+      "batches": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "eventually": {
+        "high": 8,
+        "low": 5,
+        "mean": 6.4609
+      },
+      "groups_on_time": {
+        "high": 6,
+        "low": 2,
+        "mean": 3.8359
+      },
+      "same_revision": {
+        "high": 6,
+        "low": 2,
+        "mean": 3.8359
+      },
+      "unused": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "used": {
+        "high": 40,
+        "low": 40,
+        "mean": 40
+      },
+      "waiting": {
+        "high": 11,
+        "low": 4,
+        "mean": 7.6172
+      }
+    },
+    "periodic_age": {
+      "batches": {
+        "high": 5,
+        "low": 5,
+        "mean": 5
+      },
+      "eventually": {
+        "high": 5,
+        "low": 5,
+        "mean": 5
+      },
+      "groups_on_time": {
+        "high": 2,
+        "low": 0,
+        "mean": 1.582
+      },
+      "same_revision": {
+        "high": 2,
+        "low": 0,
+        "mean": 1.582
+      },
+      "unused": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "used": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "waiting": {
+        "high": 24,
+        "low": 16,
+        "mean": 19.7188
+      }
+    },
+    "periodic_double": {
+      "batches": {
+        "high": 5,
+        "low": 5,
+        "mean": 5
+      },
+      "eventually": {
+        "high": 8,
+        "low": 8,
+        "mean": 8
+      },
+      "groups_on_time": {
+        "high": 2,
+        "low": 2,
+        "mean": 2
+      },
+      "same_revision": {
+        "high": 2,
+        "low": 2,
+        "mean": 2
+      },
+      "unused": {
+        "high": 11,
+        "low": 11,
+        "mean": 11
+      },
+      "used": {
+        "high": 29,
+        "low": 29,
+        "mean": 29
+      },
+      "waiting": {
+        "high": 13,
+        "low": 13,
+        "mean": 13
+      }
+    },
+    "periodic_phase1": {
+      "batches": {
+        "high": 6,
+        "low": 6,
+        "mean": 6
+      },
+      "eventually": {
+        "high": 7,
+        "low": 5,
+        "mean": 5.6211
+      },
+      "groups_on_time": {
+        "high": 2,
+        "low": 0,
+        "mean": 1.0352
+      },
+      "same_revision": {
+        "high": 2,
+        "low": 0,
+        "mean": 1.0352
+      },
+      "unused": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "used": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "waiting": {
+        "high": 25,
+        "low": 11,
+        "mean": 16.9727
+      }
+    },
+    "periodic_phase2": {
+      "batches": {
+        "high": 6,
+        "low": 6,
+        "mean": 6
+      },
+      "eventually": {
+        "high": 6,
+        "low": 5,
+        "mean": 5.7344
+      },
+      "groups_on_time": {
+        "high": 1,
+        "low": 0,
+        "mean": 0.9727
+      },
+      "same_revision": {
+        "high": 1,
+        "low": 0,
+        "mean": 0.9727
+      },
+      "unused": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "used": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "waiting": {
+        "high": 22,
+        "low": 13,
+        "mean": 16.0312
+      }
+    },
+    "periodic_phase3": {
+      "batches": {
+        "high": 6,
+        "low": 6,
+        "mean": 6
+      },
+      "eventually": {
+        "high": 5,
+        "low": 5,
+        "mean": 5
+      },
+      "groups_on_time": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "same_revision": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "unused": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "used": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "waiting": {
+        "high": 23,
+        "low": 19,
+        "mean": 20.5156
+      }
+    },
+    "triggered_age": {
+      "batches": {
+        "high": 11,
+        "low": 11,
+        "mean": 11
+      },
+      "eventually": {
+        "high": 5,
+        "low": 5,
+        "mean": 5
+      },
+      "groups_on_time": {
+        "high": 5,
+        "low": 0,
+        "mean": 2.3477
+      },
+      "same_revision": {
+        "high": 5,
+        "low": 0,
+        "mean": 2.3477
+      },
+      "unused": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "used": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "waiting": {
+        "high": 23,
+        "low": 8,
+        "mean": 15.4023
+      }
+    },
+    "triggered_double": {
+      "batches": {
+        "high": 11,
+        "low": 11,
+        "mean": 11
+      },
+      "eventually": {
+        "high": 8,
+        "low": 5,
+        "mean": 6.7617
+      },
+      "groups_on_time": {
+        "high": 6,
+        "low": 4,
+        "mean": 4.7812
+      },
+      "same_revision": {
+        "high": 7,
+        "low": 4,
+        "mean": 5.1367
+      },
+      "unused": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "used": {
+        "high": 40,
+        "low": 40,
+        "mean": 40
+      },
+      "waiting": {
+        "high": 12,
+        "low": 1,
+        "mean": 7.1172
+      }
+    },
+    "triggered_threshold1": {
+      "batches": {
+        "high": 13,
+        "low": 13,
+        "mean": 13
+      },
+      "eventually": {
+        "high": 5,
+        "low": 5,
+        "mean": 5
+      },
+      "groups_on_time": {
+        "high": 5,
+        "low": 1,
+        "mean": 3.0078
+      },
+      "same_revision": {
+        "high": 5,
+        "low": 1,
+        "mean": 3.0078
+      },
+      "unused": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "used": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "waiting": {
+        "high": 18,
+        "low": 8,
+        "mean": 13.375
+      }
+    },
+    "triggered_threshold3": {
+      "batches": {
+        "high": 10,
+        "low": 10,
+        "mean": 10
+      },
+      "eventually": {
+        "high": 5,
+        "low": 5,
+        "mean": 5
+      },
+      "groups_on_time": {
+        "high": 4,
+        "low": 0,
+        "mean": 2.1953
+      },
+      "same_revision": {
+        "high": 4,
+        "low": 0,
+        "mean": 2.1953
+      },
+      "unused": {
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "used": {
+        "high": 20,
+        "low": 20,
+        "mean": 20
+      },
+      "waiting": {
+        "high": 25,
+        "low": 9,
+        "mean": 15.582
+      }
+    }
+  },
+  "signals": [
+    [
+      "absent_root",
+      "continuity",
+      "local_root",
+      "owner_edit",
+      "same_name"
+    ],
+    [],
+    [
+      "absent_root"
+    ],
+    [],
+    [
+      "local_root",
+      "owner_edit"
+    ],
+    [],
+    [],
+    [
+      "local_root",
+      "owner_edit"
+    ],
+    [
+      "local_root"
+    ],
+    [
+      "continuity",
+      "owner_edit",
+      "same_name"
+    ],
+    [],
+    [
+      "absent_root",
+      "local_root",
+      "owner_edit"
+    ],
+    [
+      "local_root",
+      "owner_edit"
+    ],
+    [],
+    [
+      "absent_root",
+      "continuity",
+      "local_root",
+      "owner_edit",
+      "same_name"
+    ],
+    [],
+    [
+      "absent_root",
+      "continuity",
+      "local_root",
+      "owner_edit",
+      "same_name"
+    ],
+    [
+      "absent_root",
+      "continuity",
+      "host@0.10.1",
+      "host@0.11.3",
+      "host@0.19.0",
+      "same_name"
+    ],
+    [
+      "continuity",
+      "finder",
+      "host@0.10.1",
+      "host@0.11.3",
+      "host@0.19.0",
+      "local_root",
+      "owner_edit"
+    ],
+    [
+      "absent_root",
+      "continuity",
+      "same_name"
+    ]
+  ],
+  "suppressed_alerts": [
+    {
+      "policies": {
+        "immediate": {
+          "batches": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 3,
+            "low": 1,
+            "mean": 2.3711
+          },
+          "same_revision": {
+            "high": 3,
+            "low": 1,
+            "mean": 2.3711
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 20,
+            "low": 15,
+            "mean": 17.2422
+          }
+        },
+        "periodic": {
+          "batches": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 2,
+            "low": 1,
+            "mean": 1.9688
+          },
+          "same_revision": {
+            "high": 2,
+            "low": 1,
+            "mean": 1.9688
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 24,
+            "low": 20,
+            "mean": 20.375
+          }
+        },
+        "triggered": {
+          "batches": {
+            "high": 11,
+            "low": 11,
+            "mean": 11
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 4,
+            "low": 4,
+            "mean": 4
+          },
+          "same_revision": {
+            "high": 4,
+            "low": 4,
+            "mean": 4
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 15,
+            "low": 12,
+            "mean": 14.1445
+          }
+        }
+      },
+      "sequence": 1,
+      "stream": "continuity"
+    },
+    {
+      "policies": {
+        "immediate": {
+          "batches": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 4,
+            "low": 1,
+            "mean": 2.207
+          },
+          "same_revision": {
+            "high": 4,
+            "low": 1,
+            "mean": 2.207
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 17,
+            "low": 9,
+            "mean": 13.1328
+          }
+        },
+        "periodic": {
+          "batches": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 2,
+            "low": 1,
+            "mean": 1.7773
+          },
+          "same_revision": {
+            "high": 2,
+            "low": 1,
+            "mean": 1.7773
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 20,
+            "low": 16,
+            "mean": 18.2344
+          }
+        },
+        "triggered": {
+          "batches": {
+            "high": 11,
+            "low": 11,
+            "mean": 11
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 5,
+            "low": 2,
+            "mean": 3.8555
+          },
+          "same_revision": {
+            "high": 5,
+            "low": 2,
+            "mean": 3.8555
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 18,
+            "low": 8,
+            "mean": 12.0312
+          }
+        }
+      },
+      "sequence": 5,
+      "stream": "local_root"
+    },
+    {
+      "policies": {
+        "immediate": {
+          "batches": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 4,
+            "low": 0,
+            "mean": 1.8281
+          },
+          "same_revision": {
+            "high": 4,
+            "low": 0,
+            "mean": 1.8281
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 20,
+            "low": 11,
+            "mean": 16.1289
+          }
+        },
+        "periodic": {
+          "batches": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 2,
+            "low": 1,
+            "mean": 1.7773
+          },
+          "same_revision": {
+            "high": 2,
+            "low": 1,
+            "mean": 1.7773
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 20,
+            "low": 16,
+            "mean": 18.2344
+          }
+        },
+        "triggered": {
+          "batches": {
+            "high": 11,
+            "low": 11,
+            "mean": 11
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 4,
+            "low": 0,
+            "mean": 1.9492
+          },
+          "same_revision": {
+            "high": 4,
+            "low": 0,
+            "mean": 1.9492
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 24,
+            "low": 9,
+            "mean": 15.9492
+          }
+        }
+      },
+      "sequence": 8,
+      "stream": "owner_edit"
+    },
+    {
+      "policies": {
+        "immediate": {
+          "batches": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 3,
+            "low": 1,
+            "mean": 1.9492
+          },
+          "same_revision": {
+            "high": 3,
+            "low": 1,
+            "mean": 1.9492
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 21,
+            "low": 14,
+            "mean": 16.6875
+          }
+        },
+        "periodic": {
+          "batches": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 2,
+            "low": 2,
+            "mean": 2
+          },
+          "same_revision": {
+            "high": 2,
+            "low": 2,
+            "mean": 2
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 24,
+            "low": 20,
+            "mean": 20.6094
+          }
+        },
+        "triggered": {
+          "batches": {
+            "high": 11,
+            "low": 11,
+            "mean": 11
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 4,
+            "low": 2,
+            "mean": 3.0352
+          },
+          "same_revision": {
+            "high": 4,
+            "low": 2,
+            "mean": 3.0352
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 20,
+            "low": 13,
+            "mean": 16.6641
+          }
+        }
+      },
+      "sequence": 10,
+      "stream": "same_name"
+    },
+    {
+      "policies": {
+        "immediate": {
+          "batches": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 3,
+            "low": 0,
+            "mean": 1.4219
+          },
+          "same_revision": {
+            "high": 3,
+            "low": 0,
+            "mean": 1.4219
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 19,
+            "low": 12,
+            "mean": 15.2148
+          }
+        },
+        "periodic": {
+          "batches": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 1,
+            "low": 1,
+            "mean": 1
+          },
+          "same_revision": {
+            "high": 1,
+            "low": 1,
+            "mean": 1
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 24,
+            "low": 20,
+            "mean": 20.6094
+          }
+        },
+        "triggered": {
+          "batches": {
+            "high": 11,
+            "low": 11,
+            "mean": 11
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 4,
+            "low": 1,
+            "mean": 2.8906
+          },
+          "same_revision": {
+            "high": 4,
+            "low": 1,
+            "mean": 2.8906
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 20,
+            "low": 11,
+            "mean": 14.9531
+          }
+        }
+      },
+      "sequence": 12,
+      "stream": "absent_root"
+    },
+    {
+      "policies": {
+        "immediate": {
+          "batches": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 4,
+            "low": 1,
+            "mean": 2.4219
+          },
+          "same_revision": {
+            "high": 4,
+            "low": 1,
+            "mean": 2.4219
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 16,
+            "low": 9,
+            "mean": 12.2148
+          }
+        },
+        "periodic": {
+          "batches": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 2,
+            "low": 1,
+            "mean": 1.7773
+          },
+          "same_revision": {
+            "high": 2,
+            "low": 1,
+            "mean": 1.7773
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 20,
+            "low": 16,
+            "mean": 18.2344
+          }
+        },
+        "triggered": {
+          "batches": {
+            "high": 11,
+            "low": 11,
+            "mean": 11
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 5,
+            "low": 2,
+            "mean": 3.8555
+          },
+          "same_revision": {
+            "high": 5,
+            "low": 2,
+            "mean": 3.8555
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 18,
+            "low": 8,
+            "mean": 12.0312
+          }
+        }
+      },
+      "sequence": 18,
+      "stream": "host@0.11.3"
+    },
+    {
+      "policies": {
+        "immediate": {
+          "batches": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 4,
+            "low": 1,
+            "mean": 2.4219
+          },
+          "same_revision": {
+            "high": 4,
+            "low": 1,
+            "mean": 2.4219
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 16,
+            "low": 9,
+            "mean": 12.2148
+          }
+        },
+        "periodic": {
+          "batches": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 2,
+            "low": 1,
+            "mean": 1.7773
+          },
+          "same_revision": {
+            "high": 2,
+            "low": 1,
+            "mean": 1.7773
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 20,
+            "low": 16,
+            "mean": 18.2344
+          }
+        },
+        "triggered": {
+          "batches": {
+            "high": 11,
+            "low": 11,
+            "mean": 11
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 5,
+            "low": 2,
+            "mean": 3.8555
+          },
+          "same_revision": {
+            "high": 5,
+            "low": 2,
+            "mean": 3.8555
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 18,
+            "low": 8,
+            "mean": 12.0312
+          }
+        }
+      },
+      "sequence": 18,
+      "stream": "host@0.19.0"
+    },
+    {
+      "policies": {
+        "immediate": {
+          "batches": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 4,
+            "low": 1,
+            "mean": 2.4219
+          },
+          "same_revision": {
+            "high": 4,
+            "low": 1,
+            "mean": 2.4219
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 16,
+            "low": 9,
+            "mean": 12.2148
+          }
+        },
+        "periodic": {
+          "batches": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 2,
+            "low": 1,
+            "mean": 1.7773
+          },
+          "same_revision": {
+            "high": 2,
+            "low": 1,
+            "mean": 1.7773
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 20,
+            "low": 16,
+            "mean": 18.2344
+          }
+        },
+        "triggered": {
+          "batches": {
+            "high": 11,
+            "low": 11,
+            "mean": 11
+          },
+          "eventually": {
+            "high": 5,
+            "low": 5,
+            "mean": 5
+          },
+          "groups_on_time": {
+            "high": 5,
+            "low": 2,
+            "mean": 3.8555
+          },
+          "same_revision": {
+            "high": 5,
+            "low": 2,
+            "mean": 3.8555
+          },
+          "unused": {
+            "high": 0,
+            "low": 0,
+            "mean": 0
+          },
+          "used": {
+            "high": 20,
+            "low": 20,
+            "mean": 20
+          },
+          "waiting": {
+            "high": 18,
+            "low": 8,
+            "mean": 12.0312
+          }
+        }
+      },
+      "sequence": 19,
+      "stream": "finder"
+    }
+  ]
+}

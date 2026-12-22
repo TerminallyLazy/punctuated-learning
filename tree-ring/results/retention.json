@@ -1,0 +1,368 @@
+{
+  "audit": {
+    "sessions": 23867,
+    "turns": 246750,
+    "questions_with_duplicate_session_id": 13,
+    "sessions_later_by_clock": 1475,
+    "answerable": 470,
+    "answerable_labels_agree": 438,
+    "answerable_marked_later_by_clock": 40,
+    "marked_turns": 886,
+    "unanswerable": 30
+  },
+  "maximum_age": 286,
+  "all": [
+    {
+      "days": 1,
+      "questions": 470,
+      "all_marked": 102,
+      "marked_kept": 249,
+      "fraction_characters": 0.228858
+    },
+    {
+      "days": 7,
+      "questions": 470,
+      "all_marked": 219,
+      "marked_kept": 485,
+      "fraction_characters": 0.533247
+    },
+    {
+      "days": 30,
+      "questions": 470,
+      "all_marked": 393,
+      "marked_kept": 774,
+      "fraction_characters": 0.851214
+    },
+    {
+      "days": 90,
+      "questions": 470,
+      "all_marked": 432,
+      "marked_kept": 842,
+      "fraction_characters": 0.951936
+    },
+    {
+      "days": 180,
+      "questions": 470,
+      "all_marked": 458,
+      "marked_kept": 873,
+      "fraction_characters": 0.989352
+    },
+    {
+      "days": null,
+      "questions": 470,
+      "all_marked": 470,
+      "marked_kept": 886,
+      "fraction_characters": 1.0
+    }
+  ],
+  "aligned": [
+    {
+      "days": 1,
+      "questions": 438,
+      "all_marked": 91,
+      "marked_kept": 224,
+      "fraction_characters": 0.21929
+    },
+    {
+      "days": 7,
+      "questions": 438,
+      "all_marked": 204,
+      "marked_kept": 453,
+      "fraction_characters": 0.536833
+    },
+    {
+      "days": 30,
+      "questions": 438,
+      "all_marked": 364,
+      "marked_kept": 723,
+      "fraction_characters": 0.856723
+    },
+    {
+      "days": 90,
+      "questions": 438,
+      "all_marked": 400,
+      "marked_kept": 788,
+      "fraction_characters": 0.949649
+    },
+    {
+      "days": 180,
+      "questions": 438,
+      "all_marked": 426,
+      "marked_kept": 819,
+      "fraction_characters": 0.988571
+    },
+    {
+      "days": null,
+      "questions": 438,
+      "all_marked": 438,
+      "marked_kept": 832,
+      "fraction_characters": 1.0
+    }
+  ],
+  "by_type": {
+    "knowledge-update": [
+      {
+        "days": 1,
+        "questions": 72,
+        "all_marked": 0,
+        "marked_kept": 4,
+        "fraction_characters": 0.035881
+      },
+      {
+        "days": 7,
+        "questions": 72,
+        "all_marked": 0,
+        "marked_kept": 15,
+        "fraction_characters": 0.133531
+      },
+      {
+        "days": 30,
+        "questions": 72,
+        "all_marked": 28,
+        "marked_kept": 94,
+        "fraction_characters": 0.524935
+      },
+      {
+        "days": 90,
+        "questions": 72,
+        "all_marked": 44,
+        "marked_kept": 115,
+        "fraction_characters": 0.820996
+      },
+      {
+        "days": 180,
+        "questions": 72,
+        "all_marked": 62,
+        "marked_kept": 134,
+        "fraction_characters": 0.950425
+      },
+      {
+        "days": null,
+        "questions": 72,
+        "all_marked": 72,
+        "marked_kept": 144,
+        "fraction_characters": 1.0
+      }
+    ],
+    "multi-session": [
+      {
+        "days": 1,
+        "questions": 121,
+        "all_marked": 28,
+        "marked_kept": 106,
+        "fraction_characters": 0.296935
+      },
+      {
+        "days": 7,
+        "questions": 121,
+        "all_marked": 58,
+        "marked_kept": 231,
+        "fraction_characters": 0.710542
+      },
+      {
+        "days": 30,
+        "questions": 121,
+        "all_marked": 121,
+        "marked_kept": 323,
+        "fraction_characters": 1.0
+      },
+      {
+        "days": 90,
+        "questions": 121,
+        "all_marked": 121,
+        "marked_kept": 323,
+        "fraction_characters": 1.0
+      },
+      {
+        "days": 180,
+        "questions": 121,
+        "all_marked": 121,
+        "marked_kept": 323,
+        "fraction_characters": 1.0
+      },
+      {
+        "days": null,
+        "questions": 121,
+        "all_marked": 121,
+        "marked_kept": 323,
+        "fraction_characters": 1.0
+      }
+    ],
+    "single-session-assistant": [
+      {
+        "days": 1,
+        "questions": 56,
+        "all_marked": 7,
+        "marked_kept": 7,
+        "fraction_characters": 0.09847
+      },
+      {
+        "days": 7,
+        "questions": 56,
+        "all_marked": 39,
+        "marked_kept": 39,
+        "fraction_characters": 0.63306
+      },
+      {
+        "days": 30,
+        "questions": 56,
+        "all_marked": 56,
+        "marked_kept": 56,
+        "fraction_characters": 1.0
+      },
+      {
+        "days": 90,
+        "questions": 56,
+        "all_marked": 56,
+        "marked_kept": 56,
+        "fraction_characters": 1.0
+      },
+      {
+        "days": 180,
+        "questions": 56,
+        "all_marked": 56,
+        "marked_kept": 56,
+        "fraction_characters": 1.0
+      },
+      {
+        "days": null,
+        "questions": 56,
+        "all_marked": 56,
+        "marked_kept": 56,
+        "fraction_characters": 1.0
+      }
+    ],
+    "single-session-preference": [
+      {
+        "days": 1,
+        "questions": 30,
+        "all_marked": 4,
+        "marked_kept": 6,
+        "fraction_characters": 0.129071
+      },
+      {
+        "days": 7,
+        "questions": 30,
+        "all_marked": 20,
+        "marked_kept": 30,
+        "fraction_characters": 0.657447
+      },
+      {
+        "days": 30,
+        "questions": 30,
+        "all_marked": 30,
+        "marked_kept": 44,
+        "fraction_characters": 1.0
+      },
+      {
+        "days": 90,
+        "questions": 30,
+        "all_marked": 30,
+        "marked_kept": 44,
+        "fraction_characters": 1.0
+      },
+      {
+        "days": 180,
+        "questions": 30,
+        "all_marked": 30,
+        "marked_kept": 44,
+        "fraction_characters": 1.0
+      },
+      {
+        "days": null,
+        "questions": 30,
+        "all_marked": 30,
+        "marked_kept": 44,
+        "fraction_characters": 1.0
+      }
+    ],
+    "single-session-user": [
+      {
+        "days": 1,
+        "questions": 64,
+        "all_marked": 9,
+        "marked_kept": 10,
+        "fraction_characters": 0.088528
+      },
+      {
+        "days": 7,
+        "questions": 64,
+        "all_marked": 40,
+        "marked_kept": 42,
+        "fraction_characters": 0.62845
+      },
+      {
+        "days": 30,
+        "questions": 64,
+        "all_marked": 64,
+        "marked_kept": 66,
+        "fraction_characters": 1.0
+      },
+      {
+        "days": 90,
+        "questions": 64,
+        "all_marked": 64,
+        "marked_kept": 66,
+        "fraction_characters": 1.0
+      },
+      {
+        "days": 180,
+        "questions": 64,
+        "all_marked": 64,
+        "marked_kept": 66,
+        "fraction_characters": 1.0
+      },
+      {
+        "days": null,
+        "questions": 64,
+        "all_marked": 64,
+        "marked_kept": 66,
+        "fraction_characters": 1.0
+      }
+    ],
+    "temporal-reasoning": [
+      {
+        "days": 1,
+        "questions": 127,
+        "all_marked": 54,
+        "marked_kept": 116,
+        "fraction_characters": 0.4252
+      },
+      {
+        "days": 7,
+        "questions": 127,
+        "all_marked": 62,
+        "marked_kept": 128,
+        "fraction_characters": 0.469101
+      },
+      {
+        "days": 30,
+        "questions": 127,
+        "all_marked": 94,
+        "marked_kept": 191,
+        "fraction_characters": 0.718203
+      },
+      {
+        "days": 90,
+        "questions": 127,
+        "all_marked": 117,
+        "marked_kept": 238,
+        "fraction_characters": 0.923446
+      },
+      {
+        "days": 180,
+        "questions": 127,
+        "all_marked": 125,
+        "marked_kept": 250,
+        "fraction_characters": 0.988662
+      },
+      {
+        "days": null,
+        "questions": 127,
+        "all_marked": 127,
+        "marked_kept": 253,
+        "fraction_characters": 1.0
+      }
+    ]
+  }
+}

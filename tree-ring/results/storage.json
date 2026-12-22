@@ -1,0 +1,1031 @@
+{
+  "sizes": {
+    "8192": {
+      "newest": {
+        "n": 470,
+        "surviving": 20,
+        "read": 19,
+        "mean_kept": 39.69,
+        "mean_used": 8188.24,
+        "proportion": 0.071989,
+        "mean_read": 2039.93,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 1,
+            "read": 1,
+            "mean_kept": 40.38,
+            "mean_used": 8188.44,
+            "proportion": 0.071952,
+            "mean_read": 2039.94
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 0,
+            "read": 0,
+            "mean_kept": 38.62,
+            "mean_used": 8187.92,
+            "proportion": 0.07204,
+            "mean_read": 2038.45
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 6,
+            "read": 6,
+            "mean_kept": 38.8,
+            "mean_used": 8188.07,
+            "proportion": 0.071868,
+            "mean_read": 2041.11
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 3,
+            "read": 3,
+            "mean_kept": 43.33,
+            "mean_used": 8188.87,
+            "proportion": 0.071798,
+            "mean_read": 2040.93
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 6,
+            "read": 6,
+            "mean_kept": 39.78,
+            "mean_used": 8188.73,
+            "proportion": 0.072161,
+            "mean_read": 2039.52
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 4,
+            "read": 3,
+            "mean_kept": 39.8,
+            "mean_used": 8188.11,
+            "proportion": 0.071972,
+            "mean_read": 2040.77
+          }
+        }
+      },
+      "sessions": {
+        "n": 470,
+        "surviving": 8,
+        "read": 8,
+        "mean_kept": 26.22,
+        "mean_used": 8188.11,
+        "proportion": 0.071987,
+        "mean_read": 2023.28,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 0,
+            "read": 0,
+            "mean_kept": 26.35,
+            "mean_used": 8188.32,
+            "proportion": 0.071951,
+            "mean_read": 2023.22
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 0,
+            "read": 0,
+            "mean_kept": 26.28,
+            "mean_used": 8188.26,
+            "proportion": 0.072043,
+            "mean_read": 2022.63
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 8,
+            "read": 8,
+            "mean_kept": 26.66,
+            "mean_used": 8188.62,
+            "proportion": 0.071873,
+            "mean_read": 2022.14
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 0,
+            "read": 0,
+            "mean_kept": 25.93,
+            "mean_used": 8187.6,
+            "proportion": 0.071787,
+            "mean_read": 2025.9
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 0,
+            "read": 0,
+            "mean_kept": 25.92,
+            "mean_used": 8188.52,
+            "proportion": 0.072159,
+            "mean_read": 2026.25
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 0,
+            "read": 0,
+            "mean_kept": 26.1,
+            "mean_used": 8187.55,
+            "proportion": 0.071967,
+            "mean_read": 2022.32
+          }
+        }
+      },
+      "bands": {
+        "n": 470,
+        "surviving": 20,
+        "read": 18,
+        "mean_kept": 38.72,
+        "mean_used": 8188.23,
+        "proportion": 0.071988,
+        "mean_read": 2038.63,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 0,
+            "read": 0,
+            "mean_kept": 37.36,
+            "mean_used": 8188.14,
+            "proportion": 0.071949,
+            "mean_read": 2040.6
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 1,
+            "read": 1,
+            "mean_kept": 37.35,
+            "mean_used": 8187.83,
+            "proportion": 0.072039,
+            "mean_read": 2036.65
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 3,
+            "read": 3,
+            "mean_kept": 39.12,
+            "mean_used": 8188.64,
+            "proportion": 0.071873,
+            "mean_read": 2033.12
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 5,
+            "read": 5,
+            "mean_kept": 40.23,
+            "mean_used": 8189.03,
+            "proportion": 0.0718,
+            "mean_read": 2041
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 9,
+            "read": 8,
+            "mean_kept": 39.61,
+            "mean_used": 8188.41,
+            "proportion": 0.072158,
+            "mean_read": 2039.23
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 2,
+            "read": 1,
+            "mean_kept": 39.82,
+            "mean_used": 8188.19,
+            "proportion": 0.071972,
+            "mean_read": 2040.98
+          }
+        }
+      },
+      "speaker": {
+        "n": 470,
+        "surviving": 141,
+        "read": 135,
+        "mean_kept": 131.06,
+        "mean_used": 8187.91,
+        "proportion": 0.071986,
+        "mean_read": 2043.52,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 11,
+            "read": 11,
+            "mean_kept": 129.61,
+            "mean_used": 8187.97,
+            "proportion": 0.071948,
+            "mean_read": 2043.78
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 27,
+            "read": 26,
+            "mean_kept": 131.82,
+            "mean_used": 8187.63,
+            "proportion": 0.072038,
+            "mean_read": 2043.57
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 3,
+            "read": 3,
+            "mean_kept": 127.43,
+            "mean_used": 8187.86,
+            "proportion": 0.071866,
+            "mean_read": 2042.98
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 20,
+            "read": 20,
+            "mean_kept": 134.23,
+            "mean_used": 8188,
+            "proportion": 0.071791,
+            "mean_read": 2043.77
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 34,
+            "read": 33,
+            "mean_kept": 132.27,
+            "mean_used": 8188.38,
+            "proportion": 0.072158,
+            "mean_read": 2043.7
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 46,
+            "read": 42,
+            "mean_kept": 131.39,
+            "mean_used": 8187.93,
+            "proportion": 0.07197,
+            "mean_read": 2043.42
+          }
+        }
+      },
+      "both": {
+        "n": 470,
+        "surviving": 140,
+        "read": 134,
+        "mean_kept": 123.48,
+        "mean_used": 8188.06,
+        "proportion": 0.071987,
+        "mean_read": 2042.94,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 4,
+            "read": 4,
+            "mean_kept": 98.56,
+            "mean_used": 8188.62,
+            "proportion": 0.071954,
+            "mean_read": 2043.42
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 34,
+            "read": 33,
+            "mean_kept": 130.74,
+            "mean_used": 8187.53,
+            "proportion": 0.072037,
+            "mean_read": 2044.07
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 3,
+            "read": 3,
+            "mean_kept": 127.8,
+            "mean_used": 8188.45,
+            "proportion": 0.071872,
+            "mean_read": 2035.77
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 18,
+            "read": 17,
+            "mean_kept": 130.2,
+            "mean_used": 8188.5,
+            "proportion": 0.071795,
+            "mean_read": 2044.93
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 43,
+            "read": 43,
+            "mean_kept": 133.78,
+            "mean_used": 8188.09,
+            "proportion": 0.072156,
+            "mean_read": 2043.88
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 38,
+            "read": 34,
+            "mean_kept": 122.02,
+            "mean_used": 8187.97,
+            "proportion": 0.07197,
+            "mean_read": 2043.82
+          }
+        }
+      }
+    },
+    "32768": {
+      "newest": {
+        "n": 470,
+        "surviving": 90,
+        "read": 77,
+        "mean_kept": 145.2,
+        "mean_used": 32764.23,
+        "proportion": 0.288054,
+        "mean_read": 2043.42,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 4,
+            "read": 4,
+            "mean_kept": 145.06,
+            "mean_used": 32764.31,
+            "proportion": 0.287901,
+            "mean_read": 2043.69
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 7,
+            "read": 5,
+            "mean_kept": 144.03,
+            "mean_used": 32763.89,
+            "proportion": 0.288268,
+            "mean_read": 2043.13
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 21,
+            "read": 21,
+            "mean_kept": 146.14,
+            "mean_used": 32764.62,
+            "proportion": 0.287581,
+            "mean_read": 2043.73
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 12,
+            "read": 8,
+            "mean_kept": 146.2,
+            "mean_used": 32763.87,
+            "proportion": 0.287267,
+            "mean_read": 2044.5
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 25,
+            "read": 23,
+            "mean_kept": 146.69,
+            "mean_used": 32764.64,
+            "proportion": 0.288731,
+            "mean_read": 2043.77
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 21,
+            "read": 16,
+            "mean_kept": 145,
+            "mean_used": 32764.23,
+            "proportion": 0.28799,
+            "mean_read": 2042.97
+          }
+        }
+      },
+      "sessions": {
+        "n": 470,
+        "surviving": 27,
+        "read": 26,
+        "mean_kept": 128.2,
+        "mean_used": 32763.83,
+        "proportion": 0.28805,
+        "mean_read": 2043.87,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 0,
+            "read": 0,
+            "mean_kept": 127.19,
+            "mean_used": 32764.42,
+            "proportion": 0.287902,
+            "mean_read": 2043.6
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 0,
+            "read": 0,
+            "mean_kept": 127.4,
+            "mean_used": 32763.63,
+            "proportion": 0.288266,
+            "mean_read": 2043.31
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 23,
+            "read": 22,
+            "mean_kept": 129.54,
+            "mean_used": 32764.27,
+            "proportion": 0.287578,
+            "mean_read": 2043.27
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 0,
+            "read": 0,
+            "mean_kept": 127.87,
+            "mean_used": 32764.33,
+            "proportion": 0.287271,
+            "mean_read": 2045.23
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 2,
+            "read": 2,
+            "mean_kept": 130.72,
+            "mean_used": 32763.59,
+            "proportion": 0.288722,
+            "mean_read": 2044.52
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 2,
+            "read": 2,
+            "mean_kept": 127.76,
+            "mean_used": 32763.51,
+            "proportion": 0.287984,
+            "mean_read": 2044.17
+          }
+        }
+      },
+      "bands": {
+        "n": 470,
+        "surviving": 86,
+        "read": 74,
+        "mean_kept": 144.91,
+        "mean_used": 32763.99,
+        "proportion": 0.288051,
+        "mean_read": 2043.26,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 5,
+            "read": 5,
+            "mean_kept": 144.83,
+            "mean_used": 32764.04,
+            "proportion": 0.287898,
+            "mean_read": 2043.57
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 11,
+            "read": 7,
+            "mean_kept": 142.37,
+            "mean_used": 32764.26,
+            "proportion": 0.288272,
+            "mean_read": 2043.5
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 17,
+            "read": 17,
+            "mean_kept": 144.41,
+            "mean_used": 32763.66,
+            "proportion": 0.287573,
+            "mean_read": 2042.61
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 9,
+            "read": 6,
+            "mean_kept": 147.27,
+            "mean_used": 32762.87,
+            "proportion": 0.287258,
+            "mean_read": 2043.97
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 26,
+            "read": 25,
+            "mean_kept": 148.14,
+            "mean_used": 32764.3,
+            "proportion": 0.288728,
+            "mean_read": 2043.16
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 18,
+            "read": 14,
+            "mean_kept": 145.4,
+            "mean_used": 32763.95,
+            "proportion": 0.287988,
+            "mean_read": 2043.02
+          }
+        }
+      },
+      "speaker": {
+        "n": 470,
+        "surviving": 429,
+        "read": 362,
+        "mean_kept": 288.87,
+        "mean_used": 32757.21,
+        "proportion": 0.287992,
+        "mean_read": 2044.5,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 72,
+            "read": 71,
+            "mean_kept": 286.85,
+            "mean_used": 32756.18,
+            "proportion": 0.287829,
+            "mean_read": 2045.19
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 120,
+            "read": 86,
+            "mean_kept": 286.15,
+            "mean_used": 32756.2,
+            "proportion": 0.288201,
+            "mean_read": 2044.26
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 17,
+            "read": 17,
+            "mean_kept": 292.34,
+            "mean_used": 32759.38,
+            "proportion": 0.287535,
+            "mean_read": 2044.57
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 30,
+            "read": 21,
+            "mean_kept": 289.13,
+            "mean_used": 32756.83,
+            "proportion": 0.287205,
+            "mean_read": 2045.57
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 63,
+            "read": 60,
+            "mean_kept": 292.91,
+            "mean_used": 32760.52,
+            "proportion": 0.288695,
+            "mean_read": 2043.94
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 127,
+            "read": 107,
+            "mean_kept": 288.99,
+            "mean_used": 32756.24,
+            "proportion": 0.28792,
+            "mean_read": 2044.35
+          }
+        }
+      },
+      "both": {
+        "n": 470,
+        "surviving": 369,
+        "read": 309,
+        "mean_kept": 272.15,
+        "mean_used": 32759.82,
+        "proportion": 0.288015,
+        "mean_read": 2044.14,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 44,
+            "read": 43,
+            "mean_kept": 258,
+            "mean_used": 32759.99,
+            "proportion": 0.287863,
+            "mean_read": 2044.69
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 107,
+            "read": 74,
+            "mean_kept": 273.35,
+            "mean_used": 32759.6,
+            "proportion": 0.288231,
+            "mean_read": 2043.92
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 14,
+            "read": 14,
+            "mean_kept": 272.2,
+            "mean_used": 32760.86,
+            "proportion": 0.287548,
+            "mean_read": 2044.18
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 30,
+            "read": 25,
+            "mean_kept": 272.47,
+            "mean_used": 32760.23,
+            "proportion": 0.287235,
+            "mean_read": 2044.63
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 59,
+            "read": 56,
+            "mean_kept": 276.88,
+            "mean_used": 32761.45,
+            "proportion": 0.288703,
+            "mean_read": 2043.91
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 115,
+            "read": 97,
+            "mean_kept": 276.54,
+            "mean_used": 32758.54,
+            "proportion": 0.28794,
+            "mean_read": 2044.02
+          }
+        }
+      }
+    },
+    "65536": {
+      "newest": {
+        "n": 470,
+        "surviving": 194,
+        "read": 154,
+        "mean_kept": 287.74,
+        "mean_used": 65531.47,
+        "proportion": 0.576133,
+        "mean_read": 2044.16,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 14,
+            "read": 14,
+            "mean_kept": 285.88,
+            "mean_used": 65531.4,
+            "proportion": 0.575826,
+            "mean_read": 2043.62
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 31,
+            "read": 18,
+            "mean_kept": 285.95,
+            "mean_used": 65531.4,
+            "proportion": 0.576569,
+            "mean_read": 2044.2
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 38,
+            "read": 37,
+            "mean_kept": 292.27,
+            "mean_used": 65531.07,
+            "proportion": 0.575179,
+            "mean_read": 2044.88
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 21,
+            "read": 15,
+            "mean_kept": 287.1,
+            "mean_used": 65530.97,
+            "proportion": 0.574562,
+            "mean_read": 2044.3
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 38,
+            "read": 34,
+            "mean_kept": 291.16,
+            "mean_used": 65531.88,
+            "proportion": 0.577485,
+            "mean_read": 2044.27
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 52,
+            "read": 36,
+            "mean_kept": 286.94,
+            "mean_used": 65531.65,
+            "proportion": 0.576008,
+            "mean_read": 2044.02
+          }
+        }
+      },
+      "sessions": {
+        "n": 470,
+        "surviving": 72,
+        "read": 67,
+        "mean_kept": 283.47,
+        "mean_used": 65531.43,
+        "proportion": 0.576133,
+        "mean_read": 2044.33,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 3,
+            "read": 3,
+            "mean_kept": 282.36,
+            "mean_used": 65531.86,
+            "proportion": 0.57583,
+            "mean_read": 2044.24
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 4,
+            "read": 3,
+            "mean_kept": 281.56,
+            "mean_used": 65531.15,
+            "proportion": 0.576566,
+            "mean_read": 2043.74
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 41,
+            "read": 39,
+            "mean_kept": 287.54,
+            "mean_used": 65531.7,
+            "proportion": 0.575184,
+            "mean_read": 2044.29
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 1,
+            "read": 1,
+            "mean_kept": 283.97,
+            "mean_used": 65532.13,
+            "proportion": 0.574573,
+            "mean_read": 2045.33
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 15,
+            "read": 14,
+            "mean_kept": 288.45,
+            "mean_used": 65530.88,
+            "proportion": 0.577476,
+            "mean_read": 2044.77
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 8,
+            "read": 7,
+            "mean_kept": 281.48,
+            "mean_used": 65531.44,
+            "proportion": 0.576006,
+            "mean_read": 2044.5
+          }
+        }
+      },
+      "bands": {
+        "n": 470,
+        "surviving": 190,
+        "read": 153,
+        "mean_kept": 286.85,
+        "mean_used": 65531.57,
+        "proportion": 0.576134,
+        "mean_read": 2043.78,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 11,
+            "read": 11,
+            "mean_kept": 285.5,
+            "mean_used": 65531.46,
+            "proportion": 0.575826,
+            "mean_read": 2043.9
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 36,
+            "read": 23,
+            "mean_kept": 283.83,
+            "mean_used": 65531.26,
+            "proportion": 0.576567,
+            "mean_read": 2043.5
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 32,
+            "read": 32,
+            "mean_kept": 292.11,
+            "mean_used": 65531.61,
+            "proportion": 0.575184,
+            "mean_read": 2044.62
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 22,
+            "read": 15,
+            "mean_kept": 285.93,
+            "mean_used": 65531.47,
+            "proportion": 0.574567,
+            "mean_read": 2044.2
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 46,
+            "read": 44,
+            "mean_kept": 291.55,
+            "mean_used": 65532.12,
+            "proportion": 0.577487,
+            "mean_read": 2042.94
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 43,
+            "read": 28,
+            "mean_kept": 286.01,
+            "mean_used": 65531.67,
+            "proportion": 0.576008,
+            "mean_read": 2043.94
+          }
+        }
+      },
+      "speaker": {
+        "n": 470,
+        "surviving": 450,
+        "read": 358,
+        "mean_kept": 372.0,
+        "mean_used": 65519.08,
+        "proportion": 0.576025,
+        "mean_read": 2044.37,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 72,
+            "read": 69,
+            "mean_kept": 369.06,
+            "mean_used": 65519.46,
+            "proportion": 0.575721,
+            "mean_read": 2044.04
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 121,
+            "read": 72,
+            "mean_kept": 369.23,
+            "mean_used": 65518.64,
+            "proportion": 0.576456,
+            "mean_read": 2044.72
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 36,
+            "read": 35,
+            "mean_kept": 378.61,
+            "mean_used": 65519.52,
+            "proportion": 0.575077,
+            "mean_read": 2044.82
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 30,
+            "read": 20,
+            "mean_kept": 369.43,
+            "mean_used": 65519.17,
+            "proportion": 0.574459,
+            "mean_read": 2044.5
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 64,
+            "read": 60,
+            "mean_kept": 377.14,
+            "mean_used": 65522.94,
+            "proportion": 0.577406,
+            "mean_read": 2044.17
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 127,
+            "read": 102,
+            "mean_kept": 371.39,
+            "mean_used": 65517.13,
+            "proportion": 0.57588,
+            "mean_read": 2044.08
+          }
+        }
+      },
+      "both": {
+        "n": 470,
+        "surviving": 440,
+        "read": 355,
+        "mean_kept": 371.37,
+        "mean_used": 65520.07,
+        "proportion": 0.576033,
+        "mean_read": 2044.61,
+        "by_type": {
+          "knowledge-update": {
+            "n": 72,
+            "surviving": 72,
+            "read": 69,
+            "mean_kept": 369.03,
+            "mean_used": 65517.75,
+            "proportion": 0.575706,
+            "mean_read": 2044.54
+          },
+          "multi-session": {
+            "n": 121,
+            "surviving": 120,
+            "read": 76,
+            "mean_kept": 367.6,
+            "mean_used": 65521.31,
+            "proportion": 0.57648,
+            "mean_read": 2044.96
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "surviving": 28,
+            "read": 28,
+            "mean_kept": 375.61,
+            "mean_used": 65523.27,
+            "proportion": 0.57511,
+            "mean_read": 2044.96
+          },
+          "single-session-preference": {
+            "n": 30,
+            "surviving": 30,
+            "read": 21,
+            "mean_kept": 372,
+            "mean_used": 65518.93,
+            "proportion": 0.574457,
+            "mean_read": 2044.43
+          },
+          "single-session-user": {
+            "n": 64,
+            "surviving": 63,
+            "read": 60,
+            "mean_kept": 377.73,
+            "mean_used": 65518.84,
+            "proportion": 0.57737,
+            "mean_read": 2044.66
+          },
+          "temporal-reasoning": {
+            "n": 127,
+            "surviving": 127,
+            "read": 101,
+            "mean_kept": 371.05,
+            "mean_used": 65519.67,
+            "proportion": 0.575903,
+            "mean_read": 2044.2
+          }
+        }
+      }
+    }
+  },
+  "primary_paired": {
+    "bands minus newest": {
+      "surviving": {
+        "gains": 35,
+        "losses": 39,
+        "ties": 396,
+        "difference_pp": -0.851,
+        "interval_pp": [
+          -4.468,
+          2.766
+        ]
+      },
+      "read": {
+        "gains": 31,
+        "losses": 34,
+        "ties": 405,
+        "difference_pp": -0.638,
+        "interval_pp": [
+          -4.043,
+          2.766
+        ]
+      }
+    },
+    "both minus speaker": {
+      "surviving": {
+        "gains": 8,
+        "losses": 68,
+        "ties": 394,
+        "difference_pp": -12.766,
+        "interval_pp": [
+          -16.17,
+          -9.362
+        ]
+      },
+      "read": {
+        "gains": 14,
+        "losses": 67,
+        "ties": 389,
+        "difference_pp": -11.277,
+        "interval_pp": [
+          -14.894,
+          -7.66
+        ]
+      }
+    }
+  }
+}

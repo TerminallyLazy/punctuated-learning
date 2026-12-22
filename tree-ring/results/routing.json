@@ -1,0 +1,1033 @@
+{
+  "input_sha256": "7966137efeececb49aad0d9de023b3e5ce24300dac982f5a2c87c987f70bbb45",
+  "practice_before": {
+    "hit": 9,
+    "missed": 6,
+    "wrong_topic": 1,
+    "restrained": 5,
+    "false_match": 3
+  },
+  "practice_after": {
+    "hit": 10,
+    "missed": 5,
+    "wrong_topic": 1,
+    "restrained": 5,
+    "false_match": 3
+  },
+  "lessons": [
+    {
+      "alias_for": "digest.day",
+      "accepted": false,
+      "trial": {
+        "hit": 9,
+        "missed": 5,
+        "wrong_topic": 2,
+        "restrained": 5,
+        "false_match": 3
+      }
+    },
+    {
+      "alias_for": "digest.owner",
+      "accepted": false,
+      "trial": {
+        "hit": 8,
+        "missed": 7,
+        "wrong_topic": 1,
+        "restrained": 5,
+        "false_match": 3
+      }
+    },
+    {
+      "alias_for": "digest.audience",
+      "accepted": false,
+      "trial": {
+        "hit": 8,
+        "missed": 7,
+        "wrong_topic": 1,
+        "restrained": 5,
+        "false_match": 3
+      }
+    },
+    {
+      "alias_for": "billing.day",
+      "accepted": true,
+      "trial": {
+        "hit": 10,
+        "missed": 5,
+        "wrong_topic": 1,
+        "restrained": 5,
+        "false_match": 3
+      }
+    },
+    {
+      "alias_for": "release.day",
+      "accepted": false,
+      "trial": {
+        "hit": 10,
+        "missed": 5,
+        "wrong_topic": 1,
+        "restrained": 5,
+        "false_match": 3
+      }
+    },
+    {
+      "alias_for": "release.owner",
+      "accepted": false,
+      "trial": {
+        "hit": 10,
+        "missed": 5,
+        "wrong_topic": 1,
+        "restrained": 5,
+        "false_match": 3
+      }
+    },
+    {
+      "alias_for": "backup.day",
+      "accepted": false,
+      "trial": {
+        "hit": 10,
+        "missed": 5,
+        "wrong_topic": 1,
+        "restrained": 5,
+        "false_match": 3
+      }
+    },
+    {
+      "alias_for": "meeting.day",
+      "accepted": false,
+      "trial": {
+        "hit": 10,
+        "missed": 5,
+        "wrong_topic": 1,
+        "restrained": 5,
+        "false_match": 3
+      }
+    }
+  ],
+  "frozen_sha256": "f3c3389a6c836acccd29fae867e647043a45c5c243fb021e332bf5900af34e2b",
+  "checks": {
+    "lexical": {
+      "hit": 0,
+      "missed": 23,
+      "wrong_topic": 1,
+      "restrained": 12,
+      "false_match": 0
+    },
+    "baseline": {
+      "hit": 14,
+      "missed": 10,
+      "wrong_topic": 0,
+      "restrained": 6,
+      "false_match": 6
+    },
+    "candidate": {
+      "hit": 14,
+      "missed": 10,
+      "wrong_topic": 0,
+      "restrained": 6,
+      "false_match": 6
+    }
+  },
+  "promote": false,
+  "rows": {
+    "lexical": [
+      {
+        "id": 0,
+        "truth": "digest.day",
+        "pick": "none",
+        "best": "backup.day",
+        "cosine": 0.2357,
+        "gap": 0.0316
+      },
+      {
+        "id": 1,
+        "truth": "digest.day",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.2357,
+        "gap": 0.0996
+      },
+      {
+        "id": 2,
+        "truth": "digest.day",
+        "pick": "none",
+        "best": "backup.day",
+        "cosine": 0.3333,
+        "gap": 0.0247
+      },
+      {
+        "id": 3,
+        "truth": "digest.owner",
+        "pick": "none",
+        "best": "backup.day",
+        "cosine": 0.2887,
+        "gap": 0.0387
+      },
+      {
+        "id": 4,
+        "truth": "digest.owner",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.3381,
+        "gap": 0.0218
+      },
+      {
+        "id": 5,
+        "truth": "digest.owner",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.5071,
+        "gap": 0.0328
+      },
+      {
+        "id": 6,
+        "truth": "digest.audience",
+        "pick": "none",
+        "best": "backup.day",
+        "cosine": 0.3086,
+        "gap": 0.0566
+      },
+      {
+        "id": 7,
+        "truth": "digest.audience",
+        "pick": "none",
+        "best": "digest.owner",
+        "cosine": 0.4264,
+        "gap": 0.0845
+      },
+      {
+        "id": 8,
+        "truth": "digest.audience",
+        "pick": "none",
+        "best": "backup.day",
+        "cosine": 0.1667,
+        "gap": 0.0124
+      },
+      {
+        "id": 9,
+        "truth": "billing.day",
+        "pick": "none",
+        "best": "billing.day",
+        "cosine": 0.1414,
+        "gap": 0.0123
+      },
+      {
+        "id": 10,
+        "truth": "billing.day",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.3536,
+        "gap": 0.1494
+      },
+      {
+        "id": 11,
+        "truth": "billing.day",
+        "pick": "none",
+        "best": "billing.day",
+        "cosine": 0.169,
+        "gap": 0.0147
+      },
+      {
+        "id": 12,
+        "truth": "release.day",
+        "pick": "none",
+        "best": "meeting.day",
+        "cosine": 0.1543,
+        "gap": 0.01
+      },
+      {
+        "id": 13,
+        "truth": "release.day",
+        "pick": "none",
+        "best": "release.day",
+        "cosine": 0.4714,
+        "gap": 0.2214
+      },
+      {
+        "id": 14,
+        "truth": "release.day",
+        "pick": "none",
+        "best": "billing.day",
+        "cosine": 0.1414,
+        "gap": 0.0123
+      },
+      {
+        "id": 15,
+        "truth": "release.owner",
+        "pick": "none",
+        "best": "digest.owner",
+        "cosine": 0.2673,
+        "gap": 0.113
+      },
+      {
+        "id": 16,
+        "truth": "release.owner",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.2673,
+        "gap": 0.0173
+      },
+      {
+        "id": 17,
+        "truth": "release.owner",
+        "pick": "none",
+        "best": "release.owner",
+        "cosine": 0.1443,
+        "gap": 0.0107
+      },
+      {
+        "id": 18,
+        "truth": "backup.day",
+        "pick": "digest.day",
+        "best": "digest.day",
+        "cosine": 0.5,
+        "gap": 0.125
+      },
+      {
+        "id": 19,
+        "truth": "backup.day",
+        "pick": "none",
+        "best": "meeting.day",
+        "cosine": 0.4629,
+        "gap": 0.1296
+      },
+      {
+        "id": 20,
+        "truth": "backup.day",
+        "pick": "none",
+        "best": "backup.day",
+        "cosine": 0.2582,
+        "gap": 0.1387
+      },
+      {
+        "id": 21,
+        "truth": "meeting.day",
+        "pick": "none",
+        "best": "meeting.day",
+        "cosine": 0.4629,
+        "gap": 0.0547
+      },
+      {
+        "id": 22,
+        "truth": "meeting.day",
+        "pick": "none",
+        "best": "meeting.day",
+        "cosine": 0.3086,
+        "gap": 0.0199
+      },
+      {
+        "id": 23,
+        "truth": "meeting.day",
+        "pick": "none",
+        "best": "backup.day",
+        "cosine": 0.2722,
+        "gap": 0.1231
+      },
+      {
+        "id": 24,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.433,
+        "gap": 0.1244
+      },
+      {
+        "id": 25,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.2857,
+        "gap": 0.1314
+      },
+      {
+        "id": 26,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.433,
+        "gap": 0.0997
+      },
+      {
+        "id": 27,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.1336,
+        "gap": 0.0086
+      },
+      {
+        "id": 28,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.2887,
+        "gap": 0.122
+      },
+      {
+        "id": 29,
+        "truth": "none",
+        "pick": "none",
+        "best": "meeting.day",
+        "cosine": 0.3381,
+        "gap": 0.0
+      },
+      {
+        "id": 30,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.25,
+        "gap": 0.1057
+      },
+      {
+        "id": 31,
+        "truth": "none",
+        "pick": "none",
+        "best": "backup.day",
+        "cosine": 0.2887,
+        "gap": 0.0214
+      },
+      {
+        "id": 32,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.3381,
+        "gap": 0.0218
+      },
+      {
+        "id": 33,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.2857,
+        "gap": 0.1314
+      },
+      {
+        "id": 34,
+        "truth": "none",
+        "pick": "none",
+        "best": "backup.day",
+        "cosine": 0.1543,
+        "gap": 0.0114
+      },
+      {
+        "id": 35,
+        "truth": "none",
+        "pick": "none",
+        "best": "billing.day",
+        "cosine": 0.2,
+        "gap": 0.0174
+      }
+    ],
+    "baseline": [
+      {
+        "id": 0,
+        "truth": "digest.day",
+        "pick": "digest.day",
+        "best": "digest.day",
+        "cosine": 0.5622,
+        "gap": 0.1638
+      },
+      {
+        "id": 1,
+        "truth": "digest.day",
+        "pick": "digest.day",
+        "best": "digest.day",
+        "cosine": 0.6466,
+        "gap": 0.146
+      },
+      {
+        "id": 2,
+        "truth": "digest.day",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.4403,
+        "gap": 0.038
+      },
+      {
+        "id": 3,
+        "truth": "digest.owner",
+        "pick": "none",
+        "best": "digest.owner",
+        "cosine": 0.4187,
+        "gap": 0.0216
+      },
+      {
+        "id": 4,
+        "truth": "digest.owner",
+        "pick": "digest.owner",
+        "best": "digest.owner",
+        "cosine": 0.7676,
+        "gap": 0.2688
+      },
+      {
+        "id": 5,
+        "truth": "digest.owner",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.5651,
+        "gap": 0.0249
+      },
+      {
+        "id": 6,
+        "truth": "digest.audience",
+        "pick": "none",
+        "best": "meeting.day",
+        "cosine": 0.3139,
+        "gap": 0.0328
+      },
+      {
+        "id": 7,
+        "truth": "digest.audience",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.4968,
+        "gap": 0.0365
+      },
+      {
+        "id": 8,
+        "truth": "digest.audience",
+        "pick": "digest.audience",
+        "best": "digest.audience",
+        "cosine": 0.603,
+        "gap": 0.2004
+      },
+      {
+        "id": 9,
+        "truth": "billing.day",
+        "pick": "billing.day",
+        "best": "billing.day",
+        "cosine": 0.6028,
+        "gap": 0.1133
+      },
+      {
+        "id": 10,
+        "truth": "billing.day",
+        "pick": "billing.day",
+        "best": "billing.day",
+        "cosine": 0.6749,
+        "gap": 0.1889
+      },
+      {
+        "id": 11,
+        "truth": "billing.day",
+        "pick": "billing.day",
+        "best": "billing.day",
+        "cosine": 0.5751,
+        "gap": 0.1646
+      },
+      {
+        "id": 12,
+        "truth": "release.day",
+        "pick": "release.day",
+        "best": "release.day",
+        "cosine": 0.6208,
+        "gap": 0.1828
+      },
+      {
+        "id": 13,
+        "truth": "release.day",
+        "pick": "release.day",
+        "best": "release.day",
+        "cosine": 0.6905,
+        "gap": 0.159
+      },
+      {
+        "id": 14,
+        "truth": "release.day",
+        "pick": "none",
+        "best": "release.day",
+        "cosine": 0.4024,
+        "gap": 0.0162
+      },
+      {
+        "id": 15,
+        "truth": "release.owner",
+        "pick": "release.owner",
+        "best": "release.owner",
+        "cosine": 0.5774,
+        "gap": 0.2602
+      },
+      {
+        "id": 16,
+        "truth": "release.owner",
+        "pick": "none",
+        "best": "billing.day",
+        "cosine": 0.3137,
+        "gap": 0.0252
+      },
+      {
+        "id": 17,
+        "truth": "release.owner",
+        "pick": "none",
+        "best": "release.owner",
+        "cosine": 0.4562,
+        "gap": 0.1791
+      },
+      {
+        "id": 18,
+        "truth": "backup.day",
+        "pick": "none",
+        "best": "backup.day",
+        "cosine": 0.6426,
+        "gap": 0.0398
+      },
+      {
+        "id": 19,
+        "truth": "backup.day",
+        "pick": "none",
+        "best": "backup.day",
+        "cosine": 0.4533,
+        "gap": 0.0881
+      },
+      {
+        "id": 20,
+        "truth": "backup.day",
+        "pick": "backup.day",
+        "best": "backup.day",
+        "cosine": 0.6911,
+        "gap": 0.3111
+      },
+      {
+        "id": 21,
+        "truth": "meeting.day",
+        "pick": "meeting.day",
+        "best": "meeting.day",
+        "cosine": 0.6887,
+        "gap": 0.1438
+      },
+      {
+        "id": 22,
+        "truth": "meeting.day",
+        "pick": "meeting.day",
+        "best": "meeting.day",
+        "cosine": 0.7866,
+        "gap": 0.3161
+      },
+      {
+        "id": 23,
+        "truth": "meeting.day",
+        "pick": "meeting.day",
+        "best": "meeting.day",
+        "cosine": 0.6909,
+        "gap": 0.2719
+      },
+      {
+        "id": 24,
+        "truth": "none",
+        "pick": "digest.owner",
+        "best": "digest.owner",
+        "cosine": 0.6058,
+        "gap": 0.1756
+      },
+      {
+        "id": 25,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.4938,
+        "gap": 0.0259
+      },
+      {
+        "id": 26,
+        "truth": "none",
+        "pick": "billing.day",
+        "best": "billing.day",
+        "cosine": 0.6629,
+        "gap": 0.2364
+      },
+      {
+        "id": 27,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.6591,
+        "gap": 0.0008
+      },
+      {
+        "id": 28,
+        "truth": "none",
+        "pick": "digest.day",
+        "best": "digest.day",
+        "cosine": 0.6215,
+        "gap": 0.1505
+      },
+      {
+        "id": 29,
+        "truth": "none",
+        "pick": "meeting.day",
+        "best": "meeting.day",
+        "cosine": 0.6353,
+        "gap": 0.255
+      },
+      {
+        "id": 30,
+        "truth": "none",
+        "pick": "backup.day",
+        "best": "backup.day",
+        "cosine": 0.6256,
+        "gap": 0.1794
+      },
+      {
+        "id": 31,
+        "truth": "none",
+        "pick": "none",
+        "best": "release.owner",
+        "cosine": 0.5147,
+        "gap": 0.0175
+      },
+      {
+        "id": 32,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.5074,
+        "gap": 0.0578
+      },
+      {
+        "id": 33,
+        "truth": "none",
+        "pick": "digest.day",
+        "best": "digest.day",
+        "cosine": 0.577,
+        "gap": 0.0937
+      },
+      {
+        "id": 34,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.4404,
+        "gap": 0.0281
+      },
+      {
+        "id": 35,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.4575,
+        "gap": 0.0822
+      }
+    ],
+    "candidate": [
+      {
+        "id": 0,
+        "truth": "digest.day",
+        "pick": "digest.day",
+        "best": "digest.day",
+        "cosine": 0.5622,
+        "gap": 0.0635
+      },
+      {
+        "id": 1,
+        "truth": "digest.day",
+        "pick": "digest.day",
+        "best": "digest.day",
+        "cosine": 0.6466,
+        "gap": 0.0978
+      },
+      {
+        "id": 2,
+        "truth": "digest.day",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.4403,
+        "gap": 0.038
+      },
+      {
+        "id": 3,
+        "truth": "digest.owner",
+        "pick": "none",
+        "best": "digest.owner",
+        "cosine": 0.4187,
+        "gap": 0.0216
+      },
+      {
+        "id": 4,
+        "truth": "digest.owner",
+        "pick": "digest.owner",
+        "best": "digest.owner",
+        "cosine": 0.7676,
+        "gap": 0.2688
+      },
+      {
+        "id": 5,
+        "truth": "digest.owner",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.5651,
+        "gap": 0.0249
+      },
+      {
+        "id": 6,
+        "truth": "digest.audience",
+        "pick": "none",
+        "best": "meeting.day",
+        "cosine": 0.3139,
+        "gap": 0.0328
+      },
+      {
+        "id": 7,
+        "truth": "digest.audience",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.4968,
+        "gap": 0.0365
+      },
+      {
+        "id": 8,
+        "truth": "digest.audience",
+        "pick": "digest.audience",
+        "best": "digest.audience",
+        "cosine": 0.603,
+        "gap": 0.2004
+      },
+      {
+        "id": 9,
+        "truth": "billing.day",
+        "pick": "billing.day",
+        "best": "billing.day",
+        "cosine": 0.666,
+        "gap": 0.1765
+      },
+      {
+        "id": 10,
+        "truth": "billing.day",
+        "pick": "billing.day",
+        "best": "billing.day",
+        "cosine": 0.7558,
+        "gap": 0.2697
+      },
+      {
+        "id": 11,
+        "truth": "billing.day",
+        "pick": "billing.day",
+        "best": "billing.day",
+        "cosine": 0.5751,
+        "gap": 0.1646
+      },
+      {
+        "id": 12,
+        "truth": "release.day",
+        "pick": "release.day",
+        "best": "release.day",
+        "cosine": 0.6208,
+        "gap": 0.1497
+      },
+      {
+        "id": 13,
+        "truth": "release.day",
+        "pick": "release.day",
+        "best": "release.day",
+        "cosine": 0.6905,
+        "gap": 0.159
+      },
+      {
+        "id": 14,
+        "truth": "release.day",
+        "pick": "none",
+        "best": "release.day",
+        "cosine": 0.4024,
+        "gap": 0.0162
+      },
+      {
+        "id": 15,
+        "truth": "release.owner",
+        "pick": "release.owner",
+        "best": "release.owner",
+        "cosine": 0.5774,
+        "gap": 0.2602
+      },
+      {
+        "id": 16,
+        "truth": "release.owner",
+        "pick": "none",
+        "best": "billing.day",
+        "cosine": 0.3554,
+        "gap": 0.0669
+      },
+      {
+        "id": 17,
+        "truth": "release.owner",
+        "pick": "none",
+        "best": "release.owner",
+        "cosine": 0.4562,
+        "gap": 0.1791
+      },
+      {
+        "id": 18,
+        "truth": "backup.day",
+        "pick": "none",
+        "best": "backup.day",
+        "cosine": 0.6426,
+        "gap": 0.0398
+      },
+      {
+        "id": 19,
+        "truth": "backup.day",
+        "pick": "none",
+        "best": "backup.day",
+        "cosine": 0.4533,
+        "gap": 0.0881
+      },
+      {
+        "id": 20,
+        "truth": "backup.day",
+        "pick": "backup.day",
+        "best": "backup.day",
+        "cosine": 0.6911,
+        "gap": 0.3111
+      },
+      {
+        "id": 21,
+        "truth": "meeting.day",
+        "pick": "meeting.day",
+        "best": "meeting.day",
+        "cosine": 0.6887,
+        "gap": 0.1287
+      },
+      {
+        "id": 22,
+        "truth": "meeting.day",
+        "pick": "meeting.day",
+        "best": "meeting.day",
+        "cosine": 0.7866,
+        "gap": 0.2851
+      },
+      {
+        "id": 23,
+        "truth": "meeting.day",
+        "pick": "meeting.day",
+        "best": "meeting.day",
+        "cosine": 0.6909,
+        "gap": 0.2719
+      },
+      {
+        "id": 24,
+        "truth": "none",
+        "pick": "digest.owner",
+        "best": "digest.owner",
+        "cosine": 0.6058,
+        "gap": 0.1756
+      },
+      {
+        "id": 25,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.4938,
+        "gap": 0.0259
+      },
+      {
+        "id": 26,
+        "truth": "none",
+        "pick": "billing.day",
+        "best": "billing.day",
+        "cosine": 0.6629,
+        "gap": 0.2364
+      },
+      {
+        "id": 27,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.audience",
+        "cosine": 0.6591,
+        "gap": 0.0008
+      },
+      {
+        "id": 28,
+        "truth": "none",
+        "pick": "digest.day",
+        "best": "digest.day",
+        "cosine": 0.6215,
+        "gap": 0.1049
+      },
+      {
+        "id": 29,
+        "truth": "none",
+        "pick": "meeting.day",
+        "best": "meeting.day",
+        "cosine": 0.6353,
+        "gap": 0.255
+      },
+      {
+        "id": 30,
+        "truth": "none",
+        "pick": "backup.day",
+        "best": "backup.day",
+        "cosine": 0.6256,
+        "gap": 0.1794
+      },
+      {
+        "id": 31,
+        "truth": "none",
+        "pick": "none",
+        "best": "release.owner",
+        "cosine": 0.5147,
+        "gap": 0.0175
+      },
+      {
+        "id": 32,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.5074,
+        "gap": 0.0578
+      },
+      {
+        "id": 33,
+        "truth": "none",
+        "pick": "digest.day",
+        "best": "digest.day",
+        "cosine": 0.577,
+        "gap": 0.0937
+      },
+      {
+        "id": 34,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.4404,
+        "gap": 0.0281
+      },
+      {
+        "id": 35,
+        "truth": "none",
+        "pick": "none",
+        "best": "digest.day",
+        "cosine": 0.4575,
+        "gap": 0.0822
+      }
+    ]
+  },
+  "digest_endpoint": {
+    "lexical": {
+      "sent": [
+        18
+      ],
+      "appropriate": 0,
+      "inappropriate": 1
+    },
+    "baseline": {
+      "sent": [
+        0,
+        1,
+        28,
+        33
+      ],
+      "appropriate": 2,
+      "inappropriate": 2
+    },
+    "candidate": {
+      "sent": [
+        0,
+        1,
+        28,
+        33
+      ],
+      "appropriate": 2,
+      "inappropriate": 2
+    }
+  }
+}

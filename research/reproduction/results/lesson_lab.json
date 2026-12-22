@@ -1,0 +1,339 @@
+{
+  "training": [
+    {
+      "features": [
+        0,
+        1
+      ],
+      "preserve": false,
+      "invert": true
+    },
+    {
+      "features": [
+        0,
+        0
+      ],
+      "preserve": true,
+      "invert": false
+    },
+    {
+      "features": [
+        1,
+        0
+      ],
+      "preserve": false,
+      "invert": true
+    },
+    {
+      "features": [
+        1,
+        1
+      ],
+      "preserve": true,
+      "invert": false
+    }
+  ],
+  "learner": "finite table of four choices, ordered 00 01 10 11",
+  "compatible_rules": [
+    16,
+    8,
+    4,
+    2,
+    1
+  ],
+  "peer_policy": "0110",
+  "solo_policy": "0110",
+  "training_proof_proposals": {
+    "paired": 8,
+    "solo": 6,
+    "static": 0
+  },
+  "frozen_digest": "cb6cfdd4446ee50bf9c85731698bd368c256d953300185e57d15defa2fa648ef",
+  "followup_total": 12,
+  "passes": {
+    "local": 6,
+    "copy": 6,
+    "learned": 12,
+    "self_retry_then_freeze": 12,
+    "static": 12,
+    "ablated": 6
+  },
+  "followup": [
+    {
+      "depth": 1,
+      "features": [
+        0,
+        0
+      ],
+      "actions": {
+        "local": "preserve",
+        "copy": "invert",
+        "learned": "preserve",
+        "self_retry_then_freeze": "preserve",
+        "static": "cc",
+        "ablated": "preserve"
+      },
+      "passes": {
+        "local": true,
+        "copy": false,
+        "learned": true,
+        "self_retry_then_freeze": true,
+        "static": true,
+        "ablated": true
+      }
+    },
+    {
+      "depth": 1,
+      "features": [
+        0,
+        1
+      ],
+      "actions": {
+        "local": "preserve",
+        "copy": "invert",
+        "learned": "invert",
+        "self_retry_then_freeze": "invert",
+        "static": "cc",
+        "ablated": "preserve"
+      },
+      "passes": {
+        "local": false,
+        "copy": true,
+        "learned": true,
+        "self_retry_then_freeze": true,
+        "static": true,
+        "ablated": false
+      }
+    },
+    {
+      "depth": 1,
+      "features": [
+        1,
+        0
+      ],
+      "actions": {
+        "local": "preserve",
+        "copy": "invert",
+        "learned": "invert",
+        "self_retry_then_freeze": "invert",
+        "static": "cc",
+        "ablated": "preserve"
+      },
+      "passes": {
+        "local": false,
+        "copy": true,
+        "learned": true,
+        "self_retry_then_freeze": true,
+        "static": true,
+        "ablated": false
+      }
+    },
+    {
+      "depth": 1,
+      "features": [
+        1,
+        1
+      ],
+      "actions": {
+        "local": "preserve",
+        "copy": "invert",
+        "learned": "preserve",
+        "self_retry_then_freeze": "preserve",
+        "static": "cc",
+        "ablated": "preserve"
+      },
+      "passes": {
+        "local": true,
+        "copy": false,
+        "learned": true,
+        "self_retry_then_freeze": true,
+        "static": true,
+        "ablated": true
+      }
+    },
+    {
+      "depth": 2,
+      "features": [
+        0,
+        0
+      ],
+      "actions": {
+        "local": "preserve",
+        "copy": "invert",
+        "learned": "preserve",
+        "self_retry_then_freeze": "preserve",
+        "static": "cc",
+        "ablated": "preserve"
+      },
+      "passes": {
+        "local": true,
+        "copy": false,
+        "learned": true,
+        "self_retry_then_freeze": true,
+        "static": true,
+        "ablated": true
+      }
+    },
+    {
+      "depth": 2,
+      "features": [
+        0,
+        1
+      ],
+      "actions": {
+        "local": "preserve",
+        "copy": "invert",
+        "learned": "invert",
+        "self_retry_then_freeze": "invert",
+        "static": "cc",
+        "ablated": "preserve"
+      },
+      "passes": {
+        "local": false,
+        "copy": true,
+        "learned": true,
+        "self_retry_then_freeze": true,
+        "static": true,
+        "ablated": false
+      }
+    },
+    {
+      "depth": 2,
+      "features": [
+        1,
+        0
+      ],
+      "actions": {
+        "local": "preserve",
+        "copy": "invert",
+        "learned": "invert",
+        "self_retry_then_freeze": "invert",
+        "static": "cc",
+        "ablated": "preserve"
+      },
+      "passes": {
+        "local": false,
+        "copy": true,
+        "learned": true,
+        "self_retry_then_freeze": true,
+        "static": true,
+        "ablated": false
+      }
+    },
+    {
+      "depth": 2,
+      "features": [
+        1,
+        1
+      ],
+      "actions": {
+        "local": "preserve",
+        "copy": "invert",
+        "learned": "preserve",
+        "self_retry_then_freeze": "preserve",
+        "static": "cc",
+        "ablated": "preserve"
+      },
+      "passes": {
+        "local": true,
+        "copy": false,
+        "learned": true,
+        "self_retry_then_freeze": true,
+        "static": true,
+        "ablated": true
+      }
+    },
+    {
+      "depth": 3,
+      "features": [
+        0,
+        0
+      ],
+      "actions": {
+        "local": "preserve",
+        "copy": "invert",
+        "learned": "preserve",
+        "self_retry_then_freeze": "preserve",
+        "static": "cc",
+        "ablated": "preserve"
+      },
+      "passes": {
+        "local": true,
+        "copy": false,
+        "learned": true,
+        "self_retry_then_freeze": true,
+        "static": true,
+        "ablated": true
+      }
+    },
+    {
+      "depth": 3,
+      "features": [
+        0,
+        1
+      ],
+      "actions": {
+        "local": "preserve",
+        "copy": "invert",
+        "learned": "invert",
+        "self_retry_then_freeze": "invert",
+        "static": "cc",
+        "ablated": "preserve"
+      },
+      "passes": {
+        "local": false,
+        "copy": true,
+        "learned": true,
+        "self_retry_then_freeze": true,
+        "static": true,
+        "ablated": false
+      }
+    },
+    {
+      "depth": 3,
+      "features": [
+        1,
+        0
+      ],
+      "actions": {
+        "local": "preserve",
+        "copy": "invert",
+        "learned": "invert",
+        "self_retry_then_freeze": "invert",
+        "static": "cc",
+        "ablated": "preserve"
+      },
+      "passes": {
+        "local": false,
+        "copy": true,
+        "learned": true,
+        "self_retry_then_freeze": true,
+        "static": true,
+        "ablated": false
+      }
+    },
+    {
+      "depth": 3,
+      "features": [
+        1,
+        1
+      ],
+      "actions": {
+        "local": "preserve",
+        "copy": "invert",
+        "learned": "preserve",
+        "self_retry_then_freeze": "preserve",
+        "static": "cc",
+        "ablated": "preserve"
+      },
+      "passes": {
+        "local": true,
+        "copy": false,
+        "learned": true,
+        "self_retry_then_freeze": true,
+        "static": true,
+        "ablated": true
+      }
+    }
+  ]
+}

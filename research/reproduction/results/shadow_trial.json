@@ -1,0 +1,848 @@
+{
+  "immediate": {
+    "order_count": 24,
+    "unique_rule_count": 24,
+    "mean_extra_proposals": 2,
+    "mean_followup_passes": 12,
+    "decisions": {
+      "reject: no additional successes over static tactic": 24
+    },
+    "timelines": {
+      "PFFP": {
+        "proposals": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "compatible": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "followup": 12
+      },
+      "PFPF": {
+        "proposals": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "compatible": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "followup": 12
+      },
+      "PPFF": {
+        "proposals": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "compatible": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "followup": 12
+      },
+      "FPFP": {
+        "proposals": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "compatible": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "followup": 12
+      },
+      "FPPF": {
+        "proposals": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "compatible": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "followup": 12
+      },
+      "FFPP": {
+        "proposals": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "compatible": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "followup": 12
+      }
+    },
+    "example": {
+      "candidate": {
+        "scope": "AnTT unary maps over one equality, known orders only",
+        "checker": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "parent": "preserve",
+        "scheme": "immediate",
+        "allowance": 2,
+        "extra_proposals": 2,
+        "events": [
+          {
+            "step": 1,
+            "task": [
+              0,
+              0
+            ],
+            "original_passed": true,
+            "rechecked_patterns": [],
+            "remaining_rules": 8
+          },
+          {
+            "step": 2,
+            "task": [
+              1,
+              1
+            ],
+            "original_passed": true,
+            "rechecked_patterns": [],
+            "remaining_rules": 4
+          },
+          {
+            "step": 3,
+            "task": [
+              0,
+              1
+            ],
+            "original_passed": false,
+            "rechecked_patterns": [
+              1
+            ],
+            "remaining_rules": 2
+          },
+          {
+            "step": 4,
+            "task": [
+              1,
+              0
+            ],
+            "original_passed": false,
+            "rechecked_patterns": [
+              2
+            ],
+            "remaining_rules": 1
+          }
+        ],
+        "policy": "0110",
+        "state": "frozen for comparison",
+        "digest": "634faac8824decb1c5d6f28b0b4d9aca8f4eff218db1dc0ac92f24b7f5350b54"
+      },
+      "comparison": {
+        "total": 12,
+        "served_passes": 12,
+        "static_passes": 12,
+        "wins_vs_parent": 6,
+        "losses_vs_parent": 0,
+        "wins_vs_static": 0,
+        "losses_vs_static": 0,
+        "review": "reject: no additional successes over static tactic"
+      }
+    }
+  },
+  "two_misses": {
+    "order_count": 24,
+    "unique_rule_count": 24,
+    "mean_extra_proposals": 2,
+    "mean_followup_passes": 12,
+    "decisions": {
+      "reject: no additional successes over static tactic": 24
+    },
+    "timelines": {
+      "PFFP": {
+        "proposals": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "compatible": [
+          8,
+          8,
+          2,
+          1
+        ],
+        "followup": 12
+      },
+      "PFPF": {
+        "proposals": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "compatible": [
+          8,
+          8,
+          4,
+          1
+        ],
+        "followup": 12
+      },
+      "PPFF": {
+        "proposals": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "compatible": [
+          8,
+          4,
+          4,
+          1
+        ],
+        "followup": 12
+      },
+      "FPFP": {
+        "proposals": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "compatible": [
+          16,
+          8,
+          2,
+          1
+        ],
+        "followup": 12
+      },
+      "FPPF": {
+        "proposals": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "compatible": [
+          16,
+          8,
+          4,
+          1
+        ],
+        "followup": 12
+      },
+      "FFPP": {
+        "proposals": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "compatible": [
+          16,
+          4,
+          2,
+          1
+        ],
+        "followup": 12
+      }
+    },
+    "example": {
+      "candidate": {
+        "scope": "AnTT unary maps over one equality, known orders only",
+        "checker": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "parent": "preserve",
+        "scheme": "two_misses",
+        "allowance": 2,
+        "extra_proposals": 2,
+        "events": [
+          {
+            "step": 1,
+            "task": [
+              0,
+              0
+            ],
+            "original_passed": true,
+            "rechecked_patterns": [],
+            "remaining_rules": 8
+          },
+          {
+            "step": 2,
+            "task": [
+              1,
+              1
+            ],
+            "original_passed": true,
+            "rechecked_patterns": [],
+            "remaining_rules": 4
+          },
+          {
+            "step": 3,
+            "task": [
+              0,
+              1
+            ],
+            "original_passed": false,
+            "rechecked_patterns": [],
+            "remaining_rules": 4
+          },
+          {
+            "step": 4,
+            "task": [
+              1,
+              0
+            ],
+            "original_passed": false,
+            "rechecked_patterns": [
+              1,
+              2
+            ],
+            "remaining_rules": 1
+          }
+        ],
+        "policy": "0110",
+        "state": "frozen for comparison",
+        "digest": "efde85990534c66b5826394429f5b0cef8592af7bc96ccf1e001ac340481a0ea"
+      },
+      "comparison": {
+        "total": 12,
+        "served_passes": 12,
+        "static_passes": 12,
+        "wins_vs_parent": 6,
+        "losses_vs_parent": 0,
+        "wins_vs_static": 0,
+        "losses_vs_static": 0,
+        "review": "reject: no additional successes over static tactic"
+      }
+    }
+  },
+  "periodic_expiring": {
+    "order_count": 24,
+    "unique_rule_count": 20,
+    "mean_extra_proposals": 1.8333333333333333,
+    "mean_followup_passes": 11,
+    "decisions": {
+      "reject: no additional successes over static tactic": 20,
+      "defer: ambiguous table, keep parent": 4
+    },
+    "timelines": {
+      "PFFP": {
+        "proposals": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "compatible": [
+          8,
+          4,
+          4,
+          1
+        ],
+        "followup": 12
+      },
+      "PFPF": {
+        "proposals": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "compatible": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "followup": 12
+      },
+      "PPFF": {
+        "proposals": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "compatible": [
+          8,
+          4,
+          4,
+          2
+        ],
+        "followup": 6
+      },
+      "FPFP": {
+        "proposals": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "compatible": [
+          16,
+          4,
+          4,
+          1
+        ],
+        "followup": 12
+      },
+      "FPPF": {
+        "proposals": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "compatible": [
+          16,
+          4,
+          2,
+          1
+        ],
+        "followup": 12
+      },
+      "FFPP": {
+        "proposals": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "compatible": [
+          16,
+          8,
+          4,
+          1
+        ],
+        "followup": 12
+      }
+    },
+    "example": {
+      "candidate": {
+        "scope": "AnTT unary maps over one equality, known orders only",
+        "checker": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "parent": "preserve",
+        "scheme": "periodic_expiring",
+        "allowance": 2,
+        "extra_proposals": 1,
+        "events": [
+          {
+            "step": 1,
+            "task": [
+              0,
+              0
+            ],
+            "original_passed": true,
+            "rechecked_patterns": [],
+            "remaining_rules": 8
+          },
+          {
+            "step": 2,
+            "task": [
+              1,
+              1
+            ],
+            "original_passed": true,
+            "rechecked_patterns": [],
+            "remaining_rules": 4
+          },
+          {
+            "step": 3,
+            "task": [
+              0,
+              1
+            ],
+            "original_passed": false,
+            "rechecked_patterns": [],
+            "remaining_rules": 4
+          },
+          {
+            "step": 4,
+            "task": [
+              1,
+              0
+            ],
+            "original_passed": false,
+            "rechecked_patterns": [
+              1
+            ],
+            "remaining_rules": 2
+          }
+        ],
+        "policy": null,
+        "state": "insufficient evidence",
+        "digest": "ff34d76a3b55b6e874f7cbd1f14d269421d67a78bf6ffa14abb5bb84025baad4"
+      },
+      "comparison": {
+        "total": 12,
+        "served_passes": 6,
+        "static_passes": 12,
+        "wins_vs_parent": 0,
+        "losses_vs_parent": 0,
+        "wins_vs_static": 0,
+        "losses_vs_static": 6,
+        "review": "defer: ambiguous table, keep parent"
+      }
+    }
+  },
+  "periodic_banked": {
+    "order_count": 24,
+    "unique_rule_count": 24,
+    "mean_extra_proposals": 2,
+    "mean_followup_passes": 12,
+    "decisions": {
+      "reject: no additional successes over static tactic": 24
+    },
+    "timelines": {
+      "PFFP": {
+        "proposals": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "compatible": [
+          8,
+          4,
+          4,
+          1
+        ],
+        "followup": 12
+      },
+      "PFPF": {
+        "proposals": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "compatible": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "followup": 12
+      },
+      "PPFF": {
+        "proposals": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "compatible": [
+          8,
+          4,
+          4,
+          1
+        ],
+        "followup": 12
+      },
+      "FPFP": {
+        "proposals": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "compatible": [
+          16,
+          4,
+          4,
+          1
+        ],
+        "followup": 12
+      },
+      "FPPF": {
+        "proposals": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "compatible": [
+          16,
+          4,
+          2,
+          1
+        ],
+        "followup": 12
+      },
+      "FFPP": {
+        "proposals": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "compatible": [
+          16,
+          8,
+          4,
+          1
+        ],
+        "followup": 12
+      }
+    },
+    "example": {
+      "candidate": {
+        "scope": "AnTT unary maps over one equality, known orders only",
+        "checker": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "parent": "preserve",
+        "scheme": "periodic_banked",
+        "allowance": 2,
+        "extra_proposals": 2,
+        "events": [
+          {
+            "step": 1,
+            "task": [
+              0,
+              0
+            ],
+            "original_passed": true,
+            "rechecked_patterns": [],
+            "remaining_rules": 8
+          },
+          {
+            "step": 2,
+            "task": [
+              1,
+              1
+            ],
+            "original_passed": true,
+            "rechecked_patterns": [],
+            "remaining_rules": 4
+          },
+          {
+            "step": 3,
+            "task": [
+              0,
+              1
+            ],
+            "original_passed": false,
+            "rechecked_patterns": [],
+            "remaining_rules": 4
+          },
+          {
+            "step": 4,
+            "task": [
+              1,
+              0
+            ],
+            "original_passed": false,
+            "rechecked_patterns": [
+              1,
+              2
+            ],
+            "remaining_rules": 1
+          }
+        ],
+        "policy": "0110",
+        "state": "frozen for comparison",
+        "digest": "44f39c11c8898dc44d214d477715c47e8b190a1bd50114af5a3bb8304ce8e914"
+      },
+      "comparison": {
+        "total": 12,
+        "served_passes": 12,
+        "static_passes": 12,
+        "wins_vs_parent": 6,
+        "losses_vs_parent": 0,
+        "wins_vs_static": 0,
+        "losses_vs_static": 0,
+        "review": "reject: no additional successes over static tactic"
+      }
+    }
+  },
+  "misses_only": {
+    "order_count": 24,
+    "unique_rule_count": 0,
+    "mean_extra_proposals": 2,
+    "mean_followup_passes": 6,
+    "decisions": {
+      "defer: ambiguous table, keep parent": 24
+    },
+    "timelines": {
+      "PFFP": {
+        "proposals": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "compatible": [
+          16,
+          16,
+          4,
+          4
+        ],
+        "followup": 6
+      },
+      "PFPF": {
+        "proposals": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "compatible": [
+          16,
+          16,
+          16,
+          4
+        ],
+        "followup": 6
+      },
+      "PPFF": {
+        "proposals": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "compatible": [
+          16,
+          16,
+          16,
+          4
+        ],
+        "followup": 6
+      },
+      "FPFP": {
+        "proposals": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "compatible": [
+          16,
+          16,
+          4,
+          4
+        ],
+        "followup": 6
+      },
+      "FPPF": {
+        "proposals": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "compatible": [
+          16,
+          16,
+          16,
+          4
+        ],
+        "followup": 6
+      },
+      "FFPP": {
+        "proposals": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "compatible": [
+          16,
+          4,
+          4,
+          4
+        ],
+        "followup": 6
+      }
+    },
+    "example": {
+      "candidate": {
+        "scope": "AnTT unary maps over one equality, known orders only",
+        "checker": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+        "parent": "preserve",
+        "scheme": "misses_only",
+        "allowance": 2,
+        "extra_proposals": 2,
+        "events": [
+          {
+            "step": 1,
+            "task": [
+              0,
+              0
+            ],
+            "original_passed": true,
+            "rechecked_patterns": [],
+            "remaining_rules": 16
+          },
+          {
+            "step": 2,
+            "task": [
+              1,
+              1
+            ],
+            "original_passed": true,
+            "rechecked_patterns": [],
+            "remaining_rules": 16
+          },
+          {
+            "step": 3,
+            "task": [
+              0,
+              1
+            ],
+            "original_passed": false,
+            "rechecked_patterns": [],
+            "remaining_rules": 16
+          },
+          {
+            "step": 4,
+            "task": [
+              1,
+              0
+            ],
+            "original_passed": false,
+            "rechecked_patterns": [
+              1,
+              2
+            ],
+            "remaining_rules": 4
+          }
+        ],
+        "policy": null,
+        "state": "insufficient evidence",
+        "digest": "9cb3d825e0b6fab308c5f8cf8cd510f6d2c4b9d7f7a32642dc6febb7d2b5959c"
+      },
+      "comparison": {
+        "total": 12,
+        "served_passes": 6,
+        "static_passes": 12,
+        "wins_vs_parent": 0,
+        "losses_vs_parent": 0,
+        "wins_vs_static": 0,
+        "losses_vs_static": 6,
+        "review": "defer: ambiguous table, keep parent"
+      }
+    }
+  }
+}

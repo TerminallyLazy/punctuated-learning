@@ -1,0 +1,996 @@
+{
+  "encoder": {
+    "mini.onnx": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+  },
+  "results": {
+    "words": {
+      "in_scope": 28,
+      "top_correct": 27,
+      "abstain": 8,
+      "right": 20,
+      "unrelated": 12,
+      "false_suggestion": 2
+    },
+    "semantic": {
+      "in_scope": 28,
+      "top_correct": 24,
+      "abstain": 16,
+      "right": 11,
+      "wrong": 1,
+      "unrelated": 12,
+      "false_suggestion": 1
+    },
+    "combined": {
+      "in_scope": 28,
+      "top_correct": 26,
+      "abstain": 11,
+      "right": 16,
+      "wrong": 1,
+      "unrelated": 12,
+      "false_suggestion": 2
+    }
+  },
+  "individual": [
+    {
+      "query": "A teammate opened tomorrow's work and the project decision vanished.",
+      "expected": "continuity",
+      "modes": {
+        "words": {
+          "best": "local_root",
+          "score": 0.0357,
+          "margin": 0.0014,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "continuity",
+          "score": 0.3401,
+          "margin": 0.1066,
+          "suggested": null
+        },
+        "combined": {
+          "best": "continuity",
+          "score": 0.359,
+          "margin": 0.1255,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "The session ID keeps changing and I cannot see yesterday's note.",
+      "expected": "continuity",
+      "modes": {
+        "words": {
+          "best": "continuity",
+          "score": 0.1287,
+          "margin": 0.1287,
+          "suggested": "continuity"
+        },
+        "semantic": {
+          "best": "continuity",
+          "score": 0.3559,
+          "margin": 0.0212,
+          "suggested": null
+        },
+        "combined": {
+          "best": "continuity",
+          "score": 0.4266,
+          "margin": 0.092,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "Why is a fresh workflow missing shared context from this agent profile?",
+      "expected": "continuity",
+      "modes": {
+        "words": {
+          "best": "continuity",
+          "score": 0.3594,
+          "margin": 0.2691,
+          "suggested": "continuity"
+        },
+        "semantic": {
+          "best": "continuity",
+          "score": 0.6089,
+          "margin": 0.2727,
+          "suggested": "continuity"
+        },
+        "combined": {
+          "best": "continuity",
+          "score": 0.8065,
+          "margin": 0.4206,
+          "suggested": "continuity"
+        }
+      }
+    },
+    {
+      "query": "After a handoff our prior decision is gone.",
+      "expected": "continuity",
+      "modes": {
+        "words": {
+          "best": "continuity",
+          "score": 0.0971,
+          "margin": 0.0971,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "owner_edit",
+          "score": 0.0865,
+          "margin": 0.0178,
+          "suggested": null
+        },
+        "combined": {
+          "best": "continuity",
+          "score": 0.1221,
+          "margin": 0.0356,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "Do we need to pass a fully qualified directory when enabling the existing bridge?",
+      "expected": "local_root",
+      "modes": {
+        "words": {
+          "best": "local_root",
+          "score": 0.1429,
+          "margin": 0.1429,
+          "suggested": "local_root"
+        },
+        "semantic": {
+          "best": "local_root",
+          "score": 0.4608,
+          "margin": 0.2904,
+          "suggested": "local_root"
+        },
+        "combined": {
+          "best": "local_root",
+          "score": 0.5395,
+          "margin": 0.369,
+          "suggested": "local_root"
+        }
+      }
+    },
+    {
+      "query": "Activation only works after I expand dot to an absolute path.",
+      "expected": "local_root",
+      "modes": {
+        "words": {
+          "best": "local_root",
+          "score": 0.2176,
+          "margin": 0.1638,
+          "suggested": "local_root"
+        },
+        "semantic": {
+          "best": "local_root",
+          "score": 0.3752,
+          "margin": 0.1201,
+          "suggested": null
+        },
+        "combined": {
+          "best": "local_root",
+          "score": 0.4949,
+          "margin": 0.2398,
+          "suggested": "local_root"
+        }
+      }
+    },
+    {
+      "query": "Changing .tree-ring to ./.tree-ring breaks setup.",
+      "expected": "local_root",
+      "modes": {
+        "words": {
+          "best": "local_root",
+          "score": 0.1351,
+          "margin": 0.0129,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "host",
+          "score": 0.5317,
+          "margin": 0.122,
+          "suggested": "host"
+        },
+        "combined": {
+          "best": "host",
+          "score": 0.5989,
+          "margin": 0.1149,
+          "suggested": "host"
+        }
+      }
+    },
+    {
+      "query": "Equivalent filesystem locations cause the project-local error.",
+      "expected": "local_root",
+      "modes": {
+        "words": {
+          "best": "local_root",
+          "score": 0.1824,
+          "margin": 0.127,
+          "suggested": "local_root"
+        },
+        "semantic": {
+          "best": "local_root",
+          "score": 0.4077,
+          "margin": 0.0299,
+          "suggested": null
+        },
+        "combined": {
+          "best": "local_root",
+          "score": 0.508,
+          "margin": 0.1091,
+          "suggested": "local_root"
+        }
+      }
+    },
+    {
+      "query": "Can I put build rules around the generated project reference?",
+      "expected": "owner_edit",
+      "modes": {
+        "words": {
+          "best": "owner_edit",
+          "score": 0.2361,
+          "margin": 0.1933,
+          "suggested": "owner_edit"
+        },
+        "semantic": {
+          "best": "local_root",
+          "score": 0.3496,
+          "margin": 0.0189,
+          "suggested": null
+        },
+        "combined": {
+          "best": "local_root",
+          "score": 0.3731,
+          "margin": 0.0209,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "AGENTS.md asks for review when I edit an unrelated paragraph.",
+      "expected": "owner_edit",
+      "modes": {
+        "words": {
+          "best": "owner_edit",
+          "score": 0.2214,
+          "margin": 0.2214,
+          "suggested": "owner_edit"
+        },
+        "semantic": {
+          "best": "owner_edit",
+          "score": 0.4976,
+          "margin": 0.1684,
+          "suggested": "owner_edit"
+        },
+        "combined": {
+          "best": "owner_edit",
+          "score": 0.6194,
+          "margin": 0.2902,
+          "suggested": "owner_edit"
+        }
+      }
+    },
+    {
+      "query": "Adding a heading above a managed marker breaks link.",
+      "expected": "owner_edit",
+      "modes": {
+        "words": {
+          "best": "owner_edit",
+          "score": 0.306,
+          "margin": 0.306,
+          "suggested": "owner_edit"
+        },
+        "semantic": {
+          "best": "owner_edit",
+          "score": 0.3182,
+          "margin": 0.1062,
+          "suggested": null
+        },
+        "combined": {
+          "best": "owner_edit",
+          "score": 0.4865,
+          "margin": 0.2745,
+          "suggested": "owner_edit"
+        }
+      }
+    },
+    {
+      "query": "Does the tool own the surrounding instructions?",
+      "expected": "owner_edit",
+      "modes": {
+        "words": {
+          "best": "owner_edit",
+          "score": 0.0829,
+          "margin": 0.0829,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "owner_edit",
+          "score": 0.3457,
+          "margin": 0.117,
+          "suggested": null
+        },
+        "combined": {
+          "best": "owner_edit",
+          "score": 0.3913,
+          "margin": 0.1626,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "Two folders named app wrote different instructions into one database.",
+      "expected": "same_name",
+      "modes": {
+        "words": {
+          "best": "same_name",
+          "score": 0.2305,
+          "margin": 0.1377,
+          "suggested": "same_name"
+        },
+        "semantic": {
+          "best": "same_name",
+          "score": 0.4625,
+          "margin": 0.1853,
+          "suggested": "same_name"
+        },
+        "combined": {
+          "best": "same_name",
+          "score": 0.5893,
+          "margin": 0.3121,
+          "suggested": "same_name"
+        }
+      }
+    },
+    {
+      "query": "How do we keep two projects with identical directory names apart?",
+      "expected": "same_name",
+      "modes": {
+        "words": {
+          "best": "same_name",
+          "score": 0.0684,
+          "margin": 0.0684,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "same_name",
+          "score": 0.5839,
+          "margin": 0.1984,
+          "suggested": "same_name"
+        },
+        "combined": {
+          "best": "same_name",
+          "score": 0.6215,
+          "margin": 0.2361,
+          "suggested": "same_name"
+        }
+      }
+    },
+    {
+      "query": "The second DOX sync reports a source identity conflict.",
+      "expected": "same_name",
+      "modes": {
+        "words": {
+          "best": "same_name",
+          "score": 0.2188,
+          "margin": 0.2188,
+          "suggested": "same_name"
+        },
+        "semantic": {
+          "best": "same_name",
+          "score": 0.5973,
+          "margin": 0.3089,
+          "suggested": "same_name"
+        },
+        "combined": {
+          "best": "same_name",
+          "score": 0.7176,
+          "margin": 0.4292,
+          "suggested": "same_name"
+        }
+      }
+    },
+    {
+      "query": "A file in the other checkout has the same relative name and section title.",
+      "expected": "same_name",
+      "modes": {
+        "words": {
+          "best": "same_name",
+          "score": 0.2954,
+          "margin": 0.2359,
+          "suggested": "same_name"
+        },
+        "semantic": {
+          "best": "same_name",
+          "score": 0.499,
+          "margin": 0.2368,
+          "suggested": "same_name"
+        },
+        "combined": {
+          "best": "same_name",
+          "score": 0.6615,
+          "margin": 0.3665,
+          "suggested": "same_name"
+        }
+      }
+    },
+    {
+      "query": "Inherited lifecycle commands fire in a new Git worktree before setup.",
+      "expected": "absent_root",
+      "modes": {
+        "words": {
+          "best": "absent_root",
+          "score": 0.1487,
+          "margin": 0.1487,
+          "suggested": "absent_root"
+        },
+        "semantic": {
+          "best": "absent_root",
+          "score": 0.4348,
+          "margin": 0.0511,
+          "suggested": null
+        },
+        "combined": {
+          "best": "absent_root",
+          "score": 0.5166,
+          "margin": 0.1329,
+          "suggested": "absent_root"
+        }
+      }
+    },
+    {
+      "query": "Startup says activation.json does not exist in a freshly checked out branch.",
+      "expected": "absent_root",
+      "modes": {
+        "words": {
+          "best": "absent_root",
+          "score": 0.0814,
+          "margin": 0.0376,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "absent_root",
+          "score": 0.4842,
+          "margin": 0.204,
+          "suggested": "absent_root"
+        },
+        "combined": {
+          "best": "absent_root",
+          "score": 0.529,
+          "margin": 0.2488,
+          "suggested": "absent_root"
+        }
+      }
+    },
+    {
+      "query": "Should we silently skip an uninitialized installation?",
+      "expected": "absent_root",
+      "modes": {
+        "words": {
+          "best": "absent_root",
+          "score": 0.0863,
+          "margin": 0.0863,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "absent_root",
+          "score": 0.2433,
+          "margin": 0.1222,
+          "suggested": null
+        },
+        "combined": {
+          "best": "absent_root",
+          "score": 0.2908,
+          "margin": 0.1697,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "A hook runs from a linked checkout with no local memory directory.",
+      "expected": "absent_root",
+      "modes": {
+        "words": {
+          "best": "absent_root",
+          "score": 0.1737,
+          "margin": 0.1196,
+          "suggested": "absent_root"
+        },
+        "semantic": {
+          "best": "absent_root",
+          "score": 0.4285,
+          "margin": 0.0225,
+          "suggested": null
+        },
+        "combined": {
+          "best": "absent_root",
+          "score": 0.524,
+          "margin": 0.0883,
+          "suggested": "absent_root"
+        }
+      }
+    },
+    {
+      "query": "A hidden file created by macOS appeared under receipts.",
+      "expected": "finder",
+      "modes": {
+        "words": {
+          "best": "finder",
+          "score": 0.1714,
+          "margin": 0.0921,
+          "suggested": "finder"
+        },
+        "semantic": {
+          "best": "finder",
+          "score": 0.4852,
+          "margin": 0.2747,
+          "suggested": "finder"
+        },
+        "combined": {
+          "best": "finder",
+          "score": 0.5795,
+          "margin": 0.3653,
+          "suggested": "finder"
+        }
+      }
+    },
+    {
+      "query": "Finder breaks startup on my Mac after I browse the proof directory.",
+      "expected": "finder",
+      "modes": {
+        "words": {
+          "best": "finder",
+          "score": 0.1372,
+          "margin": 0.0852,
+          "suggested": "finder"
+        },
+        "semantic": {
+          "best": "finder",
+          "score": 0.3415,
+          "margin": 0.1131,
+          "suggested": null
+        },
+        "combined": {
+          "best": "finder",
+          "score": 0.417,
+          "margin": 0.1599,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "Should the receipt scan follow a .DS_Store symlink?",
+      "expected": "finder",
+      "modes": {
+        "words": {
+          "best": "finder",
+          "score": 0.1747,
+          "margin": 0.1747,
+          "suggested": "finder"
+        },
+        "semantic": {
+          "best": "finder",
+          "score": 0.5572,
+          "margin": 0.2954,
+          "suggested": "finder"
+        },
+        "combined": {
+          "best": "finder",
+          "score": 0.6533,
+          "margin": 0.3914,
+          "suggested": "finder"
+        }
+      }
+    },
+    {
+      "query": "Storage unavailable after opening a folder with Apple’s file manager.",
+      "expected": "finder",
+      "modes": {
+        "words": {
+          "best": "finder",
+          "score": 0.1528,
+          "margin": 0.0854,
+          "suggested": "finder"
+        },
+        "semantic": {
+          "best": "finder",
+          "score": 0.2127,
+          "margin": 0.1474,
+          "suggested": null
+        },
+        "combined": {
+          "best": "finder",
+          "score": 0.2967,
+          "margin": 0.2306,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "The plugin stops the first chat before any model reply after an a0lite update.",
+      "expected": "host",
+      "modes": {
+        "words": {
+          "best": "host",
+          "score": 0.1691,
+          "margin": 0.1193,
+          "suggested": "host"
+        },
+        "semantic": {
+          "best": "host",
+          "score": 0.405,
+          "margin": 0.1,
+          "suggested": "host"
+        },
+        "combined": {
+          "best": "host",
+          "score": 0.498,
+          "margin": 0.1656,
+          "suggested": "host"
+        }
+      }
+    },
+    {
+      "query": "An attribute error mentions core.config.readonly.",
+      "expected": "host",
+      "modes": {
+        "words": {
+          "best": "host",
+          "score": 0.2375,
+          "margin": 0.2375,
+          "suggested": "host"
+        },
+        "semantic": {
+          "best": "absent_root",
+          "score": 0.296,
+          "margin": 0.0109,
+          "suggested": null
+        },
+        "combined": {
+          "best": "host",
+          "score": 0.4157,
+          "margin": 0.1197,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "After upgrading the host the conversation cannot reach the model.",
+      "expected": "host",
+      "modes": {
+        "words": {
+          "best": "host",
+          "score": 0.0733,
+          "margin": 0.0733,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "host",
+          "score": 0.2871,
+          "margin": 0.0736,
+          "suggested": null
+        },
+        "combined": {
+          "best": "host",
+          "score": 0.3274,
+          "margin": 0.1139,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "My message fails inside the Python integration before the provider runs.",
+      "expected": "host",
+      "modes": {
+        "words": {
+          "best": "host",
+          "score": 0.1393,
+          "margin": 0.1393,
+          "suggested": "host"
+        },
+        "semantic": {
+          "best": "host",
+          "score": 0.2796,
+          "margin": 0.1214,
+          "suggested": null
+        },
+        "combined": {
+          "best": "host",
+          "score": 0.3562,
+          "margin": 0.198,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "Should we use a different vector dimension for search?",
+      "expected": null,
+      "modes": {
+        "words": {
+          "best": "same_name",
+          "score": 0.052,
+          "margin": 0.0007,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "finder",
+          "score": 0.0167,
+          "margin": 0.0056,
+          "suggested": null
+        },
+        "combined": {
+          "best": "same_name",
+          "score": 0.0397,
+          "margin": 0.0231,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "How many seconds should a SQL lock wait?",
+      "expected": null,
+      "modes": {
+        "words": {
+          "best": null,
+          "score": 0.0,
+          "margin": 0.0,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "host",
+          "score": 0.0138,
+          "margin": 0.0111,
+          "suggested": null
+        },
+        "combined": {
+          "best": "host",
+          "score": 0.0138,
+          "margin": 0.0111,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "Can I translate the readme to French?",
+      "expected": null,
+      "modes": {
+        "words": {
+          "best": null,
+          "score": 0.0,
+          "margin": 0.0,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "host",
+          "score": 0.0704,
+          "margin": 0.0278,
+          "suggested": null
+        },
+        "combined": {
+          "best": "host",
+          "score": 0.0704,
+          "margin": 0.0278,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "What is our code signing key rotation policy?",
+      "expected": null,
+      "modes": {
+        "words": {
+          "best": null,
+          "score": 0.0,
+          "margin": 0.0,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "continuity",
+          "score": 0.176,
+          "margin": 0.0039,
+          "suggested": null
+        },
+        "combined": {
+          "best": "continuity",
+          "score": 0.176,
+          "margin": 0.0039,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "How do I change the font size in the terminal?",
+      "expected": null,
+      "modes": {
+        "words": {
+          "best": null,
+          "score": 0.0,
+          "margin": 0.0,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "host",
+          "score": 0.1145,
+          "margin": 0.0613,
+          "suggested": null
+        },
+        "combined": {
+          "best": "host",
+          "score": 0.1145,
+          "margin": 0.0613,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "Which version of Rust is required?",
+      "expected": null,
+      "modes": {
+        "words": {
+          "best": null,
+          "score": 0.0,
+          "margin": 0.0,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "local_root",
+          "score": 0.159,
+          "margin": 0.0532,
+          "suggested": null
+        },
+        "combined": {
+          "best": "local_root",
+          "score": 0.159,
+          "margin": 0.0532,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "My macOS keyboard shortcut does not paste into the terminal.",
+      "expected": null,
+      "modes": {
+        "words": {
+          "best": "finder",
+          "score": 0.0752,
+          "margin": 0.0295,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "absent_root",
+          "score": 0.1457,
+          "margin": 0.0089,
+          "suggested": null
+        },
+        "combined": {
+          "best": "absent_root",
+          "score": 0.1457,
+          "margin": 0.0089,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "How does the receipt expiration timer work?",
+      "expected": null,
+      "modes": {
+        "words": {
+          "best": null,
+          "score": 0.0,
+          "margin": 0.0,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "finder",
+          "score": 0.2536,
+          "margin": 0.1225,
+          "suggested": null
+        },
+        "combined": {
+          "best": "finder",
+          "score": 0.2536,
+          "margin": 0.1225,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "What is the daily retention period for an agent note?",
+      "expected": null,
+      "modes": {
+        "words": {
+          "best": "continuity",
+          "score": 0.1798,
+          "margin": 0.1798,
+          "suggested": "continuity"
+        },
+        "semantic": {
+          "best": "continuity",
+          "score": 0.3932,
+          "margin": 0.2035,
+          "suggested": null
+        },
+        "combined": {
+          "best": "continuity",
+          "score": 0.4921,
+          "margin": 0.3024,
+          "suggested": "continuity"
+        }
+      }
+    },
+    {
+      "query": "Can I enable an unrelated search plugin in a0lite?",
+      "expected": null,
+      "modes": {
+        "words": {
+          "best": "host",
+          "score": 0.1463,
+          "margin": 0.0778,
+          "suggested": "host"
+        },
+        "semantic": {
+          "best": "host",
+          "score": 0.4803,
+          "margin": 0.0654,
+          "suggested": "host"
+        },
+        "combined": {
+          "best": "host",
+          "score": 0.5607,
+          "margin": 0.1081,
+          "suggested": "host"
+        }
+      }
+    },
+    {
+      "query": "What is the installer checksum?",
+      "expected": null,
+      "modes": {
+        "words": {
+          "best": null,
+          "score": 0.0,
+          "margin": 0.0,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "owner_edit",
+          "score": 0.2066,
+          "margin": 0.0035,
+          "suggested": null
+        },
+        "combined": {
+          "best": "owner_edit",
+          "score": 0.2066,
+          "margin": 0.0035,
+          "suggested": null
+        }
+      }
+    },
+    {
+      "query": "Can a user run two model providers at once?",
+      "expected": null,
+      "modes": {
+        "words": {
+          "best": "same_name",
+          "score": 0.0742,
+          "margin": 0.0742,
+          "suggested": null
+        },
+        "semantic": {
+          "best": "host",
+          "score": 0.243,
+          "margin": 0.0382,
+          "suggested": null
+        },
+        "combined": {
+          "best": "same_name",
+          "score": 0.2457,
+          "margin": 0.0027,
+          "suggested": null
+        }
+      }
+    }
+  ]
+}

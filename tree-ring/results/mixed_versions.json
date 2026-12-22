@@ -1,0 +1,14 @@
+{
+  "patched": {
+    "startup": "withheld",
+    "focused": "withheld",
+    "operator": "withheld",
+    "export": "accepted"
+  },
+  "unmodified_main": {
+    "startup": "incompatible",
+    "focused": "incompatible",
+    "operator": "incompatible",
+    "export": "incompatible"
+  }
+}

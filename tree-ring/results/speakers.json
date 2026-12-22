@@ -1,0 +1,60 @@
+{
+  "all": {
+    "questions": 470,
+    "user_messages": 114902,
+    "assistant_messages": 116704,
+    "user_marked": 832,
+    "assistant_marked": 54,
+    "both_roles": 3,
+    "only_user": 416,
+    "only_assistant": 51
+  },
+  "knowledge-update": {
+    "questions": 72,
+    "user_messages": 17475,
+    "assistant_messages": 17729,
+    "user_marked": 144,
+    "only_user": 72
+  },
+  "multi-session": {
+    "questions": 121,
+    "user_messages": 29333,
+    "assistant_messages": 29776,
+    "user_marked": 322,
+    "only_user": 120,
+    "assistant_marked": 1,
+    "both_roles": 1
+  },
+  "single-session-assistant": {
+    "questions": 56,
+    "user_messages": 13925,
+    "assistant_messages": 14138,
+    "assistant_marked": 51,
+    "only_assistant": 51,
+    "user_marked": 5,
+    "only_user": 5
+  },
+  "single-session-preference": {
+    "questions": 30,
+    "user_messages": 7313,
+    "assistant_messages": 7421,
+    "user_marked": 44,
+    "only_user": 30
+  },
+  "single-session-user": {
+    "questions": 64,
+    "user_messages": 15904,
+    "assistant_messages": 16186,
+    "user_marked": 64,
+    "assistant_marked": 2,
+    "both_roles": 2,
+    "only_user": 62
+  },
+  "temporal-reasoning": {
+    "questions": 127,
+    "user_messages": 30952,
+    "assistant_messages": 31454,
+    "user_marked": 253,
+    "only_user": 127
+  }
+}

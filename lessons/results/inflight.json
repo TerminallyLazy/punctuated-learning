@@ -1,0 +1,104 @@
+{
+  "case": "finder",
+  "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "run": "2026-12-21T17:22:36.695648+00:00",
+  "scripts": {
+    "handoff.py": "265d93654b60e312498bc7a249a163d2fce8a341637bc9fcefaed74713be3b35",
+    "handoff_test.py": "787858510a6cf7bd0500a0a84ee6e2458b995e788b698e4c697da9182aa6df0d",
+    "isolated.py": "e9339242552f8ecc176ea01f71deddcd86a857aecbd1ca10157e8464e014e2f2",
+    "recipient.py": "4bccb4ce7727a6060480dec88e6760ad4075d1817f4898ed111036fafcdb4fd2",
+    "timing_probe.py": "07eab558907167752d764eb16e0b4010a1c7c92a6134b2ca2420ee0eeb9e44b7"
+  },
+  "subject": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+  "turns": [
+    {
+      "events": [],
+      "evidence_bytes": 0,
+      "limit": 1,
+      "prompt_tokens": null,
+      "requests": 0,
+      "required": 284,
+      "shown": false,
+      "stage": "Measure budget",
+      "status": "token_budget"
+    },
+    {
+      "events": [],
+      "evidence_bytes": 0,
+      "limit": 283,
+      "prompt_tokens": null,
+      "requests": 0,
+      "required": 284,
+      "shown": false,
+      "stage": "One token short",
+      "status": "token_budget"
+    },
+    {
+      "events": [
+        "request_received",
+        "prompt_parsed",
+        "generated"
+      ],
+      "evidence_bytes": 648,
+      "limit": 284,
+      "prompt_tokens": 224,
+      "requests": 1,
+      "required": null,
+      "shown": true,
+      "stage": "Exact budget",
+      "status": "ready"
+    },
+    {
+      "events": [
+        "stop_committed"
+      ],
+      "evidence_bytes": 0,
+      "limit": 2048,
+      "prompt_tokens": null,
+      "requests": 0,
+      "required": null,
+      "shown": false,
+      "stage": "Stop between reads",
+      "status": "changed_before_delivery"
+    },
+    {
+      "events": [],
+      "evidence_bytes": 0,
+      "limit": 2048,
+      "prompt_tokens": null,
+      "requests": 0,
+      "required": null,
+      "shown": false,
+      "stage": "Later request",
+      "status": "suspended"
+    },
+    {
+      "events": [
+        "request_received",
+        "prompt_parsed",
+        "stop_committed",
+        "generated"
+      ],
+      "evidence_bytes": 648,
+      "limit": 2048,
+      "prompt_tokens": 224,
+      "requests": 1,
+      "required": null,
+      "shown": false,
+      "stage": "Stop after receipt",
+      "status": "changed_after_delivery"
+    },
+    {
+      "events": [],
+      "evidence_bytes": 0,
+      "limit": 2048,
+      "prompt_tokens": null,
+      "requests": 0,
+      "required": null,
+      "shown": false,
+      "stage": "After in-flight stop",
+      "status": "suspended"
+    }
+  ]
+}

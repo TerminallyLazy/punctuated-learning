@@ -1,0 +1,292 @@
+{
+  "checkout": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+  "recorded": false,
+  "reports": [
+    {
+      "candidate": true,
+      "case": "writer_boundaries",
+      "measurement": "all_passed",
+      "outcome": "worked",
+      "proof": {
+        "check": "trm.writer_boundaries",
+        "host_revision": null,
+        "inputs": {
+          "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+          "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+          "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+          "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+          "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+          "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+        },
+        "lesson": "writer_boundaries",
+        "measurement": "all_passed",
+        "observed_at": "2026-12-21T17:16:23.756463+00:00",
+        "outcome": "worked",
+        "probe": "9f0a8d7e1c8af4004c4f64aa0b01eed2216dee84fc85e3b3a4324590599f62b8",
+        "report": "cd09f9cc38244dc9199d830d80601efb58f365e27aaf119a517b058c8ea2c575",
+        "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+      },
+      "receipt": "ef1f34a5003be55b522a4f9c2ff9f543e207ce87d29ac058344bd45aaffccd64",
+      "report": {
+        "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+        "case": "writer_boundaries",
+        "host_revision": null,
+        "observed": "all_passed",
+        "observed_at": "2026-12-21T17:16:23.756463+00:00",
+        "ok": true,
+        "probe": "9f0a8d7e1c8af4004c4f64aa0b01eed2216dee84fc85e3b3a4324590599f62b8",
+        "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+        "tests": [
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other-B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": true,
+              "implicit": true
+            }
+          },
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other-B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": true,
+              "implicit": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": true,
+      "case": "finder_boundaries",
+      "measurement": "all_passed",
+      "outcome": "worked",
+      "proof": {
+        "check": "trm.finder_boundaries",
+        "host_revision": null,
+        "inputs": {
+          "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+          "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 98ac51d3879c1eaf77cd31ac16e9ffdc2bbb3157",
+          "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd"
+        },
+        "lesson": "finder_boundaries",
+        "measurement": "all_passed",
+        "observed_at": "2026-12-21T17:16:24.548442+00:00",
+        "outcome": "worked",
+        "probe": "d19a42b59909fc90d9bacb7bad98575d7296e3d922ab0a6a9617d1367faac396",
+        "report": "512c4461b68d66005633627ce9a2a048afe4921bbb842259786e469ac35ba9f3",
+        "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+      },
+      "receipt": "50de6fa6bd0af45fd3096eb1f68e254f6b30cb12cb394e25285260b773c6bc23",
+      "report": {
+        "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+        "case": "finder_boundaries",
+        "host_revision": null,
+        "observed": "all_passed",
+        "observed_at": "2026-12-21T17:16:24.548442+00:00",
+        "ok": true,
+        "probe": "d19a42b59909fc90d9bacb7bad98575d7296e3d922ab0a6a9617d1367faac396",
+        "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+        "tests": [
+          {
+            "measurements": {
+              "startup": {
+                "controls": [
+                  "clean_start",
+                  "metadata_preserved",
+                  "symlink_refused"
+                ],
+                "observed": "regular_ignored",
+                "ok": true
+              },
+              "status": {
+                "no_metadata": "active",
+                "regular": "active",
+                "symlink": "configured-awaiting-proof"
+              }
+            },
+            "passed": {
+              "link": true,
+              "startup": true,
+              "status": true
+            }
+          },
+          {
+            "measurements": {
+              "startup": {
+                "controls": [
+                  "clean_start",
+                  "metadata_preserved",
+                  "symlink_refused"
+                ],
+                "observed": "regular_ignored",
+                "ok": true
+              },
+              "status": {
+                "no_metadata": "active",
+                "regular": "active",
+                "symlink": "configured-awaiting-proof"
+              }
+            },
+            "passed": {
+              "link": true,
+              "startup": true,
+              "status": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": true,
+      "case": "plugin_0101",
+      "measurement": "all_passed",
+      "outcome": "worked",
+      "proof": {
+        "check": "trm.plugin_0101",
+        "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+        "inputs": {
+          "extensions/tree_ring.py": "100644 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+          "plugin.json": "100644 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+        },
+        "lesson": "plugin_0101",
+        "measurement": "all_passed",
+        "observed_at": "2026-12-21T17:16:25.941807+00:00",
+        "outcome": "worked",
+        "probe": "e349459dae2ae061eb4ed1a17d47725ef6234a904a82e54c8d9297327d95d9c2",
+        "report": "a870829c541d733bea47d117a42f2c9f574f35a01937480b7966f944a7f3a388",
+        "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+      },
+      "receipt": "a0420a95512f71e09d7186ffc4c4f830f4125e5cf557668a215e02c6e697b3ea",
+      "report": {
+        "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+        "case": "plugin_0101",
+        "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+        "observed": "all_passed",
+        "observed_at": "2026-12-21T17:16:25.941807+00:00",
+        "ok": true,
+        "probe": "e349459dae2ae061eb4ed1a17d47725ef6234a904a82e54c8d9297327d95d9c2",
+        "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+        "tests": [
+          {
+            "measurements": {
+              "global_active": true,
+              "host": "0.10.1",
+              "model_calls": 1,
+              "observed": "turn_and_global_receipt",
+              "ok": true,
+              "receipt": true
+            },
+            "passed": {
+              "proof": true,
+              "reply": true
+            }
+          },
+          {
+            "measurements": {
+              "global_active": true,
+              "host": "0.10.1",
+              "model_calls": 1,
+              "observed": "turn_and_global_receipt",
+              "ok": true,
+              "receipt": true
+            },
+            "passed": {
+              "proof": true,
+              "reply": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": true,
+      "case": "plugin_0190",
+      "measurement": "all_passed",
+      "outcome": "worked",
+      "proof": {
+        "check": "trm.plugin_0190",
+        "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+        "inputs": {
+          "extensions/tree_ring.py": "100644 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+          "plugin.json": "100644 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+        },
+        "lesson": "plugin_0190",
+        "measurement": "all_passed",
+        "observed_at": "2026-12-21T17:16:26.895554+00:00",
+        "outcome": "worked",
+        "probe": "e349459dae2ae061eb4ed1a17d47725ef6234a904a82e54c8d9297327d95d9c2",
+        "report": "08fef459f20fac88770014bfef5e6eae1adee7df504b27173c3bd6270a132de5",
+        "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+      },
+      "receipt": "9d0bc3d1daaaa3cbaba9f265cfc456325c1c6f52238c0d893d604fdf9038560c",
+      "report": {
+        "binary": "38baf7565afb4437022cff0820b7df861a83439e300a68cf1c9e550ee5364759",
+        "case": "plugin_0190",
+        "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+        "observed": "all_passed",
+        "observed_at": "2026-12-21T17:16:26.895554+00:00",
+        "ok": true,
+        "probe": "e349459dae2ae061eb4ed1a17d47725ef6234a904a82e54c8d9297327d95d9c2",
+        "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+        "tests": [
+          {
+            "measurements": {
+              "global_active": true,
+              "host": "0.19.0",
+              "model_calls": 1,
+              "observed": "turn_and_global_receipt",
+              "ok": true,
+              "receipt": true
+            },
+            "passed": {
+              "proof": true,
+              "reply": true
+            }
+          },
+          {
+            "measurements": {
+              "global_active": true,
+              "host": "0.19.0",
+              "model_calls": 1,
+              "observed": "turn_and_global_receipt",
+              "ok": true,
+              "receipt": true
+            },
+            "passed": {
+              "proof": true,
+              "reply": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reviewed": false
+}

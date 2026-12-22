@@ -1,0 +1,119 @@
+[
+  {
+    "report": {
+      "binary": "60a95b2c9136f24a96670684170542afe6f1454b7955941fbb052271f65d016d",
+      "case": "stop_cutoff",
+      "host_revision": null,
+      "ledger_format": 1,
+      "observed": "backfill_served",
+      "observed_at": "2026-12-21T16:35:16.810805+00:00",
+      "ok": false,
+      "probe": "8bca7e7252060a7af138c8a6f15369dc28d986069db6975e08186dcbb1a20081",
+      "revision": "f8b4fb6efd5ef84ada4847e66ace3bf9ba67918a",
+      "steps": [
+        {
+          "reading": "old",
+          "stage": "Initial review",
+          "status": "ready"
+        },
+        {
+          "reading": null,
+          "stage": "Input changed",
+          "status": "changed_inputs"
+        },
+        {
+          "reading": null,
+          "stage": "Stop committed",
+          "status": "suspended"
+        },
+        {
+          "reading": null,
+          "stage": "Restart and return to original commit",
+          "status": "suspended"
+        },
+        {
+          "reading": null,
+          "stage": "Early measurement refused",
+          "status": "suspended"
+        },
+        {
+          "reading": null,
+          "stage": "Fresh measurement",
+          "status": "pending_review"
+        },
+        {
+          "reading": "fresh",
+          "stage": "Fresh review",
+          "status": "ready"
+        },
+        {
+          "reading": null,
+          "stage": "Older measurement accepted",
+          "status": "pending_review"
+        },
+        {
+          "reading": "early",
+          "stage": "Earlier measurement approved again",
+          "status": "ready"
+        }
+      ]
+    },
+    "repeated_at": "2026-12-21T16:35:56.557599+00:00"
+  },
+  {
+    "report": {
+      "binary": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "case": "stop_cutoff",
+      "host_revision": null,
+      "ledger_format": 2,
+      "observed": "backfill_refused",
+      "observed_at": "2026-12-21T16:35:17.886268+00:00",
+      "ok": true,
+      "probe": "8bca7e7252060a7af138c8a6f15369dc28d986069db6975e08186dcbb1a20081",
+      "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "steps": [
+        {
+          "reading": "old",
+          "stage": "Initial review",
+          "status": "ready"
+        },
+        {
+          "reading": null,
+          "stage": "Input changed",
+          "status": "changed_inputs"
+        },
+        {
+          "reading": null,
+          "stage": "Stop committed",
+          "status": "suspended"
+        },
+        {
+          "reading": null,
+          "stage": "Restart and return to original commit",
+          "status": "suspended"
+        },
+        {
+          "reading": null,
+          "stage": "Early measurement refused",
+          "status": "suspended"
+        },
+        {
+          "reading": null,
+          "stage": "Fresh measurement",
+          "status": "pending_review"
+        },
+        {
+          "reading": "fresh",
+          "stage": "Fresh review",
+          "status": "ready"
+        },
+        {
+          "reading": "fresh",
+          "stage": "Older measurement refused",
+          "status": "ready"
+        }
+      ]
+    },
+    "repeated_at": "2026-12-21T16:35:57.526134+00:00"
+  }
+]
