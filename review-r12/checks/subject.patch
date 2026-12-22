@@ -1,0 +1,158 @@
+--- a/scripts/repository_lessons/capture.py
++++ b/scripts/repository_lessons/capture.py
+@@ -8,6 +8,8 @@
+ import hashlib
+ import json
+ import os
++import re
++import tempfile
+ import subprocess
+ import sys
+ from datetime import UTC, datetime
+@@ -66,6 +68,15 @@
+     ):
+         raise RuntimeError("Run against a trusted clean checkout root")
+     return git(path, "rev-parse", "HEAD")
++
++
++def unique_fields(pairs):
++    result = {}
++    for key, value in pairs:
++        if key in result:
++            raise ValueError("duplicate response field")
++        result[key] = value
++    return result
+ 
+ 
+ class Reader:
+@@ -91,7 +102,7 @@
+         )
+         if r.returncode:
+             raise RuntimeError((args[0], r.stderr[:300]))
+-        return json.loads(r.stdout)
++        return json.loads(r.stdout, object_pairs_hook=unique_fields)
+ 
+     def manifest(self, revision, files):
+         return self.run(
+@@ -252,35 +263,67 @@
+     )
+ 
+ 
++def predecessor(reader, case):
++    """Check the requested head without receiving or persisting advice."""
++    row = reader.run("recall", "--lesson", case, "--bytes", "0")
++    if (
++        type(row) is not dict
++        or row.get("lesson") != case
++        or row.get("context") != ""
++        or type(row.get("used_bytes")) is not int
++        or row["used_bytes"] != 0
++    ):
++        raise ValueError("invalid predecessor response")
++    status = row.get("status")
++    if status == "missing" and "id" not in row:
++        return None, status
++    ident = row.get("id")
++    if (
++        status not in (
++            "expired", "withdrawn", "suspended", "review_due", "pending_review",
++            "contrast_unavailable", "changed_inputs", "different_history",
++            "recheck_revision", "missing_host", "changed_host", "over_budget",
++        )
++        or type(ident) is not str
++        or re.fullmatch("[0-9a-f]{64}", ident) is None
++    ):
++        raise ValueError("unusable predecessor")
++    return ident, status
++
++
+ def capture(repo, out, store, host, selected, by, extra_files=()):
+     if extra_files and len(selected) != 1:
+         raise ValueError("request additional watched files for a single check")
+     if "host" in selected and not host:
+         raise ValueError("pass --a0lite for the host check")
+-    if out.exists() or out.is_relative_to(repo) or (host and out.is_relative_to(host)):
++    if out.exists() or out.is_symlink() or out.is_relative_to(repo) or (host and out.is_relative_to(host)):
+         raise ValueError("choose a new evidence directory outside both checkouts")
+     start = clean(repo)
+     cli, ledger = build(repo)
+     if start != clean(repo):
+         raise RuntimeError("the checkout changed while building")
+     reader = Reader(ledger, repo, store, host)
+-    previous = (
+-        {row["lesson"]: row["id"] for row in reader.run("scan")["lessons"]}
+-        if store
+-        else {}
+-    )
+-    out.mkdir(mode=0o700)
+-    ok = True
+-    for case in selected:
+-        report = observe(case, repo, cli, host)
+-        if report["revision"] != start:
+-            raise RuntimeError("build and tested commit differ")
+-        files = list(dict.fromkeys([*watched(case), *extra_files]))
+-        trial = write_trial(
+-            reader, report, out / case, by, previous.get(case), files=files
+-        )
+-        print(case, trial["outcome"], report["observed"], flush=True)
+-        ok = ok and report["ok"] is True
++    # Do not publish earlier drafts if a later lookup fails.
++    with tempfile.TemporaryDirectory(dir=out.parent, prefix=".capture-") as tmp:
++        staged = Path(tmp) / "evidence"
++        staged.mkdir(mode=0o700)
++        ok = True
++        for case in selected:
++            prior = predecessor(reader, case) if store is not None else (None, None)
++            report = observe(case, repo, cli, host)
++            if store is not None and predecessor(reader, case) != prior:
++                raise RuntimeError("predecessor changed during capture")
++            if report["revision"] != start:
++                raise RuntimeError("build and tested commit differ")
++            files = list(dict.fromkeys([*watched(case), *extra_files]))
++            trial = write_trial(
++                reader, report, staged / case, by, prior[0], files=files
++            )
++            print(case, trial["outcome"], report["observed"], flush=True)
++            ok = ok and report["ok"] is True
++        if out.exists() or out.is_symlink():
++            raise FileExistsError("output already exists")
++        staged.rename(out)
+     return ok
+ 
+ 
+--- a/scripts/repository_lessons/AGENTS.md
++++ b/scripts/repository_lessons/AGENTS.md
+@@ -10,7 +10,7 @@
+ 
+ ## Local Contracts
+ 
+-Use fixed, reviewed test definitions and disposable homes. Read the optional ledger only for current identifiers. A report describes what happened. An operator must check the explanation and explicitly record and review any advice. Do not create a live project store or send model requests to an external service. Keep a change in the check implementation distinguishable from a change in the result.
++Use fixed, reviewed test definitions and disposable homes. With an optional ledger, recall the requested key with zero context before and after each check. Compare only its identifier and status in memory. Only the predecessor identifier belongs in a draft. Withhold all drafts if a lookup fails or changes. A report describes what happened. An operator must check the explanation and explicitly record and review any advice. Do not create a live project store or send model requests to an external service. Keep a change in the check implementation distinguishable from a change in the result.
+ 
+ ## Work Guidance
+ 
+--- a/README.md
++++ b/README.md
+@@ -701,7 +701,8 @@
+ The [repository lesson companion](docs/protocol/repository-lessons.md) records
+ what the team tried, its result and the evidence behind a proposed explanation.
+ It checks whether a reviewed lesson still applies to the current checkout and
+-a0lite host. A failed replay can suspend earlier advice. A changed outcome can
++a0lite host. The operator must suspend suspect advice before a risky replay.
++Running a check alone leaves the ledger unchanged. A changed outcome can
+ suggest a missed dependency for review.
+ 
+ This opt-in Unix experiment has a separate owner-only ledger and eight local
+--- a/docs/protocol/repository-lessons.md
++++ b/docs/protocol/repository-lessons.md
+@@ -23,7 +23,9 @@
+ cat "$case_dir/report.json" "$case_dir/proof.json" "$case_dir/trial.json"
+ ~~~
+ 
+-The Python runner rebuilds both local binaries, exercises a fixed test in temporary homes, and writes three new files. It reads the current predecessor if a store is supplied. The runner never chooses a test from recalled text. A failed or inconclusive check returns a nonzero exit. Inspect the files before recording. A build or setup failure may leave no usable observation. A failed test is valuable evidence. An inconclusive test cannot support guidance.
++The Python runner rebuilds both local binaries, exercises a fixed test in temporary homes, and writes three new files. With a store it checks each requested key with `recall --lesson KEY --bytes 0` immediately before and after measurement. This works even if a full listing fails. The single-key example above also works when history cannot be listed. Only the stable predecessor ID, or null for a missing key, enters the draft. An error or a change of status or ID withholds the entire run. After an interruption discard any staging files in the private evidence parent and start again in a fresh directory.
++
++For this local pilot one trusted operator reviews the evidence. Shared deployment requires independent authenticated review. The operator pauses delivery, closes affected sessions and confirms a suspension before a risky recheck. If the stop fails, reconcile the current ID privately and keep delivery paused. If isolation is uncertain, stop every delivery. Verify dependencies and both file digests, preserve the originals and cite the run report in a filing copy. Add a specific caution when filing a failure for review. Keep deadlines, backups and disposal dates for each copy under the operator’s private retention schedule. Require a measurement after the confirmed stop, explicit review and fresh recall before resuming. Discard results that span a change. The runner never chooses a test from recalled text. A failed or inconclusive check returns a nonzero exit. Inspect the files before recording. A build or setup failure may leave no usable observation. A failed test is valuable evidence. An inconclusive test cannot support guidance.
+ 
+ The operator may edit the proposed description, cause, source and guidance in trial.json. Keep claims narrow. The default cause is unknown. A source report, a hypothesis and a controlled test have different evidential weight. The report records selected measurements. The proof binds identifiers, time, outcome, file identities and hashes. Its digest is recorded in the trial. Verify the explanation and compare the report with its hash before approval. The local hashes detect mismatches. They provide no signer authentication or guarantee of truth.
+ 

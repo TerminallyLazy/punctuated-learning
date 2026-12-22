@@ -91,9 +91,9 @@ def verify_text():
     assert BASE in report and DRAFT in report and digest(HERE / "r06.patch") in report
     tracker = (ROOT / "review-fresh/consolidated_review_report.md").read_text()
     state = re.findall(r"^\| \[(R\d\d)\]\(#r.*? \| (Resolved|Open) \|$", tracker, re.M)
-    assert state == [(f"R{i:02}", "Resolved" if i <= 11 else "Open") for i in range(1, 15)]
+    assert state == [(f"R{i:02}", "Resolved" if i <= 12 else "Open") for i in range(1, 15)]
     matrix = read_csv(ROOT / "review-fresh/traceability.csv")
-    assert Counter(dict(state)[r["Action"]] for r in matrix) == {"Resolved": 31, "Open": 10}
+    assert Counter(dict(state)[r["Action"]] for r in matrix) == {"Resolved": 33, "Open": 8}
     rows = read_csv(HERE / "changes.csv")
     blocks = re.findall(r"^~~~markdown\n(.*?)\n~~~$", report, re.M | re.S)
     assert len(rows) == len(data["edits"]) == len(blocks) == 18

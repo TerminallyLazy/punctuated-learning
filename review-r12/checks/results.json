@@ -1,0 +1,754 @@
+{
+  "boundaries": [
+    {
+      "calls": 0,
+      "needed": 204,
+      "stage": "Packet 6000",
+      "status": "token_budget",
+      "tokens": null
+    },
+    {
+      "calls": 0,
+      "needed": null,
+      "stage": "Packet 6001",
+      "status": "invalid_envelope",
+      "tokens": null
+    },
+    {
+      "calls": 1,
+      "needed": null,
+      "stage": "Input 2047",
+      "status": "no_selection",
+      "tokens": 2047
+    },
+    {
+      "calls": 0,
+      "needed": 2049,
+      "stage": "Input 2048",
+      "status": "token_budget",
+      "tokens": null
+    }
+  ],
+  "captures": 39,
+  "compatibility": {
+    "default": 627,
+    "existing_warnings": 6,
+    "feature": 649
+  },
+  "explanation": "In this fixture the explicit writer saved Willow_A while the next workflow looked for Willow-A. Restoring the original label restored recall.",
+  "finder": {
+    "delivery": {
+      "calls": 2,
+      "cases": 14,
+      "receipts": 2,
+      "requests": 2,
+      "sent": [
+        "Reviewed result",
+        "New review"
+      ],
+      "shown": 2
+    },
+    "timing": {
+      "calls": 2,
+      "cases": 7,
+      "receipts": 2,
+      "requests": 2,
+      "sent": [
+        "Exact budget",
+        "Stop after receipt"
+      ],
+      "shown": 1
+    }
+  },
+  "limits": {
+    "attempts": 513,
+    "history_at_limit": 512,
+    "history_overflow": {
+      "exit": 2,
+      "partial_bytes": 0
+    },
+    "scan_at_limit": 256,
+    "scan_overflow": {
+      "exit": 2,
+      "partial_bytes": 0
+    },
+    "series": 257
+  },
+  "rejected": 34,
+  "stopped_calls": 0,
+  "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+  "suites": {
+    "capture": {
+      "checks": 42,
+      "id": "6237f87c851e7e8fac6bfcaf607a7b59"
+    },
+    "compatibility": {
+      "checks": 8,
+      "id": "268dc35c332eee62b536592aaedbe9fd"
+    },
+    "delivery": {
+      "checks": 18,
+      "id": "79f506914e5cb28e64f416affa8fca86"
+    },
+    "handoff": {
+      "checks": 28,
+      "id": "1df1fd21a68fddeacf6e4fef0124bf05"
+    },
+    "timing": {
+      "checks": 17,
+      "id": "350d71c7add65bd6c88bc501f08dbe25"
+    }
+  },
+  "traces": [
+    {
+      "case": "continuity",
+      "drafts": 1,
+      "measurements": 1,
+      "published": true,
+      "reads": 2,
+      "run": "traced-single",
+      "trace": [
+        [
+          "capture",
+          [
+            "continuity"
+          ]
+        ],
+        [
+          "read",
+          "continuity",
+          "expired",
+          "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+          0
+        ],
+        [
+          "observe",
+          "continuity"
+        ],
+        [
+          "read",
+          "continuity",
+          "expired",
+          "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+          0
+        ],
+        [
+          "draft",
+          "continuity",
+          "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e"
+        ]
+      ]
+    },
+    {
+      "case": "all",
+      "drafts": 8,
+      "measurements": 8,
+      "published": true,
+      "reads": 16,
+      "run": "traced-all",
+      "trace": [
+        [
+          "capture",
+          [
+            "continuity",
+            "local_root",
+            "owner_edit",
+            "same_name",
+            "absent_root",
+            "finder",
+            "host",
+            "inferred_project"
+          ]
+        ],
+        [
+          "read",
+          "continuity",
+          "expired",
+          "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+          0
+        ],
+        [
+          "observe",
+          "continuity"
+        ],
+        [
+          "read",
+          "continuity",
+          "expired",
+          "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+          0
+        ],
+        [
+          "draft",
+          "continuity",
+          "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e"
+        ],
+        [
+          "read",
+          "local_root",
+          "over_budget",
+          "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+          0
+        ],
+        [
+          "observe",
+          "local_root"
+        ],
+        [
+          "read",
+          "local_root",
+          "over_budget",
+          "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+          0
+        ],
+        [
+          "draft",
+          "local_root",
+          "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976"
+        ],
+        [
+          "read",
+          "owner_edit",
+          "suspended",
+          "8003fa2d3031013c86f4a2612677dd9cf223160ea4cb6704330e8249b5890230",
+          0
+        ],
+        [
+          "observe",
+          "owner_edit"
+        ],
+        [
+          "read",
+          "owner_edit",
+          "suspended",
+          "8003fa2d3031013c86f4a2612677dd9cf223160ea4cb6704330e8249b5890230",
+          0
+        ],
+        [
+          "draft",
+          "owner_edit",
+          "8003fa2d3031013c86f4a2612677dd9cf223160ea4cb6704330e8249b5890230"
+        ],
+        [
+          "read",
+          "same_name",
+          "missing",
+          null,
+          0
+        ],
+        [
+          "observe",
+          "same_name"
+        ],
+        [
+          "read",
+          "same_name",
+          "missing",
+          null,
+          0
+        ],
+        [
+          "draft",
+          "same_name",
+          null
+        ],
+        [
+          "read",
+          "absent_root",
+          "missing",
+          null,
+          0
+        ],
+        [
+          "observe",
+          "absent_root"
+        ],
+        [
+          "read",
+          "absent_root",
+          "missing",
+          null,
+          0
+        ],
+        [
+          "draft",
+          "absent_root",
+          null
+        ],
+        [
+          "read",
+          "finder",
+          "missing",
+          null,
+          0
+        ],
+        [
+          "observe",
+          "finder"
+        ],
+        [
+          "read",
+          "finder",
+          "missing",
+          null,
+          0
+        ],
+        [
+          "draft",
+          "finder",
+          null
+        ],
+        [
+          "read",
+          "host",
+          "missing",
+          null,
+          0
+        ],
+        [
+          "observe",
+          "host"
+        ],
+        [
+          "read",
+          "host",
+          "missing",
+          null,
+          0
+        ],
+        [
+          "draft",
+          "host",
+          null
+        ],
+        [
+          "read",
+          "inferred_project",
+          "missing",
+          null,
+          0
+        ],
+        [
+          "observe",
+          "inferred_project"
+        ],
+        [
+          "read",
+          "inferred_project",
+          "missing",
+          null,
+          0
+        ],
+        [
+          "draft",
+          "inferred_project",
+          null
+        ]
+      ]
+    },
+    {
+      "case": "continuity",
+      "drafts": 0,
+      "measurements": 0,
+      "published": false,
+      "reads": 1,
+      "run": "invalid-wrong_key-1",
+      "trace": [
+        [
+          "capture",
+          [
+            "continuity"
+          ]
+        ],
+        [
+          "read",
+          "continuity",
+          "expired",
+          "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+          0
+        ],
+        [
+          "rejected",
+          "invalid predecessor response"
+        ]
+      ]
+    },
+    {
+      "case": "all",
+      "drafts": 1,
+      "measurements": 1,
+      "published": false,
+      "reads": 3,
+      "run": "later-1",
+      "trace": [
+        [
+          "capture",
+          [
+            "continuity",
+            "local_root",
+            "owner_edit",
+            "same_name",
+            "absent_root",
+            "finder",
+            "host",
+            "inferred_project"
+          ]
+        ],
+        [
+          "read",
+          "continuity",
+          "expired",
+          "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+          0
+        ],
+        [
+          "observe",
+          "continuity"
+        ],
+        [
+          "read",
+          "continuity",
+          "expired",
+          "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+          0
+        ],
+        [
+          "draft",
+          "continuity",
+          "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e"
+        ],
+        [
+          "read",
+          "local_root",
+          "over_budget",
+          "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+          0
+        ],
+        [
+          "rejected",
+          "test read failure"
+        ]
+      ]
+    },
+    {
+      "case": "all",
+      "drafts": 1,
+      "measurements": 2,
+      "published": false,
+      "reads": 4,
+      "run": "later-2",
+      "trace": [
+        [
+          "capture",
+          [
+            "continuity",
+            "local_root",
+            "owner_edit",
+            "same_name",
+            "absent_root",
+            "finder",
+            "host",
+            "inferred_project"
+          ]
+        ],
+        [
+          "read",
+          "continuity",
+          "expired",
+          "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+          0
+        ],
+        [
+          "observe",
+          "continuity"
+        ],
+        [
+          "read",
+          "continuity",
+          "expired",
+          "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+          0
+        ],
+        [
+          "draft",
+          "continuity",
+          "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e"
+        ],
+        [
+          "read",
+          "local_root",
+          "over_budget",
+          "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+          0
+        ],
+        [
+          "observe",
+          "local_root"
+        ],
+        [
+          "read",
+          "local_root",
+          "over_budget",
+          "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+          0
+        ],
+        [
+          "rejected",
+          "test read failure"
+        ]
+      ]
+    },
+    {
+      "case": "local_root",
+      "drafts": 0,
+      "measurements": 1,
+      "published": false,
+      "reads": 2,
+      "run": "same-id-stop",
+      "trace": [
+        [
+          "capture",
+          [
+            "local_root"
+          ]
+        ],
+        [
+          "read",
+          "local_root",
+          "over_budget",
+          "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+          0
+        ],
+        [
+          "observe",
+          "local_root"
+        ],
+        [
+          "intervening",
+          "suspend",
+          "local_root"
+        ],
+        [
+          "read",
+          "local_root",
+          "suspended",
+          "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+          0
+        ],
+        [
+          "rejected",
+          "predecessor changed during capture"
+        ]
+      ]
+    },
+    {
+      "case": "same_name",
+      "drafts": 0,
+      "measurements": 1,
+      "published": false,
+      "reads": 2,
+      "run": "first-insertion",
+      "trace": [
+        [
+          "capture",
+          [
+            "same_name"
+          ]
+        ],
+        [
+          "read",
+          "same_name",
+          "missing",
+          null,
+          0
+        ],
+        [
+          "observe",
+          "same_name"
+        ],
+        [
+          "intervening",
+          "insert",
+          "same_name"
+        ],
+        [
+          "read",
+          "same_name",
+          "pending_review",
+          "2ed25d922259fc7a43c544674c6d4bd50391f03d2bb6daa642b157286145b6cf",
+          0
+        ],
+        [
+          "rejected",
+          "predecessor changed during capture"
+        ]
+      ]
+    }
+  ],
+  "tree": "bc60aa44ba511a918d47870761f929922ae5a820",
+  "writer": [
+    {
+      "before": "missing",
+      "citation": "baseline/report.json",
+      "contrast": null,
+      "id": "164ce3f21b62315b6dc18041cb6583ea748ad6b967a3e9dbb7fbb5084509aa8b",
+      "measurements": {
+        "decoy": {
+          "label": "Other-B",
+          "visible": false
+        },
+        "explicit": {
+          "label": "Willow-A",
+          "visible": true
+        },
+        "implicit": {
+          "label": "Willow-A",
+          "visible": true
+        }
+      },
+      "outcome": "worked",
+      "passed": {
+        "decoy": true,
+        "explicit": true,
+        "implicit": true
+      },
+      "previous": null,
+      "quote": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+      "receipt": "4ccdf71dbd415445a5bb808e41e6a065662ee35a0d172584fc6370aa895b6645",
+      "review": "ready",
+      "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "stage": "baseline"
+    },
+    {
+      "before": "recheck_revision",
+      "citation": "documentation/report.json",
+      "contrast": null,
+      "id": "14a3db1ad98781d2a2706c73553fd74d7e966cb3cab6fc92f97b8ef9ddd702ca",
+      "measurements": {
+        "decoy": {
+          "label": "Other-B",
+          "visible": false
+        },
+        "explicit": {
+          "label": "Willow-A",
+          "visible": true
+        },
+        "implicit": {
+          "label": "Willow-A",
+          "visible": true
+        }
+      },
+      "outcome": "worked",
+      "passed": {
+        "decoy": true,
+        "explicit": true,
+        "implicit": true
+      },
+      "previous": "164ce3f21b62315b6dc18041cb6583ea748ad6b967a3e9dbb7fbb5084509aa8b",
+      "quote": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+      "receipt": "1e0d9e7ae4cad7a39a13fb1594cbcc43a129a91b0a88e364154723ad83f07946",
+      "review": "ready",
+      "revision": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+      "stage": "documentation"
+    },
+    {
+      "before": "changed_inputs",
+      "citation": "edited/report.json",
+      "contrast": "14a3db1ad98781d2a2706c73553fd74d7e966cb3cab6fc92f97b8ef9ddd702ca",
+      "id": "a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383",
+      "measurements": {
+        "decoy": {
+          "label": "Other_B",
+          "visible": false
+        },
+        "explicit": {
+          "label": "Willow_A",
+          "visible": false
+        },
+        "implicit": {
+          "label": "Willow-A",
+          "visible": true
+        }
+      },
+      "outcome": "failed",
+      "passed": {
+        "decoy": true,
+        "explicit": false,
+        "implicit": true
+      },
+      "previous": "14a3db1ad98781d2a2706c73553fd74d7e966cb3cab6fc92f97b8ef9ddd702ca",
+      "quote": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+      "receipt": "b0d1331c4ea1cd8359a2184ffd99b400e27fcfa67c55620c46874f947200cd5c",
+      "review": "ready",
+      "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+      "stage": "edited"
+    },
+    {
+      "before": "changed_inputs",
+      "citation": "restored/report.json",
+      "contrast": "a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383",
+      "id": "de3642b8abe23c823bf98ffdc76322b3c5f4723c5fd9c6b13d98fbf7cf19ad58",
+      "measurements": {
+        "decoy": {
+          "label": "Other-B",
+          "visible": false
+        },
+        "explicit": {
+          "label": "Willow-A",
+          "visible": true
+        },
+        "implicit": {
+          "label": "Willow-A",
+          "visible": true
+        }
+      },
+      "outcome": "worked",
+      "passed": {
+        "decoy": true,
+        "explicit": true,
+        "implicit": true
+      },
+      "previous": "a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383",
+      "quote": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+      "receipt": "a0ee20ea73673142ef496a2a03627bc476284a78ec0f477880a09e46ce6b3905",
+      "review": "ready",
+      "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+      "stage": "restored"
+    },
+    {
+      "before": "missing",
+      "citation": "final/report.json",
+      "contrast": null,
+      "id": "5d5a63520745628ef35b5cf07fe943ad8fbda6240e9d32a0cc3667bf58c3e6ba",
+      "measurements": {
+        "decoy": {
+          "label": "Other-B",
+          "visible": false
+        },
+        "explicit": {
+          "label": "Willow-A",
+          "visible": true
+        },
+        "implicit": {
+          "label": "Willow-A",
+          "visible": true
+        }
+      },
+      "outcome": "worked",
+      "passed": {
+        "decoy": true,
+        "explicit": true,
+        "implicit": true
+      },
+      "previous": null,
+      "quote": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+      "receipt": "b526941b6cb4f3cca46e81b9d713724064064ee0f9cebc809b3ecc221d32c03d",
+      "review": "ready",
+      "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "stage": "final"
+    }
+  ],
+  "writer_abstentions": 3,
+  "writer_calls": 4,
+  "writer_quotations": 1
+}

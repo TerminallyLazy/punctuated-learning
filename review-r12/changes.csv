@@ -1,0 +1,15 @@
+Edit,Action,Findings,Before first,Before last,Applied first,Applied last,Change
+E206,R12,P06,174,174,174,174,Separate the historical result from the build under review
+E207,R12,P06 K05,225,225,225,225,Require the command a coding agent actually runs
+E208,R12,K05,237,237,237,237,Define the result of a failed multi-key run
+E209,R12,P06 K05,243,243,243,243,Keep the Writer fixture outside the ordinary eight checks
+E210,R12,K05,273,273,273,273,Keep the test observer out of operator captures
+E211,R12,P06,277,277,277,277,Identify which reader sources change for acceptance
+E212,R12,P06,300,300,300,300,"Assign setup, commands and interpretation to the study guide"
+E213,R12,P06 K05,306,306,306,307,"Give ordinary capture, delivery, timing and handoff their own test entry point"
+E214,R12,P06 K05,506,506,507,509,Bind every case to the intended commit and both executables
+E215,R12,P06 K05,508,508,511,526,Provide runnable commands and keep planned changes visible
+E216,R12,P06,512,512,530,530,Protect the feature build from the default test build
+E217,R12,P06 K05,515,515,533,534,Require direct and observed runs on the same overflowing store
+E218,R12,P06,521,521,540,540,Check each Finder event and keep boundary probes separate
+E219,R12,P06,522,522,541,541,Verify the Writer handoff through the evidence and a fresh final read

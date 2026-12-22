@@ -18,6 +18,9 @@ The individual files in the main repository are the easiest way to browse this w
 | R09 | [Accepted packet](tree-ring-resolved-r09.zip) | [Replay the choices](../review-r09/index.html) · [Report](../review-r09/goldfish_review_report.md) |
 | R10 | [Accepted packet](tree-ring-resolved-r10.zip) | [Compare stop and receipt](../review-r10/index.html) · [Report](../review-r10/goldfish_review_report.md) |
 | R11 | [Accepted packet](tree-ring-resolved-r11.zip) | [Compare interrupted rounds](../review-r11/index.html) · [Report](../review-r11/goldfish_review_report.md) |
+| R12 | [Accepted packet](tree-ring-resolved-r12.zip) · [Clean replay](tree-ring-r12-replay.zip) | [Inspect the Writer regression](../review-r12/index.html) · [Report](../review-r12/goldfish_review_report.md) |
+
+To compare both R12 runs offline, extract its accepted packet and clean replay together. From the extracted root run `python3 -B review-r12/verify_packet.py --fresh r12-replay`. The replay README identifies the original proposal by its earlier archive digest. The [approved packet](../review-r12/README.md) preserves the measured inputs and checks the same example.
 
 Five earlier proposal and review ZIPs remain at repository root. Historical manifests and patch checks address them by those exact paths. The [initial draft](../design_draft.md) and root review reports are historical, too. Use the [approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) to see the current rules.
 

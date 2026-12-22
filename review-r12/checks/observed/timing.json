@@ -1,0 +1,419 @@
+{
+  "builds": [
+    {
+      "built": "2026-12-22T08:37:48.763042+00:00",
+      "checks": {
+        "absent_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "continuity": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "finder": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "host": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "inferred_project": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "local_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "owner_edit": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "same_name": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af"
+      },
+      "cli": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+      "ledger": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "reader": "78cce5a20e6b74e5bb0a24566bd03a8f28b1210b8b746cfa0646d5b68169727a",
+      "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+      "tree": "bc60aa44ba511a918d47870761f929922ae5a820"
+    }
+  ],
+  "changes": [],
+  "controls": [
+    "historical_id",
+    "abbreviation",
+    "wrong_id",
+    "dirty_checkout",
+    "swapped_digests",
+    "restored_history",
+    "archived_report"
+  ],
+  "events": [
+    {
+      "case": "measure-before",
+      "end": "2026-12-22T08:37:53.113494+00:00",
+      "start": "2026-12-22T08:37:52.228113+00:00",
+      "subject": 0
+    },
+    {
+      "case": "review-before",
+      "end": "2026-12-22T08:37:53.347583+00:00",
+      "start": "2026-12-22T08:37:53.169953+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Measure budget",
+      "end": "2026-12-22T08:37:53.654352+00:00",
+      "start": "2026-12-22T08:37:53.400294+00:00",
+      "subject": 0
+    },
+    {
+      "case": "One token short",
+      "end": "2026-12-22T08:37:54.039484+00:00",
+      "start": "2026-12-22T08:37:53.735662+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Exact budget",
+      "end": "2026-12-22T08:38:00.564341+00:00",
+      "start": "2026-12-22T08:37:54.104443+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Stop between reads",
+      "end": "2026-12-22T08:38:00.967904+00:00",
+      "start": "2026-12-22T08:38:00.613787+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Later request",
+      "end": "2026-12-22T08:38:01.218134+00:00",
+      "start": "2026-12-22T08:38:01.015369+00:00",
+      "subject": 0
+    },
+    {
+      "case": "measure-after",
+      "end": "2026-12-22T08:38:02.232234+00:00",
+      "start": "2026-12-22T08:38:01.291023+00:00",
+      "subject": 0
+    },
+    {
+      "case": "review-after",
+      "end": "2026-12-22T08:38:02.524780+00:00",
+      "start": "2026-12-22T08:38:02.308366+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Stop after receipt",
+      "end": "2026-12-22T08:38:08.384787+00:00",
+      "start": "2026-12-22T08:38:02.581198+00:00",
+      "subject": 0
+    },
+    {
+      "case": "After in-flight stop",
+      "end": "2026-12-22T08:38:08.702038+00:00",
+      "start": "2026-12-22T08:38:08.463111+00:00",
+      "subject": 0
+    },
+    {
+      "case": "measure-boundary",
+      "end": "2026-12-22T08:38:09.794095+00:00",
+      "start": "2026-12-22T08:38:08.837635+00:00",
+      "subject": 0
+    },
+    {
+      "case": "review-boundary",
+      "end": "2026-12-22T08:38:10.082123+00:00",
+      "start": "2026-12-22T08:38:09.863139+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Packet 6000",
+      "end": "2026-12-22T08:38:10.289999+00:00",
+      "start": "2026-12-22T08:38:10.201274+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Packet 6001",
+      "end": "2026-12-22T08:38:10.402122+00:00",
+      "start": "2026-12-22T08:38:10.340950+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Input 2047",
+      "end": "2026-12-22T08:38:59.583976+00:00",
+      "start": "2026-12-22T08:38:10.474719+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Input 2048",
+      "end": "2026-12-22T08:38:59.714410+00:00",
+      "start": "2026-12-22T08:38:59.651532+00:00",
+      "subject": 0
+    }
+  ],
+  "finished": "2026-12-22T08:38:59.987233+00:00",
+  "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "result": {
+    "boundary_evidence": {
+      "at": "2026-12-22T08:38:09.369121+00:00",
+      "filing": "82f1f24b9eb15ea2733d497c9092bbdb9965967f55bb9afb13ba8011f04a6551",
+      "id": "e685bd62cd53d26473e8e087a17e41f0abdd40bcaa7491a65a0c22b5a6fa3fa8",
+      "previous": null,
+      "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+      "proof": "d5e05c74adb9001741ad189e2e086698397f9df95ee0e71aa9a61bb6b6d7ab70",
+      "report": "3cbf8c17fd5c92d578f256ab659f93ac88ce7cf4f763205bdbde16a1397cc6f7",
+      "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "trial": "839e3bb621ed956cd86ab2030f5311bbf9cea7556b40164fef391bf87bb58283"
+    },
+    "evidence": [
+      {
+        "at": "2026-12-22T08:37:52.830084+00:00",
+        "filing": "9051c1491b4ea9982652f46ada46a1404e04809e9ec5d8b456e58310f99a9e8d",
+        "id": "214b752af65fa0b04dca701d8d0faf118b3a0553b5c0c77fbb2f1347ec754033",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "68438efaec75a1b3b76f753e9ca144f8cb7c9ebae7de4f801a506a8be7515182",
+        "report": "6ab87a630c1d988eb488878e67a937633c77269137f19a656c0ccae3eca78619",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "trial": "4e2bbca59c3c76f934a6dac302347936b78e6b26e2855227d5dee2abf84107bf"
+      },
+      {
+        "at": "2026-12-22T08:38:01.867799+00:00",
+        "filing": "c8983eed655431fd2fd7fae64a1d4f36941274e1613bbf81b485e1c292081c04",
+        "id": "8b94e2b93ae8f78b36a021032502ef3962d13f9b154b6db182272e3a498eb0ad",
+        "previous": "214b752af65fa0b04dca701d8d0faf118b3a0553b5c0c77fbb2f1347ec754033",
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "249674688091abf22d0dc6f5ad8b622538371e88e37dee1a24ef005cb6a5cba9",
+        "report": "46898e3294088ba7082579716691f6d5fa943ddd587e8c741f16a147a72f88ba",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "trial": "f938d21b1aee252cbaef3ab309b1ac9cd385e15c323955556dc3f18b07c2a4d5"
+      }
+    ],
+    "limits": [
+      {
+        "boundary": "bytes",
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": true,
+        "generated": null,
+        "limit": 1,
+        "needed": 204,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "size": 6000,
+        "stage": "Packet 6000",
+        "status": "token_budget",
+        "tokens": null,
+        "trial": "e685bd62cd53d26473e8e087a17e41f0abdd40bcaa7491a65a0c22b5a6fa3fa8"
+      },
+      {
+        "boundary": "bytes",
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": true,
+        "generated": null,
+        "limit": 1,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "size": 6001,
+        "stage": "Packet 6001",
+        "status": "invalid_envelope",
+        "tokens": null,
+        "trial": "e685bd62cd53d26473e8e087a17e41f0abdd40bcaa7491a65a0c22b5a6fa3fa8"
+      },
+      {
+        "boundary": "tokens",
+        "bytes": 4015,
+        "calls": 1,
+        "events": [
+          "request",
+          "receipt",
+          "entry",
+          "returned"
+        ],
+        "fixture": true,
+        "generated": 1,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 1,
+        "requests": 1,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "size": 2047,
+        "stage": "Input 2047",
+        "status": "no_selection",
+        "tokens": 2047,
+        "trial": "e685bd62cd53d26473e8e087a17e41f0abdd40bcaa7491a65a0c22b5a6fa3fa8"
+      },
+      {
+        "boundary": "tokens",
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": true,
+        "generated": null,
+        "limit": 2048,
+        "needed": 2049,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "size": 2048,
+        "stage": "Input 2048",
+        "status": "token_budget",
+        "tokens": null,
+        "trial": "e685bd62cd53d26473e8e087a17e41f0abdd40bcaa7491a65a0c22b5a6fa3fa8"
+      }
+    ],
+    "message": "The final check found different evidence. Discard the answer and recheck before reuse.",
+    "turns": [
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": false,
+        "generated": null,
+        "limit": 1,
+        "needed": 204,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "Measure budget",
+        "status": "token_budget",
+        "tokens": null,
+        "trial": "214b752af65fa0b04dca701d8d0faf118b3a0553b5c0c77fbb2f1347ec754033"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": false,
+        "generated": null,
+        "limit": 203,
+        "needed": 204,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "One token short",
+        "status": "token_budget",
+        "tokens": null,
+        "trial": "214b752af65fa0b04dca701d8d0faf118b3a0553b5c0c77fbb2f1347ec754033"
+      },
+      {
+        "bytes": 386,
+        "calls": 1,
+        "events": [
+          "request",
+          "receipt",
+          "entry",
+          "returned"
+        ],
+        "fixture": false,
+        "generated": 1,
+        "limit": 204,
+        "needed": null,
+        "receipts": 1,
+        "requests": 1,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": true,
+        "stage": "Exact budget",
+        "status": "ready",
+        "tokens": 203,
+        "trial": "214b752af65fa0b04dca701d8d0faf118b3a0553b5c0c77fbb2f1347ec754033"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [
+          "stop"
+        ],
+        "fixture": false,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "Stop between reads",
+        "status": "changed_before_delivery",
+        "tokens": null,
+        "trial": "214b752af65fa0b04dca701d8d0faf118b3a0553b5c0c77fbb2f1347ec754033"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": false,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "Later request",
+        "status": "suspended",
+        "tokens": null,
+        "trial": "214b752af65fa0b04dca701d8d0faf118b3a0553b5c0c77fbb2f1347ec754033"
+      },
+      {
+        "bytes": 386,
+        "calls": 1,
+        "events": [
+          "request",
+          "receipt",
+          "stop",
+          "entry",
+          "returned"
+        ],
+        "fixture": false,
+        "generated": 1,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 1,
+        "requests": 1,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "Stop after receipt",
+        "status": "changed_after_delivery",
+        "tokens": 203,
+        "trial": "8b94e2b93ae8f78b36a021032502ef3962d13f9b154b6db182272e3a498eb0ad"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": false,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "After in-flight stop",
+        "status": "suspended",
+        "tokens": null,
+        "trial": "8b94e2b93ae8f78b36a021032502ef3962d13f9b154b6db182272e3a498eb0ad"
+      }
+    ]
+  },
+  "run": "350d71c7add65bd6c88bc501f08dbe25",
+  "started": "2026-12-22T08:36:57.006816+00:00",
+  "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+  "suite": "timing",
+  "tools": {
+    "reader_cases.py": "6d0547cf165e94c93d187e702f93a4ba62f3c2060980d4dcd9aaf49535bf6c78",
+    "subject.py": "352af914b22d6051ca17a2cd7e3dbda049e2b78f8a48c69cfcd57d2533dda720",
+    "test_amended.py": "036a15ce851993ea32b9a222ad491b30998efad319b442969aa63e14eea0d8d0"
+  },
+  "tree": "bc60aa44ba511a918d47870761f929922ae5a820",
+  "version": 1
+}

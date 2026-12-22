@@ -1,0 +1,1688 @@
+{
+  "builds": [
+    {
+      "built": "2026-12-22T08:37:48.200632+00:00",
+      "checks": {
+        "absent_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "continuity": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "finder": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "host": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "inferred_project": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "local_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "owner_edit": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "same_name": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af"
+      },
+      "cli": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+      "ledger": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "reader": "78cce5a20e6b74e5bb0a24566bd03a8f28b1210b8b746cfa0646d5b68169727a",
+      "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+      "tree": "bc60aa44ba511a918d47870761f929922ae5a820"
+    },
+    {
+      "built": "2026-12-22T08:38:02.397591+00:00",
+      "checks": {
+        "absent_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "continuity": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "finder": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "host": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "inferred_project": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "local_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "owner_edit": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "same_name": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af"
+      },
+      "cli": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+      "ledger": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "reader": "78cce5a20e6b74e5bb0a24566bd03a8f28b1210b8b746cfa0646d5b68169727a",
+      "revision": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+      "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+      "tree": "351a82a19dd2834334676702f71cf7d4ca6a1700"
+    },
+    {
+      "built": "2026-12-22T08:38:17.652784+00:00",
+      "checks": {
+        "absent_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "continuity": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "finder": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "host": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "inferred_project": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "local_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "owner_edit": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "same_name": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af"
+      },
+      "cli": "3937230a4d222f88f01fada6709fc7563e6a24acd7cabb1bab16a777901dab20",
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+      "ledger": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "reader": "78cce5a20e6b74e5bb0a24566bd03a8f28b1210b8b746cfa0646d5b68169727a",
+      "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+      "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+      "tree": "3ff117895e58ed9372ba2a512a3a8e7472ebe963"
+    },
+    {
+      "built": "2026-12-22T08:38:36.368211+00:00",
+      "checks": {
+        "absent_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "continuity": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "finder": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "host": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "inferred_project": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "local_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "owner_edit": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "same_name": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af"
+      },
+      "cli": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+      "ledger": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "reader": "78cce5a20e6b74e5bb0a24566bd03a8f28b1210b8b746cfa0646d5b68169727a",
+      "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+      "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+      "tree": "351a82a19dd2834334676702f71cf7d4ca6a1700"
+    },
+    {
+      "built": "2026-12-22T08:39:29.327529+00:00",
+      "checks": {
+        "absent_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "continuity": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "finder": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "host": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "inferred_project": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "local_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "owner_edit": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "same_name": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af"
+      },
+      "cli": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+      "ledger": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "reader": "78cce5a20e6b74e5bb0a24566bd03a8f28b1210b8b746cfa0646d5b68169727a",
+      "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+      "tree": "bc60aa44ba511a918d47870761f929922ae5a820"
+    }
+  ],
+  "changes": [
+    {
+      "child": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+      "parent": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "path": "README.md",
+      "sha256": "8b81f4165f0ecc5285077ab8827e50c13e54a48813b32f192b07422499d956b4",
+      "tree": "351a82a19dd2834334676702f71cf7d4ca6a1700"
+    },
+    {
+      "child": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+      "parent": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+      "path": "crates/tree-ring-memory-cli/src/main.rs",
+      "sha256": "182b3f3c90d8f3f476e821a1860076005b1959ba1f81611dc2e94bfe750a85a6",
+      "tree": "3ff117895e58ed9372ba2a512a3a8e7472ebe963"
+    },
+    {
+      "child": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+      "parent": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+      "path": "crates/tree-ring-memory-cli/src/main.rs",
+      "sha256": "ef5bcfbe9bc2b15c4a9974dbf05f6473a16c66f52c7bf3280b1e32b4a9970e30",
+      "tree": "351a82a19dd2834334676702f71cf7d4ca6a1700"
+    }
+  ],
+  "controls": [
+    "historical_id",
+    "abbreviation",
+    "wrong_id",
+    "dirty_checkout",
+    "swapped_digests",
+    "restored_history",
+    "archived_report"
+  ],
+  "events": [
+    {
+      "case": "baseline",
+      "end": "2026-12-22T08:37:49.842973+00:00",
+      "start": "2026-12-22T08:37:48.579575+00:00",
+      "subject": 0
+    },
+    {
+      "case": "documentation",
+      "end": "2026-12-22T08:38:04.248082+00:00",
+      "start": "2026-12-22T08:38:02.461167+00:00",
+      "subject": 1
+    },
+    {
+      "case": "edited",
+      "end": "2026-12-22T08:38:19.590562+00:00",
+      "start": "2026-12-22T08:38:17.735740+00:00",
+      "subject": 2
+    },
+    {
+      "case": "failure-without-guidance",
+      "end": "2026-12-22T08:38:21.399656+00:00",
+      "start": "2026-12-22T08:38:19.679990+00:00",
+      "subject": 2
+    },
+    {
+      "case": "corrected-failure",
+      "end": "2026-12-22T08:38:21.857730+00:00",
+      "start": "2026-12-22T08:38:21.446734+00:00",
+      "subject": 2
+    },
+    {
+      "case": "inconclusive-with-guidance",
+      "end": "2026-12-22T08:38:22.814831+00:00",
+      "start": "2026-12-22T08:38:21.911634+00:00",
+      "subject": 2
+    },
+    {
+      "case": "restored",
+      "end": "2026-12-22T08:38:38.313905+00:00",
+      "start": "2026-12-22T08:38:36.435082+00:00",
+      "subject": 3
+    },
+    {
+      "case": "show-current-why-missing_field",
+      "end": "2026-12-22T08:38:38.787686+00:00",
+      "start": "2026-12-22T08:38:38.391108+00:00",
+      "subject": 3
+    },
+    {
+      "case": "review-explanation",
+      "end": "2026-12-22T08:38:39.295546+00:00",
+      "start": "2026-12-22T08:38:38.845394+00:00",
+      "subject": 3
+    },
+    {
+      "case": "show-current-observed-ready",
+      "end": "2026-12-22T08:38:39.835517+00:00",
+      "start": "2026-12-22T08:38:39.373488+00:00",
+      "subject": 3
+    },
+    {
+      "case": "show-current-tried-ready",
+      "end": "2026-12-22T08:38:40.407350+00:00",
+      "start": "2026-12-22T08:38:39.924515+00:00",
+      "subject": 3
+    },
+    {
+      "case": "show-current-why-ready",
+      "end": "2026-12-22T08:38:40.917714+00:00",
+      "start": "2026-12-22T08:38:40.463722+00:00",
+      "subject": 3
+    },
+    {
+      "case": "ask-current-question-ready",
+      "end": "2026-12-22T08:38:51.561979+00:00",
+      "start": "2026-12-22T08:38:40.974805+00:00",
+      "subject": 3
+    },
+    {
+      "case": "show-past-observed-ready",
+      "end": "2026-12-22T08:38:52.248468+00:00",
+      "start": "2026-12-22T08:38:51.647614+00:00",
+      "subject": 3
+    },
+    {
+      "case": "show-past-tried-ready",
+      "end": "2026-12-22T08:38:53.181833+00:00",
+      "start": "2026-12-22T08:38:52.309214+00:00",
+      "subject": 3
+    },
+    {
+      "case": "show-past-why-missing_field",
+      "end": "2026-12-22T08:38:53.823838+00:00",
+      "start": "2026-12-22T08:38:53.264616+00:00",
+      "subject": 3
+    },
+    {
+      "case": "ask-past-question-ready",
+      "end": "2026-12-22T08:39:02.644978+00:00",
+      "start": "2026-12-22T08:38:53.915214+00:00",
+      "subject": 3
+    },
+    {
+      "case": "show-both-observed-ready",
+      "end": "2026-12-22T08:39:03.998065+00:00",
+      "start": "2026-12-22T08:39:02.693874+00:00",
+      "subject": 3
+    },
+    {
+      "case": "show-both-tried-ready",
+      "end": "2026-12-22T08:39:04.470877+00:00",
+      "start": "2026-12-22T08:39:04.055333+00:00",
+      "subject": 3
+    },
+    {
+      "case": "show-both-why-missing_field",
+      "end": "2026-12-22T08:39:04.980309+00:00",
+      "start": "2026-12-22T08:39:04.525447+00:00",
+      "subject": 3
+    },
+    {
+      "case": "ask-both-question-ready",
+      "end": "2026-12-22T08:39:13.991708+00:00",
+      "start": "2026-12-22T08:39:05.034950+00:00",
+      "subject": 3
+    },
+    {
+      "case": "confirmed-stop",
+      "end": "2026-12-22T08:39:14.192803+00:00",
+      "start": "2026-12-22T08:39:14.043773+00:00",
+      "subject": 3
+    },
+    {
+      "case": "ask-current-question-suspended",
+      "end": "2026-12-22T08:39:14.752243+00:00",
+      "start": "2026-12-22T08:39:14.244047+00:00",
+      "subject": 3
+    },
+    {
+      "case": "check-no-dispatch",
+      "end": "2026-12-22T08:39:17.339440+00:00",
+      "start": "2026-12-22T08:39:17.155303+00:00",
+      "subject": 3
+    },
+    {
+      "case": "final",
+      "end": "2026-12-22T08:39:30.545991+00:00",
+      "start": "2026-12-22T08:39:29.396940+00:00",
+      "subject": 4
+    },
+    {
+      "case": "show-current-observed-ready",
+      "end": "2026-12-22T08:39:30.963544+00:00",
+      "start": "2026-12-22T08:39:30.595493+00:00",
+      "subject": 4
+    },
+    {
+      "case": "show-past-observed-no_reviewed_contrast",
+      "end": "2026-12-22T08:39:31.962437+00:00",
+      "start": "2026-12-22T08:39:31.015981+00:00",
+      "subject": 4
+    },
+    {
+      "case": "ask-current-question-ready",
+      "end": "2026-12-22T08:39:39.519811+00:00",
+      "start": "2026-12-22T08:39:32.015526+00:00",
+      "subject": 4
+    }
+  ],
+  "finished": "2026-12-22T08:39:39.590455+00:00",
+  "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "result": {
+    "abstention": "D yielded no fields",
+    "correction": {
+      "before": "missing",
+      "corrected": {
+        "approved": "2026-12-22T08:38:21.702756266Z",
+        "body": {
+          "basis": "unknown",
+          "by": "fixture",
+          "check": "trm.writer_boundaries",
+          "guidance": "Keep the explicit-name check. This build did not return the note when Willow-A was supplied explicitly. Recheck before relying on it.",
+          "host_revision": null,
+          "lesson": "writer_boundaries",
+          "observed": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+          "observed_at": "2026-12-22T08:38:20.853291+00:00",
+          "outcome": "failed",
+          "previous": "4cbbeaf2d8b83f5f8b57846b5a51de26088325aa776db8b90f53703a5b6f2dcd",
+          "receipt": "e3a3ebbc52b136bc2a6936ea88370d02d8c9f1e21da199acc71c81731cfadb7c",
+          "retain_days": 90,
+          "review_days": 30,
+          "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+          "source": "uncorrected/report.json",
+          "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+          "watch": [
+            "crates/tree-ring-memory-cli/src/main.rs",
+            "crates/tree-ring-memory-cli/src/actions/remember.rs",
+            "crates/tree-ring-memory-cli/src/activation/mod.rs",
+            "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+            "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+            "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+          ],
+          "why": null
+        },
+        "contrast": null,
+        "due": "2027-01-21T08:38:20.853291Z",
+        "file": "e7e1d28567ccffc559b5410587872f81584124214e6ac19dfdf6cc9989b8819e",
+        "id": "2afaf43e7c5517c27811b4a39a8b1f4cc19ebee9c8053f9e1973f8317fda2370",
+        "pending": "pending_review",
+        "review": "ready"
+      },
+      "digests": {
+        "at": "2026-12-22T08:38:20.853291+00:00",
+        "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+        "proof": "e3a3ebbc52b136bc2a6936ea88370d02d8c9f1e21da199acc71c81731cfadb7c",
+        "report": "663d14d35a09960292f3f8fefd9ea6dabc6638808f635ed79186f6fbb6c42bc7",
+        "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+        "trial": "843aaae8f7b7696f32c1685b2e434c69bef96303c66c03ed69f5096988a5bf05"
+      },
+      "draft": {
+        "basis": "unknown",
+        "by": "fixture",
+        "check": "trm.writer_boundaries",
+        "guidance": null,
+        "host_revision": null,
+        "lesson": "writer_boundaries",
+        "observed": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+        "observed_at": "2026-12-22T08:38:20.853291+00:00",
+        "outcome": "failed",
+        "previous": null,
+        "receipt": "e3a3ebbc52b136bc2a6936ea88370d02d8c9f1e21da199acc71c81731cfadb7c",
+        "retain_days": 90,
+        "review_days": 30,
+        "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+        "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+        "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+        "watch": [
+          "crates/tree-ring-memory-cli/src/main.rs",
+          "crates/tree-ring-memory-cli/src/actions/remember.rs",
+          "crates/tree-ring-memory-cli/src/activation/mod.rs",
+          "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+          "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+          "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+        ],
+        "why": null
+      },
+      "initial": {
+        "body": {
+          "basis": "unknown",
+          "by": "fixture",
+          "check": "trm.writer_boundaries",
+          "guidance": null,
+          "host_revision": null,
+          "lesson": "writer_boundaries",
+          "observed": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+          "observed_at": "2026-12-22T08:38:20.853291+00:00",
+          "outcome": "failed",
+          "previous": null,
+          "receipt": "e3a3ebbc52b136bc2a6936ea88370d02d8c9f1e21da199acc71c81731cfadb7c",
+          "retain_days": 90,
+          "review_days": 30,
+          "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+          "source": "uncorrected/report.json",
+          "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+          "watch": [
+            "crates/tree-ring-memory-cli/src/main.rs",
+            "crates/tree-ring-memory-cli/src/actions/remember.rs",
+            "crates/tree-ring-memory-cli/src/activation/mod.rs",
+            "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+            "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+            "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+          ],
+          "why": null
+        },
+        "file": "93575c8570e72fdc8ae73323cbcb4d5d20e751ac34690b5336ae2b652365be19",
+        "id": "4cbbeaf2d8b83f5f8b57846b5a51de26088325aa776db8b90f53703a5b6f2dcd",
+        "pending": "pending_review",
+        "review": "refused"
+      },
+      "proof": {
+        "check": "trm.writer_boundaries",
+        "host_revision": null,
+        "inputs": {
+          "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+          "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+          "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+          "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+          "crates/tree-ring-memory-cli/src/main.rs": "100644 50f19c3efa756dccb010df78ea852b300207ac52",
+          "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+        },
+        "lesson": "writer_boundaries",
+        "measurement": "missed_explicit",
+        "observed_at": "2026-12-22T08:38:20.853291+00:00",
+        "outcome": "failed",
+        "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+        "report": "663d14d35a09960292f3f8fefd9ea6dabc6638808f635ed79186f6fbb6c42bc7",
+        "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd"
+      },
+      "report": {
+        "binary": "3937230a4d222f88f01fada6709fc7563e6a24acd7cabb1bab16a777901dab20",
+        "case": "writer_boundaries",
+        "host_revision": null,
+        "observed": "missed_explicit",
+        "observed_at": "2026-12-22T08:38:20.853291+00:00",
+        "ok": false,
+        "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+        "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+        "tests": [
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other_B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow_A",
+                "visible": false
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": false,
+              "implicit": true
+            }
+          },
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other_B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow_A",
+                "visible": false
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": false,
+              "implicit": true
+            }
+          }
+        ]
+      }
+    },
+    "displays": [
+      {
+        "action": "show",
+        "bytes": null,
+        "calls": 0,
+        "field": "why",
+        "quotes": [],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "missing_field",
+        "time": "current",
+        "tokens": null
+      },
+      {
+        "action": "show",
+        "bytes": null,
+        "calls": 0,
+        "field": "observed",
+        "quotes": [
+          {
+            "field": "observed",
+            "host_revision": null,
+            "id": "8bcfeb51f2636f0812ab4f83e5314207d61c97e7cbaee2bec5af669d88eb5cd8",
+            "observed_at": "2026-12-22T08:38:37.618187Z",
+            "quote": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+            "source": "restored/report.json",
+            "time": "current"
+          }
+        ],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "ready",
+        "time": "current",
+        "tokens": null
+      },
+      {
+        "action": "show",
+        "bytes": null,
+        "calls": 0,
+        "field": "tried",
+        "quotes": [
+          {
+            "field": "tried",
+            "host_revision": null,
+            "id": "8bcfeb51f2636f0812ab4f83e5314207d61c97e7cbaee2bec5af669d88eb5cd8",
+            "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T08:38:37.618187Z",
+            "quote": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+            "source": "restored/report.json",
+            "time": "current"
+          }
+        ],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "ready",
+        "time": "current",
+        "tokens": null
+      },
+      {
+        "action": "show",
+        "bytes": null,
+        "calls": 0,
+        "field": "why",
+        "quotes": [
+          {
+            "basis": "controlled_test",
+            "field": "why",
+            "host_revision": null,
+            "id": "8bcfeb51f2636f0812ab4f83e5314207d61c97e7cbaee2bec5af669d88eb5cd8",
+            "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T08:38:37.618187Z",
+            "quote": "In this fixture the explicit writer saved Willow_A while the next workflow looked for Willow-A. Restoring the original label restored recall.",
+            "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+            "source": "restored/report.json",
+            "time": "current"
+          }
+        ],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "ready",
+        "time": "current",
+        "tokens": null
+      },
+      {
+        "action": "ask",
+        "bytes": 525,
+        "calls": 1,
+        "field": null,
+        "quotes": [
+          {
+            "field": "observed",
+            "host_revision": null,
+            "id": "8bcfeb51f2636f0812ab4f83e5314207d61c97e7cbaee2bec5af669d88eb5cd8",
+            "observed_at": "2026-12-22T08:38:37.618187Z",
+            "quote": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+            "source": "restored/report.json",
+            "time": "current"
+          }
+        ],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "ready",
+        "time": "current",
+        "tokens": 220
+      },
+      {
+        "action": "show",
+        "bytes": null,
+        "calls": 0,
+        "field": "observed",
+        "quotes": [
+          {
+            "field": "observed",
+            "host_revision": null,
+            "id": "a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383",
+            "observed_at": "2026-12-22T08:38:19.059247Z",
+            "quote": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "source": "edited/report.json",
+            "time": "historical_observation_only"
+          }
+        ],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "ready",
+        "time": "past",
+        "tokens": null
+      },
+      {
+        "action": "show",
+        "bytes": null,
+        "calls": 0,
+        "field": "tried",
+        "quotes": [
+          {
+            "field": "tried",
+            "host_revision": null,
+            "id": "a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383",
+            "observed": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T08:38:19.059247Z",
+            "quote": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "source": "edited/report.json",
+            "time": "historical_observation_only"
+          }
+        ],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "ready",
+        "time": "past",
+        "tokens": null
+      },
+      {
+        "action": "show",
+        "bytes": null,
+        "calls": 0,
+        "field": "why",
+        "quotes": [],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "missing_field",
+        "time": "past",
+        "tokens": null
+      },
+      {
+        "action": "ask",
+        "bytes": 372,
+        "calls": 1,
+        "field": null,
+        "quotes": [],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "no_selection",
+        "time": "past",
+        "tokens": 190
+      },
+      {
+        "action": "show",
+        "bytes": null,
+        "calls": 0,
+        "field": "observed",
+        "quotes": [
+          {
+            "field": "observed",
+            "host_revision": null,
+            "id": "8bcfeb51f2636f0812ab4f83e5314207d61c97e7cbaee2bec5af669d88eb5cd8",
+            "observed_at": "2026-12-22T08:38:37.618187Z",
+            "quote": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+            "source": "restored/report.json",
+            "time": "current"
+          },
+          {
+            "field": "observed",
+            "host_revision": null,
+            "id": "a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383",
+            "observed_at": "2026-12-22T08:38:19.059247Z",
+            "quote": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "source": "edited/report.json",
+            "time": "historical_observation_only"
+          }
+        ],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "ready",
+        "time": "both",
+        "tokens": null
+      },
+      {
+        "action": "show",
+        "bytes": null,
+        "calls": 0,
+        "field": "tried",
+        "quotes": [
+          {
+            "field": "tried",
+            "host_revision": null,
+            "id": "8bcfeb51f2636f0812ab4f83e5314207d61c97e7cbaee2bec5af669d88eb5cd8",
+            "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T08:38:37.618187Z",
+            "quote": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+            "source": "restored/report.json",
+            "time": "current"
+          },
+          {
+            "field": "tried",
+            "host_revision": null,
+            "id": "a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383",
+            "observed": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T08:38:19.059247Z",
+            "quote": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "source": "edited/report.json",
+            "time": "historical_observation_only"
+          }
+        ],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "ready",
+        "time": "both",
+        "tokens": null
+      },
+      {
+        "action": "show",
+        "bytes": null,
+        "calls": 0,
+        "field": "why",
+        "quotes": [],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "missing_field",
+        "time": "both",
+        "tokens": null
+      },
+      {
+        "action": "ask",
+        "bytes": 899,
+        "calls": 1,
+        "field": null,
+        "quotes": [],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "no_selection",
+        "time": "both",
+        "tokens": 307
+      },
+      {
+        "action": "ask",
+        "bytes": 0,
+        "calls": 0,
+        "field": null,
+        "quotes": [],
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "status": "suspended",
+        "time": "current",
+        "tokens": null
+      },
+      {
+        "action": "show",
+        "bytes": null,
+        "calls": 0,
+        "field": "observed",
+        "quotes": [
+          {
+            "field": "observed",
+            "host_revision": null,
+            "id": "5d5a63520745628ef35b5cf07fe943ad8fbda6240e9d32a0cc3667bf58c3e6ba",
+            "observed_at": "2026-12-22T08:39:30.163051Z",
+            "quote": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "final/report.json",
+            "time": "current"
+          }
+        ],
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "status": "ready",
+        "time": "current",
+        "tokens": null
+      },
+      {
+        "action": "show",
+        "bytes": null,
+        "calls": 0,
+        "field": "observed",
+        "quotes": [],
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "status": "no_reviewed_contrast",
+        "time": "past",
+        "tokens": null
+      },
+      {
+        "action": "ask",
+        "bytes": 349,
+        "calls": 1,
+        "field": null,
+        "quotes": [],
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "status": "no_selection",
+        "time": "current",
+        "tokens": 187
+      }
+    ],
+    "explained": {
+      "approved": "2026-12-22T08:38:39.084250492Z",
+      "body": {
+        "basis": "controlled_test",
+        "by": "fixture",
+        "check": "trm.writer_boundaries",
+        "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+        "host_revision": null,
+        "lesson": "writer_boundaries",
+        "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+        "observed_at": "2026-12-22T08:38:37.618187+00:00",
+        "outcome": "worked",
+        "previous": "de3642b8abe23c823bf98ffdc76322b3c5f4723c5fd9c6b13d98fbf7cf19ad58",
+        "receipt": "a0ee20ea73673142ef496a2a03627bc476284a78ec0f477880a09e46ce6b3905",
+        "retain_days": 90,
+        "review_days": 30,
+        "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+        "source": "restored/report.json",
+        "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+        "watch": [
+          "crates/tree-ring-memory-cli/src/main.rs",
+          "crates/tree-ring-memory-cli/src/actions/remember.rs",
+          "crates/tree-ring-memory-cli/src/activation/mod.rs",
+          "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+          "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+          "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+        ],
+        "why": "In this fixture the explicit writer saved Willow_A while the next workflow looked for Willow-A. Restoring the original label restored recall."
+      },
+      "contrast": "a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383",
+      "due": "2027-01-21T08:38:37.618187Z",
+      "file": "b6a4ff7d6d134f05635a327cadf1c74f79769cea6224b81ec9bb7067b6c629d5",
+      "id": "8bcfeb51f2636f0812ab4f83e5314207d61c97e7cbaee2bec5af669d88eb5cd8",
+      "pending": "pending_review",
+      "review": "ready"
+    },
+    "final": {
+      "before": "missing",
+      "digests": {
+        "at": "2026-12-22T08:39:30.163051+00:00",
+        "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+        "proof": "b526941b6cb4f3cca46e81b9d713724064064ee0f9cebc809b3ecc221d32c03d",
+        "report": "d225af0622aebabe9abbe52ef363926f02b7dd34c19903076b9b7274458941da",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "trial": "ebceac9d6b7be5a88d5e203cb77db3e0febd5077db5fd0ef353992085125f7a8"
+      },
+      "draft": {
+        "basis": "unknown",
+        "by": "fixture",
+        "check": "trm.writer_boundaries",
+        "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+        "host_revision": null,
+        "lesson": "writer_boundaries",
+        "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+        "observed_at": "2026-12-22T08:39:30.163051+00:00",
+        "outcome": "worked",
+        "previous": null,
+        "receipt": "b526941b6cb4f3cca46e81b9d713724064064ee0f9cebc809b3ecc221d32c03d",
+        "retain_days": 90,
+        "review_days": 30,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+        "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+        "watch": [
+          "crates/tree-ring-memory-cli/src/main.rs",
+          "crates/tree-ring-memory-cli/src/actions/remember.rs",
+          "crates/tree-ring-memory-cli/src/activation/mod.rs",
+          "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+          "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+          "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+        ],
+        "why": null
+      },
+      "filing": {
+        "approved": "2026-12-22T08:39:30.432406621Z",
+        "body": {
+          "basis": "unknown",
+          "by": "fixture",
+          "check": "trm.writer_boundaries",
+          "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+          "host_revision": null,
+          "lesson": "writer_boundaries",
+          "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+          "observed_at": "2026-12-22T08:39:30.163051+00:00",
+          "outcome": "worked",
+          "previous": null,
+          "receipt": "b526941b6cb4f3cca46e81b9d713724064064ee0f9cebc809b3ecc221d32c03d",
+          "retain_days": 90,
+          "review_days": 30,
+          "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "source": "final/report.json",
+          "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+          "watch": [
+            "crates/tree-ring-memory-cli/src/main.rs",
+            "crates/tree-ring-memory-cli/src/actions/remember.rs",
+            "crates/tree-ring-memory-cli/src/activation/mod.rs",
+            "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+            "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+            "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+          ],
+          "why": null
+        },
+        "contrast": null,
+        "due": "2027-01-21T08:39:30.163051Z",
+        "file": "acb54a1b8edf59d219e9fce9478bf647add1597f1e762e124e4b955e94b2ed94",
+        "id": "5d5a63520745628ef35b5cf07fe943ad8fbda6240e9d32a0cc3667bf58c3e6ba",
+        "pending": "pending_review",
+        "review": "ready"
+      },
+      "name": "final",
+      "proof": {
+        "check": "trm.writer_boundaries",
+        "host_revision": null,
+        "inputs": {
+          "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+          "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+          "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+          "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+          "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+          "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+        },
+        "lesson": "writer_boundaries",
+        "measurement": "all_passed",
+        "observed_at": "2026-12-22T08:39:30.163051+00:00",
+        "outcome": "worked",
+        "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+        "report": "d225af0622aebabe9abbe52ef363926f02b7dd34c19903076b9b7274458941da",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1"
+      },
+      "report": {
+        "binary": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+        "case": "writer_boundaries",
+        "host_revision": null,
+        "observed": "all_passed",
+        "observed_at": "2026-12-22T08:39:30.163051+00:00",
+        "ok": true,
+        "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "tests": [
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other-B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": true,
+              "implicit": true
+            }
+          },
+          {
+            "measurements": {
+              "decoy": {
+                "label": "Other-B",
+                "visible": false
+              },
+              "explicit": {
+                "label": "Willow-A",
+                "visible": true
+              },
+              "implicit": {
+                "label": "Willow-A",
+                "visible": true
+              }
+            },
+            "passed": {
+              "decoy": true,
+              "explicit": true,
+              "implicit": true
+            }
+          }
+        ]
+      }
+    },
+    "inconclusive": {
+      "before": "ready",
+      "digests": {
+        "at": "2026-12-22T08:38:22.219131+00:00",
+        "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+        "proof": "ed74291994ddd2e8bae691fa7c148b356930c3be1346736225ba49ef3011eb1c",
+        "report": "18ca4e835de0b92ab24f9142707cf23c42a5d96ae95f96cb996e47e13460dc91",
+        "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+        "trial": "d4ac5e708a2853bd5e1ca9bb78f7920ecd4df5f75950c003b55cc60c6c183e7e"
+      },
+      "draft": {
+        "basis": "unknown",
+        "by": "fixture",
+        "check": "trm.writer_boundaries",
+        "guidance": null,
+        "host_revision": null,
+        "lesson": "writer_boundaries",
+        "observed": "The check could not establish its expected controls.",
+        "observed_at": "2026-12-22T08:38:22.219131+00:00",
+        "outcome": "inconclusive",
+        "previous": "2afaf43e7c5517c27811b4a39a8b1f4cc19ebee9c8053f9e1973f8317fda2370",
+        "receipt": "ed74291994ddd2e8bae691fa7c148b356930c3be1346736225ba49ef3011eb1c",
+        "retain_days": 90,
+        "review_days": 30,
+        "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+        "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+        "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+        "watch": [
+          "crates/tree-ring-memory-cli/src/main.rs",
+          "crates/tree-ring-memory-cli/src/actions/remember.rs",
+          "crates/tree-ring-memory-cli/src/activation/mod.rs",
+          "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+          "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+          "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+        ],
+        "why": null
+      },
+      "filing": "refused",
+      "proof": {
+        "check": "trm.writer_boundaries",
+        "host_revision": null,
+        "inputs": {
+          "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+          "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+          "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+          "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+          "crates/tree-ring-memory-cli/src/main.rs": "100644 50f19c3efa756dccb010df78ea852b300207ac52",
+          "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+        },
+        "lesson": "writer_boundaries",
+        "measurement": "probe_unavailable",
+        "observed_at": "2026-12-22T08:38:22.219131+00:00",
+        "outcome": "inconclusive",
+        "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+        "report": "18ca4e835de0b92ab24f9142707cf23c42a5d96ae95f96cb996e47e13460dc91",
+        "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd"
+      },
+      "report": {
+        "binary": "3937230a4d222f88f01fada6709fc7563e6a24acd7cabb1bab16a777901dab20",
+        "case": "writer_boundaries",
+        "host_revision": null,
+        "observed": "probe_unavailable",
+        "observed_at": "2026-12-22T08:38:22.219131+00:00",
+        "ok": null,
+        "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+        "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+        "tests": []
+      }
+    },
+    "stages": [
+      {
+        "before": "missing",
+        "digests": {
+          "at": "2026-12-22T08:37:49.423151+00:00",
+          "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+          "proof": "4ccdf71dbd415445a5bb808e41e6a065662ee35a0d172584fc6370aa895b6645",
+          "report": "a367b5cbc798bc7d01beaecbd0e48400ec29e7a00f7af5c254ecbd445ef60c4f",
+          "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trial": "1fad56e6a7417671d954efd485c1e6c6e9b6d1a531fa13bb68329dbf1a28704f"
+        },
+        "draft": {
+          "basis": "unknown",
+          "by": "fixture",
+          "check": "trm.writer_boundaries",
+          "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+          "host_revision": null,
+          "lesson": "writer_boundaries",
+          "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+          "observed_at": "2026-12-22T08:37:49.423151+00:00",
+          "outcome": "worked",
+          "previous": null,
+          "receipt": "4ccdf71dbd415445a5bb808e41e6a065662ee35a0d172584fc6370aa895b6645",
+          "retain_days": 90,
+          "review_days": 30,
+          "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+          "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+          "watch": [
+            "crates/tree-ring-memory-cli/src/main.rs",
+            "crates/tree-ring-memory-cli/src/actions/remember.rs",
+            "crates/tree-ring-memory-cli/src/activation/mod.rs",
+            "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+            "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+            "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+          ],
+          "why": null
+        },
+        "filing": {
+          "approved": "2026-12-22T08:37:49.709079433Z",
+          "body": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T08:37:49.423151+00:00",
+            "outcome": "worked",
+            "previous": null,
+            "receipt": "4ccdf71dbd415445a5bb808e41e6a065662ee35a0d172584fc6370aa895b6645",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "baseline/report.json",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "contrast": null,
+          "due": "2027-01-21T08:37:49.423151Z",
+          "file": "7e867416c9c62464658715ecc298e1df5190e30a927c10cf59b9cb059795cd0f",
+          "id": "164ce3f21b62315b6dc18041cb6583ea748ad6b967a3e9dbb7fbb5084509aa8b",
+          "pending": "pending_review",
+          "review": "ready"
+        },
+        "name": "baseline",
+        "proof": {
+          "check": "trm.writer_boundaries",
+          "host_revision": null,
+          "inputs": {
+            "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+            "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+            "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+            "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+            "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+            "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+          },
+          "lesson": "writer_boundaries",
+          "measurement": "all_passed",
+          "observed_at": "2026-12-22T08:37:49.423151+00:00",
+          "outcome": "worked",
+          "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+          "report": "a367b5cbc798bc7d01beaecbd0e48400ec29e7a00f7af5c254ecbd445ef60c4f",
+          "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1"
+        },
+        "report": {
+          "binary": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+          "case": "writer_boundaries",
+          "host_revision": null,
+          "observed": "all_passed",
+          "observed_at": "2026-12-22T08:37:49.423151+00:00",
+          "ok": true,
+          "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+          "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "tests": [
+            {
+              "measurements": {
+                "decoy": {
+                  "label": "Other-B",
+                  "visible": false
+                },
+                "explicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                },
+                "implicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                }
+              },
+              "passed": {
+                "decoy": true,
+                "explicit": true,
+                "implicit": true
+              }
+            },
+            {
+              "measurements": {
+                "decoy": {
+                  "label": "Other-B",
+                  "visible": false
+                },
+                "explicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                },
+                "implicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                }
+              },
+              "passed": {
+                "decoy": true,
+                "explicit": true,
+                "implicit": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "before": "recheck_revision",
+        "digests": {
+          "at": "2026-12-22T08:38:03.635067+00:00",
+          "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+          "proof": "1e0d9e7ae4cad7a39a13fb1594cbcc43a129a91b0a88e364154723ad83f07946",
+          "report": "81b1f15e3f524f47fa0c95a44cc8325a113c4c3189fa482f8fe86f9cd35b3f27",
+          "revision": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+          "trial": "3a2e5f82bb9d700faba9c325d3be9846630858112421a1a4a265f2c2b67cda4c"
+        },
+        "draft": {
+          "basis": "unknown",
+          "by": "fixture",
+          "check": "trm.writer_boundaries",
+          "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+          "host_revision": null,
+          "lesson": "writer_boundaries",
+          "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+          "observed_at": "2026-12-22T08:38:03.635067+00:00",
+          "outcome": "worked",
+          "previous": "164ce3f21b62315b6dc18041cb6583ea748ad6b967a3e9dbb7fbb5084509aa8b",
+          "receipt": "1e0d9e7ae4cad7a39a13fb1594cbcc43a129a91b0a88e364154723ad83f07946",
+          "retain_days": 90,
+          "review_days": 30,
+          "revision": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+          "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+          "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+          "watch": [
+            "crates/tree-ring-memory-cli/src/main.rs",
+            "crates/tree-ring-memory-cli/src/actions/remember.rs",
+            "crates/tree-ring-memory-cli/src/activation/mod.rs",
+            "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+            "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+            "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+          ],
+          "why": null
+        },
+        "filing": {
+          "approved": "2026-12-22T08:38:04.086498655Z",
+          "body": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T08:38:03.635067+00:00",
+            "outcome": "worked",
+            "previous": "164ce3f21b62315b6dc18041cb6583ea748ad6b967a3e9dbb7fbb5084509aa8b",
+            "receipt": "1e0d9e7ae4cad7a39a13fb1594cbcc43a129a91b0a88e364154723ad83f07946",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+            "source": "documentation/report.json",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "contrast": null,
+          "due": "2027-01-21T08:38:03.635067Z",
+          "file": "0908023b470c311b4df8a2732f6b0eccbf363c39fcc9a8609f1923207069e751",
+          "id": "14a3db1ad98781d2a2706c73553fd74d7e966cb3cab6fc92f97b8ef9ddd702ca",
+          "pending": "pending_review",
+          "review": "ready"
+        },
+        "name": "documentation",
+        "proof": {
+          "check": "trm.writer_boundaries",
+          "host_revision": null,
+          "inputs": {
+            "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+            "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+            "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+            "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+            "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+            "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+          },
+          "lesson": "writer_boundaries",
+          "measurement": "all_passed",
+          "observed_at": "2026-12-22T08:38:03.635067+00:00",
+          "outcome": "worked",
+          "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+          "report": "81b1f15e3f524f47fa0c95a44cc8325a113c4c3189fa482f8fe86f9cd35b3f27",
+          "revision": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad"
+        },
+        "report": {
+          "binary": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+          "case": "writer_boundaries",
+          "host_revision": null,
+          "observed": "all_passed",
+          "observed_at": "2026-12-22T08:38:03.635067+00:00",
+          "ok": true,
+          "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+          "revision": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+          "tests": [
+            {
+              "measurements": {
+                "decoy": {
+                  "label": "Other-B",
+                  "visible": false
+                },
+                "explicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                },
+                "implicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                }
+              },
+              "passed": {
+                "decoy": true,
+                "explicit": true,
+                "implicit": true
+              }
+            },
+            {
+              "measurements": {
+                "decoy": {
+                  "label": "Other-B",
+                  "visible": false
+                },
+                "explicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                },
+                "implicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                }
+              },
+              "passed": {
+                "decoy": true,
+                "explicit": true,
+                "implicit": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "before": "changed_inputs",
+        "digests": {
+          "at": "2026-12-22T08:38:19.059247+00:00",
+          "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+          "proof": "b0d1331c4ea1cd8359a2184ffd99b400e27fcfa67c55620c46874f947200cd5c",
+          "report": "fa8627ce3bdaf0638b9af883322281d35ba88e8d844a30527a03359d2fa6760f",
+          "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+          "trial": "5bc37c1d7c725f0023a9873971b883f84aaafc04e023e18d71e7acc7f1b25db2"
+        },
+        "draft": {
+          "basis": "unknown",
+          "by": "fixture",
+          "check": "trm.writer_boundaries",
+          "guidance": null,
+          "host_revision": null,
+          "lesson": "writer_boundaries",
+          "observed": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+          "observed_at": "2026-12-22T08:38:19.059247+00:00",
+          "outcome": "failed",
+          "previous": "14a3db1ad98781d2a2706c73553fd74d7e966cb3cab6fc92f97b8ef9ddd702ca",
+          "receipt": "b0d1331c4ea1cd8359a2184ffd99b400e27fcfa67c55620c46874f947200cd5c",
+          "retain_days": 90,
+          "review_days": 30,
+          "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+          "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+          "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+          "watch": [
+            "crates/tree-ring-memory-cli/src/main.rs",
+            "crates/tree-ring-memory-cli/src/actions/remember.rs",
+            "crates/tree-ring-memory-cli/src/activation/mod.rs",
+            "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+            "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+            "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+          ],
+          "why": null
+        },
+        "filing": {
+          "approved": "2026-12-22T08:38:19.455388547Z",
+          "body": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": "Keep the explicit-name check. This build did not return the note when Willow-A was supplied explicitly. Recheck before relying on it.",
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T08:38:19.059247+00:00",
+            "outcome": "failed",
+            "previous": "14a3db1ad98781d2a2706c73553fd74d7e966cb3cab6fc92f97b8ef9ddd702ca",
+            "receipt": "b0d1331c4ea1cd8359a2184ffd99b400e27fcfa67c55620c46874f947200cd5c",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "source": "edited/report.json",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "contrast": "14a3db1ad98781d2a2706c73553fd74d7e966cb3cab6fc92f97b8ef9ddd702ca",
+          "due": "2027-01-21T08:38:19.059247Z",
+          "file": "7ba4629bea18d05c711108b6ea29aec35cd976f7d1d761c41a725778b9a4c26d",
+          "id": "a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383",
+          "pending": "pending_review",
+          "review": "ready"
+        },
+        "name": "edited",
+        "proof": {
+          "check": "trm.writer_boundaries",
+          "host_revision": null,
+          "inputs": {
+            "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+            "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+            "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+            "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+            "crates/tree-ring-memory-cli/src/main.rs": "100644 50f19c3efa756dccb010df78ea852b300207ac52",
+            "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+          },
+          "lesson": "writer_boundaries",
+          "measurement": "missed_explicit",
+          "observed_at": "2026-12-22T08:38:19.059247+00:00",
+          "outcome": "failed",
+          "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+          "report": "fa8627ce3bdaf0638b9af883322281d35ba88e8d844a30527a03359d2fa6760f",
+          "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd"
+        },
+        "report": {
+          "binary": "3937230a4d222f88f01fada6709fc7563e6a24acd7cabb1bab16a777901dab20",
+          "case": "writer_boundaries",
+          "host_revision": null,
+          "observed": "missed_explicit",
+          "observed_at": "2026-12-22T08:38:19.059247+00:00",
+          "ok": false,
+          "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+          "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+          "tests": [
+            {
+              "measurements": {
+                "decoy": {
+                  "label": "Other_B",
+                  "visible": false
+                },
+                "explicit": {
+                  "label": "Willow_A",
+                  "visible": false
+                },
+                "implicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                }
+              },
+              "passed": {
+                "decoy": true,
+                "explicit": false,
+                "implicit": true
+              }
+            },
+            {
+              "measurements": {
+                "decoy": {
+                  "label": "Other_B",
+                  "visible": false
+                },
+                "explicit": {
+                  "label": "Willow_A",
+                  "visible": false
+                },
+                "implicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                }
+              },
+              "passed": {
+                "decoy": true,
+                "explicit": false,
+                "implicit": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "before": "changed_inputs",
+        "digests": {
+          "at": "2026-12-22T08:38:37.618187+00:00",
+          "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+          "proof": "a0ee20ea73673142ef496a2a03627bc476284a78ec0f477880a09e46ce6b3905",
+          "report": "20610c8ac7bd63a13e0d0a2d2a0fc39535e01ae928f1f5e7d3f2a5bc7ee87a88",
+          "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+          "trial": "1422f07c800d48d5b939f943f78d5a3a3038afc888c7f2867538a1ae655f18a8"
+        },
+        "draft": {
+          "basis": "unknown",
+          "by": "fixture",
+          "check": "trm.writer_boundaries",
+          "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+          "host_revision": null,
+          "lesson": "writer_boundaries",
+          "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+          "observed_at": "2026-12-22T08:38:37.618187+00:00",
+          "outcome": "worked",
+          "previous": "a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383",
+          "receipt": "a0ee20ea73673142ef496a2a03627bc476284a78ec0f477880a09e46ce6b3905",
+          "retain_days": 90,
+          "review_days": 30,
+          "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+          "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+          "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+          "watch": [
+            "crates/tree-ring-memory-cli/src/main.rs",
+            "crates/tree-ring-memory-cli/src/actions/remember.rs",
+            "crates/tree-ring-memory-cli/src/activation/mod.rs",
+            "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+            "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+            "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+          ],
+          "why": null
+        },
+        "filing": {
+          "approved": "2026-12-22T08:38:38.135202176Z",
+          "body": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T08:38:37.618187+00:00",
+            "outcome": "worked",
+            "previous": "a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383",
+            "receipt": "a0ee20ea73673142ef496a2a03627bc476284a78ec0f477880a09e46ce6b3905",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+            "source": "restored/report.json",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "contrast": "a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383",
+          "due": "2027-01-21T08:38:37.618187Z",
+          "file": "3e0c2f1aaf3f4b7641bfc712250c158aeaeae3577face1c6d1f81705faeaf4c1",
+          "id": "de3642b8abe23c823bf98ffdc76322b3c5f4723c5fd9c6b13d98fbf7cf19ad58",
+          "pending": "pending_review",
+          "review": "ready"
+        },
+        "name": "restored",
+        "proof": {
+          "check": "trm.writer_boundaries",
+          "host_revision": null,
+          "inputs": {
+            "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+            "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+            "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+            "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+            "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+            "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+          },
+          "lesson": "writer_boundaries",
+          "measurement": "all_passed",
+          "observed_at": "2026-12-22T08:38:37.618187+00:00",
+          "outcome": "worked",
+          "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+          "report": "20610c8ac7bd63a13e0d0a2d2a0fc39535e01ae928f1f5e7d3f2a5bc7ee87a88",
+          "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d"
+        },
+        "report": {
+          "binary": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+          "case": "writer_boundaries",
+          "host_revision": null,
+          "observed": "all_passed",
+          "observed_at": "2026-12-22T08:38:37.618187+00:00",
+          "ok": true,
+          "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+          "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+          "tests": [
+            {
+              "measurements": {
+                "decoy": {
+                  "label": "Other-B",
+                  "visible": false
+                },
+                "explicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                },
+                "implicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                }
+              },
+              "passed": {
+                "decoy": true,
+                "explicit": true,
+                "implicit": true
+              }
+            },
+            {
+              "measurements": {
+                "decoy": {
+                  "label": "Other-B",
+                  "visible": false
+                },
+                "explicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                },
+                "implicit": {
+                  "label": "Willow-A",
+                  "visible": true
+                }
+              },
+              "passed": {
+                "decoy": true,
+                "explicit": true,
+                "implicit": true
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "stop": {
+      "bytes": 0,
+      "calls": 0,
+      "events": [],
+      "fixture": false,
+      "generated": null,
+      "limit": 2048,
+      "needed": null,
+      "receipts": 0,
+      "requests": 0,
+      "revision": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+      "selection": "current",
+      "shown": false,
+      "stage": "check-no-dispatch",
+      "status": "suspended",
+      "tokens": null,
+      "trial": "8bcfeb51f2636f0812ab4f83e5314207d61c97e7cbaee2bec5af669d88eb5cd8"
+    }
+  },
+  "run": "1df1fd21a68fddeacf6e4fef0124bf05",
+  "started": "2026-12-22T08:36:56.592037+00:00",
+  "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+  "suite": "handoff",
+  "tools": {
+    "handoff_cases.py": "8b7590cd96ae684087a7db4653bc329f6af5abe750311d4799757bd399d1b4a0",
+    "reader_cases.py": "6d0547cf165e94c93d187e702f93a4ba62f3c2060980d4dcd9aaf49535bf6c78",
+    "subject.py": "352af914b22d6051ca17a2cd7e3dbda049e2b78f8a48c69cfcd57d2533dda720",
+    "test_amended.py": "036a15ce851993ea32b9a222ad491b30998efad319b442969aa63e14eea0d8d0"
+  },
+  "tree": "bc60aa44ba511a918d47870761f929922ae5a820",
+  "version": 1
+}

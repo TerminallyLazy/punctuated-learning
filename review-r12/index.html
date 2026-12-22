@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree Ring Memory · Review R12</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f6f5ee;--white:#fffefa;--ink:#17342d;--green:#145f4c;--forest:#10382f;--mint:#e0f1e2;--line:#d0dcd1;--muted:#50645a;--rust:#8b3a22;--sand:#fae8db;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+html{scroll-padding:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:3px solid #da7627;outline-offset:4px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2{line-height:1.14;font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(34px,4.4vw,60px);margin:7px 0 10px}
+h2{font-size:clamp(26px,2.4vw,35px)}
+h3{font-size:17px}
+code,pre{font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-size:.89em;color:#1b4336;background:#eaf0e7;border-radius:3px;padding:1px 4px}
+pre{margin:0;font-size:14px;line-height:1.65}
+.wrap{width:min(1140px,91%);margin:auto}
+.skip{position:absolute;top:-100px;left:10px;padding:8px;background:white}
+.skip:focus{top:12px}
+header{color:var(--white);background:var(--forest)}
+.bar,.brand,.hero,.status,.tabs,.tabs button,.labtop,.menu,.pick,.cap,footer,.mode,.refs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{font:12px var(--mono);padding:12px 0;color:#c1e0ce;border-bottom:1px solid #ffffff33}
+.brand{font:650 17px system-ui;color:#fff;gap:10px}
+.brand svg{width:36px;height:36px;color:#b1e4b4}
+.hero{gap:40px;padding:28px 0 32px}
+.hero p{max-width:675px;font-size:17px;color:#e4efe5}
+.label{font:600 12px var(--mono);letter-spacing:.095em;text-transform:uppercase;color:var(--green)}
+.hero .label{color:#c4e6ac}
+.links{flex-shrink:0;width:min(240px,30%);font-size:14px}
+.links a{display:flex;justify-content:space-between;color:#f7fff8;text-decoration:none;padding:8px 0;border-bottom:1px solid #ffffff40}
+.links a:hover,.links a:focus{text-decoration:underline}
+.status{font-size:14px;color:var(--muted);justify-content:flex-start;padding:18px 0 17px;gap:14px}
+.status strong{background:#e3eee0;border-radius:5px;color:#214b35;font-weight:650;padding:3px 9px}
+.tabs{gap:0}
+.tabs button{border:1px solid var(--line);width:50%;padding:16px 21px;text-align:left;background:var(--white);justify-content:flex-start;font-size:18px;font-weight:650}
+.tabs button:first-child{border-radius:10px 0 0 0}
+.tabs button:last-child{border-radius:0 10px 0 0}
+.tabs button span{font:600 13px var(--mono)}
+.tabs button .count{margin-left:auto;font-weight:400;font-size:13px}
+.tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.tabs button[aria-pressed=true] .count{color:#e7f8db}
+#evidence{background:var(--white);border:1px solid var(--line);border-top:none;padding:25px 27px 0;border-radius:0 0 10px 10px}
+.intro p{max-width:970px;color:var(--muted);margin-top:10px}
+.trace{margin:24px 0 16px}
+.labtop{font-size:13px}
+#stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+#stages button{text-align:left;border:1px solid var(--line);border-radius:7px;background:#f8faf5;padding:13px 15px;min-height:80px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+#stages button b{font-size:15px}
+#stages button span{font:13px/1.4 var(--mono);color:var(--green)}
+#stages button.issue span{color:var(--rust)}
+#stages button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 -3px var(--green);background:var(--mint)}
+#stages button.issue[aria-pressed=true]{border-color:var(--rust);box-shadow:inset 0 -3px var(--rust);background:var(--sand)}
+#stage-caption{font-size:15px;min-height:27px;padding:3px 0}
+details{border-top:1px solid var(--line)}
+summary{font-size:15px;font-weight:650;cursor:pointer;padding:15px 0}
+summary span{float:right;font-weight:400;color:var(--muted)}
+#findings>div{border-top:1px solid var(--line);padding:15px 0;display:grid;gap:8px;grid-template-columns:150px 1fr}
+#findings p{font-size:15px}
+#findings strong{font:600 13px/1.6 var(--mono)}
+.Blocker{color:var(--rust)}
+.Major{color:#79500d}
+.refs{justify-content:flex-start;font-size:13px;margin-top:6px;gap:8px;flex-wrap:wrap}
+.refs button{color:var(--green);background:#ecf2ea;padding:3px 7px;border-radius:4px;font:13px var(--mono)}
+button:hover:not([aria-pressed=true]):not(:disabled){box-shadow:inset 0 0 0 2px #70a48a}
+#edits{margin:36px 0 20px}
+.menu{margin-bottom:16px}
+.mode{gap:0;padding:3px;border:1px solid var(--line);background:var(--white);border-radius:7px}
+.mode button{border-radius:4px;padding:5px 12px;font-size:14px}
+.mode button[aria-pressed=true]{background:var(--forest);color:white}
+.pick{gap:15px}
+select{background:var(--white);padding:10px 12px;border:1px solid #b4c9bb;border-radius:6px;min-width:0;flex:1;font-weight:600}
+.steps{display:flex;gap:6px}
+.steps button{font-size:21px;background:var(--white);width:47px;height:45px;border:1px solid #b4c9bb;border-radius:6px}
+button:disabled{opacity:.38;cursor:default}
+#meta,.note,footer{font-size:13px;color:var(--muted)}
+#meta{margin:10px 0}
+#compare{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:14px}
+article{overflow-wrap:anywhere;background:var(--white);border-radius:9px;border:1px solid var(--line);overflow:hidden}
+article>div{padding:18px 20px}
+article p+p{margin-top:13px}
+.cap{padding:10px 20px;background:#edece5}
+.new .cap{background:var(--mint)}
+.cap span{font:13px var(--mono)}
+.note{margin-top:10px}
+aside{border-left:4px solid var(--green);padding:4px 0 4px 18px;margin:28px 0 40px;font-size:15px}
+aside p{margin:5px 0;max-width:80ch}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;justify-content:flex-start;gap:20px;flex-wrap:wrap}
+footer span{margin-right:auto}
+@media(max-width:800px){
+#stages{grid-template-columns:repeat(2,1fr)}
+#compare{grid-template-columns:minmax(0,1fr)}
+.hero{flex-direction:column;align-items:stretch;gap:18px}
+.links{display:flex;width:auto;gap:16px;flex-wrap:wrap}
+.links a{gap:7px}
+.status{flex-wrap:wrap;gap:5px}
+.tabs button{padding:12px;gap:8px}
+.tabs button .count{display:none}
+#findings>div{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+.wrap{width:92%}
+.brand{font-size:15px;gap:6px}.brand svg{width:28px;height:28px}.bar>span{font-size:11px;max-width:105px;text-align:right}
+.hero{padding:22px 0}.hero p{font-size:16px}
+.links{font-size:13px;row-gap:0}
+#evidence{padding:18px 15px 0}
+.status,.labtop a{font-size:13px}
+.tabs button{font-size:15px;gap:6px;justify-content:center;padding:14px 5px}
+.tabs button span{font-size:11px}
+#stages button{padding:10px 9px}
+#stages button b{font-size:14px}
+#stages button span{font-size:12px}
+summary span{display:none}
+.label{font-size:11px}.pick label{display:none}
+.menu{align-items:flex-start;gap:10px;flex-wrap:wrap}
+.mode button{font-size:13px;padding:6px 8px}
+.pick{gap:7px}
+select{padding:11px 4px;font-size:14px}
+.steps button{width:39px;height:44px}
+article>div{padding:13px 15px}
+footer{gap:14px}
+footer span{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+#stages {grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+#stages button {padding:10px 12px;min-height:74px}
+#stages button b {font-size:14px}
+#stages button span {font-size:12px}
+#stage-caption{padding:0}
+#case-head,#trace-row,.cite{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+#case-head{font-size:14px;gap:6px 16px;padding:8px 0 12px}
+#case-head code,#prev,#receipt,#id,#report-path{font:13px var(--mono);overflow-wrap:anywhere}
+#case-head b,#publish{font-weight:650}
+.bad{color:var(--rust)}
+#signals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.signal{border:1px solid var(--line);border-radius:7px;padding:14px;background:#f8fbf5;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 10px}
+.signal span{font-size:14px;font-weight:600}
+.signal code{font:14px var(--mono);grid-row:2;color:var(--muted)}
+.signal strong{grid-column:2;grid-row:1/3;font-size:14px;color:var(--green);border-radius:20px;padding:5px 10px;background:var(--mint)}
+.signal.failed{background:#fdf6f0;border-color:#d9a28a}
+.signal.failed strong{color:var(--rust);background:var(--sand)}
+#caption,#read-note{padding:13px 0 4px;max-width:86ch}
+.cite{font-size:13px;color:var(--muted);margin:9px 0 0}
+#citation{margin-top:13px}
+#citation summary{font-size:14px;padding:13px 0;color:var(--green)}
+#citation blockquote{margin:0;border-left:3px solid var(--green);padding:3px 14px;font:1.15rem/1.5 Georgia,serif}
+#citation dl{display:grid;grid-template-columns:105px minmax(0,1fr);gap:10px 16px;font-size:14px;align-items:baseline}
+#citation dt{color:var(--muted)}
+#citation dd{margin:0}
+#trace-row{justify-content:flex-start;margin:6px 0 12px}
+#scenario{width:auto;flex:0 1 275px;padding:8px;border:1px solid var(--line);border-radius:6px}
+#counters{font:600 .91rem/1.7 var(--mono)}
+#events{margin:10px 0;list-style:none;padding:0;border-top:1px solid var(--line);counter-reset:step}
+#events.long{max-height:330px;overflow:auto}
+#scroll-note{color:var(--muted);font-size:14px;margin-top:8px}
+.signal code,#events li code{background:transparent;padding:0}
+#events li{counter-increment:step;border-bottom:1px solid var(--line);display:grid;grid-template-columns:30px 160px minmax(0,1fr);padding:9px;gap:4px 9px;font-size:14px;align-items:center;overflow-wrap:anywhere}
+#events li:before{content:counter(step,decimal-leading-zero);font:12px var(--mono);color:var(--muted)}
+#events .rejected,#events .intervening{background:var(--sand);color:var(--rust)}
+#events .draft{background:var(--mint)}
+#lookup>a,#reader a{font-size:14px}
+#lookup,#reader{padding-bottom:2px}
+#lookup[open],#reader[open]{padding-bottom:16px}
+.result-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.result-list div{background:#f6f7f1;padding:14px;border-radius:7px}
+.result-list div b{display:block;margin-bottom:5px}
+.result-list p{font-size:14px}
+#reader>p{font-size:15px;margin-bottom:12px}
+#compare pre.snippet{font:13px/1.55 var(--mono);white-space:pre-wrap;background:#eff4ec;padding:14px;overflow-wrap:anywhere}
+@media(max-width:940px){.signal{grid-template-columns:1fr}.signal strong{grid-column:1;grid-row:3;justify-self:start;margin-top:5px}}
+@media(max-width:770px){
+ #stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #stages button:last-child{grid-column:1/-1;min-height:60px}
+ #signals,.result-list{grid-template-columns:1fr}
+ .signal{grid-template-columns:minmax(0,1fr) auto;gap:3px;padding:10px 12px}
+ .signal strong{grid-column:2;grid-row:1/3}
+ #case-head{align-items:flex-start;flex-direction:column}
+ #citation dl{grid-template-columns:minmax(0,1fr);gap:5px}
+ #events li{grid-template-columns:24px minmax(0,1fr)}
+ #events li span{grid-column:2}
+ #stages button b {font-size:13px}
+ #stages button{padding:9px;min-height:70px}
+ #stages button span{font-size:11px}
+ .cite{gap:5px}
+}</style>
+</head>
+<body>
+<a class="skip" href="#edits">Skip to changes</a>
+<header>
+ <div class="wrap">
+  <div class="bar"><div class="brand"><svg viewBox="0 0 46 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M24 2C36 2 43 14 43 24S34 44 22 44 2 35 3 23 11 2 24 2Z"/>
+<path d="M24 7C34 7 38 15 38 24S30 39 22 39 7 32 8 23 14 7 24 7Z"/>
+<path d="M24 12C32 12 33 19 33 24S27 34 22 34 12 29 13 23 18 12 24 12Z"/>
+<path d="M24 17C29 17 29 21 29 24S26 30 22 30 17 26 18 23 20 17 24 17Z"/>
+<path d="M23 24 39 10"/></svg>Tree Ring Memory</div><span>Design review <span aria-hidden="true">/</span> 22 Dec 2026</span></div>
+  <div class="hero">
+   <div><div class="label">Design changes approved</div>
+    <h1>When a lesson goes stale</h1>
+    <p>A note vanished between workflows. Follow the failing test, the code change that restored recall and the evidence the next agent can use.</p>
+   </div>
+   <div class="links">
+    <a href="goldfish_review_report.md">Annotated report <span aria-hidden="true">→</span></a>
+    <a href="../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md">Approved design <span aria-hidden="true">→</span></a>
+    <a href="lesson-transfer/README.md">Run the checks <span aria-hidden="true">→</span></a>
+    <a href="r12.patch">Exact patch <span aria-hidden="true">→</span></a>
+   </div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <p class="status"><strong>R12 resolved</strong><span>14 edits applied across two Major findings. Eight findings remain.</span></p>
+ <section id="evidence" aria-labelledby="problem">
+  <div class="intro"><h2 id="problem"></h2><p id="explain"></p></div>
+  <div class="trace">
+   <div class="labtop"><span class="label" id="labname"></span><a href="checks/README.md">Method and limits →</a></div>
+   <div id="stages" role="group" aria-label="Choose a Writer build"></div>
+   <div id="stage-caption" aria-live="polite" aria-atomic="true">
+    <div id="case-head"><span>Commit <code id="commit"></code></span><span>Before measurement · <b id="before"></b></span><span>Two runs · <b id="observed"></b></span></div>
+    <div id="signals"></div>
+    <p id="caption"></p>
+    <div class="cite"><span id="history"></span><a href="checks/observed/handoff.json">Open Writer records →</a></div>
+   </div>
+   <details id="citation">
+    <summary>Inspect the approved observation<span>Public test record</span></summary>
+    <blockquote id="quote"></blockquote>
+    <dl>
+     <dt>Report</dt><dd id="report-path"></dd>
+     <dt>Trial ID</dt><dd id="id"></dd>
+     <dt>Predecessor</dt><dd id="prev"></dd>
+     <dt>Proof digest</dt><dd id="receipt"></dd>
+    </dl>
+    <a href="checks/README.md#a-lesson-that-went-stale">Verify the citation and later explanation →</a>
+   </details>
+  </div>
+  <details id="lookup">
+   <summary>Where did capture stop?<span>257 keys · 513 attempts</span></summary>
+   <div id="trace-row"><label for="scenario" class="label">Trace</label><select id="scenario"></select><b id="publish" role="status"></b></div>
+   <div id="counters"></div><p id="read-note"></p>
+   <p id="scroll-note" hidden>Scroll through 32 events for the eight keys.</p>
+   <ol id="events" tabindex="0" aria-label="Recorded events in order"></ol>
+   <a href="checks/observed/capture.json">All 39 invocations →</a>
+  </details>
+  <details id="reader">
+   <summary>What reached the next agent?<span>Local a0lite reader</span></summary>
+   <div class="result-list">
+    <div><b>14 delivery turns</b><p>Two requests reached the provider. Both returned an exact quote after review.</p></div>
+    <div><b>7 timing turns</b><p>Two requests reached the provider. One answer was withheld after a stop.</p></div>
+    <div><b>4 Writer questions</b><p>One returned a quote. Three produced no selection, including the final question on the fresh store.</p></div>
+   </div>
+   <p>Local inspection still returned the verified final observation. After suspension, the same key triggered zero model calls. The four size controls were measured separately.</p>
+   <a href="checks/README.md#what-the-reader-disclosed">Check the request counts →</a>
+  </details>
+  <details id="observations"><summary>Two reviewer findings<span>Original ratings</span></summary><div id="findings"></div></details>
+ </section>
+ <section id="edits" aria-labelledby="panel-title">
+  <div class="menu"><h2 id="panel-title">Compare the edits</h2><div class="mode" role="group" aria-label="Text format">
+    <button data-mode="read" type="button" aria-pressed="true">Read</button><button data-mode="raw" type="button" aria-pressed="false">Markdown</button>
+  </div></div>
+  <div class="pick"><label for="selector" class="label">Change</label><select id="selector" aria-label="Select edit"></select>
+   <div class="steps"><button id="back" aria-label="Previous edit" type="button">←</button><button id="forward" aria-label="Next edit" type="button">→</button></div>
+  </div>
+  <div id="meta" aria-live="polite"></div>
+  <div id="compare">
+   <article class="old"><div class="cap"><h3>Before · 540 lines</h3><span id="old-target"></span></div><div id="old-text"></div></article>
+   <article class="new"><div class="cap"><h3>Applied · 559 lines</h3><span id="new-target"></span></div><div id="new-text"></div></article>
+  </div>
+  <p class="note">Read view simplifies Markdown. Switch to Markdown for the exact text. Line numbers refer to each version separately.</p>
+ </section>
+ <aside><div class="label">Still open</div><p id="limit"></p><a id="next-action" href="../review-fresh/index.html#R13">R13 · Filing, approval and model access →</a></aside>
+ <noscript>Use the <a href="goldfish_review_report.md">annotated report</a> to read the findings and exact changes without JavaScript.</noscript>
+</main>
+<footer class="wrap"><span>Local example · 21d0a92</span><a href="../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md">Approved design</a><a href="changes.csv">Change index</a><a href="../review-fresh/index.html">Full review</a></footer>
+<script id="records" type="application/json">{"name":"2026-12-21-tree-ring-repository-lessons-design.md","actions":{"R12":{"name":"Writer · choose a recorded stage","problem":"Which check caught the regression?","explain":"Each run saved a note in one workflow and looked for it in another. Two checks should find the note. A third checks that a note for another project stays hidden.","data":"checks/results.json","limit":"The author approved R12. Eight findings remain across R13 and R14. These local checks cover a known change. A separate study must test whether a team makes better decisions on new tasks. Shared use requires independent authenticated review.","stages":[["Amended base","3 passed",0,false],["Docs only","3 passed",1,false],["Writer edit","1 failed",2,true],["Restored","3 passed",3,false],["Fresh store","3 passed",4,false]]}},"edits":[{"action":"R12","code":"E206","title":"Separate the historical result from the build under review","short":"Which build","ids":["P06"],"start":174,"end":174,"old":"**The branch already contains the local companion.** Reproduce it before changing anything. The next revision must [read each requested predecessor by key](#3-connect-a-fixed-test-to-one-reviewed-result), [update the operator instructions](#4-keep-the-operating-instructions-consistent), [verify the handoff](#5-hand-a-checked-observation-to-a-fresh-a0lite-reader) after those edits and [test whether a lesson improves a future decision](#6-test-whether-the-next-agent-chooses-a-better-check). The historical tests cannot settle that last question.","change":"**The branch already contains the local companion.** Reproduce the historical result first. After any edit, use the [amended acceptance commands](#how-to-test-an-amended-build) with the full commit chosen by the operator. The next revision must [read each requested predecessor by key](#3-connect-a-fixed-test-to-one-reviewed-result), [update the operator instructions](#4-keep-the-operating-instructions-consistent), [verify the handoff](#5-hand-a-checked-observation-to-a-fresh-a0lite-reader) after those edits and [test whether a lesson improves a future decision](#6-test-whether-the-next-agent-chooses-a-better-check). The historical tests cannot settle that last question.","new_start":174,"new_end":174},{"action":"R12","code":"E207","title":"Require the command a coding agent actually runs","short":"Ordinary command","ids":["P06","K05"],"start":225,"end":225,"old":"**Pending runner change.** In the [ordinary runner](../../Tree-Ring-Memory/scripts/repository_lessons/capture.py#L254-L281), remove the initial `scan`. With a store, use `Reader.run(\"recall\", \"--lesson\", key, \"--bytes\", \"0\")` immediately before each `observe` and again after it returns, before `write_trial`. Do this per key even for `--case all`. Omit `--allow-unchanged`. Do not call `history` or the default `Reader.read`. The companion can evaluate an entry internally and return metadata. The runner checks identity and status and must receive zero lesson text.","change":"**Pending runner change.** In the [ordinary runner](../../Tree-Ring-Memory/scripts/repository_lessons/capture.py#L254-L281), remove the initial `scan`. With a store, use `Reader.run(\"recall\", \"--lesson\", key, \"--bytes\", \"0\")` immediately before each `observe` and again after it returns, before `write_trial`. Do this per key even for `--case all`. Omit `--allow-unchanged`. Do not call `history` or the default `Reader.read`. The companion can evaluate an entry internally and return metadata. The runner checks identity and status and must receive zero lesson text. The [capture suite](../../review-r12/lesson-transfer/capture_cases.py) must launch the checkout’s `scripts/repository_lessons/capture.py` with its own argument parser. A storage test or a separate implementation of the lookup cannot establish what that command did.","new_start":225,"new_end":225},{"action":"R12","code":"E208","title":"Define the result of a failed multi-key run","short":"Failed capture","ids":["K05"],"start":237,"end":237,"old":"**Compare before drafting.** Keep only the ID or absence and status in memory for the pair. Abort on a read error, invalid response or change to either value, including a same-ID suspension. Skip measurement if the first read fails. On a later failure, discard the affected work and withhold all drafts from that run. Inspect the current head and restart in a fresh directory. Pass only the stable ID as `previous`, including a retained marker. Use null only after two missing reads or when no store was supplied. Without a store, skip both reads. For recovery use a store and follow step 4. A stable suspended ID is usable for a new measurement only after the operator confirms the stop.","change":"**Compare before drafting.** Keep only the ID or absence and status in memory for the pair. Abort on a read error, invalid response or change to either value, including a same-ID suspension. Skip measurement if the first read fails. Stage the run in a private directory beside the requested output. Publish it only after all selected keys finish both required reads and drafting. If a later read fails, discard the staged files and leave the requested path absent. A measured failure with valid predecessors may still produce a draft. Inspect the current head and restart in a fresh directory. Pass only the stable ID as `previous`, including a retained marker. Use null only after two missing reads or when no store was supplied. Without a store, skip both reads. For recovery use a store and follow step 4. A stable suspended ID is usable for a new measurement only after the operator confirms the stop.","new_start":237,"new_end":237},{"action":"R12","code":"E209","title":"Keep the Writer fixture outside the ordinary eight checks","short":"Two paths","ids":["P06","K05"],"start":243,"end":243,"old":"1. **Capture.** Start with `continuity`. The target note must cross workflows and the unrelated note must stay hidden. Repeat separately with `inferred_project`. Run the [full eight checks](../../lessons/operator.md#checks-for-this-repository) with the intended host. Use a new private output directory for each run. A nonzero exit can mean a measured failure, an inconclusive control or failed setup. Inspect the result before classifying it.","change":"1. **Capture.** Start with `continuity`. The target note must cross workflows and the unrelated note must stay hidden. Repeat separately with `inferred_project`. Run the [full eight checks](../../lessons/operator.md#checks-for-this-repository) with the intended host. Use a new private output directory for each run. The separate [Writer handoff](../../review-r12/lesson-transfer/handoff_cases.py) uses the three project checks in `writer_boundaries`. That key is outside the ordinary `--case` choices. A nonzero exit can mean a measured failure, an inconclusive control or failed setup. Inspect the result before classifying it.","new_start":243,"new_end":243},{"action":"R12","code":"E210","title":"Keep the test observer out of operator captures","short":"Test isolation","ids":["K05"],"start":273,"end":273,"old":"**Pending documentation edits.** In `README.md` replace “A failed replay can suspend earlier advice” with “The operator must suspend suspect advice before a risky replay. Running a check alone leaves the ledger unchanged.” In `docs/protocol/repository-lessons.md` state the approved local review rule and the independent, authenticated review requirement for shared deployment. Document how to locate the run report and check the proof, add a caution before filing, and verify external dependencies. Identify the trusted account, retention schedule and duties for copies. Show single-key recapture with a store when a full listing fails. In `scripts/repository_lessons/AGENTS.md` limit stored-key lookup to predecessor identification. Permit the runner to validate zero context and compare the ID and status transiently across measurement. Record only the predecessor ID in the trial. Keep lesson text, status and other lookup metadata out of run files and logs. Show how to stop affected sessions, block all delivery when isolation fails, confirm suspension and reconcile a rejected stop. Include the fresh read, discard and reopening rules from step 4. Check parent instructions, resolve every changed relative link and compare every documented command and option with the amended binary’s `--help` output, including each referenced subcommand. Leave the archived guide untouched. Even a documentation commit needs fresh evidence before live use.","change":"**Pending documentation edits.** In `README.md` replace “A failed replay can suspend earlier advice” with “The operator must suspend suspect advice before a risky replay. Running a check alone leaves the ledger unchanged.” In `docs/protocol/repository-lessons.md` state the approved local review rule and the independent, authenticated review requirement for shared deployment. Document how to locate the run report and check the proof, add a caution before filing, and verify external dependencies. Identify the trusted account, retention schedule and duties for copies. Show single-key recapture with a store when a full listing fails. In `scripts/repository_lessons/AGENTS.md` limit stored-key lookup to predecessor identification. Permit the runner to validate zero context and compare the ID and status transiently across measurement. Record only the predecessor ID in the trial. Keep lesson text, status and other lookup metadata out of run files and logs. Only an external test observer may retain the lookup sequence for synthetic keys in a disposable acceptance run. Leave that observer out of ordinary use. Show how to stop affected sessions, block all delivery when isolation fails, confirm suspension and reconcile a rejected stop. Include the fresh read, discard and reopening rules from step 4. Check parent instructions, resolve every changed relative link and compare every documented command and option with the amended binary’s `--help` output, including each referenced subcommand. Leave the archived guide untouched. Even a documentation commit needs fresh evidence before live use.","new_start":273,"new_end":273},{"action":"R12","code":"E211","title":"Identify which reader sources change for acceptance","short":"Reader copy","ids":["P06"],"start":277,"end":277,"old":"Reuse the following research files unchanged. Point [live.py](../../lessons/live.py) explicitly at the test paths with `TRM_REPO`, `TRM_STORE` and `TRM_LEDGER`. For host or model work set `TRM_HOST` and the [pinned reader variables](../../lessons/REPRODUCE.md#7-replay-fresh-model-turns-without-a-live-ledger). The wrapper accepts one host checkout. Use the measured host for direct `show` on host evidence. Every model turn requires pinned 0.19.0. A host-dependent lesson must match that same checkout. Keep `plugin_0101` direct-only on 0.10.1. A request to send it to the model must make zero calls.","change":"Keep the research packet byte-for-byte intact. For amended acceptance, verify the [manifest](../../lessons/MANIFEST.sha256) and prepare a private [reader copy](../../review-r12/lesson-transfer/test_amended.py). Use the candidate’s capture helpers there and apply the neutral operator message below. Verify the copy’s digest around every case. Point [live.py](../../lessons/live.py) explicitly at the test paths with `TRM_REPO`, `TRM_STORE` and `TRM_LEDGER`. For host or model work set `TRM_HOST` and the [pinned reader variables](../../lessons/REPRODUCE.md#7-replay-fresh-model-turns-without-a-live-ledger). The wrapper accepts one host checkout. Use the measured host for direct `show` on host evidence. Every model turn requires pinned 0.19.0. A host-dependent lesson must match that same checkout. Keep `plugin_0101` direct-only on 0.10.1. A request to send it to the model must make zero calls.","new_start":277,"new_end":277},{"action":"R12","code":"E212","title":"Assign setup, commands and interpretation to the study guide","short":"Guide owner","ids":["P06"],"start":300,"end":300,"old":"| `lesson-transfer/README.md` | Document the operator’s freeze sequence, private and blinded inputs, numerical budgets, identities, checks, study register and reproducible commands. Show how to close an interruption, recover a lost acknowledgement and reconcile the exclusion log against every registered run. Include separate historical and amended acceptance instructions. |","change":"| `lesson-transfer/README.md` | Document the operator’s freeze sequence, private and blinded inputs, numerical budgets, identities, checks, study register and reproducible commands. Show how to close an interruption, recover a lost acknowledgement and reconcile the exclusion log against every registered run. Keep historical reproduction separate. Include the [amended setup and commands](../../review-r12/lesson-transfer/README.md), expected holds, data to retain and conditions that invalidate a run. |","new_start":300,"new_end":300},{"action":"R12","code":"E213","title":"Give ordinary capture, delivery, timing and handoff their own test entry point","short":"Test owner","ids":["P06","K05"],"start":306,"end":306,"old":"| `lesson-transfer/test_transfer.py` | Run teaching with four predictions and no proposal. Verify the fourth measurement, historical draft, both current drafts and cleanup after success and failure. Test no eligible edit failure, filing from the wrong revision, a missing, swapped or overdue comparison, unequal observations, an unknown cause and a complete pair beyond each size limit. Before the first build in each phase, reject a mixed command, changed plan, wrong edit or restoration, missing prediction, altered digest, unsealed log or eight decisions. Require the same probe in both phases. Cover a known catch, miss, abstention, stable edit, invalid base and unstable repeat. Reject missing, duplicated or late rows, altered target or digest and candidate data in a blinded input. Test equivalent lessons, unequal budgets, a same-base successor between rotations, an in-flight stop, provider failure after receipt, final-read failure and uncertain receipt. Require zero calls on unsupported host reads. Test a reply without proof. Isolate an inactive status, refusal beside a regular file, changed bytes during each regular check, acceptance of a link and a missing fixture. Repeat each twice. Include a mixed pair, two different failure signals for one check, a broken base and a confirmed link failure beside an unresolved check. Verify the score and the release hold separately. |","change":"| `lesson-transfer/test_amended.py` | Run one named acceptance suite per invocation with an explicit candidate, expected commit, host and new result path. The [working example](../../review-r12/lesson-transfer/README.md) separates checkout preparation and compatibility from four suites. The suites own their private builds, stores and test evidence. Keep their outputs out of the blinded study. |\n| `lesson-transfer/test_transfer.py` | Run teaching with four predictions and no proposal. Verify the fourth measurement, historical draft, both current drafts and cleanup after success and failure. Test no eligible edit failure, filing from the wrong revision, a missing, swapped or overdue comparison, unequal observations, an unknown cause and a complete pair beyond each size limit. Before the first build in each phase, reject a mixed command, changed plan, wrong edit or restoration, missing prediction, altered digest, unsealed log or eight decisions. Require the same probe in both phases. Cover a known catch, miss, abstention, stable edit, invalid base and unstable repeat. Reject missing, duplicated or late rows, altered target or digest and candidate data in a blinded input. Test equivalent lessons, unequal budgets, a same-base successor between rotations, an in-flight stop, provider failure after receipt, final-read failure and uncertain receipt. Require zero calls on unsupported host reads. Test a reply without proof. Isolate an inactive status, refusal beside a regular file, changed bytes during each regular check, acceptance of a link and a missing fixture. Repeat each twice. Include a mixed pair, two different failure signals for one check, a broken base and a confirmed link failure beside an unresolved check. Verify the score and the release hold separately. |","new_start":306,"new_end":307},{"action":"R12","code":"E214","title":"Bind every case to the intended commit and both executables","short":"Subject identity","ids":["P06","K05"],"start":506,"end":506,"old":"**Amended acceptance.** Document this separate procedure in `lesson-transfer/README.md`. The operator supplies the intended full commit before testing. Resolve its tree independently with Git. Use a fresh, clean disposable checkout at that commit, a new locked build directory, new private evidence directories and a new ledger for each checkout. Repeat the build and compatibility checks below. Record the commit, tree, both executable digests, runner and check digests, and applicable host commits before each case and verify them again afterward. Reject an unexpected switch, dirty source, reused record or mismatched binary. Use the new build’s [companion](../../Tree-Ring-Memory/crates/tree-ring-memory-cli/src/lessons/main.rs) and [Reader](../../lessons/experiments/capture.py) with explicit paths. Follow the identity checks in [the cutoff probe](../../lessons/experiments/cutoff_probe.py).","change":"#### How to test an amended build\n\nThe operator supplies the full expected commit independently of the current checkout. Resolve its tree with Git. In each suite start with a fresh disposable clone, private locked build target, empty evidence directory and new ledger. Before each case record the checked commit and tree, both executable digests, runner, checks, reader and applicable host identities. Link each case to that build and check the identities again afterward. Reject a dirty tree, an unexpected switch, a reused output or a changed binary. Use explicit paths to the newly built [companion](../../Tree-Ring-Memory/crates/tree-ring-memory-cli/src/lessons/main.rs) and the amended runner’s `Reader`. Follow the identity checks in the [cutoff probe](../../lessons/experiments/cutoff_probe.py).","new_start":507,"new_end":509},{"action":"R12","code":"E215","title":"Provide runnable commands and keep planned changes visible","short":"Run the suites","ids":["P06","K05"],"start":508,"end":508,"old":"For planned changes use an additional disposable clone. Start at the intended amended commit. At each planned transition capture the child commit and tree after checking the exact expected diff and parent. Build and measure that revision. Keep the same worktree and ledger across transitions within a case. Label every result with its actual subject. Return to a clean copy of the intended amended commit for the final handoff. Reject a report from `3ad0746` offered as evidence for a different subject, even if every test in it passed.","change":"For a planned change, check the parent and exact diff, record the child commit and tree, then rebuild and measure that child. Retain the worktree and ledger within the sequence. A restoration child has its own identity even when the tree matches an earlier one. For the final handoff, rebuild at the intended commit and start an empty ledger. Reject both a switch to `3ad0746` and a passing historical report offered for the candidate.\n\nUse the [setup guide](../../review-r12/lesson-transfer/README.md#prepare-the-subject) to set `D` to the suite directory, `Q` to the reader Python, `AMENDED` to the trusted source, `EXPECTED` to the reviewed commit, `HOST` to the 0.19.0 checkout, `MODEL` to the local GGUF and `OUT` to a new private directory. Run in Bash with assertions enabled. Stop at the first error.\n\n```bash\nset -euo pipefail\nsubject=(--repo \"$AMENDED\" --expected \"$EXPECTED\")\n\"$Q\" -I -B \"$D/compatibility.py\" \"${subject[@]}\" --out \"$OUT/compatibility.json\"\nrun=(\"$Q\" -I -B \"$D/test_amended.py\" \"${subject[@]}\" --host \"$HOST\")\n\"${run[@]}\" --suite capture --out \"$OUT/capture.json\"\n\"${run[@]}\" --suite delivery --model \"$MODEL\" --out \"$OUT/delivery.json\"\n\"${run[@]}\" --suite timing --model \"$MODEL\" --out \"$OUT/timing.json\"\n\"${run[@]}\" --suite handoff --model \"$MODEL\" --out \"$OUT/handoff.json\"\n```\n\nThe [reference run](../../review-r12/checks/README.md) tests one disposable change. Its expected ID, evidence and caller labels belong to that example. Repeat the commands for the actual revision under review. A pass here covers these paths only. The remaining checks and the decision study still apply.","new_start":511,"new_end":526},{"action":"R12","code":"E216","title":"Protect the feature build from the default test build","short":"Build targets","ids":["P06"],"start":512,"end":512,"old":"| Build and compatibility | Run `cargo fmt --all -- --check`, `git diff --check`, `cargo test --workspace --locked` with and without `--features repository-lessons`, feature-enabled Clippy for all targets and the [plugin validator](../../Tree-Ring-Memory/scripts/validate-plugin-packages.py). Match the [pinned test names](../../lessons/results/builds.json) on the baseline. The 649 feature tests include 627 defaults plus 5 core, 7 SQLite and 10 CLI tests. Distinguish [existing warnings](../../lessons/verification.md#source-transfer-and-tests) from new diagnostics. |","change":"| Build and compatibility | Run `cargo fmt --all -- --check`, `git diff --check`, `cargo test --workspace --locked` with and without `--features repository-lessons`, feature-enabled Clippy for all targets and the [plugin validator](../../Tree-Ring-Memory/scripts/validate-plugin-packages.py). Keep the acceptance binaries in a [separate target directory](../../review-r12/lesson-transfer/compatibility.py). Workspace tests can replace the default executable. Match the [pinned test names](../../lessons/results/builds.json) on the baseline. The 649 feature tests include 627 defaults plus 5 core, 7 SQLite and 10 CLI tests. Distinguish [existing warnings](../../lessons/verification.md#source-transfer-and-tests) from new diagnostics. |","new_start":530,"new_end":530},{"action":"R12","code":"E217","title":"Require direct and observed runs on the same overflowing store","short":"Capacity and faults","ids":["P06","K05"],"start":515,"end":515,"old":"| Large histories | With retained markers, verify `scan` succeeds for 256 keys and rejects 257. Verify `history` succeeds at 512 attempts for a key and rejects 513. Require no partial list. At both overflows test single-key and `--case all` capture on the amended runner. Check two zero-context reads per stored key and the correct predecessor for a ready head, hold, marker and missing key. Capture, file and approve a fresh successor. Verify a missing read returns immediately and a competing first insertion defeats a different draft. Test a changed ID, wrong key, invalid status or ID, nonempty context, bad byte count and read failure at either position. Require the runner to stop and withhold incomplete runs. |","change":"| Large histories | Retain expired markers. Require complete lists at 256 keys and 512 attempts on one key. At 257 and 513 require nonzero exits and no partial bytes. With both limits exceeded, run the amended command directly for `--case continuity` and `--case all` with the intended host. Repeat both with the [test observer](../../review-r12/lesson-transfer/observe_runner.py). Require two zero-context reads per key around measurement, no listing, and the exact predecessor for a ready head, hold, expired marker and missing key. Without a store expect no reads. File and approve a fresh successor. |\n| Failed lookups | At each read position test a wrong key, missing or malformed ID on an existing head, an ID on absence, duplicate fields, invalid status, nonempty text, wrong byte count and command error. In `--case all` fail the second key’s first read, then its second read in a separate run. A failed first read must prevent measurement of that key. Either failure must leave no output, including the first key’s draft. Interleave a first insertion and a same-ID suspension separately. Reject each changed pair and a competing first filing. |","new_start":533,"new_end":534},{"action":"R12","code":"E218","title":"Check each Finder event and keep boundary probes separate","short":"Reader events","ids":["P06"],"start":521,"end":521,"old":"| Amended delivery and timing | Repeat each ordered suite with new evidence and the [checked selector](../../lessons/experiments/quote_reader.py) without the pinned drivers. Compare each expected status, request, verified receipt, model call and disclosure separately. Use fresh identities, times, actual byte counts and token lengths. Preserve the original sequences of events. Separately test complete multibyte packets of 6,000 and 6,001 bytes. The latter must send nothing. With the assistant prefix and one reply token reserved, 2,047 input tokens fit and 2,048 must stop before dispatch. |","change":"| Amended delivery and timing | Use [the two Finder suites](../../review-r12/lesson-transfer/reader_cases.py) with new captures and the [checked selector](../../lessons/experiments/quote_reader.py). Run 14 delivery cases and seven timing cases independently. Stop once before dispatch and once after verified receipt. Count the second model entry even when the answer is withheld. Compare each expected status, request, verified receipt, model call and disclosure separately. Use fresh identities, times, actual byte counts and token lengths. Preserve the original sequences of events. Separately test complete multibyte packets of 6,000 and 6,001 bytes. The latter must send nothing. With the assistant prefix and one reply token reserved, 2,047 input tokens fit and 2,048 must stop before dispatch. |","new_start":540,"new_end":540},{"action":"R12","code":"E219","title":"Verify the Writer handoff through the evidence and a fresh final read","short":"Writer handoff","ids":["P06"],"start":522,"end":522,"old":"| Operator handoff | Run the [archived writer rehearsal](../../lessons/REPRODUCE.md#9-rehearse-a-complete-learning-round) only on its pinned base. On the amended base capture and approve `writer_boundaries`. Exercise a documentation-only child, the [isolated explicit-name edit and restoration](../../lessons/experiments/coverage_trial.py), in order. Require a hold before each fresh review. Only the explicit name should fail on the edited build. Require both controls to pass throughout. Verify exact quotes, a new ID and approval for a stronger explanation, abstention handling and zero calls after a confirmed stop. Follow the failed trial’s citation back to its controls and verify both digests. On a separate fixture, file a failure without guidance and require approval to fail. File a corrected successor with a specific caution and the same eligible proof. Verify a new ID and fresh approval. Reject guidance on an inconclusive filing. Finish with fresh evidence on the amended commit. |","change":"| Operator handoff | Run the [archived writer rehearsal](../../lessons/REPRODUCE.md#9-rehearse-a-complete-learning-round) only on its pinned base. On the amended base capture and approve `writer_boundaries`. Exercise a documentation-only child, the [isolated explicit-name edit and restoration](../../lessons/experiments/coverage_trial.py), in order. Require a hold before each fresh review. Only the explicit name should fail on the edited build. Require both controls to pass throughout. Verify exact quotes, a new ID and approval for a stronger explanation, abstention handling and zero calls after a confirmed stop. Follow the failed trial’s citation back to its controls and verify both digests. On a separate fixture, file a failure without guidance and require approval to fail. File a corrected successor with a specific caution and the same eligible proof. Verify a new ID and fresh approval. Reject guidance on an inconclusive filing. On the restoration child check current, historical and paired quotations against their cited trials. An abstention returns no text. Finish on the intended commit with a new ledger, measurement, filing and approval. Verify the exact current observation without a model, the absence of a historical comparison and the result of a fresh local question. Report quotations and abstentions separately. |","new_start":541,"new_end":541}],"issues":[{"id":"P06","action":"R12","title":"Assign a runnable amended acceptance procedure","observation":"The amended tests lack executable steps for the new runner, delivery, timing and handoff.","reviewer":"Implementation readiness","persona":"egm-implementation-readiness","severity":"Major","source":"../review-fresh/implementation_readiness_report.md#L29","stage":"9","scope":"[174](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L174) (1. Establish the baseline) · [225](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L225) (3. Connect a fixed test to one reviewed result) · [243](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L243) (3. Connect a fixed test to one reviewed result) · [277](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L277) (5. Hand a checked observation to a fresh a0lite reader) · [300–306](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L300-L306) (6. Test whether the next agent chooses a better check) · [504–512](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L504-L512) (7. Verify and roll back) · [515](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L515) (7. Verify and roll back) · [521–522](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L521-L522) (7. Verify and roll back)","original":"[215](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L215) · [264–268](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L264-L268) · [339–351](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L339-L351)","rationale":"Lines 215, 264–268 and 339–351 describe the intended new subject and outcomes. [Delivery](../lessons/experiments/delivery_probe.py#L45-L46) and [coverage](../lessons/experiments/coverage_trial.py#L67-L79) select the historical commit. The [SQLite overflow test](../Tree-Ring-Memory/crates/tree-ring-memory-sqlite/src/lessons.rs#L667-L695) cannot validate the amended Python runner. The proposed README already owns the instructions. Give it exact procedures or name the allowed test file for ordinary capture, delivery, timing and handoff. Cover a wrong key, malformed ID and a later lookup failure after the first key under `--case all`.","why":"The approved design already separates historical and amended results. It omits an executable procedure for the four amended paths. [Delivery](../lessons/experiments/delivery_probe.py#L45-L46) and [coverage](../lessons/experiments/coverage_trial.py#L67-L79) select the historical build. The [new entry point](lesson-transfer/test_amended.py) requires a full expected ID before cloning and checks both binaries, the reader and host around each case. The [planned transitions](checks/transitions.json) show why recording only a tree is insufficient. The documentation and restoration commits have identical trees but different parents and IDs. The [Writer check](checks/README.md#a-lesson-that-went-stale) verifies the citation and returns to a separate empty store for the final question.","summary":"Assign the setup and five executable commands to the guide. Track every build and verify the four runtime suites against new stores. Separate the controlled Writer diagnostic from ordinary capture and from any study of transfer.","edits":["E206","E207","E209","E211","E212","E213","E214","E215","E216","E217","E218","E219"]},{"id":"K05","action":"R12","title":"Exercise the amended ordinary runner itself","observation":"Neither storage nor CLI tests cover Python capture at capacity or a partial multi-key read failure.","reviewer":"Codebase details","persona":"egm-codebase-details","severity":"Major","source":"../review-fresh/implementation_readiness_report.md#L51","stage":"9","scope":"[225–239](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L225-L239) (3. Connect a fixed test to one reviewed result) · [243](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L243) (3. Connect a fixed test to one reviewed result) · [273](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L273) (4. Keep the operating instructions consistent) · [306](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L306) (6. Test whether the next agent chooses a better check) · [506–508](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L506-L508) (7. Verify and roll back) · [515](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#L515) (7. Verify and roll back)","original":"[215](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L215) · [264–268](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L264-L268) · [347](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L347)","rationale":"Lines 215, 264–268 and 347 have no named file for these tests. The [SQLite test](../Tree-Ring-Memory/crates/tree-ring-memory-sqlite/src/lessons.rs#L667-L693) and [CLI fixture](../Tree-Ring-Memory/crates/tree-ring-memory-cli/tests/repository_lessons.rs#L74-L97) do not invoke the Python path. Run `--case all` above the listing limit. Reject a wrong key, missing or malformed ID on a nonmissing response and a failed read before that key’s measurement. The [archived lookup](../lessons/experiments/boundary.py#L242-L248) uses `.get(\"id\")` and cannot establish these checks.","why":"The [old runner](../Tree-Ring-Memory/scripts/repository_lessons/capture.py#L254-L281) asks for a full listing. The [earlier guard](../review-r/checks/check_capture.py) tests an independent implementation. A green storage test cannot show whether the Python command attempted to measure a key after a bad reply. [The new fixture](lesson-transfer/capture_cases.py) runs the ordinary command directly, then repeats through [an external observer](lesson-transfer/observe_runner.py). In the [later failure cases](checks/README.md#ordinary-capture-at-both-limits) the first key had already staged a draft. The second key was measured only when its first read succeeded. Neither run published files. Two actual writes separately changed status and inserted a first record.","summary":"Run the amended command directly and under observation at both overflows. Reject malformed predecessor replies and intervening writes. Prevent measurement after a failed first read and publication after any lookup failure.","edits":["E207","E208","E209","E210","E213","E214","E215","E217"]}],"cases":[{"before":"missing","citation":"baseline/report.json","contrast":null,"id":"164ce3f21b62315b6dc18041cb6583ea748ad6b967a3e9dbb7fbb5084509aa8b","measurements":{"decoy":{"label":"Other-B","visible":false},"explicit":{"label":"Willow-A","visible":true},"implicit":{"label":"Willow-A","visible":true}},"outcome":"worked","passed":{"decoy":true,"explicit":true,"implicit":true},"previous":null,"quote":"Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.","receipt":"4ccdf71dbd415445a5bb808e41e6a065662ee35a0d172584fc6370aa895b6645","review":"ready","revision":"21d0a92f32748e263646e64510c9d703c63ad8b1","stage":"baseline"},{"before":"recheck_revision","citation":"documentation/report.json","contrast":null,"id":"14a3db1ad98781d2a2706c73553fd74d7e966cb3cab6fc92f97b8ef9ddd702ca","measurements":{"decoy":{"label":"Other-B","visible":false},"explicit":{"label":"Willow-A","visible":true},"implicit":{"label":"Willow-A","visible":true}},"outcome":"worked","passed":{"decoy":true,"explicit":true,"implicit":true},"previous":"164ce3f21b62315b6dc18041cb6583ea748ad6b967a3e9dbb7fbb5084509aa8b","quote":"Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.","receipt":"1e0d9e7ae4cad7a39a13fb1594cbcc43a129a91b0a88e364154723ad83f07946","review":"ready","revision":"a6f10e08ccc2df013cbcb76400c4027ee50b25ad","stage":"documentation"},{"before":"changed_inputs","citation":"edited/report.json","contrast":"14a3db1ad98781d2a2706c73553fd74d7e966cb3cab6fc92f97b8ef9ddd702ca","id":"a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383","measurements":{"decoy":{"label":"Other_B","visible":false},"explicit":{"label":"Willow_A","visible":false},"implicit":{"label":"Willow-A","visible":true}},"outcome":"failed","passed":{"decoy":true,"explicit":false,"implicit":true},"previous":"14a3db1ad98781d2a2706c73553fd74d7e966cb3cab6fc92f97b8ef9ddd702ca","quote":"Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.","receipt":"b0d1331c4ea1cd8359a2184ffd99b400e27fcfa67c55620c46874f947200cd5c","review":"ready","revision":"f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd","stage":"edited"},{"before":"changed_inputs","citation":"restored/report.json","contrast":"a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383","id":"de3642b8abe23c823bf98ffdc76322b3c5f4723c5fd9c6b13d98fbf7cf19ad58","measurements":{"decoy":{"label":"Other-B","visible":false},"explicit":{"label":"Willow-A","visible":true},"implicit":{"label":"Willow-A","visible":true}},"outcome":"worked","passed":{"decoy":true,"explicit":true,"implicit":true},"previous":"a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383","quote":"Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.","receipt":"a0ee20ea73673142ef496a2a03627bc476284a78ec0f477880a09e46ce6b3905","review":"ready","revision":"f1e9a13b7b5aef6193845c997bf0add929ceb84d","stage":"restored"},{"before":"missing","citation":"final/report.json","contrast":null,"id":"5d5a63520745628ef35b5cf07fe943ad8fbda6240e9d32a0cc3667bf58c3e6ba","measurements":{"decoy":{"label":"Other-B","visible":false},"explicit":{"label":"Willow-A","visible":true},"implicit":{"label":"Willow-A","visible":true}},"outcome":"worked","passed":{"decoy":true,"explicit":true,"implicit":true},"previous":null,"quote":"Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.","receipt":"b526941b6cb4f3cca46e81b9d713724064064ee0f9cebc809b3ecc221d32c03d","review":"ready","revision":"21d0a92f32748e263646e64510c9d703c63ad8b1","stage":"final"}],"results":{"boundaries":[{"calls":0,"needed":204,"stage":"Packet 6000","status":"token_budget","tokens":null},{"calls":0,"needed":null,"stage":"Packet 6001","status":"invalid_envelope","tokens":null},{"calls":1,"needed":null,"stage":"Input 2047","status":"no_selection","tokens":2047},{"calls":0,"needed":2049,"stage":"Input 2048","status":"token_budget","tokens":null}],"captures":39,"compatibility":{"default":627,"existing_warnings":6,"feature":649},"explanation":"In this fixture the explicit writer saved Willow_A while the next workflow looked for Willow-A. Restoring the original label restored recall.","finder":{"delivery":{"calls":2,"cases":14,"receipts":2,"requests":2,"sent":["Reviewed result","New review"],"shown":2},"timing":{"calls":2,"cases":7,"receipts":2,"requests":2,"sent":["Exact budget","Stop after receipt"],"shown":1}},"limits":{"attempts":513,"history_at_limit":512,"history_overflow":{"exit":2,"partial_bytes":0},"scan_at_limit":256,"scan_overflow":{"exit":2,"partial_bytes":0},"series":257},"rejected":34,"stopped_calls":0,"subject":"21d0a92f32748e263646e64510c9d703c63ad8b1","suites":{"capture":{"checks":42,"id":"6237f87c851e7e8fac6bfcaf607a7b59"},"compatibility":{"checks":8,"id":"268dc35c332eee62b536592aaedbe9fd"},"delivery":{"checks":18,"id":"79f506914e5cb28e64f416affa8fca86"},"handoff":{"checks":28,"id":"1df1fd21a68fddeacf6e4fef0124bf05"},"timing":{"checks":17,"id":"350d71c7add65bd6c88bc501f08dbe25"}},"traces":[{"case":"continuity","drafts":1,"measurements":1,"published":true,"reads":2,"run":"traced-single","trace":[["capture",["continuity"]],["read","continuity","expired","3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",0],["observe","continuity"],["read","continuity","expired","3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",0],["draft","continuity","3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e"]]},{"case":"all","drafts":8,"measurements":8,"published":true,"reads":16,"run":"traced-all","trace":[["capture",["continuity","local_root","owner_edit","same_name","absent_root","finder","host","inferred_project"]],["read","continuity","expired","3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",0],["observe","continuity"],["read","continuity","expired","3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",0],["draft","continuity","3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e"],["read","local_root","over_budget","d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",0],["observe","local_root"],["read","local_root","over_budget","d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",0],["draft","local_root","d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976"],["read","owner_edit","suspended","8003fa2d3031013c86f4a2612677dd9cf223160ea4cb6704330e8249b5890230",0],["observe","owner_edit"],["read","owner_edit","suspended","8003fa2d3031013c86f4a2612677dd9cf223160ea4cb6704330e8249b5890230",0],["draft","owner_edit","8003fa2d3031013c86f4a2612677dd9cf223160ea4cb6704330e8249b5890230"],["read","same_name","missing",null,0],["observe","same_name"],["read","same_name","missing",null,0],["draft","same_name",null],["read","absent_root","missing",null,0],["observe","absent_root"],["read","absent_root","missing",null,0],["draft","absent_root",null],["read","finder","missing",null,0],["observe","finder"],["read","finder","missing",null,0],["draft","finder",null],["read","host","missing",null,0],["observe","host"],["read","host","missing",null,0],["draft","host",null],["read","inferred_project","missing",null,0],["observe","inferred_project"],["read","inferred_project","missing",null,0],["draft","inferred_project",null]]},{"case":"continuity","drafts":0,"measurements":0,"published":false,"reads":1,"run":"invalid-wrong_key-1","trace":[["capture",["continuity"]],["read","continuity","expired","3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",0],["rejected","invalid predecessor response"]]},{"case":"all","drafts":1,"measurements":1,"published":false,"reads":3,"run":"later-1","trace":[["capture",["continuity","local_root","owner_edit","same_name","absent_root","finder","host","inferred_project"]],["read","continuity","expired","3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",0],["observe","continuity"],["read","continuity","expired","3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",0],["draft","continuity","3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e"],["read","local_root","over_budget","d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",0],["rejected","test read failure"]]},{"case":"all","drafts":1,"measurements":2,"published":false,"reads":4,"run":"later-2","trace":[["capture",["continuity","local_root","owner_edit","same_name","absent_root","finder","host","inferred_project"]],["read","continuity","expired","3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",0],["observe","continuity"],["read","continuity","expired","3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",0],["draft","continuity","3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e"],["read","local_root","over_budget","d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",0],["observe","local_root"],["read","local_root","over_budget","d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",0],["rejected","test read failure"]]},{"case":"local_root","drafts":0,"measurements":1,"published":false,"reads":2,"run":"same-id-stop","trace":[["capture",["local_root"]],["read","local_root","over_budget","d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",0],["observe","local_root"],["intervening","suspend","local_root"],["read","local_root","suspended","d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",0],["rejected","predecessor changed during capture"]]},{"case":"same_name","drafts":0,"measurements":1,"published":false,"reads":2,"run":"first-insertion","trace":[["capture",["same_name"]],["read","same_name","missing",null,0],["observe","same_name"],["intervening","insert","same_name"],["read","same_name","pending_review","2ed25d922259fc7a43c544674c6d4bd50391f03d2bb6daa642b157286145b6cf",0],["rejected","predecessor changed during capture"]]}],"tree":"bc60aa44ba511a918d47870761f929922ae5a820","writer":[{"before":"missing","citation":"baseline/report.json","contrast":null,"id":"164ce3f21b62315b6dc18041cb6583ea748ad6b967a3e9dbb7fbb5084509aa8b","measurements":{"decoy":{"label":"Other-B","visible":false},"explicit":{"label":"Willow-A","visible":true},"implicit":{"label":"Willow-A","visible":true}},"outcome":"worked","passed":{"decoy":true,"explicit":true,"implicit":true},"previous":null,"quote":"Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.","receipt":"4ccdf71dbd415445a5bb808e41e6a065662ee35a0d172584fc6370aa895b6645","review":"ready","revision":"21d0a92f32748e263646e64510c9d703c63ad8b1","stage":"baseline"},{"before":"recheck_revision","citation":"documentation/report.json","contrast":null,"id":"14a3db1ad98781d2a2706c73553fd74d7e966cb3cab6fc92f97b8ef9ddd702ca","measurements":{"decoy":{"label":"Other-B","visible":false},"explicit":{"label":"Willow-A","visible":true},"implicit":{"label":"Willow-A","visible":true}},"outcome":"worked","passed":{"decoy":true,"explicit":true,"implicit":true},"previous":"164ce3f21b62315b6dc18041cb6583ea748ad6b967a3e9dbb7fbb5084509aa8b","quote":"Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.","receipt":"1e0d9e7ae4cad7a39a13fb1594cbcc43a129a91b0a88e364154723ad83f07946","review":"ready","revision":"a6f10e08ccc2df013cbcb76400c4027ee50b25ad","stage":"documentation"},{"before":"changed_inputs","citation":"edited/report.json","contrast":"14a3db1ad98781d2a2706c73553fd74d7e966cb3cab6fc92f97b8ef9ddd702ca","id":"a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383","measurements":{"decoy":{"label":"Other_B","visible":false},"explicit":{"label":"Willow_A","visible":false},"implicit":{"label":"Willow-A","visible":true}},"outcome":"failed","passed":{"decoy":true,"explicit":false,"implicit":true},"previous":"14a3db1ad98781d2a2706c73553fd74d7e966cb3cab6fc92f97b8ef9ddd702ca","quote":"Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.","receipt":"b0d1331c4ea1cd8359a2184ffd99b400e27fcfa67c55620c46874f947200cd5c","review":"ready","revision":"f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd","stage":"edited"},{"before":"changed_inputs","citation":"restored/report.json","contrast":"a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383","id":"de3642b8abe23c823bf98ffdc76322b3c5f4723c5fd9c6b13d98fbf7cf19ad58","measurements":{"decoy":{"label":"Other-B","visible":false},"explicit":{"label":"Willow-A","visible":true},"implicit":{"label":"Willow-A","visible":true}},"outcome":"worked","passed":{"decoy":true,"explicit":true,"implicit":true},"previous":"a20bf184ba5a34231cddfec932f76ff1b11348df06d5ad195695645c23728383","quote":"Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.","receipt":"a0ee20ea73673142ef496a2a03627bc476284a78ec0f477880a09e46ce6b3905","review":"ready","revision":"f1e9a13b7b5aef6193845c997bf0add929ceb84d","stage":"restored"},{"before":"missing","citation":"final/report.json","contrast":null,"id":"5d5a63520745628ef35b5cf07fe943ad8fbda6240e9d32a0cc3667bf58c3e6ba","measurements":{"decoy":{"label":"Other-B","visible":false},"explicit":{"label":"Willow-A","visible":true},"implicit":{"label":"Willow-A","visible":true}},"outcome":"worked","passed":{"decoy":true,"explicit":true,"implicit":true},"previous":null,"quote":"Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.","receipt":"b526941b6cb4f3cca46e81b9d713724064064ee0f9cebc809b3ecc221d32c03d","review":"ready","revision":"21d0a92f32748e263646e64510c9d703c63ad8b1","stage":"final"}],"writer_abstentions":3,"writer_calls":4,"writer_quotations":1},"details":["The first test established the baseline. Both the explicitly named project and the inferred project returned the note. The operator reviewed the observation before sharing it.","Only the documentation changed. The old lesson was held for a new review because the commit changed. A fresh measurement confirmed the same behavior.","The edited Writer saved Willow_A instead of Willow-A. The inferred name still worked, so testing it alone would have missed the failure. The other project’s label changed too, but its note stayed hidden.","Restoring the original Writer restored recall. The team could cite the failed build alongside this success. A later explanation received another trial ID and review, with the original deadline.","Back on the intended commit, the operator measured and reviewed the result in an empty store. Direct inspection found it. The local model abstained, and the earlier failure was absent from this store."]}</script>
+<script>(()=>{
+"use strict";
+const q=s=>document.querySelector(s), nodes=s=>[...document.querySelectorAll(s)];
+const {actions,edits,issues,name}=JSON.parse(q("#records").textContent);
+const elem=(tag,text,cl)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cl)e.className=cl;return e};
+const link=(path,label)=>{let e=elem("a",label);e.setAttribute("href",path);return e};
+const press=(btn,bool)=>btn.setAttribute("aria-pressed",String(bool));
+function rich(el,raw){
+ raw.split(String.fromCharCode(96)).forEach((v,i)=>{
+  if(i%2)el.append(elem("code",v));
+  else v.split("**").forEach((s,j)=>el.append(j%2?elem("strong",s):document.createTextNode(s)));
+ });
+}
+function read(el,raw){
+ el.replaceChildren();
+ if(mode==="raw"){el.append(elem("pre",raw));return}
+ let snippet=null;
+ for(const line of raw.split("\n")){
+  if(line.startsWith("```")){
+   if(snippet){el.append(elem("pre",snippet.join("\n"),"snippet"));snippet=null;}
+   else snippet=[];
+   continue;
+  }
+  if(snippet){snippet.push(line);continue;}
+  let s=line.trim().replace(/\[([^\]]+)\]\([^\)]+\)/g,"$1");
+  if(!s||/^\|[-:| ]+\|$/.test(s))continue;
+  if(s.startsWith("|"))s=s.slice(1,-1).split("|").map(x=>x.trim()).join("  ·  ");
+  const p=elem("p");rich(p,s);el.append(p);
+ }
+}
+const shortTitles=["Which build", "Ordinary command", "Failed capture", "Two paths", "Test isolation", "Reader copy", "Guide owner", "Test owner", "Subject identity", "Run the suites", "Build targets", "Capacity and faults", "Reader events", "Writer handoff"];
+const tiny=window.matchMedia("(max-width: 900px)");
+function optionTitle(e){return e.code+" · "+(tiny.matches?shortTitles[edits.indexOf(e)]:e.title)}
+let mode="read",selected,section="R12",list=[],index=0;
+const {cases,results,details}=JSON.parse(q("#records").textContent);
+const signalNames={explicit:"Explicit name",implicit:"Inferred name",decoy:"Other project"};
+const gates={missing:"No record",recheck_revision:"Recheck revision",changed_inputs:"Inputs changed"};
+function stage(i){
+ const c=cases[i];
+ nodes("#stages button").forEach((b,j)=>press(b,i===j));
+ q("#commit").textContent=c.revision.slice(0,10);
+ q("#commit").title=c.revision;
+ q("#before").textContent=gates[c.before];
+ q("#observed").textContent=i===2?"Explicit check failed":"All three passed";
+ q("#observed").classList.toggle("bad",i===2);
+ q("#signals").replaceChildren();
+ for(const [k,name] of Object.entries(signalNames)){
+  const m=c.measurements[k],ok=c.passed[k],card=elem("div",null,"signal"+(ok?"":" failed"));
+  const state=k==="decoy"?"Hidden":m.visible?"Found":"Missing";
+  card.append(elem("span",name),elem("code",m.label),elem("strong",state));
+  q("#signals").append(card);
+ }
+ q("#caption").textContent=details[i];
+ q("#report-path").textContent=c.citation;
+ q("#id").textContent=c.id;
+ q("#receipt").textContent=c.receipt;
+ q("#prev").textContent=c.previous||"No predecessor in this store";
+ q("#quote").textContent=c.quote;
+ q("#history").textContent=c.contrast?"Prior contrast · "+c.contrast.slice(0,12):"No historical contrast selected";
+}
+const lookupNames=["Retained marker","Eight keys","Wrong first key","Later key · before test","Later key · after test","Same ID · suspension","First insertion"];
+const lookupExplain=[
+ "An expired marker keeps its identity. The new trial names it as the predecessor without reading expired text.",
+ "A normally ready lesson reaches its zero-byte limit. It keeps its ID. Five missing keys each need two matching reads before a first draft.",
+ "The trace shows the original reply. The observer then substitutes a different key in that reply. Capture stops before any measurement.",
+ "The first draft is already staged. A failed initial read on the second key blocks its measurement and discards the whole batch.",
+ "The second key has been measured. Its final read fails. Both results stay private and the staged draft is discarded.",
+ "Another writer suspends the same record. The ID still matches, but the new status blocks the draft.",
+ "An insertion turns a missing key into a pending one between reads. The candidate lacks a valid predecessor and is discarded."
+];
+function trace(i){
+ const row=results.traces[i];
+ q("#publish").textContent=row.published?"Published":"Withheld";
+ q("#publish").classList.toggle("bad",!row.published);
+ q("#counters").textContent=row.reads+" reads · "+row.measurements+" measured · "+row.drafts+" staged · "+(row.published?row.drafts:0)+" published";
+ q("#read-note").textContent=lookupExplain[i];
+ const seq=q("#events");
+ seq.replaceChildren();
+ seq.classList.toggle("long",row.trace.length>12);
+ seq.scrollTop=0;
+ q("#scroll-note").hidden=row.trace.length<=12;
+ for(const a of row.trace){
+  let [type,key,state,id]=a;
+  if(type==="capture")continue;
+  const who=type==="intervening"?state:type==="rejected"?"Run":key;
+  const what=type==="read"?state.replaceAll("_"," ")+" · "+(id?id.slice(0,8):"no ID")+" · 0 B":type==="observe"?"Measured":type==="draft"?"Draft staged":type==="rejected"?key:key;
+  const line=elem("li",null,type);
+  line.append(elem("code",who),elem("span",what));
+  seq.append(line);
+ }
+}
+lookupNames.forEach((title,i)=>q("#scenario").add(new Option(title,String(i))));
+q("#scenario").addEventListener("change",e=>trace(e.target.selectedIndex));
+q("#scenario").selectedIndex=3;
+trace(3);
+function drawAction(action,idx=0){
+ section=action;
+ const a=actions[action];
+ nodes("[data-action]").forEach(b=>press(b,b.dataset.action===action));
+ q("#problem").textContent=a.problem;
+ q("#explain").textContent=a.explain;
+ q("#labname").textContent=a.name;
+ q("#stages").replaceChildren();
+ a.stages.forEach(([title,outcome,_,warn],i)=>{
+  const b=elem("button",null,warn?"issue":"");b.type="button";
+  b.append(elem("b",title),elem("span",outcome));
+  b.addEventListener("click",()=>stage(i));q("#stages").append(b);
+ });
+ stage(2);
+ q("#limit").textContent=a.limit;
+ q("#findings").replaceChildren();
+ list=edits.filter(e=>e.action===action);
+ for(const f of issues.filter(f=>f.action===action)){
+  const row=elem("div"), detail=elem("div"), text=elem("p"), refs=elem("div",null,"refs");
+  text.textContent=f.observation;detail.append(text);
+  const origin=link(f.source,f.reviewer+" →");refs.append(origin);
+  for(const id of f.edits){
+   const b=elem("button",id);b.type="button";b.dataset.ref=id;
+   b.setAttribute("aria-label","Show edit "+id+" for "+f.id);
+   b.addEventListener("click",()=>{
+    drawEdit(list.findIndex(x=>x.code===id));
+    q("#selector").focus({preventScroll:true});q("#edits").scrollIntoView();
+   });
+   refs.append(b);
+  }
+  detail.append(refs);
+  row.append(elem("strong",f.id+" · "+f.severity,f.severity),detail);
+  q("#findings").append(row);
+ }
+ q("#selector").replaceChildren();
+ list.forEach(e=>q("#selector").add(new Option(optionTitle(e),e.code)));
+ drawEdit(idx);
+}
+function position(s,e){return "L"+s+(s===e?"":"–"+e)}
+function target(path,s,e){return link(path+"#L"+s+(s===e?"":"-L"+e),position(s,e)+" →")}
+function drawEdit(i){
+ index=i;
+ const e=list[i];selected=e.code;
+ try{history.replaceState(null,"","#"+selected)}catch(_){}
+ q("#selector").value=e.code;
+ q("#back").disabled=i===0;q("#forward").disabled=i+1===list.length;
+ q("#meta").replaceChildren(link("goldfish_review_report.md#"+e.code.toLowerCase(),e.code+" →"),
+  "  ·  "+(i+1)+" of "+list.length+"  ·  "+e.ids.join("  ·  "));
+ if(tiny.matches)q("#meta").append(elem("p",e.title));
+ q("#old-target").replaceChildren(target("../review-evidence/after-r11/"+name,e.start,e.end));
+ q("#new-target").replaceChildren(target("../docs/designs/"+name,e.new_start,e.new_end));
+ read(q("#old-text"),e.old);read(q("#new-text"),e.change);
+}
+q("#selector").addEventListener("change",e=>drawEdit(e.target.selectedIndex));
+q("#back").addEventListener("click",()=>drawEdit(index-1));
+q("#forward").addEventListener("click",()=>drawEdit(index+1));
+nodes("[data-action]").forEach(b=>b.addEventListener("click",()=>drawAction(b.dataset.action)));
+nodes("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
+ mode=b.dataset.mode;nodes("[data-mode]").forEach(t=>press(t,t===b));drawEdit(index);
+}));
+tiny.addEventListener("change",()=>{
+  list.forEach((e,i)=>q("#selector").options[i].textContent=optionTitle(e));drawEdit(index);
+});
+const fromURL=edits.find(e=>e.code===location.hash.slice(1).toUpperCase());
+if(fromURL){
+ drawAction(fromURL.action,edits.filter(e=>e.action===fromURL.action).findIndex(e=>e.code===fromURL.code));
+ q("#edits").scrollIntoView();
+}else drawAction("R12");
+})();</script>
+</body>
+</html>

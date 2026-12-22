@@ -1,0 +1,167 @@
+{
+  "binaries": {
+    "tree-ring": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+    "tree-ring-lessons": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454"
+  },
+  "default": {
+    "count": 627,
+    "names": "78ad78a2128a8a59ce66e30149b2e6fbc7164a0a835c3b15bdb15f93b9e25ea1"
+  },
+  "events": [
+    {
+      "case": "format",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "end": "2026-12-22T08:40:14.049671+00:00",
+      "exit": 0,
+      "start": "2026-12-22T08:40:13.431835+00:00"
+    },
+    {
+      "case": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD^",
+        "HEAD"
+      ],
+      "end": "2026-12-22T08:40:14.072402+00:00",
+      "exit": 0,
+      "start": "2026-12-22T08:40:14.060146+00:00"
+    },
+    {
+      "case": "working_tree",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "end": "2026-12-22T08:40:14.090119+00:00",
+      "exit": 0,
+      "start": "2026-12-22T08:40:14.080219+00:00"
+    },
+    {
+      "case": "plugin",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/validate-plugin-packages.py"
+      ],
+      "end": "2026-12-22T08:40:17.168932+00:00",
+      "exit": 0,
+      "start": "2026-12-22T08:40:14.099698+00:00"
+    },
+    {
+      "case": "build",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "-p",
+        "tree-ring-memory-cli",
+        "--features",
+        "repository-lessons",
+        "--bin",
+        "tree-ring",
+        "--bin",
+        "tree-ring-lessons"
+      ],
+      "end": "2026-12-22T08:40:56.889654+00:00",
+      "exit": 0,
+      "start": "2026-12-22T08:40:17.184418+00:00"
+    },
+    {
+      "case": "default",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "end": "2026-12-22T08:41:53.891350+00:00",
+      "exit": 0,
+      "start": "2026-12-22T08:40:56.928236+00:00"
+    },
+    {
+      "case": "feature",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--features",
+        "repository-lessons"
+      ],
+      "end": "2026-12-22T08:42:23.989225+00:00",
+      "exit": 0,
+      "start": "2026-12-22T08:41:53.926308+00:00"
+    },
+    {
+      "case": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--locked",
+        "--all-targets",
+        "--features",
+        "repository-lessons"
+      ],
+      "end": "2026-12-22T08:42:46.367341+00:00",
+      "exit": 0,
+      "start": "2026-12-22T08:42:24.032924+00:00"
+    }
+  ],
+  "feature": {
+    "count": 649,
+    "names": "dc0116e79c05cb79a8c7f7963a60bd4db1982595945049aeeb2d86d6d210dc91"
+  },
+  "finished": "2026-12-22T08:42:46.378111+00:00",
+  "run": "268dc35c332eee62b536592aaedbe9fd",
+  "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+  "started": "2026-12-22T08:40:13.282332+00:00",
+  "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+  "suite": "compatibility",
+  "tools": {
+    "compatibility.py": "c742d4e97f660839849f50930e5a2455b224d27db3f859fe064407d7ecf204b4",
+    "subject.py": "352af914b22d6051ca17a2cd7e3dbda049e2b78f8a48c69cfcd57d2533dda720"
+  },
+  "tree": "bc60aa44ba511a918d47870761f929922ae5a820",
+  "versions": {
+    "cargo": "cargo 1.99.0-nightly (eb98b54bc 2026-08-11)",
+    "git": "git version 2.56.1",
+    "python3": "Python 3.12.14",
+    "rustc": "rustc 1.99.0-nightly (d453bdd8f 2026-08-14)"
+  },
+  "warnings": [
+    [
+      "this `if` statement can be collapsed",
+      "crates/tree-ring-memory-sqlite/src/search.rs:120:5"
+    ],
+    [
+      "unnecessary use of `clone` to create a slice from a reference",
+      "crates/tree-ring-memory-sqlite/src/lib.rs:3062:40"
+    ],
+    [
+      "unnecessary use of `clone` to create a slice from a reference",
+      "crates/tree-ring-memory-sqlite/src/lib.rs:3067:28"
+    ],
+    [
+      "unnecessary use of `clone` to create a slice from a reference",
+      "crates/tree-ring-memory-sqlite/src/lib.rs:3068:28"
+    ],
+    [
+      "unnecessary use of `clone` to create a slice from a reference",
+      "crates/tree-ring-memory-sqlite/src/lib.rs:3091:56"
+    ],
+    [
+      "unnecessary use of `clone` to create a slice from a reference",
+      "crates/tree-ring-memory-sqlite/src/lib.rs:3100:34"
+    ]
+  ]
+}

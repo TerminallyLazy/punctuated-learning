@@ -1,6 +1,6 @@
 # R11 · The missing ninth decision
 
-**Resolved on 22 December 2026.** The [approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md#how-to-report-an-interrupted-round) preserves the seven study stages and accounts for interruptions separately. The author accepted [16 edits](changes.csv) for [M02 and T04](../review-fresh/consolidated_review_report.md#L182-L190). The [previous version](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md) preserves R10.
+**Resolved on 22 December 2026.** The [approved R11 copy](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md#how-to-report-an-interrupted-round) preserves the seven study stages and accounts for interruptions separately. The author accepted [16 edits](changes.csv) for [M02 and T04](../review-fresh/consolidated_review_report.md#L182-L190). The [previous version](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lessons-design.md) preserves R10.
 
 [Explore the records](index.html) · [Read both findings](goldfish_review_report.md) · [View the exact patch](r11.patch) · [Repeat the checks](checks/README.md)
 
@@ -20,7 +20,7 @@ The page uses embedded data and works offline. It cannot alter a study, approve 
 - One count covers all enrolled work. A separate count covers only eligible comparisons. Interruption evidence can inform an investigation. It grants no authority to teach, restore or deploy advice.
 - The register retains opaque references, known costs and unresolved gaps under the study’s private retention rules. The [schema](checks/interruption.schema.json) and [example entries](checks/example-interruptions.jsonl) illustrate this boundary.
 
-The four a0lite runs and one simulated overrun are diagnostics. They exercise a known Tree Ring fault with simulated study inputs. The approved operator commands still need implementation. Ten findings remain across R12–R14. The tests cannot establish transfer to unfamiliar tasks or independent authentication for shared deployment.
+The four a0lite runs and one simulated overrun are diagnostics. They exercise a known Tree Ring fault with simulated study inputs. The approved operator commands still need implementation. R11 left ten findings open. The [R12 decision](../review-r12/README.md) closed two more. The tests cannot establish transfer to unfamiliar tasks or independent authentication for shared deployment.
 
 ## Verify the packet
 

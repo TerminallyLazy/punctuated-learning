@@ -1,0 +1,36 @@
+{
+  "capture": [],
+  "delivery": [
+    {
+      "child": "fc1d21ee1f4457355fb5036c7c76cfdb2b25977f",
+      "parent": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "path": "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+      "sha256": "8b93b71efd4025094ac0e70fdadd1f6bf3751154167594b0afc8f20d804bc2b5",
+      "tree": "b839be29171bad6fe9fd4b7f0fdd4dea79a7ce3b"
+    }
+  ],
+  "handoff": [
+    {
+      "child": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+      "parent": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "path": "README.md",
+      "sha256": "8b81f4165f0ecc5285077ab8827e50c13e54a48813b32f192b07422499d956b4",
+      "tree": "351a82a19dd2834334676702f71cf7d4ca6a1700"
+    },
+    {
+      "child": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+      "parent": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+      "path": "crates/tree-ring-memory-cli/src/main.rs",
+      "sha256": "182b3f3c90d8f3f476e821a1860076005b1959ba1f81611dc2e94bfe750a85a6",
+      "tree": "3ff117895e58ed9372ba2a512a3a8e7472ebe963"
+    },
+    {
+      "child": "f1e9a13b7b5aef6193845c997bf0add929ceb84d",
+      "parent": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+      "path": "crates/tree-ring-memory-cli/src/main.rs",
+      "sha256": "ef5bcfbe9bc2b15c4a9974dbf05f6473a16c66f52c7bf3280b1e32b4a9970e30",
+      "tree": "351a82a19dd2834334676702f71cf7d4ca6a1700"
+    }
+  ],
+  "timing": []
+}

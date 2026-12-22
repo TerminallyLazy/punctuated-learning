@@ -1,0 +1,499 @@
+{
+  "builds": [
+    {
+      "built": "2026-12-22T08:36:09.903709+00:00",
+      "checks": {
+        "absent_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "continuity": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "finder": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "host": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "inferred_project": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "local_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "owner_edit": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "same_name": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af"
+      },
+      "cli": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+      "ledger": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "reader": "78cce5a20e6b74e5bb0a24566bd03a8f28b1210b8b746cfa0646d5b68169727a",
+      "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+      "tree": "bc60aa44ba511a918d47870761f929922ae5a820"
+    },
+    {
+      "built": "2026-12-22T08:36:29.040855+00:00",
+      "checks": {
+        "absent_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "continuity": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "finder": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "host": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "inferred_project": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "local_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "owner_edit": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "same_name": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af"
+      },
+      "cli": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+      "ledger": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "reader": "78cce5a20e6b74e5bb0a24566bd03a8f28b1210b8b746cfa0646d5b68169727a",
+      "revision": "fc1d21ee1f4457355fb5036c7c76cfdb2b25977f",
+      "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+      "tree": "b839be29171bad6fe9fd4b7f0fdd4dea79a7ce3b"
+    },
+    {
+      "built": "2026-12-22T08:36:39.577126+00:00",
+      "checks": {
+        "absent_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "continuity": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "finder": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "host": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "inferred_project": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "local_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "owner_edit": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "same_name": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af"
+      },
+      "cli": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+      "ledger": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "reader": "78cce5a20e6b74e5bb0a24566bd03a8f28b1210b8b746cfa0646d5b68169727a",
+      "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+      "tree": "bc60aa44ba511a918d47870761f929922ae5a820"
+    }
+  ],
+  "changes": [
+    {
+      "child": "fc1d21ee1f4457355fb5036c7c76cfdb2b25977f",
+      "parent": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "path": "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+      "sha256": "8b93b71efd4025094ac0e70fdadd1f6bf3751154167594b0afc8f20d804bc2b5",
+      "tree": "b839be29171bad6fe9fd4b7f0fdd4dea79a7ce3b"
+    }
+  ],
+  "controls": [
+    "historical_id",
+    "abbreviation",
+    "wrong_id",
+    "dirty_checkout",
+    "swapped_digests",
+    "restored_history",
+    "archived_report"
+  ],
+  "events": [
+    {
+      "case": "No record",
+      "end": "2026-12-22T08:36:13.033937+00:00",
+      "start": "2026-12-22T08:36:12.903506+00:00",
+      "subject": 0
+    },
+    {
+      "case": "measure-before",
+      "end": "2026-12-22T08:36:13.726843+00:00",
+      "start": "2026-12-22T08:36:13.082736+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Pending",
+      "end": "2026-12-22T08:36:14.057901+00:00",
+      "start": "2026-12-22T08:36:13.774619+00:00",
+      "subject": 0
+    },
+    {
+      "case": "review-before",
+      "end": "2026-12-22T08:36:14.270256+00:00",
+      "start": "2026-12-22T08:36:14.107521+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Reviewed result",
+      "end": "2026-12-22T08:36:18.390007+00:00",
+      "start": "2026-12-22T08:36:14.318128+00:00",
+      "subject": 0
+    },
+    {
+      "case": "No approved contrast",
+      "end": "2026-12-22T08:36:18.612100+00:00",
+      "start": "2026-12-22T08:36:18.438329+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Wrong case in response",
+      "end": "2026-12-22T08:36:18.779089+00:00",
+      "start": "2026-12-22T08:36:18.729464+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Mismatched context length",
+      "end": "2026-12-22T08:36:18.885457+00:00",
+      "start": "2026-12-22T08:36:18.834162+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Refusal with leftover text",
+      "end": "2026-12-22T08:36:18.991080+00:00",
+      "start": "2026-12-22T08:36:18.939236+00:00",
+      "subject": 0
+    },
+    {
+      "case": "Input changed",
+      "end": "2026-12-22T08:36:29.274283+00:00",
+      "start": "2026-12-22T08:36:29.098498+00:00",
+      "subject": 1
+    },
+    {
+      "case": "Stop persisted",
+      "end": "2026-12-22T08:36:29.571299+00:00",
+      "start": "2026-12-22T08:36:29.415304+00:00",
+      "subject": 1
+    },
+    {
+      "case": "Record failed",
+      "end": "2026-12-22T08:36:29.802701+00:00",
+      "start": "2026-12-22T08:36:29.643843+00:00",
+      "subject": 1
+    },
+    {
+      "case": "Restart on original commit",
+      "end": "2026-12-22T08:36:39.788748+00:00",
+      "start": "2026-12-22T08:36:39.629626+00:00",
+      "subject": 2
+    },
+    {
+      "case": "measure-after",
+      "end": "2026-12-22T08:36:40.469341+00:00",
+      "start": "2026-12-22T08:36:39.834426+00:00",
+      "subject": 2
+    },
+    {
+      "case": "New measurement",
+      "end": "2026-12-22T08:36:40.672690+00:00",
+      "start": "2026-12-22T08:36:40.518558+00:00",
+      "subject": 2
+    },
+    {
+      "case": "review-after",
+      "end": "2026-12-22T08:36:40.885847+00:00",
+      "start": "2026-12-22T08:36:40.719312+00:00",
+      "subject": 2
+    },
+    {
+      "case": "New review",
+      "end": "2026-12-22T08:36:45.134247+00:00",
+      "start": "2026-12-22T08:36:40.966106+00:00",
+      "subject": 2
+    },
+    {
+      "case": "Withdrawn",
+      "end": "2026-12-22T08:36:45.369993+00:00",
+      "start": "2026-12-22T08:36:45.221358+00:00",
+      "subject": 2
+    }
+  ],
+  "finished": "2026-12-22T08:36:46.029766+00:00",
+  "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "result": {
+    "evidence": [
+      {
+        "at": "2026-12-22T08:36:13.485338+00:00",
+        "filing": "b6bdacafd3356ad1007378a348106eb29cf3c77fb4c73ed37ffd5a318fdf8ef5",
+        "id": "7643f82aa42ff6b025a1b5490065cae930df7bd000ceea76546e558d48619ee8",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "9a48219ce94a1df9997aae42cd503f283bdbd2db262719eb9fb80a48480c47f4",
+        "report": "d4bbd7c377335a57f93bcecaa5ad6d8b7011ea4e5b6edf7f77b7a4e7b3df12b2",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "trial": "e8205a530be4f792f348e8ed9fa00d5699c68753643935f0a81d4e29650e340a"
+      },
+      {
+        "at": "2026-12-22T08:36:40.204682+00:00",
+        "filing": "6e3daf79bf0a598b3ddf50988c76e32d76e139956c75929d96085e58502b41dc",
+        "id": "bd86c4cef61e9710a8dd552c6a4b43c9927fcd0aef4ab9697ebfdabfdd569953",
+        "previous": "7643f82aa42ff6b025a1b5490065cae930df7bd000ceea76546e558d48619ee8",
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "71a9be2667659b1b046080565abd691d8009846880ea04877c831673985a441f",
+        "report": "73873499a81bbfae95c5ff5c3c56e69fe61731819238f13580091153e1afa29c",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "trial": "bbe7255c77e778074a6e742c01ebee34751d7e7fdd26d031aee0befe8c576142"
+      }
+    ],
+    "turns": [
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": false,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "No record",
+        "status": "missing",
+        "tokens": null,
+        "trial": null
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": false,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "Pending",
+        "status": "pending_review",
+        "tokens": null,
+        "trial": "7643f82aa42ff6b025a1b5490065cae930df7bd000ceea76546e558d48619ee8"
+      },
+      {
+        "bytes": 386,
+        "calls": 1,
+        "events": [
+          "request",
+          "receipt",
+          "entry",
+          "returned"
+        ],
+        "fixture": false,
+        "generated": 1,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 1,
+        "requests": 1,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": true,
+        "stage": "Reviewed result",
+        "status": "ready",
+        "tokens": 203,
+        "trial": "7643f82aa42ff6b025a1b5490065cae930df7bd000ceea76546e558d48619ee8"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": false,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "past",
+        "shown": false,
+        "stage": "No approved contrast",
+        "status": "no_reviewed_contrast",
+        "tokens": null,
+        "trial": "7643f82aa42ff6b025a1b5490065cae930df7bd000ceea76546e558d48619ee8"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": true,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "Wrong case in response",
+        "status": "invalid_envelope",
+        "tokens": null,
+        "trial": "7643f82aa42ff6b025a1b5490065cae930df7bd000ceea76546e558d48619ee8"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": true,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "Mismatched context length",
+        "status": "invalid_envelope",
+        "tokens": null,
+        "trial": "7643f82aa42ff6b025a1b5490065cae930df7bd000ceea76546e558d48619ee8"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": true,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "Refusal with leftover text",
+        "status": "invalid_envelope",
+        "tokens": null,
+        "trial": "7643f82aa42ff6b025a1b5490065cae930df7bd000ceea76546e558d48619ee8"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": false,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "fc1d21ee1f4457355fb5036c7c76cfdb2b25977f",
+        "selection": "current",
+        "shown": false,
+        "stage": "Input changed",
+        "status": "changed_inputs",
+        "tokens": null,
+        "trial": "7643f82aa42ff6b025a1b5490065cae930df7bd000ceea76546e558d48619ee8"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": false,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "fc1d21ee1f4457355fb5036c7c76cfdb2b25977f",
+        "selection": "current",
+        "shown": false,
+        "stage": "Stop persisted",
+        "status": "suspended",
+        "tokens": null,
+        "trial": "7643f82aa42ff6b025a1b5490065cae930df7bd000ceea76546e558d48619ee8"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": false,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "fc1d21ee1f4457355fb5036c7c76cfdb2b25977f",
+        "selection": "current",
+        "shown": false,
+        "stage": "Record failed",
+        "status": "suspended",
+        "tokens": null,
+        "trial": "7643f82aa42ff6b025a1b5490065cae930df7bd000ceea76546e558d48619ee8"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": false,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "Restart on original commit",
+        "status": "suspended",
+        "tokens": null,
+        "trial": "7643f82aa42ff6b025a1b5490065cae930df7bd000ceea76546e558d48619ee8"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": false,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "New measurement",
+        "status": "pending_review",
+        "tokens": null,
+        "trial": "bd86c4cef61e9710a8dd552c6a4b43c9927fcd0aef4ab9697ebfdabfdd569953"
+      },
+      {
+        "bytes": 386,
+        "calls": 1,
+        "events": [
+          "request",
+          "receipt",
+          "entry",
+          "returned"
+        ],
+        "fixture": false,
+        "generated": 1,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 1,
+        "requests": 1,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": true,
+        "stage": "New review",
+        "status": "ready",
+        "tokens": 203,
+        "trial": "bd86c4cef61e9710a8dd552c6a4b43c9927fcd0aef4ab9697ebfdabfdd569953"
+      },
+      {
+        "bytes": 0,
+        "calls": 0,
+        "events": [],
+        "fixture": false,
+        "generated": null,
+        "limit": 2048,
+        "needed": null,
+        "receipts": 0,
+        "requests": 0,
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "selection": "current",
+        "shown": false,
+        "stage": "Withdrawn",
+        "status": "withdrawn",
+        "tokens": null,
+        "trial": "edf4372ea337e91a549cad59322c250ac6e70cc45cb1328b6694c4814f29efcb"
+      }
+    ]
+  },
+  "run": "79f506914e5cb28e64f416affa8fca86",
+  "started": "2026-12-22T08:35:24.612645+00:00",
+  "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+  "suite": "delivery",
+  "tools": {
+    "reader_cases.py": "6d0547cf165e94c93d187e702f93a4ba62f3c2060980d4dcd9aaf49535bf6c78",
+    "subject.py": "352af914b22d6051ca17a2cd7e3dbda049e2b78f8a48c69cfcd57d2533dda720",
+    "test_amended.py": "036a15ce851993ea32b9a222ad491b30998efad319b442969aa63e14eea0d8d0"
+  },
+  "tree": "bc60aa44ba511a918d47870761f929922ae5a820",
+  "version": 1
+}

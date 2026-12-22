@@ -1,0 +1,2278 @@
+{
+  "builds": [
+    {
+      "built": "2026-12-22T08:36:08.896426+00:00",
+      "checks": {
+        "absent_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "continuity": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "finder": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "host": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "inferred_project": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "local_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "owner_edit": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "same_name": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af"
+      },
+      "cli": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+      "ledger": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "reader": "78cce5a20e6b74e5bb0a24566bd03a8f28b1210b8b746cfa0646d5b68169727a",
+      "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+      "tree": "bc60aa44ba511a918d47870761f929922ae5a820"
+    }
+  ],
+  "changes": [],
+  "controls": [
+    "historical_id",
+    "abbreviation",
+    "wrong_id",
+    "dirty_checkout",
+    "swapped_digests",
+    "restored_history",
+    "archived_report"
+  ],
+  "events": [
+    {
+      "case": "seed",
+      "end": "2026-12-22T08:36:12.109373+00:00",
+      "start": "2026-12-22T08:36:09.140427+00:00",
+      "subject": 0
+    },
+    {
+      "case": "listing-thresholds",
+      "end": "2026-12-22T08:36:49.880930+00:00",
+      "start": "2026-12-22T08:36:12.650305+00:00",
+      "subject": 0
+    },
+    {
+      "case": "direct-single",
+      "end": "2026-12-22T08:36:50.938917+00:00",
+      "start": "2026-12-22T08:36:49.983153+00:00",
+      "subject": 0
+    },
+    {
+      "case": "direct-all",
+      "end": "2026-12-22T08:36:54.665003+00:00",
+      "start": "2026-12-22T08:36:51.316952+00:00",
+      "subject": 0
+    },
+    {
+      "case": "traced-single",
+      "end": "2026-12-22T08:36:55.644458+00:00",
+      "start": "2026-12-22T08:36:54.761869+00:00",
+      "subject": 0
+    },
+    {
+      "case": "traced-all",
+      "end": "2026-12-22T08:37:00.960337+00:00",
+      "start": "2026-12-22T08:36:56.026620+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-wrong_key-1",
+      "end": "2026-12-22T08:37:01.611835+00:00",
+      "start": "2026-12-22T08:37:01.103678+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-wrong_key-2",
+      "end": "2026-12-22T08:37:02.656248+00:00",
+      "start": "2026-12-22T08:37:01.788718+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-absent_id-1",
+      "end": "2026-12-22T08:37:03.210654+00:00",
+      "start": "2026-12-22T08:37:02.821113+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-absent_id-2",
+      "end": "2026-12-22T08:37:04.159424+00:00",
+      "start": "2026-12-22T08:37:03.385784+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-bad_id-1",
+      "end": "2026-12-22T08:37:04.936582+00:00",
+      "start": "2026-12-22T08:37:04.384600+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-bad_id-2",
+      "end": "2026-12-22T08:37:05.907602+00:00",
+      "start": "2026-12-22T08:37:05.080576+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-short_id-1",
+      "end": "2026-12-22T08:37:06.586131+00:00",
+      "start": "2026-12-22T08:37:06.060037+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-short_id-2",
+      "end": "2026-12-22T08:37:07.586360+00:00",
+      "start": "2026-12-22T08:37:06.747468+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-null_id-1",
+      "end": "2026-12-22T08:37:08.210245+00:00",
+      "start": "2026-12-22T08:37:07.748655+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-null_id-2",
+      "end": "2026-12-22T08:37:09.403074+00:00",
+      "start": "2026-12-22T08:37:08.384123+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-missing_with_id-1",
+      "end": "2026-12-22T08:37:10.005903+00:00",
+      "start": "2026-12-22T08:37:09.564740+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-missing_with_id-2",
+      "end": "2026-12-22T08:37:11.182137+00:00",
+      "start": "2026-12-22T08:37:10.160601+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-invalid_status-1",
+      "end": "2026-12-22T08:37:11.965997+00:00",
+      "start": "2026-12-22T08:37:11.454090+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-invalid_status-2",
+      "end": "2026-12-22T08:37:12.855335+00:00",
+      "start": "2026-12-22T08:37:12.122988+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-ready-1",
+      "end": "2026-12-22T08:37:13.554802+00:00",
+      "start": "2026-12-22T08:37:12.995698+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-ready-2",
+      "end": "2026-12-22T08:37:14.445234+00:00",
+      "start": "2026-12-22T08:37:13.703738+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-override-1",
+      "end": "2026-12-22T08:37:15.052364+00:00",
+      "start": "2026-12-22T08:37:14.596788+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-override-2",
+      "end": "2026-12-22T08:37:16.104137+00:00",
+      "start": "2026-12-22T08:37:15.200426+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-text-1",
+      "end": "2026-12-22T08:37:16.693881+00:00",
+      "start": "2026-12-22T08:37:16.265732+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-text-2",
+      "end": "2026-12-22T08:37:17.698828+00:00",
+      "start": "2026-12-22T08:37:16.841765+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-boolean-1",
+      "end": "2026-12-22T08:37:18.254134+00:00",
+      "start": "2026-12-22T08:37:17.839340+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-boolean-2",
+      "end": "2026-12-22T08:37:19.094481+00:00",
+      "start": "2026-12-22T08:37:18.402875+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-nonzero-1",
+      "end": "2026-12-22T08:37:19.707688+00:00",
+      "start": "2026-12-22T08:37:19.240557+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-nonzero-2",
+      "end": "2026-12-22T08:37:20.693713+00:00",
+      "start": "2026-12-22T08:37:19.882836+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-bad_count-1",
+      "end": "2026-12-22T08:37:21.271087+00:00",
+      "start": "2026-12-22T08:37:20.843074+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-bad_count-2",
+      "end": "2026-12-22T08:37:22.176449+00:00",
+      "start": "2026-12-22T08:37:21.407502+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-duplicate-1",
+      "end": "2026-12-22T08:37:22.767101+00:00",
+      "start": "2026-12-22T08:37:22.319034+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-duplicate-2",
+      "end": "2026-12-22T08:37:23.697811+00:00",
+      "start": "2026-12-22T08:37:22.907118+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-error-1",
+      "end": "2026-12-22T08:37:24.410952+00:00",
+      "start": "2026-12-22T08:37:23.975858+00:00",
+      "subject": 0
+    },
+    {
+      "case": "invalid-error-2",
+      "end": "2026-12-22T08:37:25.398665+00:00",
+      "start": "2026-12-22T08:37:24.570648+00:00",
+      "subject": 0
+    },
+    {
+      "case": "later-1",
+      "end": "2026-12-22T08:37:27.111548+00:00",
+      "start": "2026-12-22T08:37:26.157984+00:00",
+      "subject": 0
+    },
+    {
+      "case": "later-2",
+      "end": "2026-12-22T08:37:29.166248+00:00",
+      "start": "2026-12-22T08:37:27.776867+00:00",
+      "subject": 0
+    },
+    {
+      "case": "same-id-stop",
+      "end": "2026-12-22T08:37:30.264763+00:00",
+      "start": "2026-12-22T08:37:29.341297+00:00",
+      "subject": 0
+    },
+    {
+      "case": "first-insertion",
+      "end": "2026-12-22T08:37:31.240818+00:00",
+      "start": "2026-12-22T08:37:30.400364+00:00",
+      "subject": 0
+    },
+    {
+      "case": "lost-first-write",
+      "end": "2026-12-22T08:37:31.618028+00:00",
+      "start": "2026-12-22T08:37:31.301633+00:00",
+      "subject": 0
+    },
+    {
+      "case": "approve-successor",
+      "end": "2026-12-22T08:37:32.270090+00:00",
+      "start": "2026-12-22T08:37:31.700962+00:00",
+      "subject": 0
+    }
+  ],
+  "finished": "2026-12-22T08:37:32.463536+00:00",
+  "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "model": null,
+  "result": {
+    "evidence": [
+      {
+        "at": "2026-12-22T08:36:09.727551+00:00",
+        "key": "continuity",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "81d4f3c464b7ae148ee978cc348339108ac5f2f4be7dadb56ea3f83a6c12c00a",
+        "report": "94c6e9ca136958e07d0181f277780bdda5cdee2aa5833d88f88e8c7d00e0f715",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "seed",
+        "trial": "454679bf9bef372dee004728fe26ff44188537e8588838bef936d2d8b88f6e7a"
+      },
+      {
+        "at": "2026-12-22T08:36:09.903201+00:00",
+        "key": "local_root",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "818376cdd26fdf41a7668b77b540b1138dca626443f717109528ecafce93907b",
+        "report": "05a0094258cd6aef7bbb024f3d4cb10337f7bb4c531dc87f5cd6a10c5ca11f8c",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "seed",
+        "trial": "b165cade73f9cfc6fd1c548d359b0e616388887be0b5e435e819737d19b44333"
+      },
+      {
+        "at": "2026-12-22T08:36:10.051018+00:00",
+        "key": "owner_edit",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "fc9fb5d596b76b54fc5007b4616befdbcfcb02ed7a1ef3a046129121f1e542e6",
+        "report": "de91bd19100748d2df31605cd53eea628af3b10852abe2f81faea190d3b0afc1",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "seed",
+        "trial": "c6a8af8198fed6d32edbb7718a07ff00d156e301de55f4d005b6f881aec3c8a9"
+      },
+      {
+        "at": "2026-12-22T08:36:10.212428+00:00",
+        "key": "same_name",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "10eaa9e39abe5a723b42511d95eeec2ec2d65de2d026e05d5055a9af08dc558f",
+        "report": "ae862f6275c661b420cd29f4ea1a1ac74a64df7a9507842fb9895cd330fba10c",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "seed",
+        "trial": "903467df0752f61bc672652fe3c4d15a335961d597faea8d624b7223a0631919"
+      },
+      {
+        "at": "2026-12-22T08:36:10.411149+00:00",
+        "key": "absent_root",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "73e3fa780e7f1f7f1af784127bed2539f935f21cba1c6f4a35d1d22ff02447c7",
+        "report": "10e41e113567e822a72e982170997f3330f89297a4b007ccf9a0d53c2dd26508",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "seed",
+        "trial": "2d7330d9a3d05a92837e99b9f0fba8a50577c0a0a7837be85e5663f12287c255"
+      },
+      {
+        "at": "2026-12-22T08:36:10.618546+00:00",
+        "key": "finder",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "dbc9b2c8117d121d2e2a41fbc1f149ce3c330d129f307975b423b6db38737efb",
+        "report": "cefefc7d7093c1f7d80fdc2b2261392a5a62ce5f2f025fe4d7c1ffc8fd686bce",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "seed",
+        "trial": "f48bf013ea6b03620f58faf8a9f59ee119ac70604b1ee5016f50286309df464b"
+      },
+      {
+        "at": "2026-12-22T08:36:11.099338+00:00",
+        "key": "host",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "91a66461fc9946ee830dacf7707d7bfa2529d942917560b9afd91034835e8946",
+        "report": "0e29ed84850d81ae56b176e761b63405a6b6713eeb617c708a093c15b34e56a3",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "seed",
+        "trial": "52fd1fa6f44b9dc375ab9986c655eddaa8cfa3c71bc50b28d4326ee7eba006dc"
+      },
+      {
+        "at": "2026-12-22T08:36:11.580822+00:00",
+        "key": "inferred_project",
+        "previous": null,
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "proof": "01feeae018e5f583a925a301d23f04abd152596182ec1684372bca85bb8e871b",
+        "report": "8183b5ba9cdde7c4c7223401777b90ff56c8ed59e1b7b360e773c3d7bdc62956",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "seed",
+        "trial": "913b58bcf9ad7b866e1b3c1f191b9342dd2bd579da37738ae89f207f8ecd7716"
+      },
+      {
+        "at": "2026-12-22T08:36:50.710177+00:00",
+        "key": "continuity",
+        "previous": "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "d1854f3ca5e8e0a1637f58bdc9fee24c80b804689d0228e7b4beba333d5a7847",
+        "report": "2a0c184ab33bd0eecf4b628469eb36c7a173d26bf99613613aad3311b133d662",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "direct-single",
+        "trial": "10aad1f7695c5c7bc801439b1e8594d96a21db705cd5266dc5eaed7b3c6aa9a6"
+      },
+      {
+        "at": "2026-12-22T08:36:51.711335+00:00",
+        "key": "continuity",
+        "previous": "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "fa14b530a44d4715c8bb5702de2c5b8b89c88cf7ab03ca21218abacc7b42369b",
+        "report": "d35ee8721ece19bfdd5555131cbd1003012ca8884ac04c8fde77c677ac27ffab",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "direct-all",
+        "trial": "58e934e57bce99bddde4c86826ef0a1f9fb5d661be041d623560751ba8017080"
+      },
+      {
+        "at": "2026-12-22T08:36:51.992538+00:00",
+        "key": "local_root",
+        "previous": "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "60d25914800aa2f95024876629a7531f08eb8667a41463d744e30837f37e9874",
+        "report": "98faaa969401b6b877ed58c21967a9cd3c1dab3dec4c38d48df730d9de9087fc",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "direct-all",
+        "trial": "71161f1a2242a86f171bd5bcec0f6a58360c8d8905692ae7f5dcaff7795d723e"
+      },
+      {
+        "at": "2026-12-22T08:36:52.237341+00:00",
+        "key": "owner_edit",
+        "previous": "8003fa2d3031013c86f4a2612677dd9cf223160ea4cb6704330e8249b5890230",
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "08686836027666816ac6f679a659824702813f12fbdb537b60410043e64e8860",
+        "report": "33058856a59ca9a4eb4a48e6ef925e097d3684c1bb000a06aaf32fc5a75836c0",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "direct-all",
+        "trial": "b4cfba7032fa4e40b8e8553c361f39fe31dc8cb71fb07906405bac32f949abed"
+      },
+      {
+        "at": "2026-12-22T08:36:52.452207+00:00",
+        "key": "same_name",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "2545a9f5a207e492b3a8ad969adcab3e6ed17223b323705c5e52a02b513cd95f",
+        "report": "252a8a66369a8b71545e86512782ffa86459092db129c18c21114b4af3adeae5",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "direct-all",
+        "trial": "85d0805d8b0226d9eefb4abdd71cf5eef7b1220c7ae87bb71f12e4e81dbd629b"
+      },
+      {
+        "at": "2026-12-22T08:36:52.636772+00:00",
+        "key": "absent_root",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "c7ef5b9481f753e28fe4b07446a312e6e4d2e3162b25e53fb9cce9dc02489d40",
+        "report": "a75bb2c7479aea0b0f57e74c614ef1cf4507d23e24c42f63189570b2b178e908",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "direct-all",
+        "trial": "c427bd83f13fe46c76e202827128f5afae45966cfdf602d184dc6fdfd5ac2818"
+      },
+      {
+        "at": "2026-12-22T08:36:53.306425+00:00",
+        "key": "finder",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "da97ce446fe4bac52b9971ed8301bc81d3039d78e7ccafd91fba2c90f0cbe8c5",
+        "report": "dc0945180de7fefc8d256dbebee7581dea53fdb1d2624a39295c5e8853a14f3a",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "direct-all",
+        "trial": "bf4e394636f828ee0a54877d1c13d015e1a431cf44161ed211197218f6089083"
+      },
+      {
+        "at": "2026-12-22T08:36:53.795655+00:00",
+        "key": "host",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "9c149048aa442165be1f1bbe2bec94c026fd5e887b6e8947f722607ad9333020",
+        "report": "454833b7eff24001c0248a1e05c779c8eee20da597f79a1f38684504a88e7e69",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "direct-all",
+        "trial": "0bf537cbdb83e64d422d239d15a0ef9849150b85252a15f293eae9a9bee0b77a"
+      },
+      {
+        "at": "2026-12-22T08:36:54.312601+00:00",
+        "key": "inferred_project",
+        "previous": null,
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "proof": "4618a135ad67547066177126ebf3890bf3c4f6b9875059884d5e11496ab41ceb",
+        "report": "3d2cbae42dc7a548aab41f552d3fd61d345cbfb63e9e8f9ed2d808219f985f2c",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "direct-all",
+        "trial": "427d2ddf961df76ddd0afab11dcd20c6360005b8b3caa4b0be98f612f84704db"
+      },
+      {
+        "at": "2026-12-22T08:36:55.456109+00:00",
+        "key": "continuity",
+        "previous": "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "77c8d49634987bf4bb474a32c87cd5389c107ba44a13b455cb75b22f1fac7ba5",
+        "report": "b4783c97ee88e908f7436df2cea24ffed7452cbe9af250d34c7fdba2190aae76",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "traced-single",
+        "trial": "fcaf12a204a4be8cd86b9146e2d15224f0dfb2122b1e9835578b9f52c95c130b"
+      },
+      {
+        "at": "2026-12-22T08:36:56.554481+00:00",
+        "key": "continuity",
+        "previous": "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "cd3b05941965bf1b3378c53e91e5c7bdcf2905bda73e674e2d6862a9a2031904",
+        "report": "47add633ab06bca36da2465a3beff8f9ee97d780e747f3bf698714c45a8fc8a0",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "traced-all",
+        "trial": "422996e899fa80f0967dd2434d16328ea228b1ff81d756870ab6fb9bc7d4155c"
+      },
+      {
+        "at": "2026-12-22T08:36:56.877872+00:00",
+        "key": "local_root",
+        "previous": "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "9f84eec69f9924f2c172ca3d6261d150c534b5b4911be41a1e11506f8a0e280e",
+        "report": "f6a3587d4fe522353ac407154af7c9cc2538d690fe4ce9fbf0870692b25643d9",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "traced-all",
+        "trial": "d464faaa63599c67910355256e99deea2b2d197a3fd028cbc52bff0e79ec30fe"
+      },
+      {
+        "at": "2026-12-22T08:36:57.158068+00:00",
+        "key": "owner_edit",
+        "previous": "8003fa2d3031013c86f4a2612677dd9cf223160ea4cb6704330e8249b5890230",
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "03915e11f012608f7cf938524b1f957bb99a323461cda4454c6b6d55b6a32389",
+        "report": "134b92b01bd1fc28c17c934e4e4d7b75483f7cd11a0d1f9291d5364cf07a4b72",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "traced-all",
+        "trial": "e35a4a1bd2363874f7a3486eaca07af39fcc525849d8fabbb6f0d48755707f1f"
+      },
+      {
+        "at": "2026-12-22T08:36:57.718488+00:00",
+        "key": "same_name",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "b1af06e33342eea3fdaee7256f32e64d308ec2f651ae7a2114e8b176a4842ca7",
+        "report": "2a119e6d566fc2f77d2b96fcf2a28f58a10dbf32baedb2404af107d841315da3",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "traced-all",
+        "trial": "f36fe70da7d74322fd96356254054d78497e1539f329176af0f1f1a825d147e8"
+      },
+      {
+        "at": "2026-12-22T08:36:58.129773+00:00",
+        "key": "absent_root",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "c7122d882b831e0b1109f68cce3ea4d371ca6120e553b45bfd68e96a4df324f6",
+        "report": "b9cf214bbb2e02c9326f7197c9b4f4b7e5f167a830f8157dc85be2d918fd942c",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "traced-all",
+        "trial": "119981defd7e04e4d98ac778190ca95be029fa379b01228668c7ba35e20a8679"
+      },
+      {
+        "at": "2026-12-22T08:36:58.572417+00:00",
+        "key": "finder",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "3e0106f81d7b3a74a22d5b50a23eb4137d8ba396821f0c367e5db1dfe5190301",
+        "report": "84510472730c53ccc248290cb6204cbecc3c236c77420d67c272a44cd896f8cd",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "traced-all",
+        "trial": "b05b5bd896dcbfccc66e6a188b801b47953171f2fe1d51ddee2b4471bbe66ecb"
+      },
+      {
+        "at": "2026-12-22T08:36:59.311940+00:00",
+        "key": "host",
+        "previous": null,
+        "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "proof": "3ec159bca0a77ac888bd04aef3af17d0e82e121238ae12e37ae74fab82a42e30",
+        "report": "ea6074e7680ae577209441ea71a77c1bd8dee3e6aa98ce196004e58e200c128d",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "traced-all",
+        "trial": "5642657303086ba1cfa52fb9c9f29ab16bcbb934f6117c9a6dcd64970d14ef8b"
+      },
+      {
+        "at": "2026-12-22T08:37:00.357444+00:00",
+        "key": "inferred_project",
+        "previous": null,
+        "probe": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "proof": "9df895f96b269da3e3b3fcedf0051687155c629f1378671130e58e6cbe3f062e",
+        "report": "6fa3b26b0f17ff415f8556ec8f293d36383721b950e561b1de33b9238e1a9b9f",
+        "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+        "run": "traced-all",
+        "trial": "3ef658800420c7e8406096158df22d5df907a20c790006d8b9d941e40ae72975"
+      }
+    ],
+    "limits": {
+      "attempts": 513,
+      "history_at_limit": 512,
+      "history_overflow": {
+        "exit": 2,
+        "partial_bytes": 0
+      },
+      "scan_at_limit": 256,
+      "scan_overflow": {
+        "exit": 2,
+        "partial_bytes": 0
+      },
+      "series": 257
+    },
+    "lost_first_write": "refused",
+    "runs": [
+      {
+        "case": "all",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity",
+              "local_root",
+              "owner_edit",
+              "same_name",
+              "absent_root",
+              "finder",
+              "host",
+              "inferred_project"
+            ]
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "draft",
+            "continuity",
+            null
+          ],
+          [
+            "observe",
+            "local_root"
+          ],
+          [
+            "draft",
+            "local_root",
+            null
+          ],
+          [
+            "observe",
+            "owner_edit"
+          ],
+          [
+            "draft",
+            "owner_edit",
+            null
+          ],
+          [
+            "observe",
+            "same_name"
+          ],
+          [
+            "draft",
+            "same_name",
+            null
+          ],
+          [
+            "observe",
+            "absent_root"
+          ],
+          [
+            "draft",
+            "absent_root",
+            null
+          ],
+          [
+            "observe",
+            "finder"
+          ],
+          [
+            "draft",
+            "finder",
+            null
+          ],
+          [
+            "observe",
+            "host"
+          ],
+          [
+            "draft",
+            "host",
+            null
+          ],
+          [
+            "observe",
+            "inferred_project"
+          ],
+          [
+            "draft",
+            "inferred_project",
+            null
+          ]
+        ],
+        "exit": 0,
+        "fault": null,
+        "position": null,
+        "published": true,
+        "run": "seed",
+        "store": false,
+        "target": null
+      },
+      {
+        "case": "continuity",
+        "direct": true,
+        "events": [],
+        "exit": 0,
+        "fault": null,
+        "position": null,
+        "published": true,
+        "run": "direct-single",
+        "store": true,
+        "target": null
+      },
+      {
+        "case": "all",
+        "direct": true,
+        "events": [],
+        "exit": 0,
+        "fault": null,
+        "position": null,
+        "published": true,
+        "run": "direct-all",
+        "store": true,
+        "target": null
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "draft",
+            "continuity",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e"
+          ]
+        ],
+        "exit": 0,
+        "fault": null,
+        "position": null,
+        "published": true,
+        "run": "traced-single",
+        "store": true,
+        "target": null
+      },
+      {
+        "case": "all",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity",
+              "local_root",
+              "owner_edit",
+              "same_name",
+              "absent_root",
+              "finder",
+              "host",
+              "inferred_project"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "draft",
+            "continuity",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e"
+          ],
+          [
+            "read",
+            "local_root",
+            "over_budget",
+            "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+            0
+          ],
+          [
+            "observe",
+            "local_root"
+          ],
+          [
+            "read",
+            "local_root",
+            "over_budget",
+            "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+            0
+          ],
+          [
+            "draft",
+            "local_root",
+            "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976"
+          ],
+          [
+            "read",
+            "owner_edit",
+            "suspended",
+            "8003fa2d3031013c86f4a2612677dd9cf223160ea4cb6704330e8249b5890230",
+            0
+          ],
+          [
+            "observe",
+            "owner_edit"
+          ],
+          [
+            "read",
+            "owner_edit",
+            "suspended",
+            "8003fa2d3031013c86f4a2612677dd9cf223160ea4cb6704330e8249b5890230",
+            0
+          ],
+          [
+            "draft",
+            "owner_edit",
+            "8003fa2d3031013c86f4a2612677dd9cf223160ea4cb6704330e8249b5890230"
+          ],
+          [
+            "read",
+            "same_name",
+            "missing",
+            null,
+            0
+          ],
+          [
+            "observe",
+            "same_name"
+          ],
+          [
+            "read",
+            "same_name",
+            "missing",
+            null,
+            0
+          ],
+          [
+            "draft",
+            "same_name",
+            null
+          ],
+          [
+            "read",
+            "absent_root",
+            "missing",
+            null,
+            0
+          ],
+          [
+            "observe",
+            "absent_root"
+          ],
+          [
+            "read",
+            "absent_root",
+            "missing",
+            null,
+            0
+          ],
+          [
+            "draft",
+            "absent_root",
+            null
+          ],
+          [
+            "read",
+            "finder",
+            "missing",
+            null,
+            0
+          ],
+          [
+            "observe",
+            "finder"
+          ],
+          [
+            "read",
+            "finder",
+            "missing",
+            null,
+            0
+          ],
+          [
+            "draft",
+            "finder",
+            null
+          ],
+          [
+            "read",
+            "host",
+            "missing",
+            null,
+            0
+          ],
+          [
+            "observe",
+            "host"
+          ],
+          [
+            "read",
+            "host",
+            "missing",
+            null,
+            0
+          ],
+          [
+            "draft",
+            "host",
+            null
+          ],
+          [
+            "read",
+            "inferred_project",
+            "missing",
+            null,
+            0
+          ],
+          [
+            "observe",
+            "inferred_project"
+          ],
+          [
+            "read",
+            "inferred_project",
+            "missing",
+            null,
+            0
+          ],
+          [
+            "draft",
+            "inferred_project",
+            null
+          ]
+        ],
+        "exit": 0,
+        "fault": null,
+        "position": null,
+        "published": true,
+        "run": "traced-all",
+        "store": true,
+        "target": null
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "invalid predecessor response"
+          ]
+        ],
+        "exit": 73,
+        "fault": "wrong_key",
+        "position": 1,
+        "published": false,
+        "run": "invalid-wrong_key-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "invalid predecessor response"
+          ]
+        ],
+        "exit": 73,
+        "fault": "wrong_key",
+        "position": 2,
+        "published": false,
+        "run": "invalid-wrong_key-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "absent_id",
+        "position": 1,
+        "published": false,
+        "run": "invalid-absent_id-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "absent_id",
+        "position": 2,
+        "published": false,
+        "run": "invalid-absent_id-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "bad_id",
+        "position": 1,
+        "published": false,
+        "run": "invalid-bad_id-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "bad_id",
+        "position": 2,
+        "published": false,
+        "run": "invalid-bad_id-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "short_id",
+        "position": 1,
+        "published": false,
+        "run": "invalid-short_id-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "short_id",
+        "position": 2,
+        "published": false,
+        "run": "invalid-short_id-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "null_id",
+        "position": 1,
+        "published": false,
+        "run": "invalid-null_id-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "null_id",
+        "position": 2,
+        "published": false,
+        "run": "invalid-null_id-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "missing_with_id",
+        "position": 1,
+        "published": false,
+        "run": "invalid-missing_with_id-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "missing_with_id",
+        "position": 2,
+        "published": false,
+        "run": "invalid-missing_with_id-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "invalid_status",
+        "position": 1,
+        "published": false,
+        "run": "invalid-invalid_status-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "invalid_status",
+        "position": 2,
+        "published": false,
+        "run": "invalid-invalid_status-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "ready",
+        "position": 1,
+        "published": false,
+        "run": "invalid-ready-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "ready",
+        "position": 2,
+        "published": false,
+        "run": "invalid-ready-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "override",
+        "position": 1,
+        "published": false,
+        "run": "invalid-override-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "unusable predecessor"
+          ]
+        ],
+        "exit": 73,
+        "fault": "override",
+        "position": 2,
+        "published": false,
+        "run": "invalid-override-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "invalid predecessor response"
+          ]
+        ],
+        "exit": 73,
+        "fault": "text",
+        "position": 1,
+        "published": false,
+        "run": "invalid-text-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "invalid predecessor response"
+          ]
+        ],
+        "exit": 73,
+        "fault": "text",
+        "position": 2,
+        "published": false,
+        "run": "invalid-text-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "invalid predecessor response"
+          ]
+        ],
+        "exit": 73,
+        "fault": "boolean",
+        "position": 1,
+        "published": false,
+        "run": "invalid-boolean-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "invalid predecessor response"
+          ]
+        ],
+        "exit": 73,
+        "fault": "boolean",
+        "position": 2,
+        "published": false,
+        "run": "invalid-boolean-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "invalid predecessor response"
+          ]
+        ],
+        "exit": 73,
+        "fault": "nonzero",
+        "position": 1,
+        "published": false,
+        "run": "invalid-nonzero-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "invalid predecessor response"
+          ]
+        ],
+        "exit": 73,
+        "fault": "nonzero",
+        "position": 2,
+        "published": false,
+        "run": "invalid-nonzero-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "invalid predecessor response"
+          ]
+        ],
+        "exit": 73,
+        "fault": "bad_count",
+        "position": 1,
+        "published": false,
+        "run": "invalid-bad_count-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "invalid predecessor response"
+          ]
+        ],
+        "exit": 73,
+        "fault": "bad_count",
+        "position": 2,
+        "published": false,
+        "run": "invalid-bad_count-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "duplicate response field"
+          ]
+        ],
+        "exit": 73,
+        "fault": "duplicate",
+        "position": 1,
+        "published": false,
+        "run": "invalid-duplicate-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "duplicate response field"
+          ]
+        ],
+        "exit": 73,
+        "fault": "duplicate",
+        "position": 2,
+        "published": false,
+        "run": "invalid-duplicate-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "test read failure"
+          ]
+        ],
+        "exit": 73,
+        "fault": "error",
+        "position": 1,
+        "published": false,
+        "run": "invalid-error-1",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "continuity",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "rejected",
+            "test read failure"
+          ]
+        ],
+        "exit": 73,
+        "fault": "error",
+        "position": 2,
+        "published": false,
+        "run": "invalid-error-2",
+        "store": true,
+        "target": "continuity"
+      },
+      {
+        "case": "all",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity",
+              "local_root",
+              "owner_edit",
+              "same_name",
+              "absent_root",
+              "finder",
+              "host",
+              "inferred_project"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "draft",
+            "continuity",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e"
+          ],
+          [
+            "read",
+            "local_root",
+            "over_budget",
+            "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+            0
+          ],
+          [
+            "rejected",
+            "test read failure"
+          ]
+        ],
+        "exit": 73,
+        "fault": "error",
+        "position": 1,
+        "published": false,
+        "run": "later-1",
+        "store": true,
+        "target": "local_root"
+      },
+      {
+        "case": "all",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "continuity",
+              "local_root",
+              "owner_edit",
+              "same_name",
+              "absent_root",
+              "finder",
+              "host",
+              "inferred_project"
+            ]
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "observe",
+            "continuity"
+          ],
+          [
+            "read",
+            "continuity",
+            "expired",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e",
+            0
+          ],
+          [
+            "draft",
+            "continuity",
+            "3d948bd5d5493813804578d09deef5756d3c1d0d1c717f0d5bf84b421375088e"
+          ],
+          [
+            "read",
+            "local_root",
+            "over_budget",
+            "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+            0
+          ],
+          [
+            "observe",
+            "local_root"
+          ],
+          [
+            "read",
+            "local_root",
+            "over_budget",
+            "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+            0
+          ],
+          [
+            "rejected",
+            "test read failure"
+          ]
+        ],
+        "exit": 73,
+        "fault": "error",
+        "position": 2,
+        "published": false,
+        "run": "later-2",
+        "store": true,
+        "target": "local_root"
+      },
+      {
+        "case": "local_root",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "local_root"
+            ]
+          ],
+          [
+            "read",
+            "local_root",
+            "over_budget",
+            "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+            0
+          ],
+          [
+            "observe",
+            "local_root"
+          ],
+          [
+            "intervening",
+            "suspend",
+            "local_root"
+          ],
+          [
+            "read",
+            "local_root",
+            "suspended",
+            "d1523585607fb267e2981b6d1a0800ae1fad9504a69014d3d4e6f3e4ea7a9976",
+            0
+          ],
+          [
+            "rejected",
+            "predecessor changed during capture"
+          ]
+        ],
+        "exit": 73,
+        "fault": "suspend",
+        "position": 2,
+        "published": false,
+        "run": "same-id-stop",
+        "store": true,
+        "target": "local_root"
+      },
+      {
+        "case": "same_name",
+        "direct": false,
+        "events": [
+          [
+            "capture",
+            [
+              "same_name"
+            ]
+          ],
+          [
+            "read",
+            "same_name",
+            "missing",
+            null,
+            0
+          ],
+          [
+            "observe",
+            "same_name"
+          ],
+          [
+            "intervening",
+            "insert",
+            "same_name"
+          ],
+          [
+            "read",
+            "same_name",
+            "pending_review",
+            "2ed25d922259fc7a43c544674c6d4bd50391f03d2bb6daa642b157286145b6cf",
+            0
+          ],
+          [
+            "rejected",
+            "predecessor changed during capture"
+          ]
+        ],
+        "exit": 73,
+        "fault": "insert",
+        "position": 2,
+        "published": false,
+        "run": "first-insertion",
+        "store": true,
+        "target": "same_name"
+      }
+    ],
+    "scripted_host_checks": 3,
+    "successor": [
+      "pending_review",
+      "ready"
+    ]
+  },
+  "run": "6237f87c851e7e8fac6bfcaf607a7b59",
+  "started": "2026-12-22T08:35:22.548114+00:00",
+  "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+  "suite": "capture",
+  "tools": {
+    "capture_cases.py": "838cda1a2589f60df8736629575ea24ae52ca1f89798ba83fc1916b78c712b25",
+    "observe_runner.py": "4e267d35ee5e5bfa2138a4dcfdb3c078b0d221df311a7e1415999c4233ee8f1c",
+    "subject.py": "352af914b22d6051ca17a2cd7e3dbda049e2b78f8a48c69cfcd57d2533dda720",
+    "test_amended.py": "036a15ce851993ea32b9a222ad491b30998efad319b442969aa63e14eea0d8d0"
+  },
+  "tree": "bc60aa44ba511a918d47870761f929922ae5a820",
+  "version": 1
+}

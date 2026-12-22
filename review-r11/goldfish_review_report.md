@@ -2,7 +2,7 @@ Status: resolved
 
 # Goldfish Annotated Review Report
 
-**Target:** [Tree Ring Memory · Which team lessons still apply?](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–540 after application)
+**Target:** [Tree Ring Memory · Which team lessons still apply?](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–540 after application)
 
 **R11 resolved on 22 December 2026** · All 16 edits accepted and applied
 
@@ -263,4 +263,4 @@ Before [512](../review-evidence/after-r10/2026-12-21-tree-ring-repository-lesson
 
 ## Remaining scope
 
-The [fresh review](../review-fresh/consolidated_review_report.md#priorities) has 31 of 41 findings resolved. Ten remain across R12–R14. [R12](../review-fresh/consolidated_review_report.md#r12-test-the-actual-amended-runner-and-handoff) concerns the amended runner and handoff. These controls support the reporting design. The test of learning on unfamiliar work remains open. Shared deployment requires independent authenticated review.
+Of the [41 findings](../review-fresh/consolidated_review_report.md#priorities), 31 were resolved at the close of R11. [R12](../review-fresh/consolidated_review_report.md#L192-L200) subsequently closed two more. The interrupted runs provide no new transfer result. Shared deployment requires independent authenticated review.
