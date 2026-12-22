@@ -1,0 +1,28 @@
+{
+  "failed_without_guidance": "recorded, approval refused",
+  "amended": "new ID, same proof, approved",
+  "missing_contrast_exit": {
+    "current_field": 0,
+    "past_field": 2,
+    "both_field": 2,
+    "unfiltered_both": 0
+  },
+  "pair_retains_both_revisions_and_both_hosts": true,
+  "historical_guidance_in_packet": false,
+  "historical_why": "missing_field",
+  "byte_fit": "ready",
+  "one_less": "over_budget",
+  "descendant": "recheck_revision",
+  "offline": "unchanged_inputs",
+  "watched_change": "changed_inputs",
+  "divergent": "different_history",
+  "inconclusive": "guidance rejected, unguided filing cannot be approved",
+  "selected_contrast": {
+    "earlier_standalone_approval": false,
+    "original_pair": "ready",
+    "head_still_in_time": true,
+    "once_earlier_review_due": "contrast_unavailable",
+    "blocked_show_and_ask_modes": 3,
+    "model_calls": 0
+  }
+}

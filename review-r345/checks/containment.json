@@ -1,0 +1,25 @@
+{
+  "scope": "real companion, synthetic records, simulated local release gate",
+  "companion": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+  "clean_revision_unchanged": true,
+  "external_change_raw_recall": "ready",
+  "changed_or_unavailable_released": false,
+  "rollback_reopened": false,
+  "wrong_id_stop": "rejected",
+  "raw_recall_after_failed_stop": "ready",
+  "paused_dispatches": 0,
+  "unresolved_restart": "closed",
+  "invalid_confirmations_refused": 9,
+  "correct_stop": "suspended",
+  "same_stop_retry": "original cutoff",
+  "changed_reason_retry": "rejected",
+  "unrelated_after_revalidation": true,
+  "old_ticket_released": false,
+  "changed_probe_comparison": "different_check",
+  "post_confirmation_successor": [
+    "pending_review",
+    "ready",
+    "explicitly re-admitted"
+  ],
+  "model_calls": 0
+}

@@ -1,0 +1,40 @@
+--- a/docs/designs/2026-12-21-tree-ring-repository-lessons-design.md
++++ b/docs/designs/2026-12-21-tree-ring-repository-lessons-design.md
+@@ -3,7 +3,9 @@
+ **Author** Chadwick Jones  
+ **Status** Author-approved design for the local pilot  
+ **Date** 2026-12-21  
+-**Basis** [Approved concepts brief](../../lessons/concepts_brief.md) · [Local pilot at `3ad0746`](../../lessons/verification.md)
++**Historical evidence** [Concepts brief](../../lessons/concepts_brief.md) · [Pilot verification at `3ad0746`](../../lessons/verification.md)
++
++**Governing decision** The [21 December 2026 review rule](#overview) below supersedes the open question in the earlier brief.
+ 
+ ## Overview
+ 
+@@ -177,7 +179,7 @@
+ | Modified | [`crates/tree-ring-memory-sqlite/Cargo.toml`](../../Tree-Ring-Memory/crates/tree-ring-memory-sqlite/Cargo.toml) | Forward the feature to core so both crates use the same types. |
+ | Modified | [`crates/tree-ring-memory-sqlite/src/lib.rs`](../../Tree-Ring-Memory/crates/tree-ring-memory-sqlite/src/lib.rs) | Expose the ledger only with the feature. Keep ordinary memory initialization separate. |
+ | Added | [`crates/tree-ring-memory-sqlite/src/lessons.rs`](../../Tree-Ring-Memory/crates/tree-ring-memory-sqlite/src/lessons.rs) | Commit each review, stop or withdrawal atomically with its associated state so interrupted writes cannot leave a partial decision. |
+-| Modified | [`crates/tree-ring-memory-cli/Cargo.toml`](../../Tree-Ring-Memory/crates/tree-ring-memory-cli/Cargo.toml) | Forward both features and require them for `tree-ring-lessons`. Retain `tree-ring` as the default executable. |
++| Modified | [`crates/tree-ring-memory-cli/Cargo.toml`](../../Tree-Ring-Memory/crates/tree-ring-memory-cli/Cargo.toml) | The CLI exposes one Cargo feature, `repository-lessons`. It enables the feature of the same name in the core and SQLite crates. The `tree-ring-lessons` binary requires it. The default executable remains `tree-ring`. |
+ 
+ Validate a trial and its separate proof before recording an attempt. Each input is limited to 16 KiB. Reject unknown fields, unsafe paths, control characters and sensitive text. Keep only public engineering evidence after operator inspection. A filter can miss secrets.
+ 
+@@ -192,7 +194,7 @@
+ - Serialize each write in a transaction. Check the expected predecessor or current ID before committing. A repeat of the same retained head returns its ID without renewing it or clearing a stop. Reject a competing successor and require a fresh read.
+ - Store a stop and its cutoff together. Reject a new entry or approval measured at or before that cutoff. Never lower the cutoff when the clock moves backward. A failed stop requires disabling delivery until the operator confirms containment. [Capture](../../Tree-Ring-Memory/scripts/repository_lessons/capture.py) stamps the observation after the check. Suspension preserves the entry ID. The operator must discard a run that overlaps the stop even when its timestamp is later. The ledger cannot prove when the run began.
+ - Read the head, immediate predecessor and selected comparison in one snapshot. Never search backward for a deliverable answer. Apply review and expiry at the exact deadline, including for the selected comparison. Allow review in 1–90 days and later expiry within 365 days. Start the pilot at 30 and 90 days.
+-- Preview expired bodies with `prune`. Only `prune --apply` clears them and leaves ID markers. `withdraw` replaces the entire series with a new marker and cutoff. Any later authorized attempt must name that marker and postdate the cutoff. No background cleanup is assumed.
++- **Prune expired records.** Expired text is already unavailable. Run `prune` to see the number of eligible bodies in `expired_payloads` with `applied: false`. Only when removal is intended, run `prune --apply`. It clears the bodies eligible at execution time and returns the number removed with `applied: true`. Run `prune` again to check the remaining count. New expiries can change the count between calls. Keys, IDs and stop cutoffs remain. `withdraw` replaces the entire series with a new marker and cutoff. Any later authorized attempt must name that marker and postdate the cutoff. No background cleanup is assumed.
+ 
+ ### 3. Connect a fixed test to one reviewed result
+ 
+@@ -341,7 +343,7 @@
+ | Check | Evidence required to pass |
+ |---|---|
+ | Build and compatibility | Run `cargo fmt --all -- --check`, `git diff --check`, `cargo test --workspace --locked` with and without `--features repository-lessons`, feature-enabled Clippy for all targets and the [plugin validator](../../Tree-Ring-Memory/scripts/validate-plugin-packages.py). Match the [pinned test names](../../lessons/results/builds.json) on the baseline. The 649 feature tests include 627 defaults plus 5 core, 7 SQLite and 10 CLI tests. Distinguish [existing warnings](../../lessons/verification.md#source-transfer-and-tests) from new diagnostics. |
+-| Storage and time | Test fresh initialization, wrong checkout, private path aliases, concurrent successors, exact retry, review deadline, expiry, missing comparison, withdrawal and clock rollback. In every hold assert zero usable bytes. Keep an unrelated eligible lesson available. |
++| Storage and time | Test fresh initialization, wrong checkout, private path aliases, concurrent successors, exact retry, review deadline, expiry, missing comparison, withdrawal and clock rollback. In every hold assert zero usable bytes. On an idle disposable ledger with two expired bodies and no new expiries, preview twice, apply once and preview again. Expect counts 2, 2, 2 and 0. Neither history nor recall may expose expired text. Verify both IDs survive and an unrelated approved result stays usable. |
+ | Large histories | With pruned markers present, verify `scan` succeeds for 256 distinct keys and rejects 257. For one key, `history` succeeds at 512 rows and rejects 513. Require no partial list. On the amended build exercise the actual ordinary runner at both overflows. Read the exact predecessor, capture a new trial and verify a fresh approval. Test a missing key, a retained marker, an intervening write and a failed read. |
+ | Source and host changes | Test comments, dirty files, new paths, renames, divergent history and a changed check. Recreate the [old continuity watch list](../../lessons/experiments/stress.py) only in an isolated fixture. With only the omitted writer changed on a clean descendant, require strict `recheck_revision` with zero bytes. In this fixture alone compare the offline override’s `unchanged_inputs`. Repeat from the base with the current writer watch and require `changed_inputs`. The [historical host comparison](../../lessons/REPRODUCE.md#4-use-real-a0lite-hosts-in-disposable-checkouts) at [`65494a6`](../../lessons/results/replay.json) should reach the provider on 0.10.1 and fail before contact on 0.11.3. Test the amended plugin separately against the two study hosts. |
+ | Durable stop | Use separate disposable stores for the [historical interruption and delayed retry](../../lessons/results/cutoff.json) at `f8b4fb6` and `3ad0746`. Keep the former as a failure control. In format 2, confirm a stop on a dirty tree, restore the checkout and reopen. Discard an overlapping run. Reject pre-stop backfill even after a fresh approval and pruning. Preserve the newer head and an unrelated eligible key. If A is the disputed source paired with B, stop B and approve a new C without A. Verify A is absent from the delivered packet. |

@@ -1,0 +1,16 @@
+{
+  "companion": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+  "synthetic_fixture": true,
+  "after_external_file_change": "ready",
+  "after_explicit_stop": "suspended",
+  "old_measurement_refiled_after_stop": "rejected",
+  "observation_age_days": 31,
+  "original_review_days": 30,
+  "retention_days": 90,
+  "identical_retry_id_unchanged": true,
+  "before_policy_change": "review_due",
+  "successor_review_days": 60,
+  "proof_bytes_identical": true,
+  "successor_id_changed": true,
+  "after_explicit_successor_approval_without_stop": "ready"
+}

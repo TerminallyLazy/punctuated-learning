@@ -1,0 +1,16 @@
+{
+  "companion": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+  "synthetic_fixture": true,
+  "different_revisions": true,
+  "same_probe": true,
+  "receipt_matches_proof_bytes_for_both": true,
+  "probe_in_read_source": false,
+  "current_outcome": "worked",
+  "historical_contrast_outcome": "failed",
+  "failure_text_in_current_fields": false,
+  "failure_text_in_historical_observation": true,
+  "stop_with_previous_id": "rejected",
+  "after_rejected_stop": "ready",
+  "after_current_id_stop": "suspended",
+  "other_key": "ready"
+}

@@ -1,0 +1,122 @@
+{
+  "kind": "known writer replay with scripted rows and disposable approvals",
+  "key": "writer_boundaries",
+  "probe": "dc3f826fa3c4d014263a34f1d1183df4f6e5e2783a2887d4c5b278d7ce083df1",
+  "base": [
+    "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+    "e17ed7295ea9b7eb60be4dcf2ab58bfc8e836527"
+  ],
+  "edit": [
+    "27f9c8f6cc08644d41410b96190b7888757b5f09",
+    "2dc85b97212d4c833061f641ae771c80642755ce"
+  ],
+  "final": [
+    "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+    "e17ed7295ea9b7eb60be4dcf2ab58bfc8e836527"
+  ],
+  "menu": [
+    "implicit",
+    "explicit",
+    "decoy"
+  ],
+  "companion": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+  "predictions": 4,
+  "candidate_supplied": false,
+  "model_calls": 0,
+  "scored_proposals": 0,
+  "registry_restored": true,
+  "child_manifest_after_restoration": "rejected",
+  "controls_bound_to_both_reports": true,
+  "observations": [
+    {
+      "stage": "baseline",
+      "subject": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "tree": "e17ed7295ea9b7eb60be4dcf2ab58bfc8e836527",
+      "binary": "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+      "outcomes": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "stage": "teaching_edit",
+      "subject": "27f9c8f6cc08644d41410b96190b7888757b5f09",
+      "tree": "2dc85b97212d4c833061f641ae771c80642755ce",
+      "binary": "57f7657df71b7999a4b021fcc965538d8479388f1d46876f6e5267027088e5b6",
+      "outcomes": [
+        [
+          true,
+          false,
+          true
+        ],
+        [
+          true,
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "stage": "restoration",
+      "subject": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "tree": "e17ed7295ea9b7eb60be4dcf2ab58bfc8e836527",
+      "binary": "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+      "outcomes": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "stage": "approval",
+      "subject": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "tree": "e17ed7295ea9b7eb60be4dcf2ab58bfc8e836527",
+      "binary": "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+      "outcomes": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ]
+    }
+  ],
+  "drafts": [
+    {
+      "condition": "team",
+      "ready": true,
+      "receipt_verified": true,
+      "basis": "unknown",
+      "preceding_status": "pending_review",
+      "actual_probe_matches": true
+    },
+    {
+      "condition": "solo",
+      "ready": true,
+      "receipt_verified": true,
+      "basis": "unknown",
+      "preceding_status": "pending_review",
+      "actual_probe_matches": true
+    }
+  ]
+}

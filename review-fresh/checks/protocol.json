@@ -1,0 +1,53 @@
+{
+  "manual_dependency_model": {
+    "single_command_cycle": [
+      "teaching results",
+      "lesson approvals",
+      "proposal",
+      "decisions",
+      "teaching results"
+    ],
+    "separate_entry_points_allow": [
+      "plan",
+      "predictions",
+      "teaching results",
+      "lesson approvals",
+      "proposal",
+      "decisions",
+      "candidate results",
+      "paired score"
+    ]
+  },
+  "recorded_inflight_events": [
+    "request_received",
+    "prompt_parsed",
+    "stop_committed",
+    "generated"
+  ],
+  "recorded_evidence_bytes": 386,
+  "delivery": {
+    "cases": 14,
+    "requests": 2,
+    "at": [
+      "Reviewed result",
+      "New review"
+    ]
+  },
+  "timing": {
+    "cases": 7,
+    "requests": 2,
+    "at": [
+      "Exact budget",
+      "Stop after receipt"
+    ]
+  },
+  "hypothetical_study": {
+    "same_summary_with_opposite_order": true,
+    "stale_at_verification_when_stop_first": true,
+    "stale_at_verification_when_receipt_first": false,
+    "indeterminate": null
+  },
+  "archived_selections": 54,
+  "verified_position_mappings": 54,
+  "deliberately_wrong_mappings_passing_menu_membership": 54
+}

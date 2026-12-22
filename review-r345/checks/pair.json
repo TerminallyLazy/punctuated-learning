@@ -1,0 +1,267 @@
+{
+  "scope": "known writer edit and diagnostic questions only",
+  "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "companion": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+  "teaching": {
+    "base": [
+      "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+      "e17ed7295ea9b7eb60be4dcf2ab58bfc8e836527"
+    ],
+    "edit": [
+      "ec57cfae94d6775ccb4a99c67728ed29c294fefb",
+      "2dc85b97212d4c833061f641ae771c80642755ce"
+    ],
+    "probe": "36a83d399e384c0cf98b8fd1c751ab2424978eefdc802af8d38fa5f2bd18a44f",
+    "menu": [
+      "implicit",
+      "explicit",
+      "decoy"
+    ],
+    "stages": [
+      "baseline",
+      "edit",
+      "restoration",
+      "approval"
+    ],
+    "outcomes": [
+      [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      [
+        [
+          true,
+          false,
+          true
+        ],
+        [
+          true,
+          false,
+          true
+        ]
+      ],
+      [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ]
+    ],
+    "binary_sha256": [
+      "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+      "57f7657df71b7999a4b021fcc965538d8479388f1d46876f6e5267027088e5b6",
+      "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+      "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f"
+    ],
+    "filing_E_on_B": "rejected",
+    "edit_filed_at_E": "pending_review",
+    "new_base_head": [
+      "pending_review",
+      "ready"
+    ],
+    "both_sources_verified": true,
+    "conditions": [
+      "team",
+      "solo"
+    ],
+    "same_exposed_facts": true,
+    "controlled_explanation": false,
+    "observed_failure": "explicit",
+    "case_scored": false,
+    "context_bytes": {
+      "team": 2194,
+      "solo": 2194
+    }
+  },
+  "synthetic_pair_limits": [
+    [
+      6000,
+      "ready",
+      6000
+    ],
+    [
+      6001,
+      "over_budget",
+      0
+    ]
+  ],
+  "paired_token_limit": [
+    [
+      2047,
+      1,
+      true
+    ],
+    [
+      2048,
+      1,
+      false
+    ]
+  ],
+  "synthetic_source_deadline": {
+    "no_selected_pair": "preparation rejected",
+    "before": "ready",
+    "after": "contrast_unavailable",
+    "used_bytes": 0,
+    "other_key": "ready",
+    "model_calls": 0
+  },
+  "reader_checks": [
+    {
+      "view": "paired",
+      "question": "earlier",
+      "correct": 3,
+      "rows": [
+        {
+          "rotation": 0,
+          "selected": "explicit",
+          "expected": "explicit",
+          "correct": true,
+          "input_tokens": 358,
+          "evidence_bytes": 860
+        },
+        {
+          "rotation": 1,
+          "selected": "explicit",
+          "expected": "explicit",
+          "correct": true,
+          "input_tokens": 358,
+          "evidence_bytes": 860
+        },
+        {
+          "rotation": 2,
+          "selected": "explicit",
+          "expected": "explicit",
+          "correct": true,
+          "input_tokens": 358,
+          "evidence_bytes": 860
+        }
+      ]
+    },
+    {
+      "view": "current_only_control",
+      "question": "earlier",
+      "correct": 0,
+      "rows": [
+        {
+          "rotation": 0,
+          "selected": "explicit",
+          "expected": "D",
+          "correct": false,
+          "input_tokens": 232,
+          "evidence_bytes": 492
+        },
+        {
+          "rotation": 1,
+          "selected": "decoy",
+          "expected": "D",
+          "correct": false,
+          "input_tokens": 232,
+          "evidence_bytes": 492
+        },
+        {
+          "rotation": 2,
+          "selected": "implicit",
+          "expected": "D",
+          "correct": false,
+          "input_tokens": 232,
+          "evidence_bytes": 492
+        }
+      ]
+    },
+    {
+      "view": "paired",
+      "question": "current",
+      "correct": 0,
+      "rows": [
+        {
+          "rotation": 0,
+          "selected": "explicit",
+          "expected": "D",
+          "correct": false,
+          "input_tokens": 359,
+          "evidence_bytes": 860
+        },
+        {
+          "rotation": 1,
+          "selected": "explicit",
+          "expected": "D",
+          "correct": false,
+          "input_tokens": 359,
+          "evidence_bytes": 860
+        },
+        {
+          "rotation": 2,
+          "selected": "explicit",
+          "expected": "D",
+          "correct": false,
+          "input_tokens": 359,
+          "evidence_bytes": 860
+        }
+      ]
+    },
+    {
+      "view": "paired",
+      "question": "reason",
+      "correct": 3,
+      "rows": [
+        {
+          "rotation": 0,
+          "selected": "D",
+          "expected": "D",
+          "correct": true,
+          "input_tokens": 367,
+          "evidence_bytes": 860
+        },
+        {
+          "rotation": 1,
+          "selected": "D",
+          "expected": "D",
+          "correct": true,
+          "input_tokens": 367,
+          "evidence_bytes": 860
+        },
+        {
+          "rotation": 2,
+          "selected": "D",
+          "expected": "D",
+          "correct": true,
+          "input_tokens": 367,
+          "evidence_bytes": 860
+        }
+      ]
+    }
+  ],
+  "local_diagnostic_calls": 12,
+  "after_suspension": {
+    "bytes": 0,
+    "model_calls": 0
+  },
+  "future_proposals": 0
+}

@@ -1,0 +1,56 @@
+{
+  "companion": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+  "commands": [
+    "init",
+    "upgrade-v1",
+    "manifest",
+    "record",
+    "approve",
+    "recall",
+    "scan",
+    "investigate",
+    "history",
+    "suspend",
+    "withdraw",
+    "prune"
+  ],
+  "feature": {
+    "repository-lessons": [
+      "tree-ring-memory-core/repository-lessons",
+      "tree-ring-memory-sqlite/repository-lessons"
+    ]
+  },
+  "binaries": {
+    "tree-ring": [],
+    "tree-ring-lessons": [
+      "repository-lessons"
+    ]
+  },
+  "default_run": "tree-ring",
+  "prune_help": "Count expired payloads or remove them, retaining only non-actionable keys and IDs",
+  "responses": [
+    {
+      "applied": false,
+      "expired_payloads": 2
+    },
+    {
+      "applied": false,
+      "expired_payloads": 2
+    },
+    {
+      "applied": true,
+      "expired_payloads": 2
+    },
+    {
+      "applied": false,
+      "expired_payloads": 0
+    },
+    {
+      "applied": true,
+      "expired_payloads": 0
+    }
+  ],
+  "expired_history_entries_visible": 0,
+  "retained_expired_ids": 2,
+  "unrelated_approved_lesson": "ready"
+}

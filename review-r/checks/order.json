@@ -1,0 +1,32 @@
+{
+  "scope": "order-only model, no build or model inference",
+  "valid_paths": [
+    "teaching",
+    "candidate"
+  ],
+  "rejected_before_callback": [
+    "teaching with candidate",
+    "teaching with decisions",
+    "teaching with case",
+    "replaced edit in closed plan",
+    "wrong subject",
+    "wrong edit tree",
+    "wrong restore tree",
+    "unchanged edit tree",
+    "new commit for restoration",
+    "missing prediction",
+    "duplicate pass",
+    "late prediction",
+    "future field",
+    "altered prediction",
+    "unsealed decisions",
+    "wrong private target",
+    "eight rows",
+    "ten rows",
+    "duplicate slot",
+    "swapped slots",
+    "late row",
+    "changed log"
+  ],
+  "callbacks_for_rejected_inputs": 0
+}

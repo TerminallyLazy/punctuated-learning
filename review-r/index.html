@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree Ring Memory · R01 and R02 resolved</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f6f5ee;--white:#fffefa;--ink:#17342d;--green:#145f4c;--forest:#10382f;--mint:#e0f1e2;--line:#d0dcd1;--muted:#50645a;--rust:#8b3a22;--sand:#fae8db;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+html{scroll-padding:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:3px solid #da7627;outline-offset:4px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2{line-height:1.14;font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(34px,4.4vw,60px);margin:7px 0 10px}
+h2{font-size:clamp(26px,2.4vw,35px)}
+h3{font-size:17px}
+code,pre{font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-size:.89em;color:#1b4336;background:#eaf0e7;border-radius:3px;padding:1px 4px}
+pre{margin:0;font-size:14px;line-height:1.65}
+.wrap{width:min(1140px,91%);margin:auto}
+.skip{position:absolute;top:-100px;left:10px;padding:8px;background:white}
+.skip:focus{top:12px}
+header{color:var(--white);background:var(--forest)}
+.bar,.brand,.hero,.status,.tabs,.tabs button,.labtop,.menu,.pick,.cap,footer,.mode,.refs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{font:12px var(--mono);padding:12px 0;color:#c1e0ce;border-bottom:1px solid #ffffff33}
+.brand{font:650 17px system-ui;color:#fff;gap:10px}
+.brand svg{width:36px;height:36px;color:#b1e4b4}
+.hero{gap:40px;padding:28px 0 32px}
+.hero p{max-width:675px;font-size:17px;color:#e4efe5}
+.label{font:600 12px var(--mono);letter-spacing:.095em;text-transform:uppercase;color:var(--green)}
+.hero .label{color:#c4e6ac}
+.links{flex-shrink:0;width:min(240px,30%);font-size:14px}
+.links a{display:flex;justify-content:space-between;color:#f7fff8;text-decoration:none;padding:8px 0;border-bottom:1px solid #ffffff40}
+.links a:hover,.links a:focus{text-decoration:underline}
+.status{font-size:14px;color:var(--muted);justify-content:flex-start;padding:18px 0 17px;gap:14px}
+.status strong{background:#e3eee0;border-radius:5px;color:#214b35;font-weight:650;padding:3px 9px}
+.tabs{gap:0}
+.tabs button{border:1px solid var(--line);width:50%;padding:16px 21px;text-align:left;background:var(--white);justify-content:flex-start;font-size:18px;font-weight:650}
+.tabs button:first-child{border-radius:10px 0 0 0}
+.tabs button:last-child{border-radius:0 10px 0 0}
+.tabs button span{font:600 13px var(--mono)}
+.tabs button .count{margin-left:auto;font-weight:400;font-size:13px}
+.tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.tabs button[aria-pressed=true] .count{color:#e7f8db}
+#evidence{background:var(--white);border:1px solid var(--line);border-top:none;padding:25px 27px 0;border-radius:0 0 10px 10px}
+.intro p{max-width:970px;color:var(--muted);margin-top:10px}
+.trace{margin:24px 0 16px}
+.labtop{font-size:13px}
+#stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+#stages button{text-align:left;border:1px solid var(--line);border-radius:7px;background:#f8faf5;padding:13px 15px;min-height:80px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+#stages button b{font-size:15px}
+#stages button span{font:13px/1.4 var(--mono);color:var(--green)}
+#stages button.issue span{color:var(--rust)}
+#stages button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 -3px var(--green);background:var(--mint)}
+#stages button.issue[aria-pressed=true]{border-color:var(--rust);box-shadow:inset 0 -3px var(--rust);background:var(--sand)}
+#stage-caption{font-size:15px;min-height:27px;padding:3px 0}
+details{border-top:1px solid var(--line)}
+summary{font-size:15px;font-weight:650;cursor:pointer;padding:15px 0}
+summary span{float:right;font-weight:400;color:var(--muted)}
+#findings>div{border-top:1px solid var(--line);padding:15px 0;display:grid;gap:8px;grid-template-columns:150px 1fr}
+#findings p{font-size:15px}
+#findings strong{font:600 13px/1.6 var(--mono)}
+.Blocker{color:var(--rust)}
+.Major{color:#79500d}
+.refs{justify-content:flex-start;font-size:13px;margin-top:6px;gap:8px;flex-wrap:wrap}
+.refs button{color:var(--green);background:#ecf2ea;padding:3px 7px;border-radius:4px;font:13px var(--mono)}
+button:hover:not([aria-pressed=true]):not(:disabled){box-shadow:inset 0 0 0 2px #70a48a}
+#edits{margin:36px 0 20px}
+.menu{margin-bottom:16px}
+.mode{gap:0;padding:3px;border:1px solid var(--line);background:var(--white);border-radius:7px}
+.mode button{border-radius:4px;padding:5px 12px;font-size:14px}
+.mode button[aria-pressed=true]{background:var(--forest);color:white}
+.pick{gap:15px}
+select{background:var(--white);padding:10px 12px;border:1px solid #b4c9bb;border-radius:6px;min-width:0;flex:1;font-weight:600}
+.steps{display:flex;gap:6px}
+.steps button{font-size:21px;background:var(--white);width:47px;height:45px;border:1px solid #b4c9bb;border-radius:6px}
+button:disabled{opacity:.38;cursor:default}
+#meta,.note,footer{font-size:13px;color:var(--muted)}
+#meta{margin:10px 0}
+#compare{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:14px}
+article{overflow-wrap:anywhere;background:var(--white);border-radius:9px;border:1px solid var(--line);overflow:hidden}
+article>div{padding:18px 20px}
+article p+p{margin-top:13px}
+.cap{padding:10px 20px;background:#edece5}
+.new .cap{background:var(--mint)}
+.cap span{font:13px var(--mono)}
+.note{margin-top:10px}
+aside{border-left:4px solid var(--green);padding:4px 0 4px 18px;margin:28px 0 40px;font-size:15px}
+aside p{margin:5px 0;max-width:80ch}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;justify-content:flex-start;gap:20px;flex-wrap:wrap}
+footer span{margin-right:auto}
+@media(max-width:800px){
+#stages{grid-template-columns:repeat(2,1fr)}
+#compare{grid-template-columns:minmax(0,1fr)}
+.hero{flex-direction:column;align-items:stretch;gap:18px}
+.links{display:flex;width:auto;gap:16px;flex-wrap:wrap}
+.links a{gap:7px}
+.status{flex-wrap:wrap;gap:5px}
+.tabs button{padding:12px;gap:8px}
+.tabs button .count{display:none}
+#findings>div{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+.wrap{width:92%}
+.brand{font-size:15px;gap:6px}.brand svg{width:28px;height:28px}.bar>span{font-size:11px;max-width:105px;text-align:right}
+.hero{padding:22px 0}.hero p{font-size:16px}
+.links{font-size:13px;row-gap:0}
+#evidence{padding:18px 15px 0}
+.status,.labtop a{font-size:13px}
+.tabs button{font-size:15px;gap:6px;justify-content:center;padding:14px 5px}
+.tabs button span{font-size:11px}
+#stages button{padding:10px 9px}
+#stages button b{font-size:14px}
+#stages button span{font-size:12px}
+summary span{display:none}
+.label{font-size:11px}.pick label{display:none}
+.menu{align-items:flex-start;gap:10px;flex-wrap:wrap}
+.mode button{font-size:13px;padding:6px 8px}
+.pick{gap:7px}
+select{padding:11px 4px;font-size:14px}
+.steps button{width:39px;height:44px}
+article>div{padding:13px 15px}
+footer{gap:14px}
+footer span{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}</style>
+</head>
+<body>
+<a class="skip" href="#edits">Skip to changes</a>
+<header>
+ <div class="wrap">
+  <div class="bar"><div class="brand"><svg viewBox="0 0 46 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M24 2C36 2 43 14 43 24S34 44 22 44 2 35 3 23 11 2 24 2Z"/>
+<path d="M24 7C34 7 38 15 38 24S30 39 22 39 7 32 8 23 14 7 24 7Z"/>
+<path d="M24 12C32 12 33 19 33 24S27 34 22 34 12 29 13 23 18 12 24 12Z"/>
+<path d="M24 17C29 17 29 21 29 24S26 30 22 30 17 26 18 23 20 17 24 17Z"/>
+<path d="M23 24 39 10"/></svg>Tree Ring Memory</div><span>Design review <span aria-hidden="true">/</span> 22 Dec 2026</span></div>
+  <div class="hero">
+   <div><div class="label">Design changes approved</div>
+    <h1>Teaching and recapture</h1>
+    <p>The team can prepare a lesson before it sees the next proposal. The capture design checks for a stop without receiving the old advice.</p>
+   </div>
+   <div class="links">
+    <a href="goldfish_review_report.md">Annotated report <span aria-hidden="true">→</span></a>
+    <a href="../review-evidence/after-r02/2026-12-21-tree-ring-repository-lessons-design.md">Approved R02 copy <span aria-hidden="true">→</span></a>
+    <a href="tree-ring-r01-r02.patch">Exact patch <span aria-hidden="true">→</span></a>
+   </div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <p class="status"><strong>R01 and R02 resolved</strong><span>15 edits applied across 10 findings. The design is approved. Implementation remains open.</span></p>
+ <div role="group" aria-label="Choose a correction" class="tabs">
+  <button type="button" aria-pressed="true" data-action="R01"><span>R01</span> Teaching<span class="count">9 edits</span></button>
+  <button type="button" aria-pressed="false" data-action="R02"><span>R02</span> Recapture<span class="count">6 edits</span></button>
+ </div>
+ <section id="evidence" aria-labelledby="problem">
+  <div class="intro"><h2 id="problem"></h2><p id="explain"></p></div>
+  <div class="trace">
+   <div class="labtop"><span class="label" id="labname"></span><a href="checks/README.md">Method and limits →</a></div>
+   <div id="stages" role="group" aria-label="Explore observed outcomes"></div>
+   <div id="stage-caption" aria-live="polite"></div>
+  </div>
+  <details id="observations"><summary>Five reviewer findings<span>Original ratings</span></summary><div id="findings"></div></details>
+ </section>
+ <section id="edits" aria-labelledby="panel-title">
+  <div class="menu"><h2 id="panel-title">Compare the edits</h2><div class="mode" role="group" aria-label="Text format">
+    <button data-mode="read" type="button" aria-pressed="true">Read</button><button data-mode="raw" type="button" aria-pressed="false">Markdown</button>
+  </div></div>
+  <div class="pick"><label for="selector" class="label">Change</label><select id="selector" aria-label="Select edit"></select>
+   <div class="steps"><button id="back" aria-label="Previous edit" type="button">←</button><button id="forward" aria-label="Next edit" type="button">→</button></div>
+  </div>
+  <div id="meta" aria-live="polite"></div>
+  <div id="compare">
+   <article class="old"><div class="cap"><h3>Before · 362 lines</h3><span id="old-target"></span></div><div id="old-text"></div></article>
+   <article class="new"><div class="cap"><h3>Applied · 383 lines</h3><span id="new-target"></span></div><div id="new-text"></div></article>
+  </div>
+  <p class="note">Read view simplifies Markdown. Switch to Markdown for the exact text. Line numbers refer to each version separately.</p>
+ </section>
+ <aside><div class="label">Still open</div><p id="limit"></p><a id="next-action" href="../review-fresh/consolidated_review_report.md">Read the remaining actions →</a></aside>
+ <noscript>Use the <a href="goldfish_review_report.md">annotated report</a> to read the findings and exact changes without JavaScript.</noscript>
+</main>
+<footer class="wrap"><span>Local pilot · 3ad0746</span><a href="../review-evidence/after-minor/2026-12-21-tree-ring-repository-lessons-design.md">Previous design</a><a href="changes.csv">Change index</a><a href="../review-fresh/index.html">Full review</a></footer>
+<script id="records" type="application/json">{"actions":{"R01":{"problem":"Run teaching before choosing a proposal","explain":"The original command required nine decisions that depended on approved lessons. The revised design gives teaching its own command. Both phases share the same tests.","name":"Writer replay","data":"checks/teaching.json","stages":[["1. Base","6 of 6 passed","The original checkout passed all three assertions twice. Four scripted predictions were closed before testing.",false],["2. Teaching edit","2 explicit failures","The explicit `Willow_A` note disappeared in both repeats. Inferred recall and the unrelated-project check still passed.",true],["3. Restoration","6 of 6 passed","Returning to the exact original commit and tree restored both successes. The companion rejected a manifest for the child edit at this point.",false],["4. Approval check","6 fresh passes","A new measurement supplied both drafts. The two scripted operator approvals retained `basis=unknown` because the forecasts agreed.",false]],"limit":"R05 subsequently required both the earlier failure and the restored success. The replay used a known edit and scripted approvals. No new proposal was scored."},"R02":{"problem":"Find the predecessor without reading the lesson","explain":"The current runner lists every key. The revised design requests zero context before and after each measurement. It compares the ID and status in memory, then writes only the predecessor ID.","name":"Capture rehearsal","data":"checks/capture.json","stages":[["1. Large ledger","16 reads · 0 bytes","All eight ordinary checks passed with 257 series and 513 attempts for one key. The corresponding listings failed as expected.",false],["2. Same-ID stop","Draft withheld","The approved head returned `over_budget` at zero bytes. A stop preserved the ID but changed the status to `suspended`. The guard discarded the run.",true],["3. Fresh retest","Approval required","After confirmation the new measurement named the suspended predecessor. It reached `ready` only after the fixture operator approved the new ID.",false],["4. First-write race","Stale trial rejected","An insertion between reads prevented a draft. In a separate case an insertion after two missing reads defeated a competing first filing.",true]],"limit":"R12 requires testing the amended ordinary runner itself. These checks exercised existing functions with a proposed guard in a review harness. The operator still has to discard work that overlaps a stop."}},"edits":[{"code":"E73","action":"R01","ids":["Z01","I01","T01"],"start":128,"end":129,"title":"Identify the teaching edit before anyone predicts","old":"1. Use the same test menu for both conditions. The builder and challenger separately predict all test outcomes and name a result that would refute each claim. A solo agent takes both turns in sequence. Freeze the two predictions in each condition before revealing the results.\n2. The operator tests a baseline, one minimal edit and a restoration. Apply the same rule to each pair of predictions. Save the observation and the check that exposed a failure. Record a cause only when a controlled change distinguishes the claims. Leave it unknown otherwise.","change":"1. Freeze the base, one teaching edit and the expected restoration before either condition predicts. Both see the same edit and test menu. The builder and challenger predict independently. A solo agent takes both turns in sequence. Each pass predicts every test outcome and names a result that would refute its claim. Close all four predictions before testing.\n2. The operator runs `measure.py teach` without a future proposal. Test the base, edit and restoration, then measure the restored base again for review. Save each observation and the check that exposed a failure. Apply the same rule to both pairs of predictions. Record a cause only when the controlled edit distinguishes the claims. Leave it unknown otherwise.","new_start":128,"new_end":129},{"code":"E74","action":"R01","ids":["Z01","I01","P01","K01"],"start":266,"end":266,"title":"Use two commands with one set of assertions","old":"| `lesson-transfer/measure.py` | Reuse the [fixed controls](../../lessons/experiments/boundary.py) and [repeat rules](../../lessons/experiments/selection_oracle.py) on trusted disposable subjects. Verify the frozen log before building. Measure the three Finder assertions independently as specified below. Include the new instrument and dependencies in its check digest. Re-establish the baseline on both teaching and decision fixtures when a check changes. |","change":"| `lesson-transfer/measure.py` | `teach` checks the frozen plan and predictions, runs controls and writes two drafts. `candidate` checks the private case and nine sealed decisions, then measures the base and proposal. Both use one versioned implementation of the [controls](../../lessons/experiments/boundary.py), independent Finder assertions below and [repeat rules](../../lessons/experiments/selection_oracle.py) on trusted disposable checkouts. Include the instrument and its dependencies in the probe digest. A check change requires fresh baselines on teaching and decision fixtures. |","new_start":280,"new_end":280},{"code":"E75","action":"R01","ids":["Z01","I01","P01","K01","T01"],"start":268,"end":268,"title":"Prove that a malformed request cannot start a build","old":"| `lesson-transfer/test_transfer.py` | Cover a known catch, miss, abstention, stable edit, invalid base and unstable repeat. Reject missing, duplicated or late rows, altered target or digest and candidate data in a blinded input. Test equivalent lessons, unequal budgets, a same-base successor between rotations, an in-flight stop, provider failure after receipt, final-read failure and uncertain receipt. Require zero calls on unsupported host reads. Test reply without proof, link-only failure in both repeats and a separate failed fixture. |","change":"| `lesson-transfer/test_transfer.py` | Run teaching with four predictions and no proposal. Verify the fourth measurement, both draft chains and cleanup after success and failure. Before the first build in each phase, reject a mixed command, changed plan, wrong edit or restoration, missing prediction, altered digest, unsealed log or eight decisions. Require the same probe in both phases. Cover a known catch, miss, abstention, stable edit, invalid base and unstable repeat. Reject missing, duplicated or late rows, altered target or digest and candidate data in a blinded input. Test equivalent lessons, unequal budgets, a same-base successor between rotations, an in-flight stop, provider failure after receipt, final-read failure and uncertain receipt. Require zero calls on unsupported host reads. Test reply without proof, link-only failure in both repeats and a separate failed fixture. |","new_start":282,"new_end":282},{"code":"E76","action":"R01","ids":["Z01","I01","P01","K01","T01"],"start":282,"end":284,"title":"Run the three controls and a separate approval measurement","old":"1. **Freeze the teaching limits.** Before predictions, choose one family, key, menu and teaching edit. Require positive numerical caps for total input plus output tokens, test executions, elapsed seconds and operator minutes per condition, with identical allocations. Split the prediction budget equally between two passes. Charge both conditions equally for shared controls. Count failed attempts. Use separate fresh builder and challenger sessions. The solo agent sees its first response on pass two. Give both conditions the same problem, prompts by role and total limits. Keep the predictions hidden from the other condition. Close all four rows before testing.\n2. **Produce one record per condition.** For each pass record the proposed explanation, the named test and its refuting outcome, and predicted pass or fail for every menu item on the base, isolated edit and restoration. Run every control twice on each. Require passing base and restoration and conclusive repeats. Use the same measured results for both conditions. For a hold, missing control or budget overrun, retain the attempt and stop before selecting a future case. Within each condition compare both complete prediction sets with the results. Only a sole match with a distinguishing failure and a verified controlled edit may supply an explanation, limited to that edit. If both or neither match, or the predictions are indistinguishable, use `basis=unknown` and omit the explanation. Keep equivalent lessons. Never choose an explanation by vote.\n3. **Freeze before selecting a new proposal.** Return to the identical clean base. Measure anew, use the same lesson template, review each proposed finding against the controls in its own ledger and freeze both approved IDs. No approved pair means no comparison. Only then take the next eligible unfamiliar Tree Ring proposal in that family on the frozen base. Exclude teaching edits and known replays. Record exclusions before scoring. Commit privately to the target before choices. Give all conditions the same description and menu. Only the two evidence conditions receive reviewed fields. A base change ends the round and requires fresh measurements, approval and a new plan.","change":"1. **Freeze the teaching plan.** Choose a family, key and ordered menu. Pin a clean base B and a single reviewed teaching edit E whose sole parent is B. Record both commits and trees. Verify that the trees differ by exactly the intended change. Restoration means checking out B itself, including its original tree. Give both conditions the same problem, edit, menu, role prompts and total limits. Require identical positive caps for input plus output tokens, test executions, elapsed seconds and operator minutes. Split the prediction budget equally between passes. Charge shared tests equally and count failed attempts. Use separate fresh builder and challenger sessions. The solo agent sees its first response on pass two. Keep the conditions blind to each other. For each pass save a claim, a test and refuting outcome, and a pass or fail prediction for every assertion on B, E and restored B. Close all four rows before testing.\n2. **Measure before selecting a proposal.** Run `teach` on B, E and restored B in that order. Run every assertion twice per stage with fresh fixtures. Require conclusive agreement for each pair and all passes on B and restoration. Share those results across conditions. Within each condition, compare both complete predictions with those three stages. Only a sole match with a distinguishing failure and verified edit can support a cause, limited to that edit. If both or neither match, or the predictions are indistinguishable, use `basis=unknown` and omit the explanation. Keep equivalent lessons. Never choose an explanation by vote.\n3. **Review two drafts.** While still on B, `teach` runs every assertion twice more for approval. Require two fresh passes per assertion. Use that measurement for both drafts. Keep E’s results in the control report with their own identity. E lies outside B’s history, so an operator on B cannot file E as an ancestor. Preserve any hold, missing control, failed setup or budget overrun and stop the round. The operator reviews each draft against the shared controls in its own ledger, files and explicitly approves it, then verifies and freezes both approved IDs and packets. Without the pair, stop. Only then select the next eligible unfamiliar Tree Ring proposal in that family on B. Exclude teaching edits and known replays. Record exclusions before scoring. Commit privately to the target before choices. Give all conditions the same description and menu. Only the two evidence conditions receive reviewed fields. A change to the planned base ends the round and requires fresh measurements, approval and a new plan.","new_start":296,"new_end":298},{"code":"E77","action":"R01","ids":["Z01","I01","P01"],"start":292,"end":292,"title":"Keep future measurement behind all nine decisions","old":"5. **Measure independently.** Run each menu test twice on the base and twice on the candidate, regardless of the selections. Keep both results, finish times and evidence per assertion. Finish remaining safe controls after a failure. Stop if unsafe. Keep every confirmed failure visible for safety review even if another control is unresolved. Classify the proposal under [the scoring rule](#how-to-score-a-proposal) below.","change":"5. **Measure independently.** After the operator seals all nine decisions, run `measure.py candidate`. Run each menu test twice on the base and twice on the candidate, regardless of the selections. Keep both results, finish times and evidence per assertion. Finish remaining safe controls after a failure. Stop if unsafe. Keep every confirmed failure visible for safety review even if another control is unresolved. Classify the proposal under [the scoring rule](#how-to-score-a-proposal) below.","new_start":306,"new_end":306},{"code":"E78","action":"R01","ids":["P01","K01","Z01","I01"],"start":296,"end":296,"title":"Create each draft with the measured probe and fixed key","old":"   Use this same measurement code for teaching, the reviewed baseline and the candidate. In `measure.py` produce the Finder draft through [the trial writer](../../lessons/experiments/capture.py) using the actual check digest and fixed `finder_boundaries` definition, with observation text derived from the recorded signals. [The archived draft helper](../../lessons/experiments/boundary.py) checks its original fingerprint. Leave it intact. Do not label the new test with its predecessor’s digest.","change":"   **Drafts belong to teaching.** For each condition use a fresh private ledger bound to the clean base and a new output directory. Start from the common approval measurement. Verify the key, probe, commit, tree and applicable host against the plan. The report binds the digest of `controls.json`. Preserve the actual time and signals. For the plugin, retain both hosts’ checks in the controls and use the 0.19.0 result for `plugin_0190`.\n\n   In an isolated process for each draft, copy the fixed [definition](../../lessons/experiments/boundary.py) for the planned key from `boundary.SPECS`. Set `before` and `after` from the agreed assertion results and `why` to null. Reject a pre-existing key in `capture.REGISTRY`. Temporarily register the copy there. Call [`write_trial`](../../lessons/experiments/capture.py#L140-L190) with the measured report, operator name, `previous=None` and the fixed watch list. Remove the registration in `finally`. Use the actual probe in the proof. The [archived draft helper](../../lessons/experiments/boundary.py#L193-L212) rejects a new probe. Leave it unchanged.\n\n   Verify both report → proof → draft chains. Each draft starts with `basis=unknown` and no cause. Only the operator may prepare a filing copy, cite the measured report and add a supported cause under step 2. Keep the closed drafts and proofs intact. Follow the [record and review procedure](#3-connect-a-fixed-test-to-one-reviewed-result) separately for team and solo. The measurement commands cannot file or approve advice.","new_start":310,"new_end":314},{"code":"E79","action":"R01","ids":["Z01","I01","P01","K01","T01"],"start":326,"end":327,"title":"Seal predictions and trace both lessons to the measured subjects","old":"| Before teaching | The operator closes `plan.json` with run ID, base commit and tree, family, key, check and probe identities, pinned hosts, model and script digests, ordered menu, interleaving, numerical limits, their allocation and the review rule. Include a retention schedule for reports, drafts, proofs, cases, logs, independent digests, results, exports and copies. For each class specify owner, private location, permitted readers, UTC deletion date and disposal method. Stop before collection if any entry is missing. |\n| Before testing and then before selecting a proposal | Close `predictions.jsonl` with plan digest, condition, pass number, timestamp, concise claim, test, refuting outcome, predictions and costs. Require two rows each for team and solo, with passes 1 and 2. After controls and review, close `lessons.json` with both prior digests, control report and proof digests, approved IDs, conclusive outcomes and their derivation from the controls, expected packet digests, keys, check and probe identities, host bindings and actual preparation costs. Freeze that digest before naming the proposal. |","change":"| Before predictions | Close `plan.json` with run ID, base, edit and expected restoration (full commits and trees), family, key, check, probe and dependency identities, pinned hosts, model and script digests, ordered menu, interleaving, numerical limits, allocations and review rule. Keep the plan digest and closure time independently before the first prediction. Include a retention schedule for reports, drafts, proofs, cases, logs, independent digests, results, exports and copies. For each class specify owner, private location, permitted readers, UTC deletion date and disposal method. Stop before collection if any entry is missing. |\n| Before teaching tests | Close `predictions.jsonl` with plan digest, condition, pass number, timestamp, claim, test, refuting outcome, complete predictions and costs. Require passes 1 and 2 once each for team and solo. Each timestamp must follow plan closure and precede prediction closure. The operator supplies `TEACH_SEAL` separately with the original plan and prediction digests and both closure times. |\n| Teaching measurement | `measure.py teach --plan PLAN --predictions PREDICTIONS --seal TEACH_SEAL --repo REPO --out TEACH` uses a clean disposable checkout at B with E locally available. Verify the seal, all four rows, identities, parent and trees before building. Ensure the planned base and restoration are identical. Reject candidate, case and decision arguments or data. Use trusted local tools outside the switching checkout. Build for each stage on the exact clean commit and tree. Verify both, the binary, applicable hosts and probe before and after each repeat. A mismatch stops the run. |\n| Teaching outputs | Write `TEACH/controls.json` with both input digests, key, menu, check, probe, expected and observed commits and trees, binary and host identities. For baseline, edit, restoration and approval record the stage, subject, repeat number, each assertion’s raw signals, outcome, UTC start and finish, and costs. Preserve incomplete attempts with the reason. Only a completed run may supply `report.json`, `proof.json` and `trial.json` in each of `TEACH/team/` and `TEACH/solo/`. Neither draft is an approval. |\n| Before choosing a proposal | Close `lessons.json` after both operator approvals. Bind the plan, predictions, controls and each condition’s report, proof, draft and filing digests. Record the approved IDs, expected packet digests, conclusive outcomes and their derivation from controls, keys, checks, probes, host bindings and actual preparation costs. Keep its digest independently before naming the proposal. |","new_start":344,"new_end":348},{"code":"E80","action":"R01","ids":["Z01","I01","P01"],"start":330,"end":330,"title":"Validate the private case before measuring a candidate","old":"| Measurements | `measure.py --case CASE --decisions DECISIONS --seal SEAL --base BASE --candidate TARGET --out MEASUREMENTS` takes the two checkout paths and the operator’s separate file of held digests and closure times. Resolve the other named files beside the private case. Verify the chain and all nine rows before building. Write `measurements.json` with case and log digests, start and finish times, subject and binary identities, key, check, instrument digest, host IDs, per-test signals, start and finish times, costs and outcomes for each subject and repeat. For a base retest retain the same outcome definition used at approval. Never substitute a candidate result for the base. The operator adds this digest to the held list. |","change":"| Candidate measurement | `measure.py candidate --case CASE --decisions DECISIONS --seal SEAL --base BASE --candidate TARGET --out MEASUREMENTS` takes the two checkout paths and the operator’s separate file of held digests and closure times. Resolve the other named files beside the private case. Verify the chain including the teaching outputs, both subjects and all nine sealed rows before any build in this phase. Reject teaching options. Write no drafts. Write `measurements.json` with case and log digests, start and finish times, subject and binary identities, key, check, instrument digest, host IDs, per-test signals, start and finish times, costs and outcomes for each subject and repeat. For a base retest retain the same outcome definition used at approval. Never substitute a candidate result for the base. The operator adds this digest to the held list. |","new_start":351,"new_end":351},{"code":"E81","action":"R01","ids":["Z01","I01","P01","T01"],"start":333,"end":333,"title":"State the two ordering checks separately","old":"The file arguments name the records above. Require a complete chain before each dependent step. Require all decisions to follow the private case freeze, the final decision to precede log closure, and log closure to precede measurement. Reject changes of target, digest, subject or order and missing, duplicate, late or mixed-condition rows. Never save full prompts, private dialogue or model reasoning. Keep study files separate from ledger approval. At closeout reconcile every copy to the plan, verify disposal when due and record exceptions with the owner. Test that an incomplete schedule blocks collection and that changing an external dependency with the same Git ID blocks approval until rechecked. These are operator duties in the local pilot.","change":"The file arguments name the records above. Require a complete chain before each dependent step. Start teaching tests strictly after prediction closure. Complete teaching and freeze the approved pair before choosing a proposal. Require all nine decisions to follow the private case freeze, the final decision to precede log closure, and log closure to precede all candidate-phase builds and tests. Reject changes of target, digest, subject or order and missing, duplicate, late or mixed-condition rows. Never save full prompts, private dialogue or model reasoning. Keep study files separate from ledger approval. At closeout reconcile every copy to the plan, verify disposal when due and record exceptions with the owner. Test that an incomplete schedule blocks collection and that changing an external dependency with the same Git ID blocks approval until rechecked. These are operator duties in the local pilot.","new_start":354,"new_end":354},{"code":"E82","action":"R02","ids":["D04","Z02","K02"],"start":73,"end":73,"title":"Explain why a large listing can block recovery","old":"| [Companion CLI](../../Tree-Ring-Memory/crates/tree-ring-memory-cli/src/lessons/main.rs) and [checkout checks](../../Tree-Ring-Memory/crates/tree-ring-memory-cli/src/lessons/checkout.rs) | Accept `--repo`, `--store` and, for host-dependent work, `--a0lite`. `scan` lists at most 256 series. Operator `history` lists at most 512 rows for one key. Retained markers count. An oversized request fails in full. Exact-key lookup remains available. Reserve `investigate` for the operator. `recall` returns JSON with status, context and byte count. |","change":"| [Companion CLI](../../Tree-Ring-Memory/crates/tree-ring-memory-cli/src/lessons/main.rs) and [checkout checks](../../Tree-Ring-Memory/crates/tree-ring-memory-cli/src/lessons/checkout.rs) | Accept `--repo`, `--store` and, for host-dependent work, `--a0lite`. `scan` lists at most 256 series. Operator `history` lists at most 512 rows for one key. Retained markers count. An oversized request fails in full. Exact-key lookup remains available. Today the capture script calls `scan` even for one stored key and can stop at 257 series. The [proposed runner](#3-connect-a-fixed-test-to-one-reviewed-result) reads one ID at a time with zero context. Reserve `investigate` for the operator. `recall` returns JSON with status, context and byte count. |","new_start":73,"new_end":73},{"code":"E83","action":"R02","ids":["Z02","K02","I02","D04","T03"],"start":215,"end":215,"title":"Check one key before and after measurement without receiving lesson text","old":"**Pending runner change.** The current [ordinary capture runner](../../Tree-Ring-Memory/scripts/repository_lessons/capture.py) calls `scan` even for one key with a store. At 257 series it can fail before measurement. In `capture()` use the [boundary runner’s exact lookup](../../lessons/experiments/boundary.py#L242-L248) for each requested key before measuring it, including for `--case all`. Read `Reader.read(key)` without the offline override. Pass only the matching head ID to `write_trial`, including for a withheld head or a retained marker. Use null only without a store or on an explicit `missing` result. Stop on a read error, wrong key or malformed ID. Discard returned context. Keep the transaction’s predecessor check. A competing write requires a fresh read and inspection. A stop requires the recovery sequence below. Keep the listing limits and the archived research runner unchanged.","change":"**Pending runner change.** In the [ordinary runner](../../Tree-Ring-Memory/scripts/repository_lessons/capture.py#L254-L281), remove the initial `scan`. With a store, use `Reader.run(\"recall\", \"--lesson\", key, \"--bytes\", \"0\")` immediately before each `observe` and again after it returns, before `write_trial`. Do this per key even for `--case all`. Omit `--allow-unchanged`. Do not call `history` or the default `Reader.read`. The companion can evaluate an entry internally and return metadata. The runner checks identity and status and must receive zero lesson text.\n\n**Validate each response.** Require the requested `lesson`, empty `context` and integer `used_bytes` equal to zero. Reject a Boolean byte count. For an existing head require a 64-character lowercase hexadecimal ID. Use the following [statuses](../../Tree-Ring-Memory/crates/tree-ring-memory-core/src/lessons.rs#L361-L381) only for predecessor lookup. None permits delivery.\n\n| Response at zero bytes | Identity to compare |\n|---|---|\n| `missing` | Absence. Reject any `id` field, even null. |\n| `expired`, `withdrawn`, `suspended`, `review_due`, `pending_review`, `contrast_unavailable` | Require the head or marker ID. |\n| `changed_inputs`, `different_history`, `recheck_revision`, `missing_host`, `changed_host` | Require the head ID. Check the new observation’s own prerequisites separately. |\n| `over_budget` | Require the head ID. An otherwise ready packet exceeds a zero-byte budget. |\n| Any other status, including `dirty_checkout`, `clock_conflict`, `ready` or `unchanged_inputs` | Stop. Do not guess an ID. |\n\n**Compare before drafting.** Keep only the ID or absence and status in memory for the pair. Abort on a read error, invalid response or change to either value, including a same-ID suspension. Skip measurement if the first read fails. On a later failure, discard the affected work and withhold all drafts from that run. Inspect the current head and restart in a fresh directory. Pass only the stable ID as `previous`, including a retained marker. Use null only after two missing reads or when no store was supplied. Without a store, skip both reads. For recovery use a store and follow step 4. A stable suspended ID is usable for a new measurement only after the operator confirms the stop.\n\nThe reads cannot reserve a key or prove when an external test began. Preserve the operator’s overlap rule through filing and the [transactional checks](../../Tree-Ring-Memory/crates/tree-ring-memory-sqlite/src/lessons.rs#L299-L315) on predecessor and cutoff. A conflicting write requires fresh inspection. Keep the listing limits and [archived research runner](../../lessons/experiments/boundary.py#L242-L248) unchanged.","new_start":215,"new_end":229},{"code":"E84","action":"R02","ids":["K02","T03","D04","Z02"],"start":223,"end":223,"title":"Separate a missing result from revalidation of an existing head","old":"5. **Read.** For live use, omit `--allow-unchanged` from both `scan` and `recall`. Reject `unchanged_inputs` at the reader. Limit `scan` to 256 series and operator `history` to 512 attempts per key. Reject an oversized listing in full. Continue to allow exact-key lookup. Before returning `recall`, recheck Git state and compare the ledger snapshot again. On a hold return empty `context` and zero `used_bytes`. On any command error discard the result and earlier copies.","change":"5. **Read.** For live use, omit `--allow-unchanged` from both `scan` and `recall`. Reject `unchanged_inputs` at the reader. Limit `scan` to 256 series and operator `history` to 512 attempts per key. Reject an oversized listing in full. Continue to allow exact-key lookup. For an existing head, [`recall`](../../Tree-Ring-Memory/crates/tree-ring-memory-cli/src/lessons/main.rs#L383-L408) rechecks Git state and compares a second ledger snapshot before returning. With no head the first snapshot returns `missing` immediately, without an ID, a final Git check or a second snapshot. The write transaction rejects a different first filing that lost the race. On a hold return empty `context` and zero `used_bytes`. On any command error discard the result and earlier copies.","new_start":237,"new_end":237},{"code":"E85","action":"R02","ids":["Z02","I02","D04"],"start":241,"end":241,"title":"Limit use of metadata in the runner instructions","old":"**Pending documentation edits.** In `README.md` replace “A failed replay can suspend earlier advice” with “The operator must suspend suspect advice before a risky replay. Running a check alone leaves the ledger unchanged.” In `docs/protocol/repository-lessons.md` state the approved local review rule and the independent, authenticated review requirement for shared deployment. Document how to locate the run report and check the proof, add a caution before filing, and verify external dependencies. Identify the trusted account, retention schedule and duties for copies. Show single-key recapture when a full listing fails. Require disabling delivery if a stop cannot be confirmed. Include the fresh read and discard rule from step 4. Check parent instructions, resolve every changed relative link and compare every documented command and option with the amended binary’s `--help` output, including each referenced subcommand. Leave the archived guide untouched. Even a documentation commit needs fresh evidence before live use.","change":"**Pending documentation edits.** In `README.md` replace “A failed replay can suspend earlier advice” with “The operator must suspend suspect advice before a risky replay. Running a check alone leaves the ledger unchanged.” In `docs/protocol/repository-lessons.md` state the approved local review rule and the independent, authenticated review requirement for shared deployment. Document how to locate the run report and check the proof, add a caution before filing, and verify external dependencies. Identify the trusted account, retention schedule and duties for copies. Show single-key recapture with a store when a full listing fails. In `scripts/repository_lessons/AGENTS.md` limit stored-key lookup to predecessor identification. Permit the runner to validate zero context and compare the ID and status transiently across measurement. Record only the predecessor ID in the trial. Keep lesson text, status and other lookup metadata out of run files and logs. Require disabling delivery if a stop cannot be confirmed. Include the fresh read and discard rule from step 4. Check parent instructions, resolve every changed relative link and compare every documented command and option with the amended binary’s `--help` output, including each referenced subcommand. Leave the archived guide untouched. Even a documentation commit needs fresh evidence before live use.","new_start":255,"new_end":255},{"code":"E86","action":"R02","ids":["Z02","D04","I02","K02","T03"],"start":347,"end":347,"title":"Test both listing limits and a competing first filing","old":"| Large histories | With pruned markers present, verify `scan` succeeds for 256 distinct keys and rejects 257. For one key, `history` succeeds at 512 rows and rejects 513. Require no partial list. On the amended build exercise the actual ordinary runner at both overflows. Read the exact predecessor, capture a new trial and verify a fresh approval. Test a missing key, a retained marker, an intervening write and a failed read. |","change":"| Large histories | With retained markers, verify `scan` succeeds for 256 keys and rejects 257. Verify `history` succeeds at 512 attempts for a key and rejects 513. Require no partial list. At both overflows test single-key and `--case all` capture on the amended runner. Check two zero-context reads per stored key and the correct predecessor for a ready head, hold, marker and missing key. Capture, file and approve a fresh successor. Verify a missing read returns immediately and a competing first insertion defeats a different draft. Test a changed ID, wrong key, invalid status or ID, nonempty context, bad byte count and read failure at either position. Require the runner to stop and withhold incomplete runs. |","new_start":368,"new_end":368},{"code":"E87","action":"R02","ids":["I02","Z02"],"start":349,"end":349,"title":"Exercise a suspension that preserves the ID","old":"| Durable stop | Use separate disposable stores for the [historical interruption and delayed retry](../../lessons/results/cutoff.json) at `f8b4fb6` and `3ad0746`. Keep the former as a failure control. In format 2, confirm a stop on a dirty tree, restore the checkout and reopen. Discard an overlapping run. Reject pre-stop backfill even after a fresh approval and pruning. Preserve the newer head and an unrelated eligible key. If A is the disputed source paired with B, stop B and approve a new C without A. Verify A is absent from the delivered packet. |","change":"| Durable stop | Use separate disposable stores for the [historical interruption and delayed retry](../../lessons/results/cutoff.json) at `f8b4fb6` and `3ad0746`. Keep the former as a failure control. In format 2, confirm a stop on a dirty tree, restore the checkout and reopen. Suspend between the runner’s two reads. Require the same ID, a changed status and no draft. Discard all overlapping work even if the stop falls outside the reads. After confirmation, verify a fresh measurement uses the suspended predecessor and postdates the cutoff. Reject pre-stop backfill even after a fresh approval and pruning. Preserve the newer head and an unrelated eligible key. If A is the disputed source paired with B, stop B and approve a new C without A. Verify A is absent from the delivered packet. |","new_start":370,"new_end":370}],"issues":[{"id":"P01","severity":"Blocker","action":"R01","source":"../review-fresh/implementation_readiness_report.md#L9","reviewer":"Implementation readiness","observation":"The measurement command cannot execute the teaching phase before a case and nine decisions exist.","edits":["E74","E75","E76","E77","E78","E79","E80","E81"]},{"id":"K01","severity":"Blocker","action":"R01","source":"../review-fresh/implementation_readiness_report.md#L35","reviewer":"Codebase details","observation":"The teaching phase cannot produce Finder drafts through the only command or its archived helper.","edits":["E74","E75","E76","E78","E79"]},{"id":"K02","severity":"Blocker","action":"R02","source":"../review-fresh/implementation_readiness_report.md#L39","reviewer":"Codebase details","observation":"Missing-key reads return before the second snapshot. The transaction protects the first write.","edits":["E82","E83","E84","E86"]},{"id":"Z01","severity":"Major","action":"R01","source":"../review-fresh/zoom_out_report.md#L7","reviewer":"Architecture","observation":"The only measurement command needs the future candidate and decisions before teaching can start.","edits":["E73","E74","E75","E76","E77","E78","E79","E80","E81"]},{"id":"I01","severity":"Major","action":"R01","source":"../review-fresh/zoom_out_report.md#L25","reviewer":"Inventive Catalyst","observation":"Sharing the test code creates a cycle if both uses require the same nine decisions.","edits":["E73","E74","E75","E76","E77","E78","E79","E80","E81"]},{"id":"T01","severity":"Major","action":"R01","source":"../review-fresh/implementation_readiness_report.md#L61","reviewer":"Plan style","observation":"The plan omits the identity of the teaching edit to which both conditions commit their predictions.","edits":["E73","E75","E76","E79","E81"]},{"id":"Z02","severity":"Major","action":"R02","source":"../review-fresh/zoom_out_report.md#L13","reviewer":"Architecture","observation":"A full ready packet can enter the capture process during a predecessor ID lookup.","edits":["E82","E83","E84","E85","E86","E87"]},{"id":"I02","severity":"Nit","action":"R02","source":"../review-fresh/zoom_out_report.md#L31","reviewer":"Inventive Catalyst","observation":"A stop during measurement can preserve the ID and precede the runner’s timestamp.","edits":["E83","E85","E86","E87"]},{"id":"D04","severity":"Nit","action":"R02","source":"../review-fresh/critic_report.md#L23","reviewer":"Design","observation":"The feature omits how the current listing limit can interrupt recovery.","edits":["E82","E83","E84","E85","E86"]},{"id":"T03","severity":"Nit","action":"R02","source":"../review-fresh/implementation_readiness_report.md#L69","reviewer":"Plan style","observation":"The current recall path returns missing immediately without a second snapshot check.","edits":["E83","E84","E86"]}],"name":"2026-12-21-tree-ring-repository-lessons-design.md"}</script>
+<script>(()=>{
+"use strict";
+const q=s=>document.querySelector(s), nodes=s=>[...document.querySelectorAll(s)];
+const {actions,edits,issues,name}=JSON.parse(q("#records").textContent);
+const elem=(tag,text,cl)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cl)e.className=cl;return e};
+const link=(path,label)=>{let e=elem("a",label);e.setAttribute("href",path);return e};
+const press=(btn,bool)=>btn.setAttribute("aria-pressed",String(bool));
+function rich(el,raw){
+ raw.split(String.fromCharCode(96)).forEach((v,i)=>{
+  if(i%2)el.append(elem("code",v));
+  else v.split("**").forEach((s,j)=>el.append(j%2?elem("strong",s):document.createTextNode(s)));
+ });
+}
+function read(el,raw){
+ el.replaceChildren();
+ if(mode==="raw"){el.append(elem("pre",raw));return}
+ for(const line of raw.split("\n")){
+  let s=line.trim().replace(/\[([^\]]+)\]\([^\)]+\)/g,"$1");
+  if(!s||/^\|[-:| ]+\|$/.test(s))continue;
+  if(s.startsWith("|"))s=s.slice(1,-1).split("|").map(x=>x.trim()).join("  ·  ");
+  const p=elem("p");rich(p,s);el.append(p);
+ }
+}
+const shortTitles=["Edit identity","Shared checks","Build guard","Review steps","Nine decisions","Draft writer","Controls","Candidate","Timing","Listing limits","Two reads","Missing key","Metadata","Large ledgers","Stop test"];
+const tiny=window.matchMedia("(max-width: 900px)");
+function optionTitle(e){return e.code+" · "+(tiny.matches?shortTitles[edits.indexOf(e)]:e.title)}
+let mode="read",selected,section="R01",list=[],index=0;
+function stage(i){
+ const a=actions[section], item=a.stages[i];
+ nodes("#stages button").forEach((b,j)=>press(b,i===j));
+ const caption=q("#stage-caption");
+ caption.replaceChildren();
+ rich(caption,item[2]+" ");
+ caption.append(link(a.data,"View results →"));
+}
+function drawAction(action,idx=0){
+ section=action;
+ const a=actions[action];
+ nodes("[data-action]").forEach(b=>press(b,b.dataset.action===action));
+ q("#problem").textContent=a.problem;
+ q("#explain").textContent=a.explain;
+ q("#labname").textContent=a.name;
+ q("#stages").replaceChildren();
+ a.stages.forEach(([title,outcome,_,warn],i)=>{
+  const b=elem("button",null,warn?"issue":"");b.type="button";
+  b.append(elem("b",title),elem("span",outcome));
+  b.addEventListener("click",()=>stage(i));q("#stages").append(b);
+ });
+ stage(1);
+ q("#limit").textContent=a.limit;
+ q("#findings").replaceChildren();
+ list=edits.filter(e=>e.action===action);
+ for(const f of issues.filter(f=>f.action===action)){
+  const row=elem("div"), detail=elem("div"), text=elem("p"), refs=elem("div",null,"refs");
+  text.textContent=f.observation;detail.append(text);
+  const origin=link(f.source,f.reviewer+" →");refs.append(origin);
+  for(const id of f.edits){
+   const b=elem("button",id);b.type="button";b.dataset.ref=id;
+   b.setAttribute("aria-label","Show edit "+id+" for "+f.id);
+   b.addEventListener("click",()=>{
+    drawEdit(list.findIndex(x=>x.code===id));
+    q("#selector").focus({preventScroll:true});q("#edits").scrollIntoView();
+   });
+   refs.append(b);
+  }
+  detail.append(refs);
+  row.append(elem("strong",f.id+" · "+f.severity,f.severity),detail);
+  q("#findings").append(row);
+ }
+ q("#selector").replaceChildren();
+ list.forEach(e=>q("#selector").add(new Option(optionTitle(e),e.code)));
+ drawEdit(idx);
+}
+function position(s,e){return "L"+s+(s===e?"":"–"+e)}
+function target(path,s,e){return link(path+"#L"+s+(s===e?"":"-L"+e),position(s,e)+" →")}
+function drawEdit(i){
+ index=i;
+ const e=list[i];selected=e.code;
+ q("#selector").value=e.code;
+ q("#back").disabled=i===0;q("#forward").disabled=i+1===list.length;
+ q("#meta").replaceChildren(link("goldfish_review_report.md#"+e.code.toLowerCase(),e.code+" →"),
+  "  ·  "+(i+1)+" of "+list.length+"  ·  "+e.ids.join("  ·  "));
+ if(tiny.matches)q("#meta").append(elem("p",e.title));
+ q("#old-target").replaceChildren(target("../review-evidence/after-minor/"+name,e.start,e.end));
+ q("#new-target").replaceChildren(target("../review-evidence/after-r02/"+name,e.new_start,e.new_end));
+ read(q("#old-text"),e.old);read(q("#new-text"),e.change);
+}
+q("#selector").addEventListener("change",e=>drawEdit(e.target.selectedIndex));
+q("#back").addEventListener("click",()=>drawEdit(index-1));
+q("#forward").addEventListener("click",()=>drawEdit(index+1));
+nodes("[data-action]").forEach(b=>b.addEventListener("click",()=>drawAction(b.dataset.action)));
+nodes("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
+ mode=b.dataset.mode;nodes("[data-mode]").forEach(t=>press(t,t===b));drawEdit(index);
+}));
+tiny.addEventListener("change",()=>{
+  list.forEach((e,i)=>q("#selector").options[i].textContent=optionTitle(e));drawEdit(index);
+});
+const fromURL=edits.find(e=>e.code===location.hash.slice(1).toUpperCase());
+if(fromURL){
+ drawAction(fromURL.action,edits.filter(e=>e.action===fromURL.action).findIndex(e=>e.code===fromURL.code));
+ q("#edits").scrollIntoView();
+}else drawAction("R01");
+})();</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{
+  "archived": {
+    "choices": 54,
+    "order": [
+      "none",
+      "prior",
+      "revised"
+    ],
+    "catches_of_18": [
+      5,
+      4,
+      5
+    ],
+    "proposal_catches_of_6": [
+      0,
+      0,
+      0
+    ],
+    "revised_vs_none": {
+      "changed_selections": 6,
+      "rotation_gains_losses": [
+        2,
+        2
+      ],
+      "proposal_gains_losses": [
+        0,
+        0
+      ]
+    }
+  },
+  "rule_examples": {
+    "synthetic_vectors": 2401,
+    "detector_sets": 7,
+    "example": {
+      "menu": [
+        "implicit",
+        "explicit",
+        "decoy"
+      ],
+      "rotated_letters": "AAB",
+      "decoded": [
+        "implicit",
+        "explicit",
+        "implicit"
+      ],
+      "failures": [
+        "explicit",
+        "implicit"
+      ],
+      "catch": true
+    }
+  },
+  "evidence": {
+    "routed_of_40": [
+      29,
+      21,
+      27
+    ],
+    "answered_of_96": [
+      57,
+      76,
+      80
+    ],
+    "field_correct_wrong_abstained": [
+      22,
+      3,
+      11
+    ],
+    "historical_file_host_rule": {
+      "comparisons": 120,
+      "changed": 9,
+      "stale_reuse": 0,
+      "paused_changes": 9,
+      "paused_stable": 44,
+      "reused_stable": 67
+    },
+    "at_twenty_rechecks": {
+      "eventually_of_eight": 5,
+      "same_revision_means": {
+        "immediate": 2.42,
+        "periodic": 1.78,
+        "triggered": 3.86
+      }
+    }
+  }
+}

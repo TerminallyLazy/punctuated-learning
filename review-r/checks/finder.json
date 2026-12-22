@@ -1,0 +1,25 @@
+{
+  "scope": "passing base and draft registration only",
+  "base": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+  "probe": "5e233e9ee30b3825f38bb574cf79f45c3a4f9671f183418c20faee3cca99de47",
+  "archive_probe": "d19a42b59909fc90d9bacb7bad98575d7296e3d922ab0a6a9617d1367faac396",
+  "signals": [
+    {
+      "status": "active_metadata_unchanged",
+      "startup": "active_metadata_unchanged",
+      "link": "exit_2_storage_refusal"
+    },
+    {
+      "status": "active_metadata_unchanged",
+      "startup": "active_metadata_unchanged",
+      "link": "exit_2_storage_refusal"
+    }
+  ],
+  "distinct_homes": 6,
+  "archived_writer_guard": "rejected new probe",
+  "verified_drafts": [
+    "team",
+    "solo"
+  ],
+  "temporary_definition_removed_on_success_and_error": true
+}

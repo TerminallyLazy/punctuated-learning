@@ -1,0 +1,16 @@
+Edit,Action,Findings,Before first,Before last,Applied first,Applied last,Change
+E73,R01,Z01 I01 T01,128,129,128,129,Identify the teaching edit before anyone predicts
+E74,R01,Z01 I01 P01 K01,266,266,280,280,Use two commands with one set of assertions
+E75,R01,Z01 I01 P01 K01 T01,268,268,282,282,Prove that a malformed request cannot start a build
+E76,R01,Z01 I01 P01 K01 T01,282,284,296,298,Run the three controls and a separate approval measurement
+E77,R01,Z01 I01 P01,292,292,306,306,Keep future measurement behind all nine decisions
+E78,R01,P01 K01 Z01 I01,296,296,310,314,Create each draft with the measured probe and fixed key
+E79,R01,Z01 I01 P01 K01 T01,326,327,344,348,Seal predictions and trace both lessons to the measured subjects
+E80,R01,Z01 I01 P01,330,330,351,351,Validate the private case before measuring a candidate
+E81,R01,Z01 I01 P01 T01,333,333,354,354,State the two ordering checks separately
+E82,R02,D04 Z02 K02,73,73,73,73,Explain why a large listing can block recovery
+E83,R02,Z02 K02 I02 D04 T03,215,215,215,229,Check one key before and after measurement without receiving lesson text
+E84,R02,K02 T03 D04 Z02,223,223,237,237,Separate a missing result from revalidation of an existing head
+E85,R02,Z02 I02 D04,241,241,255,255,Limit use of metadata in the runner instructions
+E86,R02,Z02 D04 I02 K02 T03,347,347,368,368,Test both listing limits and a competing first filing
+E87,R02,I02 Z02,349,349,370,370,Exercise a suspension that preserves the ID

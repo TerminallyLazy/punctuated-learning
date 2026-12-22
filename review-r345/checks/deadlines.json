@@ -1,0 +1,52 @@
+{
+  "scope": "real ledger, synthetic observations, separate operator-rule model",
+  "companion": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+  "identical_retry_preserved_id_and_dates": true,
+  "eligible_rewording_retained_both_deadlines": true,
+  "original_window_required": true,
+  "missing_first_record": "unverified",
+  "synthetic_clock": [
+    "within_original_window",
+    "review_due",
+    "review_due",
+    "expired"
+  ],
+  "negative_controls": [
+    {
+      "age_days": 31,
+      "initial": [
+        30,
+        90
+      ],
+      "requested": [
+        60,
+        90
+      ],
+      "pruned": false,
+      "policy_refusal": "review_due",
+      "proof_unchanged": true,
+      "actual_after_policy_bypass_and_approval": "ready",
+      "same_id_retry_after_stop": "suspended",
+      "old_successor_after_stop": "rejected",
+      "fresh_measurement_after_review": "ready"
+    },
+    {
+      "age_days": 4,
+      "initial": [
+        1,
+        2
+      ],
+      "requested": [
+        30,
+        90
+      ],
+      "pruned": true,
+      "policy_refusal": "expired",
+      "proof_unchanged": true,
+      "actual_after_policy_bypass_and_approval": "ready",
+      "same_id_retry_after_stop": "suspended",
+      "old_successor_after_stop": "rejected",
+      "fresh_measurement_after_review": "ready"
+    }
+  ]
+}

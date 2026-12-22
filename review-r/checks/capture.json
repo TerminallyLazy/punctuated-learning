@@ -1,0 +1,55 @@
+{
+  "real": {
+    "scope": "review loop with real ordinary checks, not amended capture.py",
+    "base": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+    "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+    "companion": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+    "cli": "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+    "scan": {
+      "accepted": 256,
+      "rejected": 257
+    },
+    "history": {
+      "accepted": 512,
+      "rejected": 513
+    },
+    "ordinary_checks": [
+      "continuity",
+      "local_root",
+      "owner_edit",
+      "same_name",
+      "absent_root",
+      "finder",
+      "host",
+      "inferred_project"
+    ],
+    "scripted_host_turns": 1,
+    "lookups_in_eight_checks": 16,
+    "total_context_bytes": 0,
+    "marker_used": true,
+    "approved_after_overflow": true,
+    "ready_zero_budget": "over_budget",
+    "stale_first_write": "rejected",
+    "same_id_stop": "discarded before draft",
+    "measured_after_confirmed_stop": true,
+    "suspended_predecessor_used": true,
+    "successor_after_stop": [
+      "pending_review",
+      "ready"
+    ],
+    "missing_to_present": "discarded before draft",
+    "withdrawal": "discarded before draft",
+    "stable_suspended_id_preserved": true,
+    "stable_withdrawal_id_preserved": true
+  },
+  "simulated": {
+    "malformed_inputs": 17,
+    "positions_per_input": 2,
+    "read_errors": 2,
+    "later_failure": [
+      "test finder",
+      "draft finder"
+    ],
+    "offline_previous": null
+  }
+}

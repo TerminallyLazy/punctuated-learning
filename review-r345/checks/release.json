@@ -1,0 +1,63 @@
+{
+  "scope": "two real ledgers, synthetic records, simulated dispatch, no model",
+  "companion": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+  "same_original_facts": true,
+  "raw_replacement": "ready without contrast",
+  "baseline": {
+    "status": "selected",
+    "reads": 3,
+    "simulated_receipts": 1,
+    "exposed_fact_bytes": 276,
+    "release": true,
+    "test": "fixture"
+  },
+  "wrong_earlier_id": {
+    "status": "withheld",
+    "reads": 1,
+    "simulated_receipts": 0,
+    "exposed_fact_bytes": 0,
+    "release": false,
+    "test": null
+  },
+  "changed_shared_facts": {
+    "status": "withheld",
+    "reads": 1,
+    "simulated_receipts": 0,
+    "exposed_fact_bytes": 0,
+    "release": false,
+    "test": null
+  },
+  "replacement_before_dispatch": {
+    "status": "withheld",
+    "reads": 2,
+    "simulated_receipts": 0,
+    "exposed_fact_bytes": 0,
+    "release": false,
+    "test": null
+  },
+  "replacement_between_turns": {
+    "status": "withheld",
+    "reads": 1,
+    "simulated_receipts": 0,
+    "exposed_fact_bytes": 0,
+    "release": false,
+    "test": null
+  },
+  "replacement_after_dispatch": {
+    "status": "suppressed",
+    "reads": 3,
+    "simulated_receipts": 1,
+    "exposed_fact_bytes": 276,
+    "release": false,
+    "test": null
+  },
+  "no_record": {
+    "status": "no_record_control",
+    "reads": 0,
+    "simulated_receipts": 0,
+    "exposed_fact_bytes": 0,
+    "release": false,
+    "test": null
+  },
+  "model_calls": 0
+}

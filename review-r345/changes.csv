@@ -1,0 +1,31 @@
+Edit,Action,Findings,Before first,Before last,Applied first,Applied last,Change
+E88,R03,D01 C03,31,32,31,32,State when to block advice and when other keys may resume
+E89,R03,D01 F05,103,103,105,107,Put the dependency decision beside the readiness check
+E90,R03,C03 D01,109,109,113,113,Pause readers before a suspect change
+E91,R03,D01 F05,115,115,119,119,Move the Git warning into the live-use decision
+E92,R03,D01 C03,126,126,130,130,Apply containment to changes in the checks themselves
+E93,R03,C03 D01,195,195,201,201,Keep the operator pause independent of the ledger write
+E94,R03,C03 D01 F05,236,236,245,251,"Define who stops readers, how to confirm and how to reopen"
+E95,R03,C03 D01,255,255,270,270,Document the fallback when a single key cannot be isolated
+E96,R03,C03 D01 F05,369,369,403,404,"Test external changes, failed suspension and restart"
+E97,R04,D02,87,87,87,87,Distinguish a retry from a different trial using the same proof
+E98,R04,D02,92,92,92,94,Fix both deadlines at measurement time
+E99,R04,D02,97,98,99,100,Retain the original schedule with the measurement evidence
+E100,R04,D02,196,196,202,203,Name the boundary of storage enforcement
+E101,R04,D02,234,235,241,244,"Compare the first schedule before filing, approving and releasing"
+E102,R04,D02,367,367,400,401,"Rehearse due, expired and pruned observations separately"
+E103,R05,C01,88,88,88,88,Separate ordinary recall from the study’s required comparison
+E104,R05,C01,129,130,133,136,Make a failed check visible when no cause is supported
+E105,R05,C01,279,280,294,295,Assign validation to the reader and draft preparation to teaching
+E106,R05,C01,282,282,297,297,Test compulsory evidence and time-specific results
+E107,R05,C01,292,292,307,309,Match the failed assertion to the actual evidence key
+E108,R05,C01,297,298,314,315,Keep the four measurements and review the same failure twice
+E109,R05,C01,299,299,316,320,Fix the complete evidence shown to a new reader
+E110,R05,C01,301,301,322,324,Withhold the whole selection when either source is lost
+E111,R05,C01,310,310,333,335,Stage the edit on its own revision and reserve the fresh base for review
+E112,R05,C01,312,312,337,337,Preserve the measured assertion IDs in the verbatim observations
+E113,R05,C01,314,314,339,339,Keep all draft chains separate from operator approval
+E114,R05,C01,315,315,340,348,"File E at its own revision, approve only B and scope factual recall"
+E115,R05,C01,344,344,377,377,Declare the evidence rule before either condition predicts
+E116,R05,C01,347,348,380,381,Freeze both source chains and the shared factual fields
+E117,R05,C01,373,373,408,409,"Exercise unknown causes, period selection and lost comparisons"

@@ -1,0 +1,60 @@
+{
+  "companion": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+  "capture_source": "5dba8cbb2d3da8122cf909bc35701b7f84c6acff97b0a6b156e67f3df960237a",
+  "default_ready_read_contains_guidance": true,
+  "competing_first_insert": "stale draft rejected at record",
+  "zero_budget_changes_approval": false,
+  "suspension_changes_id": false,
+  "withdrawal_changes_id": true,
+  "zero_budget_reads": [
+    {
+      "case": "absent",
+      "status": "missing",
+      "id_present": false,
+      "context_bytes": 0,
+      "stop_visible": false
+    },
+    {
+      "case": "awaiting approval",
+      "status": "pending_review",
+      "id_present": true,
+      "context_bytes": 0,
+      "stop_visible": false
+    },
+    {
+      "case": "approved",
+      "status": "over_budget",
+      "id_present": true,
+      "context_bytes": 0,
+      "stop_visible": false
+    },
+    {
+      "case": "stop between reads",
+      "status": "suspended",
+      "id_present": true,
+      "context_bytes": 0,
+      "stop_visible": true
+    },
+    {
+      "case": "withdrawal marker",
+      "status": "withdrawn",
+      "id_present": true,
+      "context_bytes": 0,
+      "stop_visible": false
+    },
+    {
+      "case": "expired",
+      "status": "expired",
+      "id_present": true,
+      "context_bytes": 0,
+      "stop_visible": false
+    },
+    {
+      "case": "after prune",
+      "status": "expired",
+      "id_present": true,
+      "context_bytes": 0,
+      "stop_visible": false
+    }
+  ]
+}

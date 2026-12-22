@@ -1,0 +1,10 @@
+{
+  "scan_succeeded": 256,
+  "scan_rejected": 257,
+  "history_succeeded": 512,
+  "history_rejected": 513,
+  "expired_bodies_removed": 768,
+  "stale_predecessor": "rejected",
+  "exact_key_after_overflow": "ready",
+  "ordinary_runner": "unchanged"
+}
