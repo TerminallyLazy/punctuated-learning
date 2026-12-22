@@ -7,8 +7,9 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "downloads/punctuated.zip"
+SUMS = OUT.with_name("SHA256SUMS")
 MODULES = ("__init__", "__main__", "cli", "contracts", "demo", "journal", "learning",
-           "mcp", "memory", "notes", "pilot", "verification", "worker")
+           "live", "loop", "mcp", "memory", "notes", "pilot", "verification", "worker")
 INPUTS = [
     *(f"punctuated/{name}.py" for name in MODULES),
     "punctuated/samples/antt.json", "punctuated/samples/tree_ring.json",
@@ -42,12 +43,16 @@ def main():
     parser.add_argument("--check", action="store_true", help="Fail if the ZIP differs from current sources")
     args = parser.parse_args()
     data = build()
+    checksum = f"{sha256(data).hexdigest()}  {OUT.name}\n"
     if args.check:
         if not OUT.is_file() or OUT.read_bytes() != data:
             raise SystemExit("Stale portable ZIP. Run python3 tools/portable.py and check the changes.")
+        if not SUMS.is_file() or SUMS.read_text() != checksum:
+            raise SystemExit("Stale checksum. Run python3 tools/portable.py and check the changes.")
     else:
         OUT.parent.mkdir(exist_ok=True)
         OUT.write_bytes(data)
+        SUMS.write_text(checksum)
     print(f"{sha256(data).hexdigest()}  {OUT.relative_to(ROOT)}")
 
 

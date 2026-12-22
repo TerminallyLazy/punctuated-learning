@@ -311,14 +311,23 @@ class Pilot:
             return dict(id=name, picked=item["pick"], worked=learning.caught(item, item["pick"]),
                         opportunities=opportunity, proof=proof, due=due)
 
-    def classroom(self):
-        """Expose task cards only at a trigger. Exclude outcomes, choices and explanations."""
+    def classroom(self, *, when_ready=False):
+        """Return blinded tasks. For automatic teaching, wait for a viable comparison."""
         with self.store.open(self.clock) as tx:
             v = View(tx)
             v.ready()
             rows = v.rows()
-            require(not v.pending and not v.unclosed() and learning.opportunity(v.cfg, rows),
-                    "No open teaching opportunity")
+            options = learning.opportunity(v.cfg, rows)
+            available = not v.pending and not v.unclosed() and options
+            if when_ready:
+                # Don't spend a teaching turn until there is an old success to protect,
+                # a possible non-regressing rule, and no prior votes on these cards.
+                if (not available or any(r["votes"] for r in rows)
+                        or not any(learning.caught(r, r["pick"]) for r in rows)
+                        or not learning.propose(v.cfg, v.rules, rows, options)):
+                    return None
+                require(len(v.rules) < 32, "Review and consolidate this local policy")
+            require(available, "No open teaching opportunity")
             return dict(version=v.active, description=v.cfg["description"], actions=v.cfg["actions"],
                         tasks=[r["task"] for r in rows])
 

@@ -15,6 +15,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(HERE.parent.parent))
 from examples.coding.junit import evaluate
 from punctuated.contracts import file_hash, read_json, require, sha
+from punctuated.loop import LearningLoop
 from punctuated.pilot import Pilot
 
 # Only these source literals reach the test process. A task, note or model cannot supply code.
@@ -123,8 +124,18 @@ def run(*, runner=sys.executable, cold=False, teacher=None):
         measured = measure(pilot, root / "discovery", CHANGES[:4], runner, receipts)
         require(pilot.status()["phase"] == "burst", "Expected a repeatable miss")
         cards = pilot.classroom()
-        session = teacher.teach(cards) if teacher is not None else None
-        plan = pilot.freeze(session)
+        session = None
+        if teacher is None:
+            plan = pilot.freeze()
+        else:
+            def teach(deck):
+                nonlocal session
+                require(cards == deck, "Changed teaching inputs")
+                session = teacher.teach(deck)
+                return session
+
+            plan = LearningLoop(pilot, teach).advance()
+            require(plan, "No viable team learning opportunity")
         measured.update(measure(pilot, root / "validation", CHANGES[4:], runner, receipts))
         require(pilot.status()["active"] == initial, "Shadow policy escaped")
         review = pilot.review(plan["candidate"])

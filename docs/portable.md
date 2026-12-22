@@ -5,10 +5,11 @@
 Use Python 3.11 or newer on Linux or macOS. The ZIP contains plain Python, two recorded exercises, a walkthrough and examples. The first command runs a disposable rehearsal. It needs no Git installation, package installer, network, model or API key. You can inspect the files before running any code.
 
 ~~~sh
+python3 punctuated.zip live
 python3 punctuated.zip demo
 ~~~
 
-The worker tries an existing action, learns from measured mistakes, compares the new rule with the old one, restarts and rolls back. The default demo replays saved classroom answers and proof evidence. It cannot approve changes in your own pilot.
+The `live` command measures two parsers and uses fixed teaching proposals. It has no access to an existing pilot. The worker tries an existing action, learns from measured mistakes, compares the new rule with the old one, restarts and rolls back. The default demo replays saved classroom answers and proof evidence. It cannot approve changes in your own pilot.
 
 ## Start with a problem
 
@@ -52,5 +53,9 @@ The extracted ZIP includes a [coding exercise](https://github.com/TerminallyLazy
 Use `python3 punctuated.zip --state "$STATE" mcp` for the read-only interface. Set absolute paths in the client's configuration. See [coding agents and JUnit](https://github.com/TerminallyLazy/punctuated-learning/blob/main/docs/coding-agents.md) for the operator workflow. Keep state outside the agent's write permissions. A single trusted local operator makes release decisions. Shared deployment needs independent authenticated review and is outside this pilot.
 
 ## Check the archive
+
+Download [SHA256SUMS](https://raw.githubusercontent.com/TerminallyLazy/punctuated-learning/main/downloads/SHA256SUMS) alongside the ZIP. On Linux use `sha256sum -c SHA256SUMS` in that directory. On macOS use `shasum -a 256 -c SHA256SUMS`. This checks for a mismatch with the published file.
+
+For a persistent team, see [the operator guide](https://github.com/TerminallyLazy/punctuated-learning/blob/main/docs/team-learning.md).
 
 From the full project sources, run `python3 tools/portable.py --check` to compare the entire ZIP with its allowlisted inputs, byte for byte. The ZIP excludes models, credentials, SQLite files, private notes, build tools, Git history and the research archive. Changing the runtime source changes its identity. Keep the version you used for a pilot until you have reviewed any upgrade.

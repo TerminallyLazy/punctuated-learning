@@ -1,5 +1,6 @@
 """Build one self-contained, keyboard-readable field notebook from the public runs."""
 from html import escape as h
+import argparse
 from pathlib import Path
 import sys
 
@@ -135,4 +136,11 @@ def build():
 
 
 if __name__ == "__main__":
-    (ROOT / "docs/learning-lab.html").write_text(build(), encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Check that the page matches the examples")
+    path = ROOT / "docs/learning-lab.html"
+    if parser.parse_args().check:
+        if not path.is_file() or path.read_text(encoding="utf-8") != build():
+            raise SystemExit("Stale walkthrough. Run python3 tools/field_notes.py.")
+    else:
+        path.write_text(build(), encoding="utf-8")

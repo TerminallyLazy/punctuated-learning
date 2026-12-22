@@ -37,6 +37,17 @@ class Portable(unittest.TestCase):
             trace = json.loads(run(app, "demo", "--json").stdout)
             self.assertEqual([x["name"] for x in trace], ["tree_ring", "antt"])
             self.assertTrue(all(x["rollback"] for x in trace))
+            live = json.loads(run(app, "live", "--json").stdout)
+            self.assertEqual(live["training_successes"], [True, False, False, False])
+            self.assertEqual(live["teaching_rounds"], 1)
+            self.assertEqual(live["teachers"], ["challenger"])
+            self.assertEqual(live["comparison"]["candidate"]["correct"], 3)
+            self.assertEqual(live["after"], ["Nevada, US", "9"])
+            self.assertTrue(live["shadow_kept_parent"] and live["rollback"])
+            self.assertFalse(live["drift"]["dispatched"])
+            self.assertEqual(live["after_rollback"], "withheld")
+            with self.assertRaises(subprocess.CalledProcessError):
+                run(app, "--state", work / "external", "live")
             self.assertEqual(list(work.iterdir()), [app])
             state = work / "private"
             run(app, "--state", state, "init")

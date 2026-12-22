@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 from punctuated.contracts import file_hash, fingerprint, require
 from punctuated.pilot import Pilot
 
-ADAPTER = ROOT / "lessons/experiments/isolated.py"
+ADAPTER = ROOT / "evidence/lessons/experiments/isolated.py"
 PIN = "e9339242552f8ecc176ea01f71deddcd86a857aecbd1ca10157e8464e014e2f2"
 require(__debug__ and file_hash(ADAPTER) == PIN, "Use the reviewed a0lite adapter without -O")
 sys.path.insert(0, str(ADAPTER.parent))

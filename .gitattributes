@@ -3,3 +3,7 @@
 *.pdf binary
 *.bundle binary
 *.zip binary
+
+# Keep research snapshots and generated viewers out of the runtime language mix.
+evidence/** linguist-vendored
+docs/learning-lab.html linguist-generated

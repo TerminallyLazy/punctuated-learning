@@ -1,4 +1,8 @@
-# Punctuated Learning research archive
+# Research and evidence
+
+[Back to the agent](../README.md) · [Run the experiments](../docs/reproduce.md) · [Downloadable research packets](archives/README.md)
+
+The files in this directory keep their original relative paths so each historical verification script can still find its inputs. For commands in older research notes, treat this directory as the research root. Use the project root for the current guides and `tools/verify.py`. The executable agent is in [`punctuated/`](../punctuated/).
 
 **When the code changes, which team lessons can an agent still use?**
 
@@ -10,7 +14,7 @@ The useful memory includes the failed attempt, the competing explanations, the t
 
 ## Can the team run the transfer study?
 
-**The local pilot runs. The study on unfamiliar tasks is on hold.** The [runnable demo](README.md#try-it) improved on its previous choices in controlled examples. A solo learner and a learner using only feedback did just as well. We still need to test when a teammate adds value.
+**The local pilot runs. The study on unfamiliar tasks is on hold.** The [runnable demo](../README.md#try-it) improved on its previous choices in controlled examples. A solo learner and a learner using only feedback did just as well. We still need to test when a teammate adds value.
 
 The [complete review](review-complete/README.md) grouped 53 findings into 21 actions. The author [accepted G01–G03](review-g01-g03/goldfish_review_report.md) on 22 December 2026. The 30 edits close nine findings and all three design blockers. They explain how to verify the teaching change, keep the two conditions’ costs separate and confirm a durable stop when advice is withdrawn. The [Rust prototype](review-g01-g03/checks/README.md) ran in an isolated copy. The shipped companion still uses the original code.
 
@@ -30,7 +34,7 @@ From a clone on Linux with Git and Python 3.12, run the following commands. They
 ~~~sh
 git clone https://github.com/TerminallyLazy/punctuated-learning.git
 cd punctuated-learning
-python3 -B lessons/rehearse.py
+python3 -B evidence/lessons/rehearse.py
 python3 -B tools/verify.py
 ~~~
 

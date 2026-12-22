@@ -23,9 +23,9 @@ def measurements(name):
     if name == "tree_ring":
         require(report["runner"] == file_hash(folder / "measure.py") and
                 report["tasks"] == file_hash(folder / "tasks.json") and
-                report["probe"] == file_hash(HERE.parent / "lessons/experiments/selection_oracle.py"),
+                report["probe"] == file_hash(HERE.parent / "evidence/lessons/experiments/selection_oracle.py"),
                 "Writer instrument changed")
-        src = (HERE.parent / "Tree-Ring-Memory" / writer.MAIN).read_text()
+        src = (HERE.parent / "evidence/Tree-Ring-Memory" / writer.MAIN).read_text()
         require(report["tree"] == writer.TREE and
                 all(not any(writer.outcomes(report[x]).values()) and
                     report[x]["input_sha256"] == sha(src.encode()) for x in ("base", "restoration")),

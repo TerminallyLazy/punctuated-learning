@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Offline checks for the research archive. Use a clean Git clone with Python 3.12."""
+"""Verify the agent, the downloadable application and the optional evidence archive."""
+import argparse
 from hashlib import sha256
 from pathlib import Path
 import shutil
@@ -7,7 +8,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-ROOT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[1]
+ROOT = PROJECT / "evidence"
 SOURCE = "Tree-Ring-Memory"
 TREE = "e17ed7295ea9b7eb60be4dcf2ab58bfc8e836527"
 
@@ -44,9 +46,18 @@ def run(path, *args):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pilot-only", action="store_true", help="Skip the historical archive checks")
+    args = parser.parse_args()
     require(__debug__ and not sys.flags.optimize, "Use Python with assertions enabled.")
-    require((ROOT / ".git").exists(), "Use a Git clone to verify the original source tree.")
-    require(git("rev-parse", f"HEAD:{SOURCE}") == TREE, "Unexpected Tree Ring Git tree.")
+    for command in (["tools/portable.py", "--check"], ["tools/field_notes.py", "--check"],
+                    ["-m", "unittest", "discover", "-s", "tests", "-v"]):
+        subprocess.run([sys.executable, "-B", *command], cwd=PROJECT, check=True)
+    print("Agent tests, walkthrough and portable application passed.", flush=True)
+    if args.pilot_only:
+        return
+    require((PROJECT / ".git").exists(), "Use a Git clone to verify the original source tree.")
+    require(git("rev-parse", f"HEAD:./{SOURCE}") == TREE, "Unexpected Tree Ring Git tree.")
     require(not git("status", "--porcelain", "--untracked-files=all", "--", SOURCE),
             "Source checkout differs from the measured Tree Ring snapshot.")
     print(f"Verified the Tree Ring source tree {TREE}", flush=True)

@@ -57,6 +57,8 @@ Use only signals observable **before** knowing the answer. A case label like `cs
 
 ## 3. Teach only at a burst
 
+For an operator-controlled Python stream, [let the loop detect opportunities](team-learning.md). The steps below show the individual commands.
+
 Run more distinct tasks. Give the learner at least one case its parent handled correctly. At the trigger use one of the following paths.
 
 - **Feedback only.** Run `python3 -m punctuated --state "$STATE" freeze`.
@@ -106,7 +108,7 @@ result = worker.run(
 
 ## Memory and retirement
 
-- `recall QUERY --budget 1800` ranks task summaries, signals and explanations with configured synonyms. The optional `--encoder DIR` adds [local MiniLM similarity](../lessons/REPRODUCE.md). Results contain whole observations only. No evidence fits if the best item would be truncated. The output identifies the measured subject, version, first action, successful and failed options and the operator's explanation. The explanation can be a hypothesis.
+- `recall QUERY --budget 1800` ranks task summaries, signals and explanations with configured synonyms. The optional `--encoder DIR` adds [local MiniLM similarity](../evidence/lessons/REPRODUCE.md). Results contain whole observations only. No evidence fits if the best item would be truncated. The output identifies the measured subject, version, first action, successful and failed options and the operator's explanation. The explanation can be a hypothesis.
 - `contributors` distinguishes a teammate's suggestion from a measured outcome. It shows choices committed at prediction time or a blinded teaching session attached to an approved release. A rejected or unreleased classroom session supplies no attributed votes. A past contribution never grants permission to act.
 - `recall QUERY --before 2026-12-01T12:00:00+00:00` restricts observations and contributions to what had been recorded by that time. Later approvals cannot leak choices into an earlier query. The result is history. Revoked or expired evidence stays unavailable.
 - `recall QUERY --notes` searches only unverified reports. They expire after seven days unless overridden with `note --keep-days N`. A verified observation is due for review after 30 days and expires after 90 by default. Reading does not extend either deadline.

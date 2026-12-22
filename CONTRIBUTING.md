@@ -36,9 +36,10 @@ From the full checkout, run the following with Python 3.12. Keep the research sn
 ~~~sh
 python3 -B tools/field_notes.py
 python3 -B tools/portable.py
-python3 -B -m unittest discover -s tests -v
-python3 -B tools/portable.py --check
+python3 -B tools/verify.py --pilot-only
 python3 -B tools/verify.py
 ~~~
 
-The optional kernel test needs [AnTT](docs/reproduce.md). If you change a measured instrument, repeat the measurement. If you change learning or evidence rules, show a failing case that should stay blocked. Verify the portable ZIP contains only the allowlisted project files. Preserve third-party notices and permissions.
+The first two commands regenerate the walkthrough, downloadable application and checksum. Inspect those changes. The pilot check compares them to the source and runs the test suite. The last command also verifies the [evidence archive](evidence/README.md). Use a full Git checkout with Node.js 20 or newer for all cross-checks. The optional kernel test needs [AnTT](docs/reproduce.md).
+
+If you change a measured instrument, repeat the measurement. If you change learning or evidence rules, show a failing case that should stay blocked. Verify the portable ZIP contains only the allowlisted project files. Keep private stores, model files and real user data outside the checkout. Preserve third-party notices and permissions.

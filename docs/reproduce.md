@@ -1,6 +1,6 @@
 # Reproduce the three learning rounds
 
-[Home](../README.md) · [Task contract](bring-your-own-task.md) · [Earlier experiments](../RESEARCH.md)
+[Home](../README.md) · [Task contract](bring-your-own-task.md) · [Earlier experiments](../evidence/README.md)
 
 Use a disposable Linux environment for the full run. Run commands from the project root. The saved case sets are designed teaching exercises. The experimenter can read the outcomes. Use new, independently held tasks to evaluate transfer.
 
@@ -42,13 +42,13 @@ The Python reviewer separately recomputes the parent and proposed action on all 
 
 ~~~sh
 python3 -B examples/antt/measure.py "$WORK/proofs"
-(cd Tree-Ring-Memory && cargo fetch --locked)
+(cd evidence/Tree-Ring-Memory && cargo fetch --locked)
 python3 -B examples/tree_ring/measure.py --cache "$WORK/writer-target" --out "$WORK/writer.json"
 ~~~
 
 The [AnTT adapter](../examples/antt/measure.py) fixes the theorem, generates two bounded proof terms per problem and accepts a successful term only after an independent cold kernel check. The eight problems reuse equality and symmetry. Their visible signals explicitly describe endpoint alignment.
 
-The [Tree Ring adapter](../examples/tree_ring/measure.py) exports the pinned Git tree into a temporary directory. It compiles the baseline, 16 predetermined source variants and a restoration. Each build gets six fresh checks. A success for the selection task means the chosen check detects the regression. Build hashes, timestamps and elapsed times vary by machine. Compare signals and outcomes rather than expecting byte-identical reports. The original [Tree Ring Git history](../lessons/REPRODUCE.md#2-recover-the-exact-source-and-build-the-companion) is needed only for the separate historical companion.
+The [Tree Ring adapter](../examples/tree_ring/measure.py) exports the pinned Git tree into a temporary directory. It compiles the baseline, 16 predetermined source variants and a restoration. Each build gets six fresh checks. A success for the selection task means the chosen check detects the regression. Build hashes, timestamps and elapsed times vary by machine. Compare signals and outcomes rather than expecting byte-identical reports. The original [Tree Ring Git history](../evidence/lessons/REPRODUCE.md#2-recover-the-exact-source-and-build-the-companion) is needed only for the separate historical companion.
 
 ## Run real a0lite turns on a local CPU
 
@@ -62,7 +62,7 @@ git -C "$HOST" switch --detach aa2de23cd864334f21992e3c3800eb288ee7d34a
 python3 -m venv "$WORK/reader"
 PY="$WORK/reader/bin/python"
 export CMAKE_ARGS="-DGGML_NATIVE=ON -DGGML_CUDA=OFF -DGGML_OPENMP=ON -DLLAMA_CURL=OFF"
-CMAKE_BUILD_PARALLEL_LEVEL=2 "$PY" -m pip install -r lessons/requirements-reader.txt
+CMAKE_BUILD_PARALLEL_LEVEL=2 "$PY" -m pip install -r evidence/lessons/requirements-reader.txt
 curl -fL --retry 2 -o "$MODEL" 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf'
 printf '%s  %s\n' 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e "$MODEL" | sha256sum --check
 "$PY" -B examples/run_lab.py --host "$HOST" --gguf "$MODEL" --out "$WORK/rounds"

@@ -1,26 +1,32 @@
 # Punctuated Learning
 
-**Let an agent remember what the team tried, test a better choice and keep the lessons that still work.**
+**A self-improving agent that learns when to change its first choice.** It can learn which regression test to run first, which parser to use or how to route a task. You supply the available actions and a way to check the result.
 
-A worker picks the wrong test three times. A teammate spots the pattern. The worker learns a rule, tries it on later tasks without its teacher and checks whether the change breaks anything it used to get right. The old policy stays active until a local operator reviews the evidence.
+Most of the time the agent keeps the same policy. Repeated mistakes open a **team learning opportunity**. A builder and a challenger suggest alternatives. The learner tests a proposed rule on later work while the old policy stays active. An operator reviews the evidence before the new policy can take over. This is how the project implements **punctuated equilibrium**.
 
-This is a local **punctuated equilibrium** experiment for agents. Start with notes from a conversation, a support queue, a test runner or a data feed. Once you can measure outcomes, teach the worker to choose among actions you supply. The policy changes in reviewed steps. Model weights and application source stay untouched.
-
-[Download the runnable ZIP](https://raw.githubusercontent.com/TerminallyLazy/punctuated-learning/main/downloads/punctuated.zip) · [Collect notes](docs/portable.md) · [Teach your own task](docs/bring-your-own-task.md) · [Coding agents and MCP](docs/coding-agents.md) · [a0lite and AnTT](docs/reproduce.md) · [Research archive](RESEARCH.md)
+[Run the ZIP](https://raw.githubusercontent.com/TerminallyLazy/punctuated-learning/main/downloads/punctuated.zip) · [Read the loop](punctuated/loop.py) · [Connect a coding agent](docs/coding-agents.md) · [Use your own data](docs/bring-your-own-task.md) · [See the evidence](evidence/README.md)
 
 ## Try it
 
-Download [`punctuated.zip`](https://raw.githubusercontent.com/TerminallyLazy/punctuated-learning/main/downloads/punctuated.zip) and run it with Python 3.11 or newer on Linux or macOS. No installation, Git, model download or API key is needed. You can unzip it to read every line of code.
+Download [`punctuated.zip`](https://raw.githubusercontent.com/TerminallyLazy/punctuated-learning/main/downloads/punctuated.zip) ([checksum](downloads/SHA256SUMS)) and run it with Python 3.11 or newer on Linux or macOS. The first command needs no installation, network, Git checkout, model or account.
 
 ~~~sh
-python3 punctuated.zip demo
+python3 punctuated.zip live
 ~~~
 
-The demo rebuilds three proposed policies from recorded a0lite turns and measured outcomes. It compares the choices, restarts the recipient, then rolls every change back inside a temporary directory. **The demo replays saved proof evidence.** Add `--cold` with [AnTT installed](docs/reproduce.md) to regenerate the release proofs.
+The [live exercise](punctuated/live.py) feeds rows to two real parsers. The first splits `"Nevada, US",9` into three fields. Three mistakes trigger a review. The worker learns to use the CSV parser for quoted inputs, then recovers the city as one field after restart. Raw inputs still use the literal parser. Change the format contract and the worker withholds its action.
 
-To see a learned action run, unzip the file and execute `python3 examples/without_git.py` from the extracted directory. The worker initially splits `"Nevada, US",9` into three fields. After seeing several bad imports it chooses a CSV parser for quoted rows, even after restart. It preserves the literal parser for a second data source that needs the original quotation marks.
+This exercise uses fixed teacher proposals and a temporary operator. It destroys its own state on exit. **In a real pilot, approval is a separate operator action.** The policy changes in reviewed steps. Model weights and source code stay fixed.
 
-**Working with a coding agent?** In an environment with pytest, try `python3 examples/coding/demo.py`. It runs 144 checks against eight controlled JSON reader changes in a temporary folder. The worker learns to test streaming first, still misses a Unicode regression, then withholds advice when its test contract changes. [Inspect the miss and reproduce it](docs/coding-agents.md#watch-a-rule-fail).
+| What you want to do | Where to start |
+| --- | --- |
+| Use the learning loop on actual work | [Wire a verifier and a teacher into Python](docs/team-learning.md) or [submit JSON](docs/bring-your-own-task.md) |
+| Let a coding agent get a recommendation | [Read-only MCP, pytest and JUnit](docs/coding-agents.md) · [Run the eight-change exercise](examples/coding/demo.py) |
+| Replay measured a0lite decisions and AnTT proofs | `python3 punctuated.zip demo` · [Run fresh model turns and kernel checks](docs/reproduce.md) |
+| Remember attempts, failures and hypotheses | [Capture notes](docs/portable.md) · [Find dated evidence](punctuated/memory.py) |
+| Explore the first workload | [Tree Ring Memory design](evidence/docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) · [Review decisions and remaining work](evidence/README.md#can-the-team-run-the-transfer-study) |
+
+**Current limit.** The learned worker improved on its earlier choices in controlled exercises. Solo learning and feedback alone tied it. We have yet to establish a team advantage on unfamiliar tasks.
 
 ## Start with an observation
 
@@ -74,13 +80,18 @@ The second Tree Ring round starts from the policy learned in the first. Its new 
 | **Review** | Require two wins by default, at least one preserved success, no losses and no action conflicts. [AnTT](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt) checks the finite proposition for the new validation cases. The local reviewer separately blocks losses or conflicts on earlier cases. The operator approves the exact review digest. |
 | **New equilibrium** | A restarted worker uses the versioned rule. Changed watched dependencies, expired or withdrawn evidence and explicit stops block dependent advice. An operator can restore the parent. |
 
-The [policy engine](punctuated/pilot.py) controls transitions. The [learner](punctuated/learning.py) searches a bounded rule language. The [proof compiler](punctuated/verification.py) generates terms without inserting model text. The [memory reader](punctuated/memory.py) retrieves whole observations with timestamps and provenance under a byte budget. The [worker](punctuated/worker.py) binds action IDs to local callables.
+The [learning loop](punctuated/loop.py) calls the teacher only when a comparison is possible. The [policy engine](punctuated/pilot.py) controls transitions. The [learner](punctuated/learning.py) searches a bounded rule language. The [proof compiler](punctuated/verification.py) generates terms without inserting model text. The [memory reader](punctuated/memory.py) retrieves whole observations with timestamps and provenance under a byte budget. The [worker](punctuated/worker.py) binds action IDs to local callables.
 
-## Use it in real work
+## Repository guide
 
-- **Coding agents** can ask a [read-only MCP server](docs/coding-agents.md) for a recommendation and the history behind it. An operator can [import repeatable JUnit outcomes](examples/coding/junit.py) from an existing test runner.
-- **Other workflows** can use [JSON or Python](docs/bring-your-own-task.md). Start with a small action menu, observable signals and a verifier independent of the actor. A [complete example](examples/without_git.py) uses neither version control nor an LLM.
-- **Researchers** can [rerun the measurements and model turns](docs/reproduce.md), inspect [the original studies](RESEARCH.md), or read the [Tree Ring design](docs/designs/2026-12-21-tree-ring-repository-lessons-design.md). See [what changed in the design](review-g01-g03/README.md) and [what remains before testing team learning on unfamiliar tasks](RESEARCH.md#can-the-team-run-the-transfer-study). The general Python pilot runs independently of the archived Rust companion.
+| Directory | Contents |
+| --- | --- |
+| [`punctuated/`](punctuated/) | Runtime, learning rules, journal, recall, proof checks, CLI and MCP server |
+| [`examples/`](examples/README.md) | Coding tasks, a0lite teaching, Tree Ring probes, AnTT exercises and a Git-free importer |
+| [`docs/`](docs/) | [How to use the project](docs/README.md) and the [interactive walkthrough](docs/learning-lab.html) |
+| [`tests/`](tests/) and [`tools/`](tools/) | Behavioral tests, archive verification and reproducible packaging |
+| [`downloads/`](downloads/) | Directly runnable Python ZIP and checksum |
+| [`evidence/`](evidence/) | Design, experimental Tree Ring snapshot, measurements, review history and archived packets |
 
 ### Work from source
 
@@ -89,13 +100,12 @@ The full checkout includes the research archive, the [live classroom](examples/r
 ~~~sh
 git clone https://github.com/TerminallyLazy/punctuated-learning.git
 cd punctuated-learning
+python3 -m punctuated live
 python3 -m punctuated demo
-python3 -m unittest discover -s tests -v
-python3 -B tools/portable.py --check
 python3 -B tools/verify.py
 ~~~
 
-The last two commands compare the portable ZIP with its sources and audit the historical research archive.
+`tools/verify.py` runs the tests, checks the portable ZIP and verifies the evidence archive. Use `--pilot-only` for just the runnable project. See [verification requirements](CONTRIBUTING.md#check-local-changes).
 
 **Tried it on a different task?** [Share a small, sanitized result](CONTRIBUTING.md). A case where direct feedback wins or a useful lesson stops working is especially valuable.
 
@@ -103,4 +113,6 @@ The last two commands compare the portable ZIP with its sources and audit the hi
 
 One trusted operator controls a private local pilot. The operator supplies the action menu and owns the measurements. A receipt checks consistency. It cannot establish whether someone told the truth, or whether a new situation resembles the measured ones. The formal proof covers the supplied verdicts and rule semantics. Shared deployment requires independent authenticated review, which this prototype does not implement. Keep it local and use read-only actions.
 
-The bundled [Tree Ring source](Tree-Ring-Memory/) retains its [license](Tree-Ring-Memory/LICENSE). Upstream tools and model weights have their own terms.
+**Upgrading to 0.2.0.** The pilot fingerprints its runtime. Earlier state will withhold live recommendations after the upgrade. Preserve its history and [start a fresh measurement epoch](docs/team-learning.md#when-the-code-changes) before resuming.
+
+The bundled [Tree Ring source](evidence/Tree-Ring-Memory/) retains its [license](evidence/Tree-Ring-Memory/LICENSE). Upstream tools and model weights have their own terms.

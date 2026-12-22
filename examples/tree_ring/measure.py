@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import time
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[1] / "evidence"
 sys.path.insert(0, str(ROOT / "lessons/experiments"))
 from selection_oracle import target  # noqa: E402
 
@@ -108,8 +108,10 @@ def main():
         raise SystemExit("Use a new output file.")
     cache = args.cache.resolve()
     cache.mkdir(mode=0o700, parents=True, exist_ok=True)
-    git = ["git", "-C", str(ROOT)]
-    tree = subprocess.check_output(git + ["rev-parse", "HEAD:Tree-Ring-Memory"], text=True).strip()
+    # Archive a tree object from the project root. Running inside evidence/ would
+    # make Git filter the exported snapshot by that directory prefix.
+    git = ["git", "-C", str(ROOT.parent)]
+    tree = subprocess.check_output(git + ["rev-parse", "HEAD:evidence/Tree-Ring-Memory"], text=True).strip()
     if tree != TREE:
         raise SystemExit("Use the pinned Tree Ring source snapshot.")
     tasks = json.loads((HERE / "tasks.json").read_text())

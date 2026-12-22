@@ -21,8 +21,11 @@ def payload(path):
 
 def parser():
     p = argparse.ArgumentParser(prog="punctuated", description="Local learning for agent teams")
-    p.add_argument("--state", type=Path, help="Private pilot directory. Not used by demo.")
+    p.add_argument("--state", type=Path, help="Private pilot directory. Sandbox demos use temporary state.")
     commands = p.add_subparsers(dest="command", required=True)
+    live = commands.add_parser("live", help="Run real parser checks and a team learning cycle offline")
+    live.add_argument("--cold", action="store_true", help="Require a fresh AnTT release proof")
+    live.add_argument("--json", action="store_true")
     demo = commands.add_parser("demo", help="Rehearse a complete learning cycle offline")
     demo.add_argument("example", nargs="?", default="both", choices=["tree_ring", "antt", "both"])
     demo.add_argument("--cold", action="store_true", help="Run fresh AnTT release proofs")
@@ -77,6 +80,14 @@ def parser():
 
 def dispatch(args):
     cmd = args.command
+    if cmd == "live":
+        from . import live
+        require(args.state is None, "The live example uses a disposable sandbox. Omit --state")
+        result = live.run(cold=args.cold)
+        if args.json:
+            return result
+        print(live.summary(result))
+        return None
     if cmd == "demo":
         examples = ["tree_ring", "antt"] if args.example == "both" else [args.example]
         results = [exercise(sample(name), cold=args.cold) for name in examples]

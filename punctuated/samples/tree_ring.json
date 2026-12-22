@@ -36,10 +36,10 @@
       "window": 5
     },
     "watch": [
-      "../../Tree-Ring-Memory/Cargo.lock",
-      "../../Tree-Ring-Memory/Cargo.toml",
-      "../../Tree-Ring-Memory/crates",
-      "../../lessons/experiments",
+      "../../evidence/Tree-Ring-Memory/Cargo.lock",
+      "../../evidence/Tree-Ring-Memory/Cargo.toml",
+      "../../evidence/Tree-Ring-Memory/crates",
+      "../../evidence/lessons/experiments",
       "../a0lite_team.py",
       "../run_lab.py",
       "pilot.json",
@@ -142,13 +142,13 @@
       "costs": {
         "solo": {
           "calls": 8,
-          "elapsed_ms": 12716,
+          "elapsed_ms": 12754,
           "input": 1034,
           "output": 8
         },
         "team": {
           "calls": 8,
-          "elapsed_ms": 12597,
+          "elapsed_ms": 12439,
           "input": 1038,
           "output": 8
         }
@@ -206,25 +206,25 @@
             "w01": {
               "builder": {
                 "choice": "explicit",
-                "elapsed_ms": 1472,
+                "elapsed_ms": 1802,
                 "input": 129,
                 "output": 1
               },
               "challenger": {
                 "choice": "explicit",
-                "elapsed_ms": 1519,
+                "elapsed_ms": 1630,
                 "input": 131,
                 "output": 1
               },
               "retry": {
                 "choice": "decoy",
-                "elapsed_ms": 1966,
+                "elapsed_ms": 1646,
                 "input": 135,
                 "output": 1
               },
               "solo": {
                 "choice": "explicit",
-                "elapsed_ms": 1713,
+                "elapsed_ms": 1618,
                 "input": 124,
                 "output": 1
               }
@@ -232,25 +232,25 @@
             "w02": {
               "builder": {
                 "choice": "decoy",
-                "elapsed_ms": 1946,
+                "elapsed_ms": 1566,
                 "input": 129,
                 "output": 1
               },
               "challenger": {
                 "choice": "explicit",
-                "elapsed_ms": 1576,
+                "elapsed_ms": 1568,
                 "input": 131,
                 "output": 1
               },
               "retry": {
                 "choice": "decoy",
-                "elapsed_ms": 1633,
+                "elapsed_ms": 1550,
                 "input": 135,
                 "output": 1
               },
               "solo": {
                 "choice": "explicit",
-                "elapsed_ms": 1606,
+                "elapsed_ms": 1376,
                 "input": 124,
                 "output": 1
               }
@@ -258,25 +258,25 @@
             "w03": {
               "builder": {
                 "choice": "explicit",
-                "elapsed_ms": 1683,
+                "elapsed_ms": 1553,
                 "input": 128,
                 "output": 1
               },
               "challenger": {
                 "choice": "explicit",
-                "elapsed_ms": 1650,
+                "elapsed_ms": 1579,
                 "input": 130,
                 "output": 1
               },
               "retry": {
                 "choice": "implicit",
-                "elapsed_ms": 1465,
+                "elapsed_ms": 1727,
                 "input": 134,
                 "output": 1
               },
               "solo": {
                 "choice": "explicit",
-                "elapsed_ms": 1486,
+                "elapsed_ms": 1501,
                 "input": 123,
                 "output": 1
               }
@@ -284,40 +284,40 @@
             "w04": {
               "builder": {
                 "choice": "decoy",
-                "elapsed_ms": 1346,
+                "elapsed_ms": 1283,
                 "input": 129,
                 "output": 1
               },
               "challenger": {
                 "choice": "decoy",
-                "elapsed_ms": 1405,
+                "elapsed_ms": 1458,
                 "input": 131,
                 "output": 1
               },
               "retry": {
                 "choice": "decoy",
-                "elapsed_ms": 1566,
+                "elapsed_ms": 1746,
                 "input": 135,
                 "output": 1
               },
               "solo": {
                 "choice": "explicit",
-                "elapsed_ms": 1281,
+                "elapsed_ms": 1590,
                 "input": 124,
                 "output": 1
               }
             }
           },
-          "cards": "3428b800cb74a6d2b446e5f71d599a70b610d6e5a1c455958bf1a7264bed9283",
+          "cards": "916194127f35e78e346a5d85e69ac5f42dba4e2274883961fc5edd03f25a874c",
           "source": "a0lite-0.19.0-qwen2.5-1.5b"
         },
-        "version": "d81ef51a456e79e9935553018a25650901c5abf3e44024f98df7d66248afa2d9"
+        "version": "3bf219d1f14c78a3f06a8caaf8afb9290acdf1dec46d114eae11966657b35532"
       },
       "train": [
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "8d4638bb45c5841b8ee095708a798773d37a84750dd11539f7da51e3df051c09"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "8540701156656cc698a7a419cae632a99121514fb8d7bf4d5a1eb2767d3ca5c2"
           },
           "outcomes": {
             "decoy": false,
@@ -339,8 +339,8 @@
         },
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "e532b9995534eb4aefa8079c7384bff43ca11eccb2f542598b014c74f0a1a587"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "0eafa817a671ef09615f513308f1d9c5b5023028e127e9ee438478306618f441"
           },
           "outcomes": {
             "decoy": false,
@@ -362,8 +362,8 @@
         },
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "ac5b40b5afb0eae0c59cb3db0b65c5188624c8dcd90b0d02f87e1505d5b96a4e"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "f8c90c2cf37e4c082f6768a388544a4dacad9307f1eaf2f0cdc559bb4553599a"
           },
           "outcomes": {
             "decoy": false,
@@ -385,8 +385,8 @@
         },
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "fcd6e4a018ef9d08300142a3d3552d2a3fcafb0ad3ca94457809ad217da78178"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "f15f12674a74956047e2640cb5256e1ab907ab9eb2392319e28030f5c61ab8a0"
           },
           "outcomes": {
             "decoy": false,
@@ -410,8 +410,8 @@
       "validation": [
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "58f5630b1f95eb08126a94c66dda8cdfa53f1b96dba32a9ccdaf2dcf8639ee92"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "463c33aecc00b6d2f85dd5e849761dcc2f091ebb70f9ec5a63d35dc3d198fc2f"
           },
           "outcomes": {
             "decoy": false,
@@ -433,8 +433,8 @@
         },
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "ae328103ba92f68d2dad0eda11b539294a519a6b783158a13ff9fff7e8108d40"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "c948d2dccedac854996ac72f554263e967fa6385065442e6e19cf527a8ac723f"
           },
           "outcomes": {
             "decoy": false,
@@ -456,8 +456,8 @@
         },
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "5c34551e0b76472f66da77d59ee73580d27edcd09e2f5481c8878601ded8f121"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "073c7c17bcab669cb133c9fa4c12604f2586a99a3b92d101b95fe3979e0a891b"
           },
           "outcomes": {
             "decoy": false,
@@ -578,13 +578,13 @@
       "costs": {
         "solo": {
           "calls": 8,
-          "elapsed_ms": 12450,
+          "elapsed_ms": 12330,
           "input": 1032,
           "output": 8
         },
         "team": {
           "calls": 8,
-          "elapsed_ms": 12125,
+          "elapsed_ms": 11727,
           "input": 1036,
           "output": 8
         }
@@ -649,25 +649,25 @@
             "w08": {
               "builder": {
                 "choice": "explicit",
-                "elapsed_ms": 1526,
+                "elapsed_ms": 1480,
                 "input": 130,
                 "output": 1
               },
               "challenger": {
                 "choice": "decoy",
-                "elapsed_ms": 1519,
+                "elapsed_ms": 1563,
                 "input": 132,
                 "output": 1
               },
               "retry": {
                 "choice": "decoy",
-                "elapsed_ms": 1570,
+                "elapsed_ms": 1418,
                 "input": 136,
                 "output": 1
               },
               "solo": {
                 "choice": "explicit",
-                "elapsed_ms": 1473,
+                "elapsed_ms": 1511,
                 "input": 125,
                 "output": 1
               }
@@ -675,25 +675,25 @@
             "w09": {
               "builder": {
                 "choice": "explicit",
-                "elapsed_ms": 1543,
+                "elapsed_ms": 1496,
                 "input": 128,
                 "output": 1
               },
               "challenger": {
                 "choice": "explicit",
-                "elapsed_ms": 1541,
+                "elapsed_ms": 1354,
                 "input": 130,
                 "output": 1
               },
               "retry": {
                 "choice": "implicit",
-                "elapsed_ms": 1637,
+                "elapsed_ms": 1670,
                 "input": 134,
                 "output": 1
               },
               "solo": {
                 "choice": "explicit",
-                "elapsed_ms": 1553,
+                "elapsed_ms": 1367,
                 "input": 123,
                 "output": 1
               }
@@ -701,25 +701,25 @@
             "w10": {
               "builder": {
                 "choice": "explicit",
-                "elapsed_ms": 1554,
+                "elapsed_ms": 1504,
                 "input": 128,
                 "output": 1
               },
               "challenger": {
                 "choice": "decoy",
-                "elapsed_ms": 1448,
+                "elapsed_ms": 1462,
                 "input": 130,
                 "output": 1
               },
               "retry": {
                 "choice": "implicit",
-                "elapsed_ms": 1741,
+                "elapsed_ms": 1631,
                 "input": 134,
                 "output": 1
               },
               "solo": {
                 "choice": "decoy",
-                "elapsed_ms": 1428,
+                "elapsed_ms": 1457,
                 "input": 123,
                 "output": 1
               }
@@ -727,40 +727,40 @@
             "w11": {
               "builder": {
                 "choice": "explicit",
-                "elapsed_ms": 1378,
+                "elapsed_ms": 1375,
                 "input": 128,
                 "output": 1
               },
               "challenger": {
                 "choice": "explicit",
-                "elapsed_ms": 1616,
+                "elapsed_ms": 1493,
                 "input": 130,
                 "output": 1
               },
               "retry": {
                 "choice": "explicit",
-                "elapsed_ms": 1525,
+                "elapsed_ms": 1616,
                 "input": 134,
                 "output": 1
               },
               "solo": {
                 "choice": "explicit",
-                "elapsed_ms": 1523,
+                "elapsed_ms": 1660,
                 "input": 123,
                 "output": 1
               }
             }
           },
-          "cards": "5c94fc8c783e17504464f5606ea78e83c6f4d51ccb7459c42122fd5daefb2fbc",
+          "cards": "525c25a3fdd0b803c3178bef20e45b0b26b5d80727fee19d8f1e5ef78f8f21a2",
           "source": "a0lite-0.19.0-qwen2.5-1.5b"
         },
-        "version": "b6b98b08f5e21ae2e2b3ba4151357fd4ee06d30a54338b574fc8dedb33b5f709"
+        "version": "0f533c0e5391591fd57a26f1eda65b9eac11745f4f9e16c30049cc2db9073f0c"
       },
       "train": [
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "268bdca2ba30cc4f43f5fc1c5b200ce62bdd444ccc08613283612ed788b713ad"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "9a96afaa07ec8a1e574aa79dffcd0b66a944e391ce46399171147eb718cdfd67"
           },
           "outcomes": {
             "decoy": false,
@@ -782,8 +782,8 @@
         },
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "d05b61210fca4275bece046cdba0b1fd207b5669355f20779f13f656436707a3"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "c092023bce5375d5650d0a1df054dea21965840719fe59d574a6b0d09ac3ac0c"
           },
           "outcomes": {
             "decoy": true,
@@ -805,8 +805,8 @@
         },
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "103e14689a7a0d56cacc9c6bc00c17e2cbf7ef968a91e15ff1d21bf27db08c70"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "dbb5290e81d5bf84202390ac46183bb6837fc237559774c4e825904ed4dee435"
           },
           "outcomes": {
             "decoy": true,
@@ -828,8 +828,8 @@
         },
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "6c069cc0ce238e39609d6f002915a0491291a83da29e09e645a70103844e7a08"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "6e734388450af1a5ad539db9af90aa103d114fcbf1e53b6e76727876c5f92569"
           },
           "outcomes": {
             "decoy": true,
@@ -853,8 +853,8 @@
       "validation": [
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "b41b01a78458d4b629a5d677bbb9513d1ab9b139e26ea61a87aeee173708c867"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "8bd655615f68777fb6a27bf7028b59c43e01ca5067a6b032335602d91004223a"
           },
           "outcomes": {
             "decoy": false,
@@ -876,8 +876,8 @@
         },
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "9c2401981e49ba689cb547443f8bae9d0df36cf0b2688692816fbabe2863e634"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "3af4792ae940e29057a951b66b34be4d924946136d6af0ecd045c646185ee325"
           },
           "outcomes": {
             "decoy": true,
@@ -899,8 +899,8 @@
         },
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "d2e55ea4906c3af724be02aa9f7d734996028aff24b256402290560a726ab35d"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "fbc005a19e0ca3cf85a27b993084db7368eecf3192072d1461f33070977af963"
           },
           "outcomes": {
             "decoy": true,
@@ -922,8 +922,8 @@
         },
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "b3b9e215c28a42ae283eced53158d3c9b50ac95e4bc366a05aee2b16b8ac5975"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "63349e085ce9612aa2b7aeeb952da1ef17d5def4a31e2e4a8f005c578c4dd14c"
           },
           "outcomes": {
             "decoy": false,
@@ -945,8 +945,8 @@
         },
         {
           "evidence": {
-            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
-            "row_sha256": "da1c3267b7814f8e21d4b5f2d80b602be49b56c3a361c557f97220b3a33078ac"
+            "report": "195113d1bfe00448417f26e24ac3299127862698899161789c36727daec5f764",
+            "row_sha256": "d304cb86abe9dc3e73f5c5c466bb838e2739170c68ff6fbda2264213c1563e4a"
           },
           "outcomes": {
             "decoy": false,

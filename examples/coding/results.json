@@ -41,7 +41,7 @@
         "summary": "Pair up fragments as they arrive."
       }
     ],
-    "version": "c90c3e63ab4ee9979d37310271585df00066b36220d5b6ee23d4b67252db8c4a"
+    "version": "f4ef4db3234f1ed2a640a493ab0c93676f37807bfd71e283b7e47a8430993d2b"
   },
   "certificate": {
     "axioms": 0,
@@ -139,7 +139,7 @@
     }
   },
   "historical_evidence": "retained",
-  "instrument": "6be4d5680424bd998226ec2042a8700ac3575839ab1428701a993d129a2b85eb",
+  "instrument": "5315fe36f567645ce0165d50b008ad486c5072915b1910f515372c64d8dbde80",
   "measured": {
     "c01": "parse",
     "c02": "stream",
@@ -510,25 +510,25 @@
       "c01": {
         "builder": {
           "choice": "parse",
-          "elapsed_ms": 1282,
+          "elapsed_ms": 1286,
           "input": 102,
           "output": 1
         },
         "challenger": {
           "choice": "parse",
-          "elapsed_ms": 1268,
+          "elapsed_ms": 1199,
           "input": 104,
           "output": 1
         },
         "retry": {
           "choice": "encoding",
-          "elapsed_ms": 1469,
+          "elapsed_ms": 1291,
           "input": 108,
           "output": 1
         },
         "solo": {
           "choice": "parse",
-          "elapsed_ms": 1220,
+          "elapsed_ms": 1218,
           "input": 97,
           "output": 1
         }
@@ -536,25 +536,25 @@
       "c02": {
         "builder": {
           "choice": "parse",
-          "elapsed_ms": 1264,
+          "elapsed_ms": 1304,
           "input": 104,
           "output": 1
         },
         "challenger": {
           "choice": "stream",
-          "elapsed_ms": 1196,
+          "elapsed_ms": 1344,
           "input": 106,
           "output": 1
         },
         "retry": {
           "choice": "stream",
-          "elapsed_ms": 1301,
+          "elapsed_ms": 1451,
           "input": 110,
           "output": 1
         },
         "solo": {
           "choice": "parse",
-          "elapsed_ms": 1138,
+          "elapsed_ms": 1251,
           "input": 99,
           "output": 1
         }
@@ -562,25 +562,25 @@
       "c03": {
         "builder": {
           "choice": "parse",
-          "elapsed_ms": 1277,
+          "elapsed_ms": 1221,
           "input": 107,
           "output": 1
         },
         "challenger": {
           "choice": "parse",
-          "elapsed_ms": 1238,
+          "elapsed_ms": 1367,
           "input": 109,
           "output": 1
         },
         "retry": {
           "choice": "stream",
-          "elapsed_ms": 1460,
+          "elapsed_ms": 1317,
           "input": 113,
           "output": 1
         },
         "solo": {
           "choice": "parse",
-          "elapsed_ms": 1208,
+          "elapsed_ms": 1196,
           "input": 102,
           "output": 1
         }
@@ -588,31 +588,31 @@
       "c04": {
         "builder": {
           "choice": "parse",
-          "elapsed_ms": 1289,
+          "elapsed_ms": 1356,
           "input": 103,
           "output": 1
         },
         "challenger": {
           "choice": "encoding",
-          "elapsed_ms": 1337,
+          "elapsed_ms": 1185,
           "input": 105,
           "output": 1
         },
         "retry": {
           "choice": "encoding",
-          "elapsed_ms": 1415,
+          "elapsed_ms": 1540,
           "input": 109,
           "output": 1
         },
         "solo": {
           "choice": "parse",
-          "elapsed_ms": 1167,
+          "elapsed_ms": 1056,
           "input": 98,
           "output": 1
         }
       }
     },
-    "cards": "b165d45d171577de0cccd47d4cfe5ed11078822cb25ab1d874f6ea99130ee03e",
+    "cards": "b2f1660f2c0ebd445699dd4a8fef5f3d2ef3de463a71f63a16f6754226ac671c",
     "source": "a0lite-0.19.0-qwen2.5-1.5b"
   },
   "test_executions": 144,
