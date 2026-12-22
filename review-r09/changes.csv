@@ -1,0 +1,14 @@
+Edit,Action,Findings,Before first,Before last,Applied first,Applied last,Change
+E163,R09,Z03 M03,300,300,300,300,Check what reaches the reader and capture its choice once
+E164,R09,Z03 M03,302,302,302,302,Reconstruct each released choice before scoring
+E165,R09,Z03 M03,304,304,304,304,Exercise the new record without rewriting the old example
+E166,R09,Z03 M03,323,323,323,323,Freeze descriptions and rotate them with their tests
+E167,R09,Z03,331,331,331,331,Compare the two messages before sending and the final bytes before inference
+E168,R09,Z03,335,335,335,335,Distinguish receipt of the wrong message from no delivery
+E169,R09,M03,337,337,337,337,Derive a zero-based position directly from a single token
+E170,R09,Z03 M03,349,349,349,361,Bind each delivery and decoded choice to its frozen assignment
+E171,R09,Z03 M03,391,391,403,403,Exclude an unverified delivery or choice from the whole comparison
+E172,R09,Z03 M03,435,435,447,447,Version only new decision rows and preserve the original readers
+E173,R09,Z03,443,443,455,455,Commit the exact rendering rules before prediction
+E174,R09,Z03 M03,449,449,461,461,Require the decoder’s independent digest at the existing seal
+E175,R09,Z03 M03,477,477,489,490,Test delivery mistakes and valid-looking wrong choices separately

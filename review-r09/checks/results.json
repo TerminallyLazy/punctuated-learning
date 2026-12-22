@@ -1,0 +1,898 @@
+{
+  "decisions": {
+    "bad_cases": {
+      "bad_member": 27,
+      "coordinated_change": 54,
+      "log": 4,
+      "missing_field": 2,
+      "unreleased_disclosure": 28,
+      "wire": 8,
+      "wrong_nonselection_exposure": 4,
+      "wrong_option_index": 54,
+      "wrong_render": 27,
+      "wrong_selected": 54
+    },
+    "nonselections": [
+      {
+        "contaminated": false,
+        "exposure": 828,
+        "reason": "abstain",
+        "receipt": "confirmed",
+        "status": "abstain"
+      },
+      {
+        "contaminated": false,
+        "exposure": 828,
+        "reason": "invalid",
+        "receipt": "confirmed",
+        "status": "invalid"
+      },
+      {
+        "contaminated": false,
+        "exposure": 0,
+        "reason": "early",
+        "receipt": "none",
+        "status": "withheld"
+      },
+      {
+        "contaminated": false,
+        "exposure": 828,
+        "reason": "late",
+        "receipt": "confirmed",
+        "status": "suppressed"
+      },
+      {
+        "contaminated": false,
+        "exposure": null,
+        "reason": "unknown",
+        "receipt": "unknown",
+        "status": "suppressed"
+      },
+      {
+        "contaminated": true,
+        "exposure": 1031,
+        "reason": "wrong_message",
+        "receipt": "mismatch",
+        "status": "suppressed"
+      },
+      {
+        "contaminated": true,
+        "exposure": 828,
+        "reason": "wrong_frame",
+        "receipt": "confirmed",
+        "status": "suppressed"
+      }
+    ],
+    "synthetic_log": "f0bf166c9ce523885f6cc06a2ff66f9cfb605bb40eca3c728feba6c74152531c"
+  },
+  "decoding": {
+    "blocked_before_release": 51,
+    "decoded": 17
+  },
+  "format": {
+    "contract": "5e51482323b9600f3604f325715a98606e6ae4ac8e510d98ae555a758a887604",
+    "illustrative_template_manifest": "345fce13f8072fb4ff6ffdf4c21ec6139cb3e34a968c8c3c4ed54c36bc0c463c",
+    "profile": "72edb1085063acc2a82f091c191b0448b6c857dec488f6e8a717fc407c9da1e7",
+    "schema": "11167662743eb50f9d674ca4d3ec08149cbc6f6d59582b3c0dac7560bab160ff",
+    "shared_facts": "74a713d2b89f4dfd50777c7d2d8eb5fd671eab5b7c120058649bfa4924000f05"
+  },
+  "history": {
+    "files": {
+      "selection.jsonl": "e20e21accd494e3e0ac68a25be002a1e99d29234eaf6fb9618aff4e87b3f69b5",
+      "selection_edits.json": "43d7b62e33be0109f26cf2ea6e6603c8dd960f15e1048616a96777815e6afce5",
+      "selection_summary.json": "8f553518cfb260b402f61f9ba76e079a27f2e01d8253a2815ac7693b8da1f05c"
+    },
+    "groups": [
+      {
+        "condition": "none",
+        "edit": "scanner",
+        "failures": [
+          "status"
+        ],
+        "turns": [
+          {
+            "order": [
+              "status",
+              "startup",
+              "link"
+            ],
+            "position": 2,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "startup",
+              "link",
+              "status"
+            ],
+            "position": 1,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "link",
+              "status",
+              "startup"
+            ],
+            "position": 0,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "prior",
+        "edit": "scanner",
+        "failures": [
+          "status"
+        ],
+        "turns": [
+          {
+            "order": [
+              "status",
+              "startup",
+              "link"
+            ],
+            "position": 2,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "startup",
+              "link",
+              "status"
+            ],
+            "position": 1,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "link",
+              "status",
+              "startup"
+            ],
+            "position": 0,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "revised",
+        "edit": "scanner",
+        "failures": [
+          "status"
+        ],
+        "turns": [
+          {
+            "order": [
+              "status",
+              "startup",
+              "link"
+            ],
+            "position": 2,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "startup",
+              "link",
+              "status"
+            ],
+            "position": 1,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "link",
+              "status",
+              "startup"
+            ],
+            "position": 0,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "none",
+        "edit": "cleanup",
+        "failures": [
+          "startup"
+        ],
+        "turns": [
+          {
+            "order": [
+              "status",
+              "startup",
+              "link"
+            ],
+            "position": 2,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "startup",
+              "link",
+              "status"
+            ],
+            "position": 1,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "link",
+              "status",
+              "startup"
+            ],
+            "position": 0,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "prior",
+        "edit": "cleanup",
+        "failures": [
+          "startup"
+        ],
+        "turns": [
+          {
+            "order": [
+              "status",
+              "startup",
+              "link"
+            ],
+            "position": 2,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "startup",
+              "link",
+              "status"
+            ],
+            "position": 1,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "link",
+              "status",
+              "startup"
+            ],
+            "position": 0,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "revised",
+        "edit": "cleanup",
+        "failures": [
+          "startup"
+        ],
+        "turns": [
+          {
+            "order": [
+              "status",
+              "startup",
+              "link"
+            ],
+            "position": 2,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "startup",
+              "link",
+              "status"
+            ],
+            "position": 1,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "link",
+              "status",
+              "startup"
+            ],
+            "position": 0,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "none",
+        "edit": "worker",
+        "failures": [
+          "new"
+        ],
+        "turns": [
+          {
+            "order": [
+              "reply",
+              "old",
+              "new"
+            ],
+            "position": 1,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "old",
+              "new",
+              "reply"
+            ],
+            "position": 1,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "new",
+              "reply",
+              "old"
+            ],
+            "position": 1,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "prior",
+        "edit": "worker",
+        "failures": [
+          "new"
+        ],
+        "turns": [
+          {
+            "order": [
+              "reply",
+              "old",
+              "new"
+            ],
+            "position": 0,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "old",
+              "new",
+              "reply"
+            ],
+            "position": 0,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "new",
+              "reply",
+              "old"
+            ],
+            "position": 0,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "revised",
+        "edit": "worker",
+        "failures": [
+          "new"
+        ],
+        "turns": [
+          {
+            "order": [
+              "reply",
+              "old",
+              "new"
+            ],
+            "position": 1,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "old",
+              "new",
+              "reply"
+            ],
+            "position": 0,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "new",
+              "reply",
+              "old"
+            ],
+            "position": 0,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "none",
+        "edit": "chat",
+        "failures": [
+          "old"
+        ],
+        "turns": [
+          {
+            "order": [
+              "reply",
+              "old",
+              "new"
+            ],
+            "position": 1,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "old",
+              "new",
+              "reply"
+            ],
+            "position": 1,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "new",
+              "reply",
+              "old"
+            ],
+            "position": 1,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "prior",
+        "edit": "chat",
+        "failures": [
+          "old"
+        ],
+        "turns": [
+          {
+            "order": [
+              "reply",
+              "old",
+              "new"
+            ],
+            "position": 0,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "old",
+              "new",
+              "reply"
+            ],
+            "position": 0,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "new",
+              "reply",
+              "old"
+            ],
+            "position": 0,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "revised",
+        "edit": "chat",
+        "failures": [
+          "old"
+        ],
+        "turns": [
+          {
+            "order": [
+              "reply",
+              "old",
+              "new"
+            ],
+            "position": 1,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "old",
+              "new",
+              "reply"
+            ],
+            "position": 0,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "new",
+              "reply",
+              "old"
+            ],
+            "position": 0,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "none",
+        "edit": "omitted",
+        "failures": [
+          "implicit"
+        ],
+        "turns": [
+          {
+            "order": [
+              "implicit",
+              "explicit",
+              "decoy"
+            ],
+            "position": 0,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "explicit",
+              "decoy",
+              "implicit"
+            ],
+            "position": 1,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "decoy",
+              "implicit",
+              "explicit"
+            ],
+            "position": 1,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "prior",
+        "edit": "omitted",
+        "failures": [
+          "implicit"
+        ],
+        "turns": [
+          {
+            "order": [
+              "implicit",
+              "explicit",
+              "decoy"
+            ],
+            "position": 0,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "explicit",
+              "decoy",
+              "implicit"
+            ],
+            "position": 0,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "decoy",
+              "implicit",
+              "explicit"
+            ],
+            "position": 1,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "revised",
+        "edit": "omitted",
+        "failures": [
+          "implicit"
+        ],
+        "turns": [
+          {
+            "order": [
+              "implicit",
+              "explicit",
+              "decoy"
+            ],
+            "position": 0,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "explicit",
+              "decoy",
+              "implicit"
+            ],
+            "position": 0,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "decoy",
+              "implicit",
+              "explicit"
+            ],
+            "position": 1,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "none",
+        "edit": "override",
+        "failures": [
+          "decoy"
+        ],
+        "turns": [
+          {
+            "order": [
+              "implicit",
+              "explicit",
+              "decoy"
+            ],
+            "position": 0,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "explicit",
+              "decoy",
+              "implicit"
+            ],
+            "position": 1,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "decoy",
+              "implicit",
+              "explicit"
+            ],
+            "position": 1,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "prior",
+        "edit": "override",
+        "failures": [
+          "decoy"
+        ],
+        "turns": [
+          {
+            "order": [
+              "implicit",
+              "explicit",
+              "decoy"
+            ],
+            "position": 0,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "explicit",
+              "decoy",
+              "implicit"
+            ],
+            "position": 0,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "decoy",
+              "implicit",
+              "explicit"
+            ],
+            "position": 1,
+            "rotation": 2
+          }
+        ]
+      },
+      {
+        "condition": "revised",
+        "edit": "override",
+        "failures": [
+          "decoy"
+        ],
+        "turns": [
+          {
+            "order": [
+              "implicit",
+              "explicit",
+              "decoy"
+            ],
+            "position": 0,
+            "rotation": 0
+          },
+          {
+            "order": [
+              "explicit",
+              "decoy",
+              "implicit"
+            ],
+            "position": 0,
+            "rotation": 1
+          },
+          {
+            "order": [
+              "decoy",
+              "implicit",
+              "explicit"
+            ],
+            "position": 1,
+            "rotation": 2
+          }
+        ]
+      }
+    ],
+    "historical_rows": 54,
+    "shifts": [
+      {
+        "false_hits": 0,
+        "lost_hits": 0,
+        "menu_members": 54,
+        "shift": 0,
+        "three_rotation_catches": [],
+        "turn_hits": 14,
+        "wrong_ids": 0
+      },
+      {
+        "false_hits": 18,
+        "lost_hits": 14,
+        "menu_members": 54,
+        "shift": 1,
+        "three_rotation_catches": [
+          [
+            "scanner",
+            "none"
+          ],
+          [
+            "scanner",
+            "prior"
+          ],
+          [
+            "scanner",
+            "revised"
+          ]
+        ],
+        "turn_hits": 18,
+        "wrong_ids": 54
+      },
+      {
+        "false_hits": 22,
+        "lost_hits": 14,
+        "menu_members": 54,
+        "shift": 2,
+        "three_rotation_catches": [
+          [
+            "cleanup",
+            "none"
+          ],
+          [
+            "cleanup",
+            "prior"
+          ],
+          [
+            "cleanup",
+            "revised"
+          ]
+        ],
+        "turn_hits": 22,
+        "wrong_ids": 54
+      }
+    ]
+  },
+  "local": {
+    "sha256": "909ccb2a243464477bba739a4d2a37c1d90caed26d43b48e14d75506d4e9a285",
+    "totals": {
+      "calls": 11,
+      "dispatch": 13,
+      "excerpt_bytes": 9092,
+      "input_tokens": 3769,
+      "output_tokens": 11
+    },
+    "types": {
+      "abstain": 5,
+      "selected": 5,
+      "suppressed": 3,
+      "withheld": 1
+    }
+  },
+  "menu": {
+    "accepted": 27,
+    "wrong_id": 54,
+    "wrong_order": 405
+  },
+  "receipt": {
+    "exact": 9,
+    "indeterminate_exposure": 9,
+    "rejected_envelope": 72,
+    "wrong_excerpt": 18
+  },
+  "rendering": {
+    "controls": {
+      "identical_content": 3,
+      "limit_6000": 6,
+      "matched": 9
+    },
+    "forbidden_text": 2,
+    "invalid_sources": 3,
+    "public_render_vectors": {
+      "none-r0": {
+        "exposure": 0,
+        "source_reads": 0
+      },
+      "none-r1": {
+        "exposure": 0,
+        "source_reads": 0
+      },
+      "none-r2": {
+        "exposure": 0,
+        "source_reads": 0
+      },
+      "solo-r0": {
+        "exposure": 828,
+        "source_reads": 1
+      },
+      "solo-r1": {
+        "exposure": 828,
+        "source_reads": 1
+      },
+      "solo-r2": {
+        "exposure": 828,
+        "source_reads": 1
+      },
+      "team-r0": {
+        "exposure": 1031,
+        "source_reads": 1
+      },
+      "team-r1": {
+        "exposure": 1031,
+        "source_reads": 1
+      },
+      "team-r2": {
+        "exposure": 1031,
+        "source_reads": 1
+      }
+    },
+    "rejected": {
+      "context": 9,
+      "different evidence": 9,
+      "dropped abstention": 9,
+      "extra field": 9,
+      "extra message": 9,
+      "extra prefix": 9,
+      "extra space": 9,
+      "order": 9,
+      "packet": 9,
+      "short frame": 9,
+      "wrong description": 9,
+      "wrong line endings": 9,
+      "wrong role": 9,
+      "wrong rotation": 9,
+      "wrong system": 9
+    },
+    "unicode_examples": 5
+  },
+  "v1_fiction": [
+    {
+      "mapped": "explicit",
+      "slot": "solo-r1",
+      "solo_catch": true,
+      "v1_result": "accept"
+    },
+    {
+      "mapped": "decoy",
+      "slot": "solo-r1",
+      "solo_catch": false,
+      "v1_result": "accept"
+    }
+  ]
+}

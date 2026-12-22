@@ -1,6 +1,6 @@
 # R08 · When does a refusal pass?
 
-**Resolved on 22 December 2026.** [Approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) · [Prior version](../review-evidence/after-r07/2026-12-21-tree-ring-repository-lessons-design.md) · [Original findings](../review-fresh/consolidated_review_report.md#L152-L160)
+**Resolved on 22 December 2026.** [Approved R08 copy](../review-evidence/after-r08/2026-12-21-tree-ring-repository-lessons-design.md) · [Prior version](../review-evidence/after-r07/2026-12-21-tree-ring-repository-lessons-design.md) · [Original findings](../review-fresh/consolidated_review_report.md#L152-L160)
 
 [Try the comparison](index.html) · [Read the two findings](goldfish_review_report.md) · [Inspect ten replacements](changes.csv) · [Read the patch](r08.patch)
 
@@ -25,4 +25,4 @@ python3 -B review-r08/verify_packet.py
 
 The [pre-approval archive](before-approval.zip) contains the original manifest and the files that changed at acceptance. The verifier reconstructs the reviewed packet, checks all ten replacements and applies and reverses the patch in temporary storage. It recomputes the Finder outcomes from the supplied evidence. The [optional replay](checks/README.md#rebuild-the-local-evidence) uses the pinned Tree Ring Git history and a local Rust toolchain to reproduce the earlier changes.
 
-The [fresh review](../review-fresh/consolidated_review_report.md#priorities) has 17 findings open across R09–R14. The pilot still has one trusted operator. Shared deployment requires independent authenticated review.
+R08 left 17 findings open. The subsequent [R09 decision](../review-fresh/consolidated_review_report.md#r09-check-both-the-message-sent-and-the-option-chosen) resolved two more. The pilot still uses one trusted operator. Shared deployment requires independent authenticated review.

@@ -2,7 +2,7 @@ Status: resolved
 
 # Goldfish Annotated Review Report
 
-**Target:** [Tree Ring Memory · Which team lessons still apply?](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–487 after application)
+**Target:** [Tree Ring Memory · Which team lessons still apply?](../review-evidence/after-r08/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–487 after application)
 
 **R08 resolved on 22 December 2026** · All 10 edits accepted and applied
 
@@ -195,4 +195,4 @@ Before [454](../review-evidence/after-r07/2026-12-21-tree-ring-repository-lesson
 
 ## Remaining scope
 
-The [fresh review](../review-fresh/consolidated_review_report.md#priorities) now has 24 of 41 findings resolved. Six actions remain open, covering 17 findings. [R09](../review-fresh/consolidated_review_report.md#r09-check-both-the-message-sent-and-the-option-chosen) covers independent checks of the sent prompt and the selected test. These Finder diagnostics use previously logged choices. They cannot establish what a model saw or how much a team learned. No unfamiliar proposal was scored. Shared deployment still requires independent authenticated review.
+The [fresh review](../review-fresh/consolidated_review_report.md#priorities) had 24 of 41 findings resolved at the close of R08. [R09](../review-fresh/consolidated_review_report.md#r09-check-both-the-message-sent-and-the-option-chosen) subsequently closed two more. The Finder diagnostics use previously logged choices. No unfamiliar proposal was scored. Shared deployment still requires independent authenticated review.

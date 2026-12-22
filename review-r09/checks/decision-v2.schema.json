@@ -1,0 +1,415 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed Tree Ring study decision v2",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "utc": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{3}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9][.][0-9]{6}Z$"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "charge": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "start": {
+          "$ref": "#/$defs/utc"
+        },
+        "finish": {
+          "$ref": "#/$defs/utc"
+        },
+        "permit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "complete",
+            "failed",
+            "suppressed",
+            "withheld",
+            "incomplete"
+          ]
+        },
+        "input_tokens": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calls": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tests": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "elapsed_ms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operator_ms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "finish",
+        "permit",
+        "state",
+        "input_tokens",
+        "output_tokens",
+        "calls",
+        "tests",
+        "elapsed_ms",
+        "operator_ms"
+      ],
+      "additionalProperties": false
+    },
+    "packet": {
+      "type": "object",
+      "properties": {
+        "head": {
+          "$ref": "#/$defs/sha256"
+        },
+        "contrast": {
+          "$ref": "#/$defs/sha256"
+        },
+        "context": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "head",
+        "contrast",
+        "context"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "v": {
+      "const": 2
+    },
+    "kind": {
+      "const": "decision"
+    },
+    "run": {
+      "$ref": "#/$defs/id"
+    },
+    "input": {
+      "$ref": "#/$defs/sha256"
+    },
+    "proposal": {
+      "$ref": "#/$defs/id"
+    },
+    "arm": {
+      "enum": [
+        "team",
+        "solo",
+        "none"
+      ]
+    },
+    "rotation": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "order": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "expected": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/packet"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observed": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/packet"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "selected",
+        "abstain",
+        "invalid",
+        "withheld",
+        "suppressed"
+      ]
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "selected": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "dispatch": {
+      "type": "boolean"
+    },
+    "receipt": {
+      "enum": [
+        "none",
+        "confirmed",
+        "unknown",
+        "mismatch"
+      ]
+    },
+    "evidence_bytes": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/count"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "released": {
+      "type": "boolean"
+    },
+    "cost": {
+      "$ref": "#/$defs/charge"
+    },
+    "render_sha256": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "option_index": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "v",
+    "kind",
+    "run",
+    "input",
+    "proposal",
+    "arm",
+    "rotation",
+    "order",
+    "expected",
+    "observed",
+    "status",
+    "reason",
+    "selected",
+    "dispatch",
+    "receipt",
+    "evidence_bytes",
+    "released",
+    "cost",
+    "render_sha256",
+    "option_index"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "receipt": {
+            "const": "mismatch"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "suppressed"
+          },
+          "dispatch": {
+            "const": true
+          },
+          "reason": {
+            "const": "wrong_message"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "evidence_bytes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "if": {
+    "properties": {
+      "status": {
+        "const": "selected"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "render_sha256": {
+        "$ref": "#/$defs/sha256"
+      },
+      "option_index": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2
+      },
+      "selected": {
+        "$ref": "#/$defs/id"
+      },
+      "released": {
+        "const": true
+      },
+      "dispatch": {
+        "const": true
+      },
+      "receipt": {
+        "const": "confirmed"
+      },
+      "reason": {
+        "type": "null"
+      },
+      "cost": {
+        "properties": {
+          "calls": {
+            "const": 1
+          },
+          "output_tokens": {
+            "const": 1
+          },
+          "state": {
+            "const": "complete"
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "render_sha256": {
+        "type": "null"
+      },
+      "option_index": {
+        "type": "null"
+      },
+      "selected": {
+        "type": "null"
+      },
+      "released": {
+        "const": false
+      },
+      "reason": {
+        "$ref": "#/$defs/id"
+      }
+    }
+  }
+}

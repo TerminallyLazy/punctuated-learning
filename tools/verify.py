@@ -65,12 +65,13 @@ def main():
                     f"Schedule replay differed in {script}.")
     node = shutil.which("node")
     if node and int(subprocess.check_output([node, "-p", "process.versions.node.split('.')[0]"])) >= 20:
-        run("review-r08/verify_packet.py")
+        run("review-r09/verify_packet.py")
     else:
-        verify_files(".", "review-r08/packet.sha256")
+        verify_files(".", "review-r09/packet.sha256")
         run("review-r06/verify_packet.py")
         run("review-r08/checks/verify.py")
-        print("R08 digests and Finder outcomes verified. The second R07 reader requires Node 20 or newer.")
+        run("review-r09/checks/verify.py")
+        print("R09 digests and Python checks passed. The additional R07 and R09 readers require Node 20 or newer.")
     print("Offline checks passed. These checks reuse saved observations and run no model.")
 
 
