@@ -2,17 +2,28 @@
 from __future__ import annotations
 
 from datetime import timedelta
+from importlib.resources import files
 from pathlib import Path
 
-from . import learning, verification
-from .contracts import (Blocked, config, dependencies, encode, file_hash, fingerprint, identifier,
-                        now, prose, read_json, require, stamp, task)
+from . import learning, notes, verification
+from .contracts import (Blocked, config, dependencies, encode, fingerprint, identifier,
+                        now, prose, read_json, require, sha, stamp, task)
 from .journal import Journal
 
 
 def runtime():
-    base = Path(__file__).parent
-    return fingerprint({p.name: file_hash(p) for p in sorted(base.glob("*.py"))})
+    # Hash the same sources in an installed wheel, a plain folder or the portable ZIP.
+    return fingerprint({p.name: sha(p.read_bytes()) for p in files("punctuated").iterdir()
+                        if p.name.endswith(".py")})
+
+
+def settings_for(settings, folder):
+    if isinstance(settings, (str, Path)):
+        path = Path(settings).resolve(strict=True)
+        settings, folder = read_json(path), path.parent
+    cfg = config(settings) if settings is not None else dict(watch=[], concepts={}, retain_days=365)
+    folder = Path(folder or ".").resolve(strict=True)
+    return cfg, folder, fingerprint([cfg, dependencies(cfg, folder), runtime()])
 
 
 class View:
@@ -20,12 +31,13 @@ class View:
 
     def __init__(self, tx):
         self.tx = tx
-        self.predicted, self.observed, self.versions = {}, {}, {}
+        self.predicted, self.observed, self.versions, self.notes = {}, {}, {}, {}
         self.revoked, self.subjects = set(), set()
+        self.taught = {}
         self.pending = self.stop = None
         for event in tx.events:
             kind, record = event["kind"], event["data"]
-            if kind in ("init", "reset"):
+            if kind in ("init", "reset", "configure"):
                 self.cfg, self.folder = record["config"], Path(record["folder"])
                 self.scope = record["scope"]
                 self.active = self.epoch = record["epoch"]
@@ -33,6 +45,8 @@ class View:
                 self.since = event["seq"]
                 self.pending = self.stop = None
                 self.subjects = set()
+            elif kind == "note":
+                self.notes[record["id"]] = dict(record, seq=event["seq"], time=event["time"])
             elif kind == "predict":
                 self.predicted[record["id"]] = record
             elif kind == "feedback":
@@ -43,6 +57,8 @@ class View:
             elif kind in ("release", "rollback", "dismiss"):
                 if kind == "release":
                     self.versions[record["version"]] = record
+                    for name in record["cases"]:
+                        self.taught[name] = (event["time"], record["version"])
                 self.active = record["version"]
                 self.pending = None
                 self.since = event["seq"]
@@ -82,14 +98,42 @@ class View:
                 all(type(v) is bool for v in report["outcomes"].values()), "Invalid outcome")
         return dict(id=name, task=request, pick=decision["pick"], votes=decision["votes"],
                     shadow=decision["shadow"], outcomes=report["outcomes"], why=report["why"],
-                    verifier=report["verifier"], time=event["time"], due=event["due"],
+                    verifier=report["verifier"], subject=event["subject"], time=event["time"], due=event["due"],
                     expires=event["expires"], proof=event["proof"], version=pred["version"])
 
-    def ready(self):
-        self.check_scope()
+    def voices(self, row, through):
+        """Attribute choices only when the corresponding evidence existed at the cutoff."""
+        if row["votes"]:
+            return dict(stage="prediction", choices=row["votes"])
+        entry = self.taught.get(row["id"])
+        if not entry or entry[0] > through:
+            return None
+        when, version = entry
+        expires = self.tx.db.execute("SELECT expires FROM artifacts WHERE digest=?", (version,)).fetchone()
+        if not expires or expires[0] <= stamp(self.tx.time):
+            return None
+        frozen = self.tx.get(version)
+        session = frozen["session"]
+        if not session or row["id"] not in session["answers"]:
+            return None
+        require(dict(id=row["id"], proof=row["proof"]) in frozen["training"],
+                "Teaching session does not bind this observation")
+        answers = session["answers"][row["id"]]
+        return dict(stage="teaching", utc=when, source=session["source"],
+                    choices={k: a["choice"] for k, a in answers.items()})
+
+    def lineage(self):
         version = self.active
         while version != self.epoch:
             branch = self.versions[version]
+            yield branch
+            version = branch["parent"]
+
+    def ready(self):
+        self.check_scope()
+        require("actions" in self.cfg, "Collect notes or configure a measurable decision first")
+        for branch in self.lineage():
+            version = branch["version"]
             signed = self.tx.get(branch["approval"])
             require(signed["candidate"] == version and signed["parent"] == branch["parent"],
                     "Approval does not match this policy")
@@ -105,7 +149,6 @@ class View:
                         "Changed certification program")
             else:
                 require(not self.cfg["require_antt"], "Required AnTT evidence absent")
-            version = branch["parent"]
 
     def unclosed(self):
         return [name for name, p in self.predicted.items() if p["epoch"] == self.epoch
@@ -134,6 +177,10 @@ class View:
         return record
 
     def state(self):
+        if "actions" not in self.cfg:
+            self.check_scope()
+            count = sum(1 for _ in notes.visible(self, stamp(self.tx.time)))
+            return dict(phase="observing", active=self.active, notes=count, events=len(self.tx.events))
         self.ready()
         rows = self.rows()
         repeated = learning.opportunity(self.cfg, rows)
@@ -152,18 +199,34 @@ class Pilot:
         self.store, self.clock = Journal(Path(directory)), clock
 
     @classmethod
-    def init(cls, directory, settings, *, folder=None, clock=now):
-        if isinstance(settings, (str, Path)):
-            path = Path(settings).resolve(strict=True)
-            settings, folder = read_json(path), path.parent
-        cfg = config(settings)
-        folder = Path(folder or ".").resolve(strict=True)
-        scope = fingerprint([cfg, dependencies(cfg, folder), runtime()])
+    def init(cls, directory, settings=None, *, folder=None, clock=now):
+        cfg, folder, scope = settings_for(settings, folder)
         store = Journal(Path(directory), create=True)
         with store.open(clock, write=True) as tx:
             epoch = fingerprint([scope, stamp(tx.time), "initial"])
             tx.add("init", config=cfg, folder=str(folder), scope=scope, epoch=epoch)
         return cls(directory, clock=clock)
+
+    def configure(self, settings, *, folder=None):
+        """Start a measurable decision. Notes remain history and never supply outcomes."""
+        require(settings is not None, "Supply a decision")
+        cfg, folder, scope = settings_for(settings, folder)
+        with self.store.open(self.clock, write=True) as tx:
+            v = View(tx)
+            v.check_scope()
+            require("actions" not in v.cfg, "This pilot already has a decision")
+            epoch = fingerprint([tx.link, scope, stamp(tx.time)])
+            tx.add("configure", config=cfg, folder=str(folder), scope=scope, epoch=epoch)
+            return View(tx).state()
+
+    def note(self, text, *, source="operator", outcome="unknown", tags=(), why=None, keep_days=None):
+        with self.store.open(self.clock, write=True) as tx:
+            return notes.capture(View(tx), text, source=source, outcome=outcome, tags=tags,
+                                 why=why, keep_days=keep_days)
+
+    def questions(self):
+        with self.store.open(self.clock) as tx:
+            return notes.questions(View(tx))
 
     def status(self):
         with self.store.open(self.clock) as tx:
@@ -191,7 +254,7 @@ class Pilot:
             v = View(tx)
             v.ready()
             require(expected_version is None or expected_version == v.active, "Release changed")
-            require(t["id"] not in v.predicted, "Task ID already used")
+            require(t["id"] not in v.predicted and t["id"] not in v.notes, "Task ID already used")
             votes = {} if votes is None else votes
             require(type(votes) is dict and set(votes) <= {"builder", "challenger", "solo", "retry"}
                     and all(x in v.cfg["actions"] or x is None for x in votes.values()),
@@ -201,6 +264,7 @@ class Pilot:
                 require(type(cost) is dict and set(cost) == {"calls", "input", "output", "elapsed_ms"}
                         and all(type(x) is int and x >= 0 for x in cost.values()), "Invalid cost receipt")
             pick = learning.choose(v.cfg, v.rules, t)
+            require(pick, "Conflicting lessons. Ask the operator")
             trial = v.frozen() if v.pending else None
             candidate = v.pending["candidate"] if trial else None
             shadow = learning.predictions(v.cfg, v.rules, trial["plan"], t) if trial else {}
@@ -313,18 +377,25 @@ class Pilot:
         comparison = {tag: learning.score(validation, [r["shadow"][tag] for r in validation])
                       for tag in ("candidate", "feedback", "solo", "copy")}
         result = comparison["candidate"]
+        # Reassess every prior case using today's parent. An older correct decision
+        # may not be represented in this small shadow batch. Never count old gains twice.
+        earlier = [v.row(name) for branch in v.lineage() for name in branch["cases"]]
+        previous = [dict(r, pick=learning.choose(v.cfg, v.rules, r["task"])) for r in earlier]
+        rules = v.rules + [trial["plan"]["selected"]["rule"]]
+        prior = learning.score(previous, [learning.choose(v.cfg, rules, r["task"]) for r in previous])
         ready = (len(result["wins"]) >= v.cfg["min_gains"] and bool(result["preserved"])
-                 and not result["losses"] and not result["conflicts"])
+                 and not any(s["losses"] or s["conflicts"] for s in (result, prior)))
         statement = ""
         if ready:
             statement = verification.render(v.cfg, v.rules, trial["plan"]["selected"]["rule"],
                                             validation, result["wins"], result["preserved"])
         rows = training + validation
-        return dict(candidate=candidate, parent=v.active, comparison=comparison,
+        return dict(candidate=candidate, parent=v.active, comparison=comparison, prior=prior,
                     eligible=ready, program=statement, plan=trial["plan"],
                     cases=[r["id"] for r in rows],
                     validation=[r["proof"] for r in validation],
-                    expires=min(r["expires"] for r in rows), due=min(r["due"] for r in rows))
+                    expires=min(r["expires"] for r in rows + earlier),
+                    due=min(r["due"] for r in rows + earlier))
 
     def review(self, candidate, *, certify=True):
         """Preview only. Promotion recomputes this from frozen evidence under a lock."""
@@ -387,8 +458,10 @@ class Pilot:
     def withdraw(self, name, *, by):
         with self.store.open(self.clock, write=True) as tx:
             v = View(tx)
-            require(name in v.predicted and name not in v.revoked, "No removable observation")
-            keys = [v.predicted[name][k] for k in ("task", "decision")]
+            require((name in v.predicted or name in v.notes) and name not in v.revoked,
+                    "No removable observation")
+            keys = ([v.notes[name]["body"]] if name in v.notes else
+                    [v.predicted[name][k] for k in ("task", "decision")])
             if name in v.observed:
                 keys.extend(v.observed[name][k] for k in ("report", "proof"))
             for key in keys:
@@ -403,10 +476,18 @@ class Pilot:
     def inspect(self, name, *, history=False):
         with self.store.open(self.clock) as tx:
             v = View(tx)
+            if name in v.notes:
+                if not history:
+                    v.check_scope()
+                require(name not in v.revoked, "Withdrawn note")
+                event = v.notes[name]
+                return dict(use="unverified_history", id=name, utc=event["time"], expires=event["expires"],
+                            **v.tx.get(event["body"]))
             if not history:
                 v.ready()
             row = v.row(name, history=history)
-            return dict(use="history_only" if history else "verified_observation", **row)
+            return dict(use="history_only" if history else "verified_observation",
+                        contributors=v.voices(row, stamp(tx.time)), **row)
 
     def timeline(self):
         with self.store.open(self.clock) as tx:
@@ -414,7 +495,7 @@ class Pilot:
                     {k: r["data"][k] for k in ("id", "version", "candidate") if k in r["data"]}
                     for r in tx.events]
 
-    def recall(self, query, *, before=None, budget=1800, encoder=None):
+    def recall(self, query, *, before=None, budget=1800, encoder=None, notes=False):
         from .memory import retrieve
         with self.store.open(self.clock) as tx:
-            return retrieve(View(tx), query, before=before, budget=budget, encoder=encoder)
+            return retrieve(View(tx), query, before=before, budget=budget, encoder=encoder, notes=notes)

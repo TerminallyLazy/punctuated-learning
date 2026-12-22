@@ -16,7 +16,12 @@
     "watch": [
       "measure.py",
       "Path.antt",
-      "tasks.json"
+      "tasks.json",
+      "pilot.json",
+      "measurements.json",
+      "../a0lite_team.py",
+      "../run_lab.py",
+      "../../lessons/experiments/isolated.py"
     ]
   },
   "name": "antt",
@@ -117,16 +122,26 @@
       "costs": {
         "solo": {
           "calls": 8,
-          "elapsed_ms": 11367,
+          "elapsed_ms": 10684,
           "input": 880,
           "output": 8
         },
         "team": {
           "calls": 8,
-          "elapsed_ms": 12197,
+          "elapsed_ms": 10637,
           "input": 884,
           "output": 8
         }
+      },
+      "prior": {
+        "conflicts": [],
+        "correct": 0,
+        "losses": [],
+        "missed": [],
+        "parent": 0,
+        "preserved": [],
+        "total": 0,
+        "wins": []
       },
       "program": "pub data Flag : Type 0 where\n  off on : Flag\n\npub data Action : Type 0 where\n  vacant conflict act0 act1 : Action\n\nabbrev pub both : Flag \u2192 Flag \u2192 Flag\nboth on b = b\nboth off b = off\n\nabbrev pub invert : Flag \u2192 Flag\ninvert on = off\ninvert off = on\n\nabbrev pub preserves : Flag \u2192 Flag \u2192 Flag\npreserves on new = new\npreserves off new = on\n\nabbrev pub merge : Action \u2192 Action \u2192 Action\nmerge vacant b = b\nmerge a vacant = a\nmerge act0 act0 = act0\nmerge act1 act1 = act1\nmerge _ _ = conflict\n\nabbrev pub extend : Flag \u2192 Action \u2192 Action \u2192 Action\nextend off a b = a\nextend on a b = merge a b\n\nabbrev pub valid : Action \u2192 Flag\nvalid conflict = off\nvalid _ = on\n\nabbrev pub Eq : {A : Type 0} \u2192 A \u2192 A \u2192 Type 0\nEq {A = A} a b = (i : \ud835\udd40) \u2192 A [ i = 0 \u21a6 a | i = 1 \u21a6 b ]\n\nabbrev pub same : {A : Type 0} {x : A} \u2192 Eq x x\nsame {x = x} = \u03bb _. x\n\npub unchanged : (a b : Action) \u2192 Eq (extend off a b) a\nunchanged a b = same\n\nabbrev pub ok0 : Action \u2192 Flag\nok0 act0 = off\nok0 act1 = on\nok0 vacant = on\nok0 conflict = off\n\nabbrev pub old0 : Action\nold0 = vacant\nabbrev pub new0 : Action\nnew0 = (extend off old0 act0)\n\nabbrev pub ok1 : Action \u2192 Flag\nok1 act0 = on\nok1 act1 = off\nok1 vacant = off\nok1 conflict = off\n\nabbrev pub old1 : Action\nold1 = vacant\nabbrev pub new1 : Action\nnew1 = (extend on old1 act0)\n\nabbrev pub ok2 : Action \u2192 Flag\nok2 act0 = on\nok2 act1 = off\nok2 vacant = off\nok2 conflict = off\n\nabbrev pub old2 : Action\nold2 = vacant\nabbrev pub new2 : Action\nnew2 = (extend on old2 act0)\n\nabbrev pub ok3 : Action \u2192 Flag\nok3 act0 = off\nok3 act1 = on\nok3 vacant = on\nok3 conflict = off\n\nabbrev pub old3 : Action\nold3 = vacant\nabbrev pub new3 : Action\nnew3 = (extend off old3 act0)\n\npub approve : Eq (both (both (both (valid new0) (both (preserves (ok0 old0) (ok0 new0)) (ok0 old0))) (both (both (ok0 new0) (valid new1)) (both (preserves (ok1 old1) (ok1 new1)) (invert (ok1 old1))))) (both (both (ok1 new1) (both (valid new2) (preserves (ok2 old2) (ok2 new2)))) (both (both (invert (ok2 old2)) (ok2 new2)) (both (valid new3) (preserves (ok3 old3) (ok3 new3)))))) on\napprove = same\n",
       "recovered_correct": 4,
@@ -171,25 +186,25 @@
             "p01": {
               "builder": {
                 "choice": "invert",
-                "elapsed_ms": 1368,
+                "elapsed_ms": 1318,
                 "input": 106,
                 "output": 1
               },
               "challenger": {
                 "choice": "invert",
-                "elapsed_ms": 1190,
+                "elapsed_ms": 1165,
                 "input": 108,
                 "output": 1
               },
               "retry": {
                 "choice": "lift",
-                "elapsed_ms": 1232,
+                "elapsed_ms": 1356,
                 "input": 112,
                 "output": 1
               },
               "solo": {
                 "choice": "invert",
-                "elapsed_ms": 1255,
+                "elapsed_ms": 1177,
                 "input": 101,
                 "output": 1
               }
@@ -197,25 +212,25 @@
             "p02": {
               "builder": {
                 "choice": "lift",
-                "elapsed_ms": 1296,
+                "elapsed_ms": 1504,
                 "input": 106,
                 "output": 1
               },
               "challenger": {
                 "choice": "lift",
-                "elapsed_ms": 1420,
+                "elapsed_ms": 1305,
                 "input": 108,
                 "output": 1
               },
               "retry": {
                 "choice": "lift",
-                "elapsed_ms": 1370,
+                "elapsed_ms": 1317,
                 "input": 112,
                 "output": 1
               },
               "solo": {
                 "choice": "invert",
-                "elapsed_ms": 1257,
+                "elapsed_ms": 1319,
                 "input": 101,
                 "output": 1
               }
@@ -223,25 +238,25 @@
             "p03": {
               "builder": {
                 "choice": "invert",
-                "elapsed_ms": 1753,
+                "elapsed_ms": 1417,
                 "input": 111,
                 "output": 1
               },
               "challenger": {
                 "choice": "invert",
-                "elapsed_ms": 1795,
+                "elapsed_ms": 1342,
                 "input": 113,
                 "output": 1
               },
               "retry": {
                 "choice": "lift",
-                "elapsed_ms": 1574,
+                "elapsed_ms": 1337,
                 "input": 117,
                 "output": 1
               },
               "solo": {
                 "choice": "invert",
-                "elapsed_ms": 1518,
+                "elapsed_ms": 1233,
                 "input": 106,
                 "output": 1
               }
@@ -249,34 +264,34 @@
             "p04": {
               "builder": {
                 "choice": "lift",
-                "elapsed_ms": 1648,
+                "elapsed_ms": 1248,
                 "input": 115,
                 "output": 1
               },
               "challenger": {
                 "choice": "lift",
-                "elapsed_ms": 1727,
+                "elapsed_ms": 1338,
                 "input": 117,
                 "output": 1
               },
               "retry": {
                 "choice": "invert",
-                "elapsed_ms": 1613,
+                "elapsed_ms": 1582,
                 "input": 121,
                 "output": 1
               },
               "solo": {
                 "choice": "lift",
-                "elapsed_ms": 1548,
+                "elapsed_ms": 1363,
                 "input": 110,
                 "output": 1
               }
             }
           },
-          "cards": "2149d016b07580db22e230f3113149efea983e5eb77633366ad7f83d64069cb7",
+          "cards": "920afe3fc72574c2bc437cec030435576ce4681e80349dd3d968f910473bfd0b",
           "source": "a0lite-0.19.0-qwen2.5-1.5b"
         },
-        "version": "a734018491c9aaac0e8f5340d639de8e2e8578880f14c6f87d78f3d733659198"
+        "version": "4a15603ec83a801118f55ba3ad635364e413fbabd1d307d0254cd9249cb375b0"
       },
       "train": [
         {

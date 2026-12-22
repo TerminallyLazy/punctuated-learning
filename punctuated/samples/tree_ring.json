@@ -40,6 +40,10 @@
       "../../Tree-Ring-Memory/Cargo.toml",
       "../../Tree-Ring-Memory/crates",
       "../../lessons/experiments",
+      "../a0lite_team.py",
+      "../run_lab.py",
+      "pilot.json",
+      "measurements.json",
       "measure.py",
       "tasks.json"
     ]
@@ -138,16 +142,26 @@
       "costs": {
         "solo": {
           "calls": 8,
-          "elapsed_ms": 11844,
+          "elapsed_ms": 12716,
           "input": 1034,
           "output": 8
         },
         "team": {
           "calls": 8,
-          "elapsed_ms": 12297,
+          "elapsed_ms": 12597,
           "input": 1038,
           "output": 8
         }
+      },
+      "prior": {
+        "conflicts": [],
+        "correct": 0,
+        "losses": [],
+        "missed": [],
+        "parent": 0,
+        "preserved": [],
+        "total": 0,
+        "wins": []
       },
       "program": "pub data Flag : Type 0 where\n  off on : Flag\n\npub data Action : Type 0 where\n  vacant conflict act0 act1 act2 : Action\n\nabbrev pub both : Flag \u2192 Flag \u2192 Flag\nboth on b = b\nboth off b = off\n\nabbrev pub invert : Flag \u2192 Flag\ninvert on = off\ninvert off = on\n\nabbrev pub preserves : Flag \u2192 Flag \u2192 Flag\npreserves on new = new\npreserves off new = on\n\nabbrev pub merge : Action \u2192 Action \u2192 Action\nmerge vacant b = b\nmerge a vacant = a\nmerge act0 act0 = act0\nmerge act1 act1 = act1\nmerge act2 act2 = act2\nmerge _ _ = conflict\n\nabbrev pub extend : Flag \u2192 Action \u2192 Action \u2192 Action\nextend off a b = a\nextend on a b = merge a b\n\nabbrev pub valid : Action \u2192 Flag\nvalid conflict = off\nvalid _ = on\n\nabbrev pub Eq : {A : Type 0} \u2192 A \u2192 A \u2192 Type 0\nEq {A = A} a b = (i : \ud835\udd40) \u2192 A [ i = 0 \u21a6 a | i = 1 \u21a6 b ]\n\nabbrev pub same : {A : Type 0} {x : A} \u2192 Eq x x\nsame {x = x} = \u03bb _. x\n\npub unchanged : (a b : Action) \u2192 Eq (extend off a b) a\nunchanged a b = same\n\nabbrev pub ok0 : Action \u2192 Flag\nok0 act0 = off\nok0 act1 = off\nok0 act2 = on\nok0 vacant = on\nok0 conflict = off\n\nabbrev pub old0 : Action\nold0 = vacant\nabbrev pub new0 : Action\nnew0 = (extend off old0 act1)\n\nabbrev pub ok1 : Action \u2192 Flag\nok1 act0 = off\nok1 act1 = on\nok1 act2 = off\nok1 vacant = off\nok1 conflict = off\n\nabbrev pub old1 : Action\nold1 = vacant\nabbrev pub new1 : Action\nnew1 = (extend on old1 act1)\n\nabbrev pub ok2 : Action \u2192 Flag\nok2 act0 = off\nok2 act1 = on\nok2 act2 = off\nok2 vacant = off\nok2 conflict = off\n\nabbrev pub old2 : Action\nold2 = vacant\nabbrev pub new2 : Action\nnew2 = (extend on old2 act1)\n\npub approve : Eq (both (both (both (valid new0) (both (preserves (ok0 old0) (ok0 new0)) (ok0 old0))) (both (ok0 new0) (both (valid new1) (preserves (ok1 old1) (ok1 new1))))) (both (both (invert (ok1 old1)) (both (ok1 new1) (valid new2))) (both (preserves (ok2 old2) (ok2 new2)) (both (invert (ok2 old2)) (ok2 new2))))) on\napprove = same\n",
       "recovered_correct": 3,
@@ -192,25 +206,25 @@
             "w01": {
               "builder": {
                 "choice": "explicit",
-                "elapsed_ms": 1658,
+                "elapsed_ms": 1472,
                 "input": 129,
                 "output": 1
               },
               "challenger": {
                 "choice": "explicit",
-                "elapsed_ms": 1582,
+                "elapsed_ms": 1519,
                 "input": 131,
                 "output": 1
               },
               "retry": {
                 "choice": "decoy",
-                "elapsed_ms": 1527,
+                "elapsed_ms": 1966,
                 "input": 135,
                 "output": 1
               },
               "solo": {
                 "choice": "explicit",
-                "elapsed_ms": 1356,
+                "elapsed_ms": 1713,
                 "input": 124,
                 "output": 1
               }
@@ -218,65 +232,13 @@
             "w02": {
               "builder": {
                 "choice": "decoy",
-                "elapsed_ms": 1419,
+                "elapsed_ms": 1946,
                 "input": 129,
                 "output": 1
               },
               "challenger": {
                 "choice": "explicit",
-                "elapsed_ms": 1664,
-                "input": 131,
-                "output": 1
-              },
-              "retry": {
-                "choice": "decoy",
-                "elapsed_ms": 1521,
-                "input": 135,
-                "output": 1
-              },
-              "solo": {
-                "choice": "explicit",
-                "elapsed_ms": 1503,
-                "input": 124,
-                "output": 1
-              }
-            },
-            "w03": {
-              "builder": {
-                "choice": "explicit",
-                "elapsed_ms": 1314,
-                "input": 128,
-                "output": 1
-              },
-              "challenger": {
-                "choice": "explicit",
-                "elapsed_ms": 1515,
-                "input": 130,
-                "output": 1
-              },
-              "retry": {
-                "choice": "implicit",
-                "elapsed_ms": 1484,
-                "input": 134,
-                "output": 1
-              },
-              "solo": {
-                "choice": "explicit",
-                "elapsed_ms": 1443,
-                "input": 123,
-                "output": 1
-              }
-            },
-            "w04": {
-              "builder": {
-                "choice": "decoy",
-                "elapsed_ms": 1744,
-                "input": 129,
-                "output": 1
-              },
-              "challenger": {
-                "choice": "decoy",
-                "elapsed_ms": 1401,
+                "elapsed_ms": 1576,
                 "input": 131,
                 "output": 1
               },
@@ -288,16 +250,68 @@
               },
               "solo": {
                 "choice": "explicit",
-                "elapsed_ms": 1377,
+                "elapsed_ms": 1606,
+                "input": 124,
+                "output": 1
+              }
+            },
+            "w03": {
+              "builder": {
+                "choice": "explicit",
+                "elapsed_ms": 1683,
+                "input": 128,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "explicit",
+                "elapsed_ms": 1650,
+                "input": 130,
+                "output": 1
+              },
+              "retry": {
+                "choice": "implicit",
+                "elapsed_ms": 1465,
+                "input": 134,
+                "output": 1
+              },
+              "solo": {
+                "choice": "explicit",
+                "elapsed_ms": 1486,
+                "input": 123,
+                "output": 1
+              }
+            },
+            "w04": {
+              "builder": {
+                "choice": "decoy",
+                "elapsed_ms": 1346,
+                "input": 129,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "decoy",
+                "elapsed_ms": 1405,
+                "input": 131,
+                "output": 1
+              },
+              "retry": {
+                "choice": "decoy",
+                "elapsed_ms": 1566,
+                "input": 135,
+                "output": 1
+              },
+              "solo": {
+                "choice": "explicit",
+                "elapsed_ms": 1281,
                 "input": 124,
                 "output": 1
               }
             }
           },
-          "cards": "f1b8a6bb97796e2aee765c3b89d998650b9c3c8b42a676b4b64619da3ba8b902",
+          "cards": "3428b800cb74a6d2b446e5f71d599a70b610d6e5a1c455958bf1a7264bed9283",
           "source": "a0lite-0.19.0-qwen2.5-1.5b"
         },
-        "version": "9207e54450eb5a8062d5a202e7bb769789416b53b7282f6d5e2365ce9f055411"
+        "version": "d81ef51a456e79e9935553018a25650901c5abf3e44024f98df7d66248afa2d9"
       },
       "train": [
         {
@@ -564,16 +578,34 @@
       "costs": {
         "solo": {
           "calls": 8,
-          "elapsed_ms": 12630,
+          "elapsed_ms": 12450,
           "input": 1032,
           "output": 8
         },
         "team": {
           "calls": 8,
-          "elapsed_ms": 11895,
+          "elapsed_ms": 12125,
           "input": 1036,
           "output": 8
         }
+      },
+      "prior": {
+        "conflicts": [],
+        "correct": 7,
+        "losses": [],
+        "missed": [],
+        "parent": 7,
+        "preserved": [
+          "w01",
+          "w02",
+          "w03",
+          "w04",
+          "w05",
+          "w06",
+          "w07"
+        ],
+        "total": 7,
+        "wins": []
       },
       "program": "pub data Flag : Type 0 where\n  off on : Flag\n\npub data Action : Type 0 where\n  vacant conflict act0 act1 act2 : Action\n\nabbrev pub both : Flag \u2192 Flag \u2192 Flag\nboth on b = b\nboth off b = off\n\nabbrev pub invert : Flag \u2192 Flag\ninvert on = off\ninvert off = on\n\nabbrev pub preserves : Flag \u2192 Flag \u2192 Flag\npreserves on new = new\npreserves off new = on\n\nabbrev pub merge : Action \u2192 Action \u2192 Action\nmerge vacant b = b\nmerge a vacant = a\nmerge act0 act0 = act0\nmerge act1 act1 = act1\nmerge act2 act2 = act2\nmerge _ _ = conflict\n\nabbrev pub extend : Flag \u2192 Action \u2192 Action \u2192 Action\nextend off a b = a\nextend on a b = merge a b\n\nabbrev pub valid : Action \u2192 Flag\nvalid conflict = off\nvalid _ = on\n\nabbrev pub Eq : {A : Type 0} \u2192 A \u2192 A \u2192 Type 0\nEq {A = A} a b = (i : \ud835\udd40) \u2192 A [ i = 0 \u21a6 a | i = 1 \u21a6 b ]\n\nabbrev pub same : {A : Type 0} {x : A} \u2192 Eq x x\nsame {x = x} = \u03bb _. x\n\npub unchanged : (a b : Action) \u2192 Eq (extend off a b) a\nunchanged a b = same\n\nabbrev pub ok0 : Action \u2192 Flag\nok0 act0 = off\nok0 act1 = off\nok0 act2 = on\nok0 vacant = on\nok0 conflict = off\n\nabbrev pub old0 : Action\nold0 = (extend off vacant act1)\nabbrev pub new0 : Action\nnew0 = (extend off old0 act0)\n\nabbrev pub ok1 : Action \u2192 Flag\nok1 act0 = on\nok1 act1 = off\nok1 act2 = off\nok1 vacant = off\nok1 conflict = off\n\nabbrev pub old1 : Action\nold1 = (extend off vacant act1)\nabbrev pub new1 : Action\nnew1 = (extend on old1 act0)\n\nabbrev pub ok2 : Action \u2192 Flag\nok2 act0 = on\nok2 act1 = off\nok2 act2 = off\nok2 vacant = off\nok2 conflict = off\n\nabbrev pub old2 : Action\nold2 = (extend off vacant act1)\nabbrev pub new2 : Action\nnew2 = (extend on old2 act0)\n\nabbrev pub ok3 : Action \u2192 Flag\nok3 act0 = off\nok3 act1 = on\nok3 act2 = off\nok3 vacant = off\nok3 conflict = off\n\nabbrev pub old3 : Action\nold3 = (extend on vacant act1)\nabbrev pub new3 : Action\nnew3 = (extend off old3 act0)\n\nabbrev pub ok4 : Action \u2192 Flag\nok4 act0 = off\nok4 act1 = off\nok4 act2 = on\nok4 vacant = on\nok4 conflict = off\n\nabbrev pub old4 : Action\nold4 = (extend off vacant act1)\nabbrev pub new4 : Action\nnew4 = (extend off old4 act0)\n\npub approve : Eq (both (both (both (both (valid new0) (preserves (ok0 old0) (ok0 new0))) (both (ok0 old0) (ok0 new0))) (both (both (valid new1) (preserves (ok1 old1) (ok1 new1))) (both (invert (ok1 old1)) (ok1 new1)))) (both (both (both (valid new2) (preserves (ok2 old2) (ok2 new2))) (both (invert (ok2 old2)) (ok2 new2))) (both (both (valid new3) (preserves (ok3 old3) (ok3 new3))) (both (valid new4) (preserves (ok4 old4) (ok4 new4)))))) on\napprove = same\n",
       "recovered_correct": 5,
@@ -617,25 +649,25 @@
             "w08": {
               "builder": {
                 "choice": "explicit",
-                "elapsed_ms": 1501,
+                "elapsed_ms": 1526,
                 "input": 130,
                 "output": 1
               },
               "challenger": {
                 "choice": "decoy",
-                "elapsed_ms": 1409,
+                "elapsed_ms": 1519,
                 "input": 132,
                 "output": 1
               },
               "retry": {
                 "choice": "decoy",
-                "elapsed_ms": 1797,
+                "elapsed_ms": 1570,
                 "input": 136,
                 "output": 1
               },
               "solo": {
                 "choice": "explicit",
-                "elapsed_ms": 1426,
+                "elapsed_ms": 1473,
                 "input": 125,
                 "output": 1
               }
@@ -643,25 +675,25 @@
             "w09": {
               "builder": {
                 "choice": "explicit",
-                "elapsed_ms": 1267,
+                "elapsed_ms": 1543,
                 "input": 128,
                 "output": 1
               },
               "challenger": {
                 "choice": "explicit",
-                "elapsed_ms": 1285,
+                "elapsed_ms": 1541,
                 "input": 130,
                 "output": 1
               },
               "retry": {
                 "choice": "implicit",
-                "elapsed_ms": 1720,
+                "elapsed_ms": 1637,
                 "input": 134,
                 "output": 1
               },
               "solo": {
                 "choice": "explicit",
-                "elapsed_ms": 1545,
+                "elapsed_ms": 1553,
                 "input": 123,
                 "output": 1
               }
@@ -669,25 +701,25 @@
             "w10": {
               "builder": {
                 "choice": "explicit",
-                "elapsed_ms": 1559,
+                "elapsed_ms": 1554,
                 "input": 128,
                 "output": 1
               },
               "challenger": {
                 "choice": "decoy",
-                "elapsed_ms": 1641,
+                "elapsed_ms": 1448,
                 "input": 130,
                 "output": 1
               },
               "retry": {
                 "choice": "implicit",
-                "elapsed_ms": 1609,
+                "elapsed_ms": 1741,
                 "input": 134,
                 "output": 1
               },
               "solo": {
                 "choice": "decoy",
-                "elapsed_ms": 1732,
+                "elapsed_ms": 1428,
                 "input": 123,
                 "output": 1
               }
@@ -695,34 +727,34 @@
             "w11": {
               "builder": {
                 "choice": "explicit",
-                "elapsed_ms": 1579,
+                "elapsed_ms": 1378,
                 "input": 128,
                 "output": 1
               },
               "challenger": {
                 "choice": "explicit",
-                "elapsed_ms": 1654,
+                "elapsed_ms": 1616,
                 "input": 130,
                 "output": 1
               },
               "retry": {
                 "choice": "explicit",
-                "elapsed_ms": 1405,
+                "elapsed_ms": 1525,
                 "input": 134,
                 "output": 1
               },
               "solo": {
                 "choice": "explicit",
-                "elapsed_ms": 1396,
+                "elapsed_ms": 1523,
                 "input": 123,
                 "output": 1
               }
             }
           },
-          "cards": "580bdee1796ce6bd1f7a99e0e95237b48e7341f7e0d7342197d0635df0105f49",
+          "cards": "5c94fc8c783e17504464f5606ea78e83c6f4d51ccb7459c42122fd5daefb2fbc",
           "source": "a0lite-0.19.0-qwen2.5-1.5b"
         },
-        "version": "cbc561ce42b5f90976a0d886366aad3b608751711600087319f01866880ef8e2"
+        "version": "b6b98b08f5e21ae2e2b3ba4151357fd4ee06d30a54338b574fc8dedb33b5f709"
       },
       "train": [
         {

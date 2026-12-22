@@ -21,12 +21,16 @@ class Reproduction(unittest.TestCase):
             replay = exercise(data)
             self.assertEqual(data, replay)
             self.assertTrue(replay["rollback"])
+            self.assertEqual([r["prior"]["total"] for r in replay["rounds"]],
+                             [0, 7] if name == "tree_ring" else [0])
             for batch, (old, new) in zip(replay["rounds"], scores, strict=True):
                 comp = batch["comparison"]
                 self.assertEqual(comp["candidate"]["parent"], old)
                 self.assertEqual(comp["candidate"]["correct"], new)
                 self.assertEqual(comp["candidate"], comp["feedback"])
                 self.assertEqual(comp["candidate"], comp["solo"])
+                self.assertEqual(batch["prior"]["losses"], [])
+                self.assertEqual(batch["prior"]["conflicts"], [])
                 self.assertGreater(len(comp["copy"]["losses"]), 0)
                 self.assertTrue(batch["selected"]["taught_by"])
 

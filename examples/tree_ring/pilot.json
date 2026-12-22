@@ -17,6 +17,10 @@
     "../../Tree-Ring-Memory/Cargo.toml",
     "../../Tree-Ring-Memory/crates",
     "../../lessons/experiments",
+    "../a0lite_team.py",
+    "../run_lab.py",
+    "pilot.json",
+    "measurements.json",
     "measure.py",
     "tasks.json"
   ],

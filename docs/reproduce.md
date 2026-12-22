@@ -13,6 +13,8 @@ python3 -m unittest discover -s tests -v
 
 The demo runs from an installed package, too. It replays the saved cards and choices, reconstructs the candidate, recomputes the shadow choices and matches the generated release proposition to its saved digest. Its temporary review is a simulation. The default operator workflow requires live proofs. The optional kernel test skips if the prover binaries are absent.
 
+The [portable version](portable.md) contains the same modules and case records. Rebuild the offline walkthrough with `python3 -B tools/field_notes.py` and then the ZIP with `python3 -B tools/portable.py`. Run `python3 -B tools/portable.py --check` to compare it byte for byte. These commands use only the Python standard library.
+
 ## Fresh kernel checks
 
 The upstream AnTT project is a research preview. Use its pinned Rust toolchain in a trusted environment. The following setup needs Git, rustup, a C compiler and enough disk and RAM for a release build.
@@ -33,6 +35,8 @@ python3 -m unittest discover -s tests -v
 [The proof compiler](../punctuated/verification.py) encodes the parent, rule, input matches and per-action Boolean results in a finite AnTT program. It checks that a false guard leaves the previous choice unchanged. For the validation set it checks every preserved success, excludes conflicts and requires distinct gain witnesses and a preserved success. The student cannot supply a theorem or alternate code. The host supplies the task signals, match bits and verdicts. Neither the kernel nor this experiment proves that those inputs were honest, that the Python process was uncompromised or that another population will improve.
 
 Each check reads `antt report --no-cache`, refuses holes, errors or untrusted assumptions, runs `antt check src` in a separate empty cache, then uses `antt-core --hashes --show` on both target declarations. The release receipt binds program bytes, statement hashes, dependencies, tool identities and step counters. The operator rechecks on approval. [The rejection test](../tests/test_runs.py) deliberately expands an earned rule to every writer task.
+
+The Python reviewer separately recomputes the parent and proposed action on all earlier cases underlying the active policy. This comparison is recorded as `prior` and included in the review digest. A loss or conflict blocks the release. The proof covers the current validation set. In the second Tree Ring round, earlier cases w01 through w07 all remained correct. They are excluded from the five new validation tasks.
 
 ## Measure both workloads
 

@@ -181,6 +181,81 @@ class SystemTest(unittest.TestCase):
         frozen = p.freeze(session)
         self.assertEqual(frozen["selected"]["taught_by"], ["challenger"])
         self.assertIsNone(frozen["solo"])
+        cutoff = self.t.isoformat()
+        self.assertIsNone(p.inspect("case1")["contributors"])
+        for i in range(4, 7):
+            self.record(i, i == 4, pilot=p)
+        review = p.review(frozen["candidate"])
+        p.approve(frozen["candidate"], review["review_id"], by="owner")
+        recalled = p.recall("glass", budget=6000)["items"]
+        example = next(r for r in recalled if r["id"] == "case1")
+        self.assertEqual(example["contributors"]["choices"]["challenger"], "new")
+        self.assertEqual(example["contributors"]["choices"]["builder"], "old")
+        self.assertEqual(example["contributors"]["source"], "independent-checks")
+        self.assertEqual(example["subject"], "subject1")
+        self.assertEqual(example["worked"], ["new"])
+        self.assertEqual(example["failed"], ["old"])
+        self.assertNotIn("contributors", next(r for r in recalled if r["id"] == "case5"))
+        before = p.recall("glass", budget=6000, before=cutoff)["items"]
+        self.assertEqual(len(before), 3)
+        self.assertTrue(all("contributors" not in item for item in before))
+
+    def test_clean_new_batch_cannot_erase_old_successes(self):
+        release = self.release()
+        p = self.pilot
+
+        def observe(n, signal, expected):
+            self.t += timedelta(seconds=1)
+            task = dict(id=f"next{n}", summary="Another queue", signals=[signal])
+            p.predict(task)
+            p.feedback(task["id"], {"old": expected == "old", "new": expected == "new"},
+                       subject=f"next-subject{n}", verifier="inspection")
+
+        observe(0, "other", "old")
+        for i in (1, 2, 3):
+            observe(i, "queue", "new")
+        new = p.freeze()
+        self.assertEqual(new["selected"]["rule"]["all"], ["queue"])
+        observe(4, "other", "old")
+        for i in (5, 6):
+            observe(i, "queue", "new")
+        review = p.review(new["candidate"])
+        self.assertEqual(review["comparison"]["candidate"]["correct"], 3)
+        self.assertEqual(review["prior"]["total"], 7)
+        self.assertEqual(review["prior"]["losses"], ["case0", "case4"])
+        self.assertFalse(review["eligible"])
+        with self.assertRaises(Blocked):
+            p.approve(new["candidate"], review["review_id"], by="owner")
+        self.assertEqual(p.status()["active"], release["version"])
+        self.assertEqual(p.recommend(card(0, "solid"))["action"], "old")
+
+    def test_database_loss_during_and_before_dispatch(self):
+        p = self.pilot
+        original = p.recommend
+        with patch.object(p, "recommend", side_effect=[
+                original(card(2)), original(card(2)), sqlite3.OperationalError("locked")]):
+            reply = Worker(p, {"old": str}).run(card(2), "private")
+            self.assertEqual((reply["status"], reply["calls"], reply["output"]), ("suppressed", 1, None))
+        p.store.path.chmod(0o644)
+        self.assertEqual(Worker(p, {"old": str}).run(card(2), "private")["status"], "withheld")
+        p.store.path.chmod(0o600)
+        moved = p.store.path.rename(self.base / "moved.sqlite3")
+        p.store.path.symlink_to(moved)
+        self.assertEqual(Worker(p, {"old": str}).run(card(2), "private")["calls"], 0)
+
+    def test_successes_from_previous_policy_cannot_count_as_new_wins(self):
+        self.release()
+        p = self.pilot
+        for n, signal in enumerate(["fragile", "frozen", "frozen", "frozen", "fragile", "frozen"]):
+            if n == 4:
+                proposed = p.freeze()
+            t = card(10 + n, signal)
+            p.predict(t)
+            p.feedback(t["id"], {"old": False, "new": True}, subject=f"fresh{n}", verifier="v")
+        trial = p.review(proposed["candidate"])
+        self.assertEqual(len(trial["comparison"]["candidate"]["wins"]), 1)
+        self.assertFalse(trial["eligible"])
+        self.assertEqual(trial["prior"]["preserved"], [f"case{i}" for i in range(7)])
 
     def test_stop_survives_restart_and_new_epoch_requires_new_data(self):
         self.release()
@@ -201,9 +276,25 @@ class SystemTest(unittest.TestCase):
         with self.assertRaises(Blocked):
             self.pilot.recommend(card(9))
         self.assertEqual(self.pilot.recall("glass", before=self.t.isoformat())["use"], "history_only")
+        self.dep.write_text("version A")
+        self.assertEqual(self.pilot.status()["phase"], "withheld")
+        self.pilot.stop("remeasure restored code", by="owner")
+        self.pilot.reset(by="owner")
+        self.assertEqual(self.pilot.recommend(card(9))["action"], "old")
         self.dep.unlink()
         with self.assertRaises(Blocked):
             self.pilot.predict(card(10))
+
+    def test_ignored_caches_are_skipped_but_source_links_block_delivery(self):
+        folder = self.base / "external"
+        folder.mkdir()
+        (folder / "schema").write_text("one")
+        p = self.make("data", watch=["external"])
+        (folder / ".git").mkdir()
+        (folder / ".git" / "changed").write_text("ignore me")
+        self.assertEqual(p.status()["phase"], "stasis")
+        (folder / "alias").symlink_to(self.base, target_is_directory=True)
+        self.assertEqual(p.status()["phase"], "withheld")
 
     def test_changed_evidence_and_corrupt_log_are_rejected(self):
         self.release()

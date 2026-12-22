@@ -1,6 +1,8 @@
 """Bind action IDs to local, read-only callables chosen by the integrator."""
 from __future__ import annotations
 
+import sqlite3
+
 from .contracts import Blocked, require, task
 
 
@@ -20,7 +22,7 @@ class Worker:
             name = first["action"]
             require(name in self.actions, "No registered implementation")
             require(first == self.pilot.recommend(card), "The approved release changed")
-        except (Blocked, OSError, ValueError):
+        except (Blocked, OSError, ValueError, sqlite3.Error):
             return dict(status="withheld", dispatched=False, calls=0, output=None)
         try:
             value = self.actions[name](payload)
@@ -28,7 +30,7 @@ class Worker:
             return dict(status="suppressed", dispatched=True, calls=1, output=None, reason="action_error")
         try:
             require(first == self.pilot.recommend(card), "The approved release changed")
-        except (Blocked, OSError, ValueError):
+        except (Blocked, OSError, ValueError, sqlite3.Error):
             return dict(status="suppressed", dispatched=True, calls=1, output=None, reason="review_changed")
         return dict(status="released", dispatched=True, calls=1, output=value,
                     action=name, version=first["version"])

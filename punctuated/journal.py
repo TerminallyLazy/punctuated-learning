@@ -22,9 +22,6 @@ class Journal:
         require(stat.S_ISDIR(s.st_mode) and s.st_uid == os.getuid() and not s.st_mode & 0o077,
                 "Use an operator-owned directory with mode 0700")
         self.path = self.root / "pilot.sqlite3"
-        if not create:
-            require(self.path.is_file() and not self.path.is_symlink() and
-                    self.path.stat().st_nlink == 1, "Missing or unsafe pilot database")
         if create:
             with contextlib.closing(sqlite3.connect(self.path)) as db:
                 self.path.chmod(0o600)
@@ -43,9 +40,18 @@ class Journal:
                     );
                     CREATE TABLE retired (digest TEXT PRIMARY KEY);
                 """)
+        self.check_path()
+
+    def check_path(self):
+        folder = self.root.lstat()
+        file = self.path.lstat()
+        require(stat.S_ISDIR(folder.st_mode) and not folder.st_mode & 0o077 and
+                stat.S_ISREG(file.st_mode) and file.st_nlink == 1 and not file.st_mode & 0o077 and
+                file.st_uid == folder.st_uid == os.getuid(), "Missing or unsafe pilot database")
 
     @contextlib.contextmanager
     def open(self, clock, *, write=False):
+        self.check_path()
         mode = "rw" if write else "ro"
         with contextlib.closing(sqlite3.connect(
             self.path.as_uri() + "?mode=" + mode, uri=True, timeout=10, isolation_level=None

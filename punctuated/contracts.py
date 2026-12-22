@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import stat
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -123,22 +125,46 @@ def config(data: dict) -> dict:
     return settings
 
 
+SKIP = {"__pycache__", ".git", ".venv", "target", "node_modules"}
+
+
+def members(path: Path):
+    """Avoid descending into dependency caches or silently skipping unreadable files."""
+    if not path.is_dir():
+        yield path
+        return
+
+    def fail(error):
+        raise error
+
+    for directory, folders, files in os.walk(path, topdown=True, onerror=fail):
+        folders[:] = sorted(set(folders) - SKIP)
+        for folder in folders:
+            require(not (Path(directory) / folder).is_symlink(), "A watched directory is a link")
+        for name in sorted(set(files) - SKIP):
+            yield Path(directory) / name
+
+
+def watched_file(path: Path):
+    """Bind local file identity as well as content, including an ordinary edit and undo."""
+    def state():
+        info = path.lstat()
+        require(stat.S_ISREG(info.st_mode), "Expected a regular, unlinked dependency")
+        return (info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+    before = state()
+    content = file_hash(path)
+    require(state() == before, "Dependency changed during the check")
+    return before, content
+
+
 def dependencies(cfg: dict, folder: Path) -> dict:
     """Read only explicitly watched sources. Git is optional."""
     tracked = {}
     for item in cfg["watch"]:
         path = folder / item
         require(not path.is_symlink() and path.exists(), "Missing or linked dependency")
-        entries = []
-        for child in sorted(path.rglob("*")) if path.is_dir() else [path]:
-            relative = child.relative_to(path)
-            if set(relative.parts) & {"__pycache__", ".git", ".venv", "target", "node_modules"}:
-                continue
-            require(not child.is_symlink(), "A watched dependency is a symbolic link")
-            if child.is_dir():
-                continue
-            require(child.is_file(), "Expected a regular dependency")
-            entries.append((str(relative), bool(child.stat().st_mode & 0o111), file_hash(child)))
+        entries = [(str(child.relative_to(path)), watched_file(child)) for child in members(path)]
         require(entries, "Empty watched directory")
         tracked[item] = fingerprint(entries)
     return tracked

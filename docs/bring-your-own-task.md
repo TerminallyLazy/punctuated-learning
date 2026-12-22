@@ -2,7 +2,9 @@
 
 [Home](../README.md) · [Coding example](coding-agents.md) · [Proof setup](reproduce.md)
 
-Start with one decision that keeps coming back. Choose between parsers, test suites, repair strategies or handoff destinations. An action is an identifier and a description. Your integration decides what each action actually does.
+You can start with [plain text and no action menu](portable.md). Use `init` without a configuration, file a short `note` from a person, tool or data stream, and run `questions` to find repeated reports to investigate. These are unverified leads. A report has no influence on scores or approval. You decide what is worth measuring.
+
+For a measurable decision, choose between parsers, test suites, repair strategies or handoff destinations. An action is an identifier and a description. Your integration decides what each action actually does. You can replace `python3 -m punctuated` in these examples with `python3 punctuated.zip`.
 
 Run [the CSV importer](../examples/without_git.py) from the project root for the complete Python example. It creates and disposes of its own pilot. You can also use a file or a pipe. State lives in a directory you choose outside any repository.
 
@@ -30,7 +32,11 @@ JSON
 python3 -m punctuated --state "$STATE" init importer.json
 ~~~
 
-Choose a new path for each pilot. The local store checks owner-only directory access. The configuration is frozen at initialization. List code, schema, model manifest or policy files in `watch`, relative to the configuration file. Changing a watched input withholds recommendations until the operator establishes a fresh epoch. A remote service needs a locally maintained, watched version record. An empty watch list leaves external changes invisible.
+Choose a new path for each pilot. If you already have an observation-only pilot, use its state path and run `configure importer.json` in place of `init importer.json`. It starts at the default action with zero training cases. Use `recall QUERY --notes` for any retained earlier reports. To inspect one, pass its ID to `inspect`.
+
+State belongs to one local operator. The action menu freezes when configured. List code, schema, model manifest or policy files in `watch`, relative to the configuration file. A remote service needs a locally maintained, watched version record. An empty watch list leaves external changes invisible.
+
+The pilot checks content, local file identity, mode and modification metadata on each use. Editing, saving, copying or restoring watched sources can withhold delivery. After checking the change, use `stop` and `reset`, then remeasure. The checks happen on access. Changes that leave no observable difference at a check can escape detection. The directory walk skips `.git`, `__pycache__`, `.venv`, `node_modules` and `target`. Watch a specific artifact or a manifest explicitly when one matters. Keep state outside watched paths.
 
 The default requires real AnTT checks for promotion. A trusted operator can explicitly choose `"require_antt":false` for a new empirical-only local pilot. That policy has no formal release certificate. Set `require_peer` to true to require a verified builder or challenger example. The default also supports learning directly from a verifier when no teacher is available.
 
@@ -62,6 +68,8 @@ The student searches one- and two-signal conjunctions. It must gain at least the
 ## 4. Validate, then decide
 
 Keep the candidate ID printed by `freeze`. Run `predict` and `feedback` on **new** subjects. They continue to serve the parent. The learner seals shadow choices before accepting feedback and cannot add new teachers. Reach at least two gains by default and one preserved success. Inspect the underlying rows and compare all approaches before approving anything.
+
+`review` returns two distinct comparisons. `comparison.candidate` covers new shadow cases. `prior` compares the candidate with today's active policy on every teaching and validation case backing that policy. A loss or action conflict on either set blocks promotion. Only new shadow cases earn gains. A new policy inherits its earliest supporting review date. Earlier training mistakes are never a source of extra validation wins.
 
 ~~~sh
 python3 -m punctuated --state "$STATE" review "$CANDIDATE"
@@ -98,8 +106,10 @@ result = worker.run(
 
 ## Memory and retirement
 
-- `recall QUERY --budget 1800` ranks task summaries and signals with configured synonyms. The optional `--encoder DIR` adds [local MiniLM similarity](../lessons/REPRODUCE.md). Results contain whole observations only. No evidence fits if the best item would be truncated.
-- `recall QUERY --before 2026-12-01T12:00:00+00:00` restricts observations to an earlier time. It labels the result as history. This is a cutoff on recorded observations, not reconstruction of past access rights. Revoked or expired evidence stays unavailable.
+- `recall QUERY --budget 1800` ranks task summaries, signals and explanations with configured synonyms. The optional `--encoder DIR` adds [local MiniLM similarity](../lessons/REPRODUCE.md). Results contain whole observations only. No evidence fits if the best item would be truncated. The output identifies the measured subject, version, first action, successful and failed options and the operator's explanation. The explanation can be a hypothesis.
+- `contributors` distinguishes a teammate's suggestion from a measured outcome. It shows choices committed at prediction time or a blinded teaching session attached to an approved release. A rejected or unreleased classroom session supplies no attributed votes. A past contribution never grants permission to act.
+- `recall QUERY --before 2026-12-01T12:00:00+00:00` restricts observations and contributions to what had been recorded by that time. Later approvals cannot leak choices into an earlier query. The result is history. Revoked or expired evidence stays unavailable.
+- `recall QUERY --notes` searches only unverified reports. They expire after seven days unless overridden with `note --keep-days N`. A verified observation is due for review after 30 days and expires after 90 by default. Reading does not extend either deadline.
 - `withdraw ID --by OPERATOR` removes task and evidence bodies and blocks dependent releases. `prune` deletes expired artifact bodies. The minimal event trail, identifiers, rule conditions and approval metadata can remain. Avoid private material in them. The operator must manage exported files and backups.
 - `stop "reason" --by OPERATOR` persists the pause. `reset --by OPERATOR` after a stop creates a fresh epoch at the default policy. Old evidence can be inspected as history while retained. Remeasure before relearning.
 

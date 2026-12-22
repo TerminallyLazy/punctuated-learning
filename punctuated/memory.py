@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 from .contracts import encode, file_hash, prose, require, stamp
+from .notes import visible
 
 MODELS = {
     "mini.onnx": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
@@ -50,27 +51,53 @@ def terms(text, concepts):
     return parts
 
 
-def retrieve(view, query, *, before=None, budget=1800, encoder=None):
+def observations(view, cut, bound, history):
+    for name, event in view.observed.items():
+        if name in view.revoked or event["expires"] <= cut or event["time"] > bound:
+            continue
+        if not history and (view.predicted[name]["epoch"] != view.epoch or event["due"] <= cut):
+            continue
+        row = view.row(name, history=history)
+        context = " ".join((row["task"]["summary"], *row["task"]["signals"], row["why"]))
+        item = dict(id=row["id"], utc=row["time"], trial=row["proof"], subject=row["subject"],
+                    task=row["task"]["summary"], first=row["pick"],
+                    worked=[k for k, result in row["outcomes"].items() if result],
+                    failed=[k for k, result in row["outcomes"].items() if not result],
+                    explanation=row["why"], source=row["verifier"], version=row["version"])
+        voices = view.voices(row, bound)
+        if voices:
+            item["contributors"] = voices
+        yield event["seq"], context, item
+
+
+def reports(view, bound):
+    for item in visible(view, bound):
+        context = " ".join((item["text"], *item["tags"], item["why"] or "", item["source"]))
+        yield view.notes[item["id"]]["seq"], context, item
+
+
+def retrieve(view, query, *, before=None, budget=1800, encoder=None, notes=False):
     prose(query)
     require(type(budget) is int and 128 <= budget <= 6000, "Use 128 to 6000 UTF-8 bytes")
+    require(type(notes) is bool, "Invalid note flag")
+    notes = notes or "actions" not in view.cfg
     cut = stamp(view.tx.time)
-    if before:
+    if before is not None:
+        require(type(before) is str and before.strip(), "Expected a UTC cutoff")
         bound = stamp(datetime.fromisoformat(before))
         require(bound <= cut, "Requested time is in the future")
     else:
-        view.ready()
+        if notes:
+            view.check_scope()
+        else:
+            view.ready()
         bound = cut
     concepts = view.cfg["concepts"]
     wanted = terms(query, concepts)
     query_vector = encoder(query) if encoder else None
     ranked = []
-    for name, event in view.observed.items():
-        if name in view.revoked or event["expires"] <= cut or event["time"] > bound:
-            continue
-        if not before and (view.predicted[name]["epoch"] != view.epoch or event["due"] <= cut):
-            continue
-        row = view.row(name, history=bool(before))
-        text = row["task"]["summary"] + " " + " ".join(row["task"]["signals"])
+    records = reports(view, bound) if notes else observations(view, cut, bound, before is not None)
+    for seq, text, item in records:
         bag = terms(text, concepts)
         overlap = len(bag & wanted) / math.sqrt(max(1, len(bag) * len(wanted)))
         relevance = overlap
@@ -80,16 +107,12 @@ def retrieve(view, query, *, before=None, budget=1800, encoder=None):
                 continue
             relevance = 0.55 * overlap + 0.45 * max(0, similarity)
         if relevance > 0:
-            ranked.append((relevance, event["seq"], row))
+            ranked.append((relevance, seq, item))
 
-    packet = dict(use="history_only" if before else "observations_only",
+    packet = dict(use="unverified_history" if notes else "history_only" if before else "observations_only",
                   method="hybrid" if encoder else "terms", items=[], omitted=len(ranked))
     require(len(encode(packet)) <= budget, "Budget insufficient for the header")
-    for _, _, r in sorted(ranked, reverse=True):
-        item = dict(id=r["id"], utc=r["time"], trial=r["proof"], task=r["task"]["summary"],
-                    first=r["pick"], worked=[k for k, result in r["outcomes"].items() if result],
-                    failed=[k for k, result in r["outcomes"].items() if not result],
-                    explanation=r["why"], source=r["verifier"])
+    for _, _, item in sorted(ranked, reverse=True):
         proposed = dict(packet, items=packet["items"] + [item], omitted=packet["omitted"] - 1)
         if len(encode(proposed)) > budget:
             break  # No partial records. Never replace the best match with a shorter near miss.

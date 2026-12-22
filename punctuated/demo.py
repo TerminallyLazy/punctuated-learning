@@ -1,16 +1,17 @@
 """An isolated rehearsal. Nothing created here is usable as an operator approval."""
 from __future__ import annotations
 
+from importlib.resources import files
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .contracts import fingerprint, read_json, require, sha
+from .contracts import decode, fingerprint, require, sha
 from .pilot import Pilot
 
 
 def sample(name):
     require(name in ("tree_ring", "antt"), "Unknown laboratory")
-    return read_json(Path(__file__).with_name("samples") / f"{name}.json")
+    return decode((files("punctuated") / "samples" / f"{name}.json").read_bytes())
 
 
 def costs(session):
@@ -80,11 +81,15 @@ def exercise(source, *, teacher=None, folder=None, cold=False):
             # A restarted recipient sees the released policy without the teacher.
             recipient = Pilot(lab.store.root)
             recovered = [recipient.recommend(c["task"])["action"] for c in batch["validation"]]
+            for case in batch["train"]:
+                item = recipient.inspect(case["task"]["id"])
+                choices = {k: r["choice"] for k, r in session["answers"][item["id"]].items()}
+                require(item["contributors"]["choices"] == choices, "Missing team attribution")
             correct = sum(c["outcomes"][p] for c, p in zip(batch["validation"], recovered, strict=True))
             require(correct == review["comparison"]["candidate"]["correct"], "Restart diverged")
             result = dict(train=batch["train"], validation=batch["validation"],
                           teaching=dict(session=session, version=deck["version"]) if live else batch["teaching"],
-                          comparison=review["comparison"], selected=decision["selected"],
+                          comparison=review["comparison"], prior=review["prior"], selected=decision["selected"],
                           costs=costs(session), program=review["program"], certificate=certificate,
                           recovered_correct=correct, rule=change["rule"])
             sealed.append(result)
@@ -117,6 +122,8 @@ def summary(report, cold=False):
             f"copy {comparison['copy']['correct']}/{total}",
             f"     REVIEW   {len(scores['wins'])} gains, {len(scores['losses'])} losses, "
             f"{len(scores['preserved'])} protected successes",
+            f"     HISTORY  {block['prior']['total']} earlier cases rechecked, "
+            f"{len(block['prior']['losses'])} losses, {len(block['prior']['conflicts'])} conflicts",
             f"     RELEASE  restarted reader {block['recovered_correct']}/{total}, no teacher",
         ])
     return "\n".join(lines + ["", "  ROLLBACK  original policy restored. Temporary state removed."])

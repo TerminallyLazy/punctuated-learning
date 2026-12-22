@@ -95,6 +95,13 @@ def section(data, index, label, caption, desc, serial):
     timing = "  ·  ".join(f'{key.title()} {c["calls"]} calls / {c["input"]+c["output"]:,} tokens'
                           for key, c in batch["costs"].items())
     selected = batch["selected"]
+    prior = batch["prior"]
+    history = ""
+    if prior["total"]:
+        assert not prior["losses"] and not prior["conflicts"]
+        history = (f'<p class="costs">Before approval the local pilot also replayed {prior["total"]} '
+                   f'earlier cases. It preserved {len(prior["preserved"])} successes. These checks '
+                   'contributed no new wins and are separate from the AnTT proof below.</p>')
     proof_text = h(batch["program"])
     block = f"""
 <section class="round" id="round-{serial}" aria-labelledby="title-{serial}">
@@ -107,6 +114,7 @@ def section(data, index, label, caption, desc, serial):
 {''.join(evidence[:4])}
   <div class="boundary"><span>Rule frozen</span> &nbsp; Later tasks run without a teacher</div>
 {''.join(evidence[4:])}
+{history}
   <p class="costs">{timing}</p>
   <details class="receipt"><summary>See the AnTT program and kernel receipt</summary>
     <div class="drawer"><p>Both declarations passed with zero holes and zero axioms. The theorem covers the supplied Boolean observations and witnesses. The host computes the input matches.</p>

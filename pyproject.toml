@@ -21,10 +21,10 @@ punctuated = "punctuated.cli:main"
 Repository = "https://github.com/TerminallyLazy/punctuated-learning"
 
 [tool.setuptools]
-packages = ["punctuated"]
+packages = ["punctuated", "punctuated.samples"]
 
 [tool.setuptools.package-data]
-punctuated = ["samples/*.json"]
+"punctuated.samples" = ["*.json"]
 
 [tool.ruff]
 line-length = 105

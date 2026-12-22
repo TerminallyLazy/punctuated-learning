@@ -6,7 +6,8 @@
     "invert": "Map the witness, then use symmetry to reverse the equality."
   },
   "default": "lift",
-  "watch": ["measure.py", "Path.antt", "tasks.json"],
+  "watch": ["measure.py", "Path.antt", "tasks.json", "pilot.json", "measurements.json",
+            "../a0lite_team.py", "../run_lab.py", "../../lessons/experiments/isolated.py"],
   "require_peer": true,
   "min_gains": 2,
   "trigger": {"misses": 3, "window": 5}

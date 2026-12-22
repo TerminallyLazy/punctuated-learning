@@ -4,6 +4,8 @@
 
 A coding agent can ask which test to run first and why. An independent runner supplies the results. No repository access, shell or permission to change policy is available through MCP.
 
+Working without a repository or test runner is fine. Start with [plain notes](portable.md). The agent can search existing reports while you decide how to measure a result. In this mode `status` returns `observing` and action requests are withheld. A tool that can only report one observed result should file a note through the operator. Filling in guesses for the other actions would invalidate the comparison.
+
 ## Make a local pilot
 
 From the project root, choose an unused state path. The example parser has three tests. The operator must replace [the checks](../examples/coding/checks.json) and [the action descriptions](../examples/coding/pilot.json) for real work. Include the actual checker, project dependency manifest and any relevant source files in the watch list. Give the operator and agent the same state path.
@@ -45,8 +47,10 @@ For clients that use JSON, register a stdio server with the following values.
 | Tool | Example arguments | Returns |
 | --- | --- | --- |
 | `recommend` | `{"summary":"Smaller input chunks","signals":["parser","chunks"]}` | One approved action, matching conditions and version, or a hold |
-| `recall` | `{"query":"streaming buffer","budget":1600}` | Whole observations, failed and successful actions, source and time |
+| `recall` | `{"query":"streaming buffer","budget":1600}` | Measured outcomes, time, contributor choices when available and the operator's explanation. Add `"notes":true` to search unverified reports separately. |
 | `status` | `{}` | Current phase and release |
+
+For the [portable ZIP](portable.md), set `command` to the absolute path of the Python interpreter and put the absolute ZIP path first in `args`, before `--state`. The same three read-only tools are available.
 
 Suggested project instruction for your coding agent
 

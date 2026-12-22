@@ -28,7 +28,17 @@ def parser():
     demo.add_argument("--cold", action="store_true", help="Run fresh AnTT release proofs")
     demo.add_argument("--json", action="store_true")
     init = commands.add_parser("init", help="Create a new pilot outside any repository")
-    init.add_argument("config", type=Path)
+    init.add_argument("config", nargs="?", type=Path, help="Omit to start with plain notes")
+    configure = commands.add_parser("configure", help="Give an observation-only pilot its first decision")
+    configure.add_argument("config", type=Path)
+    note = commands.add_parser("note", help="Record an unverified observation, separate from all scores")
+    note.add_argument("text", help="Short text or - to read plain text from stdin")
+    note.add_argument("--source", default="operator", help="Short source identifier")
+    note.add_argument("--tag", action="append", default=[], dest="tags")
+    note.add_argument("--outcome", choices=["worked", "failed", "mixed", "unknown"], default="unknown")
+    note.add_argument("--why", help="Optional reported explanation")
+    note.add_argument("--keep-days", type=int, help="Days to retain this note, default 7")
+    commands.add_parser("questions", help="Surface repeated reported failures to investigate")
     for name, helptext in [("predict", "Commit a task before observing the outcome"),
                            ("recommend", "Recommend one action without changing state"),
                            ("feedback", "File verified outcomes from an operator")]:
@@ -55,6 +65,7 @@ def parser():
     recall.add_argument("--before", help="Historical only, through the specified ISO UTC time")
     recall.add_argument("--budget", type=int, default=1800)
     recall.add_argument("--encoder", type=Path, help="Optional pinned MiniLM folder")
+    recall.add_argument("--notes", action="store_true", help="Search only unverified notes")
     inspect = commands.add_parser("inspect", help="Look up an observation by ID")
     inspect.add_argument("id")
     inspect.add_argument("--history", action="store_true")
@@ -77,6 +88,18 @@ def dispatch(args):
     if cmd == "init":
         return Pilot.init(args.state, args.config).status()
     pilot = Pilot(args.state)
+    if cmd == "configure":
+        return pilot.configure(args.config)
+    if cmd == "note":
+        text = args.text
+        if text == "-":
+            data = sys.stdin.buffer.read(4097)
+            require(len(data) <= 4096, "Use a short note, up to 4096 input bytes")
+            text = data.decode("utf-8")
+        return pilot.note(text, source=args.source, tags=args.tags, outcome=args.outcome,
+                          why=args.why, keep_days=args.keep_days)
+    if cmd == "questions":
+        return pilot.questions()
     if cmd == "predict":
         return pilot.predict(payload(args.input), payload(args.votes) if args.votes else None)
     if cmd == "recommend":
@@ -106,7 +129,8 @@ def dispatch(args):
     if cmd == "recall":
         from .memory import MiniLM
         encoder = MiniLM(args.encoder) if args.encoder else None
-        return pilot.recall(args.query, before=args.before, budget=args.budget, encoder=encoder)
+        return pilot.recall(args.query, before=args.before, budget=args.budget, encoder=encoder,
+                            notes=args.notes)
     if cmd == "inspect":
         return pilot.inspect(args.id, history=args.history)
     if cmd == "mcp":
