@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Offline checks for the research archive. Use a clean Git clone with Python 3.12."""
+from hashlib import sha256
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = "Tree-Ring-Memory"
+TREE = "e17ed7295ea9b7eb60be4dcf2ab58bfc8e836527"
+
+
+def require(ok, message):
+    if not ok:
+        raise SystemExit(message)
+
+
+def verify_files(base, name):
+    manifest = ROOT / base / name
+    seen = set()
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        expected, record = line.split("  ", 1)
+        file = (manifest.parent / record).resolve(strict=True)
+        require(file.is_relative_to(manifest.parent) and file not in seen, record)
+        seen.add(file)
+        require(sha256(file.read_bytes()).hexdigest() == expected, f"Digest mismatch in {file}")
+    require(bool(seen), f"Empty manifest in {base}")
+    print(f"Verified {len(seen)} entries in {base}/{name}", flush=True)
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+def run(path, *args):
+    script = ROOT / path
+    print(f"Running {path}", flush=True)
+    subprocess.run([sys.executable, "-B", str(script), *args], cwd=script.parent, check=True)
+
+
+def main():
+    require(__debug__ and not sys.flags.optimize, "Use Python with assertions enabled.")
+    require((ROOT / ".git").exists(), "Use a Git clone to verify the original source tree.")
+    require(git("rev-parse", f"HEAD:{SOURCE}") == TREE, "Unexpected Tree Ring Git tree.")
+    require(not git("status", "--porcelain", "--untracked-files=all", "--", SOURCE),
+            "Source checkout differs from the measured Tree Ring snapshot.")
+    print(f"Verified the Tree Ring source tree {TREE}", flush=True)
+    for lab in ("research", "tree-ring", "lessons"):
+        verify_files(lab, "MANIFEST.sha256")
+    verify_files("archives", "SHA256SUMS")
+    verify_files("archives", "tree-ring-team-lessons.sha256")
+    run("research/reproduction/run.py")
+    for test in ("test_recipient", "audit", "proof_archive"):
+        run(f"lessons/experiments/{test}.py")
+    with TemporaryDirectory() as tmp:
+        for script in ("cadence", "cadence_focus"):
+            output = Path(tmp) / f"{script}.json"
+            run(f"lessons/experiments/{script}.py", "--out", str(output))
+            require(output.read_bytes() == (ROOT / "lessons/results" / output.name).read_bytes(),
+                    f"Schedule replay differed in {script}.")
+    run("review-r345/verify_packet.py")
+    print("Offline checks passed. These checks reuse saved observations and run no model.")
+
+
+if __name__ == "__main__":
+    main()

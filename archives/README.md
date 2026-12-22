@@ -1,0 +1,18 @@
+# Research archive
+
+The individual files in the main repository are the easiest way to browse this work. These ZIP files preserve the original handoffs, including the status of the work at that moment. Extract each one in its own directory to keep the versions separate.
+
+| Stage | Original packet | Browse directly |
+| --- | --- | --- |
+| Learning schedules and teaching | [Punctuated learning](punctuated-learning.zip) | [Research](../research/README.md) |
+| Temporal and semantic memory | [Memory lab](tree-ring-memory-lab.zip) · [source at that stage](tree-ring-source.zip) | [Temporal experiments](../tree-ring/README.md) |
+| Repository workload | [Team lessons](tree-ring-team-lessons.zip) · [pilot source](tree-ring-repository-lessons-source.zip) · [checksums](tree-ring-team-lessons.sha256) | [Team round](../lessons/team_round.md) |
+| A01–A06 | [First corrections](tree-ring-resolved-blockers.zip) | [Change review](../tree-ring-blocker-changes.html) |
+| A07–A12 | [Major corrections](tree-ring-resolved-major.zip) | [Report](../review-major/goldfish_review_report.md) |
+| A13–A14 | [Final two actions](tree-ring-resolved-minor.zip) | [Report](../review-minor/goldfish_review_report.md) |
+| R01–R02 | [Accepted packet](tree-ring-resolved-r01-r02.zip) | [Report](../review-r/goldfish_review_report.md) |
+| R03–R05 | [Accepted packet](tree-ring-resolved-r03-r05.zip) | [Report](../review-r345/goldfish_review_report.md) |
+
+Five earlier proposal and review ZIPs remain at repository root. Historical manifests and patch checks address them by those exact paths. The [initial draft](../design_draft.md) and root review reports are historical, too. Use the [approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) to see the current rules.
+
+For an offline transfer check, run `sha256sum -c SHA256SUMS` from this directory. These digests detect changes relative to the saved files. They cannot establish who measured a result or whether the result was true.
