@@ -2,9 +2,9 @@
 
 **21 December 2026** · [362-line review copy](design/2026-12-21-tree-ring-repository-lessons-design.md) · [Interactive review](index.html) · [Findings as CSV](traceability.csv) · [Reproduction notes](README.md)
 
-**Resolution update · 22 December 2026.** The author accepted R01–R07. The first 15 edits separated teaching from candidate measurement and specified how to check the previous entry without reading lesson text. The next 30 edits established when to halt delivery, preserved both deadlines for each measurement and required the same failure and recovery evidence for team and solo readers. The 18 R06 edits require the operator to verify the assigned proof, report, filing copy and instrument for both observations. The 17 R07 edits define the study records, require seven successive seals and exclude comparisons when any budget cannot be verified. The accepted design has 464 lines. The transfer study and shared deployment remain on hold.
+**Resolution update · 22 December 2026.** The author accepted R01–R08. The first 15 edits separated teaching from candidate measurement and specified how to check the previous entry without reading lesson text. The next 30 edits established when to halt delivery, preserved both deadlines for each measurement and required the same failure and recovery evidence for team and solo readers. The 18 R06 edits require the operator to verify the assigned proof, report, filing copy and instrument for both observations. The 17 R07 edits define the study records, require seven successive seals and exclude comparisons when any budget cannot be verified. The ten R08 edits separate active status, regular startup and symbolic link refusal. A failed safety check remains visible even when the proposal cannot be scored. The accepted design has 487 lines. The transfer study and shared deployment remain on hold.
 
-**22 of 41 observations resolved.** Seven actions are closed at the design stage. Seven remain open, covering 19 observations. Start with [R08, Finder measurement](#r08-classify-each-finder-result-before-scoring). The [priority table](#priorities) shows current design status. The source reports and their ratings are unchanged.
+**24 of 41 observations resolved.** Eight actions are closed at the design stage. Six remain open, covering 17 observations. Start with [R09, decision integrity](#r09-check-both-the-message-sent-and-the-option-chosen). The [priority table](#priorities) shows current design status. The source reports and their ratings are unchanged.
 
 **Original assessment · 21 December 2026.** This review covers the 362-line version below. Its recommendations, reviewer ratings and source line references describe that version.
 
@@ -15,7 +15,7 @@
 | Team transfer study | Resolve R01 first. Freeze the evidence rule in R05 before collecting predictions. | Both implementation reviewers identified the teaching dependency cycle. Failure and restoration can be recorded without the failure reaching the reader. |
 | Shared deployment | Keep it blocked. | The trusted local operator cannot establish reviewer independence. The design still requires independent authenticated review. |
 
-**Author decision after review.** The four [A13–A14 edits](../review-minor/goldfish_review_report.md) have been applied to the [preserved input](../review-evidence/after-major/2026-12-21-tree-ring-repository-lessons-design.md). The [preserved A14 file](../review-evidence/after-minor/2026-12-21-tree-ring-repository-lessons-design.md) matches this review copy. Later batches took this version to 383, 419, 438 and then 464 lines. No code, lesson or deployment authority changed.
+**Author decision after review.** The four [A13–A14 edits](../review-minor/goldfish_review_report.md) have been applied to the [preserved input](../review-evidence/after-major/2026-12-21-tree-ring-repository-lessons-design.md). The [preserved A14 file](../review-evidence/after-minor/2026-12-21-tree-ring-repository-lessons-design.md) matches this review copy. Later batches took this version to 383, 419, 438, 464 and then 487 lines. No code, lesson or deployment authority changed.
 
 ## What the next agent could miss
 
@@ -67,7 +67,7 @@ All passes used the same frozen text. The [75-file reading list](context.txt) wa
 | [R05](#r05-preserve-a-measured-failure-when-the-cause-is-unknown) | Major | Team learning | Preserve a measured failure when the cause is unknown | Resolved |
 | [R06](#r06-verify-the-proof-behind-each-approved-observation) | Major | Evidence | Verify the proof behind each approved observation | Resolved |
 | [R07](#r07-specify-immutable-files-and-budget-accounting) | Major | Study records | Specify immutable files and budget accounting | Resolved |
-| [R08](#r08-classify-each-finder-result-before-scoring) | Major | Measurement | Classify each Finder result before scoring | Open |
+| [R08](#r08-classify-each-finder-result-before-scoring) | Major | Measurement | Classify each Finder result before scoring | Resolved |
 | [R09](#r09-check-both-the-message-sent-and-the-option-chosen) | Major | Decision integrity | Check both the message sent and the option chosen | Open |
 | [R10](#r10-establish-whether-a-stop-preceded-receipt) | Major | Safety measurement | Establish whether a stop preceded receipt | Open |
 | [R11](#r11-report-a-round-even-when-it-stops-early) | Major | Study reporting | Report a round even when it stops early | Open |

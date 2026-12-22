@@ -2,7 +2,7 @@ Status: resolved
 
 # Goldfish Annotated Review Report
 
-**Target:** [Tree Ring Memory · Which team lessons still apply?](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–464 after application)
+**Target:** [Tree Ring Memory · Which team lessons still apply?](../review-evidence/after-r07/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–464 after application)
 
 **R07 resolved on 22 December 2026** · All 17 edits accepted and applied
 
@@ -266,4 +266,4 @@ The file arguments name the records above. Use the private run directory as `TEA
 
 ## Remaining scope
 
-The [fresh review](../review-fresh/consolidated_review_report.md#priorities) now has 22 of 41 findings resolved. Seven actions remain open, covering 19 findings. [R08](../review-fresh/consolidated_review_report.md#r08-classify-each-finder-result-before-scoring) concerns the classification of individual Finder tests. Record checks and a local failure probe cannot establish a transfer benefit. No new lesson was approved, no unfamiliar proposal was scored and shared deployment still requires independent authenticated review.
+The [fresh review](../review-fresh/consolidated_review_report.md#priorities) had 22 of 41 findings resolved at the close of R07. [R08](../review-fresh/consolidated_review_report.md#r08-classify-each-finder-result-before-scoring) subsequently closed two more. The budget and record checks establish no transfer benefit and grant no new deployment authority.

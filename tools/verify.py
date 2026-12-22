@@ -18,12 +18,15 @@ def require(ok, message):
 
 
 def verify_files(base, name):
-    manifest = ROOT / base / name
+    # Review packets live below the root their entries are relative to.
+    directory = (ROOT / base).resolve(strict=True)
+    manifest = (directory / name).resolve(strict=True)
+    require(directory.is_relative_to(ROOT) and manifest.is_relative_to(directory), name)
     seen = set()
     for line in manifest.read_text(encoding="utf-8").splitlines():
         expected, record = line.split("  ", 1)
-        file = (manifest.parent / record).resolve(strict=True)
-        require(file.is_relative_to(manifest.parent) and file not in seen, record)
+        file = (directory / record).resolve(strict=True)
+        require(file.is_relative_to(directory) and file not in seen, record)
         seen.add(file)
         require(sha256(file.read_bytes()).hexdigest() == expected, f"Digest mismatch in {file}")
     require(bool(seen), f"Empty manifest in {base}")
@@ -62,11 +65,12 @@ def main():
                     f"Schedule replay differed in {script}.")
     node = shutil.which("node")
     if node and int(subprocess.check_output([node, "-p", "process.versions.node.split('.')[0]"])) >= 20:
-        run("review-r07/verify_packet.py")
+        run("review-r08/verify_packet.py")
     else:
-        verify_files(".", "review-r07/packet.sha256")
+        verify_files(".", "review-r08/packet.sha256")
         run("review-r06/verify_packet.py")
-        print("R07 digests verified. Running both study readers also requires Node 20 or newer.")
+        run("review-r08/checks/verify.py")
+        print("R08 digests and Finder outcomes verified. The second R07 reader requires Node 20 or newer.")
     print("Offline checks passed. These checks reuse saved observations and run no model.")
 
 

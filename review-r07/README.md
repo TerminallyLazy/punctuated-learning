@@ -1,6 +1,6 @@
 # R07 · Does the round count?
 
-**Resolved on 22 December 2026.** [Approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) · [Prior version](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md) · [Original findings](../review-fresh/consolidated_review_report.md#L142-L150)
+**Resolved on 22 December 2026.** [Approved R07 copy](../review-evidence/after-r07/2026-12-21-tree-ring-repository-lessons-design.md) · [Prior version](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md) · [Original findings](../review-fresh/consolidated_review_report.md#L142-L150)
 
 [Try the budget example](index.html) · [Read the annotated report](goldfish_review_report.md) · [See the 17 replacements](changes.csv) · [Inspect the patch](r07.patch)
 
@@ -10,7 +10,7 @@ For a quick check, open the [comparison](index.html) offline. Lower 105 tokens t
 
 The author approved all 17 edits and both Major findings are resolved. The [464-line copy](design/2026-12-21-tree-ring-repository-lessons-design.md) matches the approved text. The [field guide](checks/contract.md) and [JSON Schema](checks/records.schema.json) retain the exact bytes the author reviewed. The [evidence](checks/README.md) separates four real model calls from 130 synthetic record cases. No unfamiliar proposal was scored.
 
-The [fresh review](../review-fresh/consolidated_review_report.md#priorities) has 19 findings open under R08–R14. The local pilot still uses one trusted operator. Shared deployment requires independent authenticated review.
+R07 left 19 findings open. The subsequent [R08 decision](../review-fresh/consolidated_review_report.md#r08-classify-each-finder-result-before-scoring) resolved two more. The pilot still uses one trusted operator. Shared deployment requires independent authenticated review.
 
 ## Verify the packet
 

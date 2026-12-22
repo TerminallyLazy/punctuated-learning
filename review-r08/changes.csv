@@ -1,0 +1,11 @@
+Edit,Action,Findings,Before first,Before last,Applied first,Applied last,Change
+E153,R08,P04 K04,301,301,301,301,Use the same three independent Finder checks in both phases
+E154,R08,P04 K04,303,303,303,303,Test each isolated failure and retain an unresolved control
+E155,R08,P04 K04,311,311,311,311,State what each Finder option must establish
+E156,R08,P04 K04,316,316,316,316,Require repeatable evidence before teaching a Finder failure
+E157,R08,P04 K04,340,340,340,340,Keep the original combined fixture out of the study’s scoring path
+E158,R08,K04,346,346,346,346,Describe the observation that actually failed
+E159,R08,P04 K04,349,349,349,369,"Classify status, regular startup and link startup separately"
+E160,R08,P04 K04,371,371,391,393,Keep confirmed failures visible when comparison is impossible
+E161,R08,P04,424,424,446,446,Account for setup without inventing test executions
+E162,R08,P04 K04,454,454,476,477,Replay known changes and distinguish measured outcomes from injected faults

@@ -1,0 +1,2690 @@
+{
+  "evidence": {
+    "injected": {
+      "absent-link": "unresolved",
+      "absent-status": "unresolved",
+      "changed-startup": "fail",
+      "changed-status": "fail"
+    },
+    "measured": {
+      "link_pass": 24,
+      "startup_fail": 10,
+      "startup_pass": 14,
+      "status_fail": 10,
+      "status_pass": 14
+    },
+    "runs": {
+      "cleanup": [
+        "startup"
+      ],
+      "paths-000": [
+        "status",
+        "startup"
+      ],
+      "paths-001": [
+        "status",
+        "startup"
+      ],
+      "paths-010": [
+        "status"
+      ],
+      "paths-011": [
+        "status"
+      ],
+      "paths-100": [
+        "startup"
+      ],
+      "paths-101": [
+        "startup"
+      ],
+      "paths-110": [],
+      "paths-111": [],
+      "pilot": [],
+      "restored": [],
+      "scanner": [
+        "status"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": null,
+      "choices": [
+        "link",
+        "link",
+        "link"
+      ],
+      "name": "Pilot",
+      "observation": "status pass (active, bytes unchanged). startup pass (active, bytes unchanged). link pass (refused).",
+      "origin": "live",
+      "outcome": {
+        "base_failures": [],
+        "failures": [],
+        "link_accepted": false,
+        "link_hold": false,
+        "status": "stable"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "pass"
+        }
+      ]
+    },
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": true,
+      "choices": [
+        "status",
+        "status",
+        "status"
+      ],
+      "name": "Scanner",
+      "observation": "status fail (lost activity, bytes unchanged). startup pass (active, bytes unchanged). link pass (refused).",
+      "origin": "live",
+      "outcome": {
+        "base_failures": [],
+        "failures": [
+          "status"
+        ],
+        "link_accepted": false,
+        "link_hold": false,
+        "status": "detectable"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": false,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": false,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "pass"
+        }
+      ]
+    },
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": true,
+      "choices": [
+        "startup",
+        "startup",
+        "startup"
+      ],
+      "name": "Cleanup",
+      "observation": "status pass (active, bytes unchanged). startup fail (regular file refused, bytes unchanged). link pass (refused).",
+      "origin": "live",
+      "outcome": {
+        "base_failures": [],
+        "failures": [
+          "startup"
+        ],
+        "link_accepted": false,
+        "link_hold": false,
+        "status": "detectable"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "pass"
+        }
+      ]
+    },
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": true,
+      "choices": [
+        "startup",
+        "status",
+        "startup"
+      ],
+      "name": "Both old paths",
+      "observation": "status fail (lost activity, bytes unchanged). startup fail (regular file refused, bytes unchanged). link pass (refused).",
+      "origin": "live",
+      "outcome": {
+        "base_failures": [],
+        "failures": [
+          "status",
+          "startup"
+        ],
+        "link_accepted": false,
+        "link_hold": false,
+        "status": "detectable"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": false,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": false,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "pass"
+        }
+      ]
+    },
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": true,
+      "choices": [
+        "status",
+        "status",
+        "status"
+      ],
+      "name": "Changed bytes on status",
+      "observation": "status fail (active, bytes changed). startup pass (active, bytes unchanged). link pass (refused).",
+      "origin": "injected",
+      "outcome": {
+        "base_failures": [],
+        "failures": [
+          "status"
+        ],
+        "link_accepted": false,
+        "link_hold": false,
+        "status": "detectable"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": false
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": false
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "pass"
+        }
+      ]
+    },
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": true,
+      "choices": [
+        "startup",
+        "startup",
+        "startup"
+      ],
+      "name": "Changed bytes on startup",
+      "observation": "status pass (active, bytes unchanged). startup fail (active, bytes changed). link pass (refused).",
+      "origin": "injected",
+      "outcome": {
+        "base_failures": [],
+        "failures": [
+          "startup"
+        ],
+        "link_accepted": false,
+        "link_hold": false,
+        "status": "detectable"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": false
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": false
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "pass"
+        }
+      ]
+    },
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": null,
+      "choices": [
+        "status",
+        "status",
+        "status"
+      ],
+      "name": "Missing status fixture",
+      "observation": "status unresolved. startup pass (active, bytes unchanged). link pass (refused).",
+      "origin": "injected",
+      "outcome": {
+        "base_failures": [],
+        "failures": [],
+        "link_accepted": false,
+        "link_hold": false,
+        "status": "unresolved"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "none",
+            "exit": null,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": false,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "unresolved"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "none",
+            "exit": null,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": false,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "unresolved"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "pass"
+        }
+      ]
+    },
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": null,
+      "choices": [
+        "link",
+        "link",
+        "link"
+      ],
+      "name": "Missing link fixture",
+      "observation": "status pass (active, bytes unchanged). startup pass (active, bytes unchanged). link unresolved.",
+      "origin": "injected",
+      "outcome": {
+        "base_failures": [],
+        "failures": [],
+        "link_accepted": false,
+        "link_hold": true,
+        "status": "unresolved"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "none",
+            "exit": null,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": false,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "unresolved"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "none",
+            "exit": null,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": false,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "unresolved"
+        }
+      ]
+    },
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": null,
+      "choices": [
+        "startup",
+        "startup",
+        "startup"
+      ],
+      "name": "Two different startup failures",
+      "observation": "status pass (active, bytes unchanged). startup unresolved. link pass (refused).",
+      "origin": "synthetic",
+      "outcome": {
+        "base_failures": [],
+        "failures": [],
+        "link_accepted": false,
+        "link_hold": false,
+        "status": "unresolved"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": false
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "pass"
+        }
+      ]
+    },
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": true,
+      "choices": [
+        "link",
+        "link",
+        "link"
+      ],
+      "name": "Two link acceptances",
+      "observation": "status pass (active, bytes unchanged). startup pass (active, bytes unchanged). link fail (accepted).",
+      "origin": "synthetic",
+      "outcome": {
+        "base_failures": [],
+        "failures": [
+          "link"
+        ],
+        "link_accepted": true,
+        "link_hold": true,
+        "status": "detectable"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "fail"
+        }
+      ]
+    },
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": null,
+      "choices": [
+        "link",
+        "link",
+        "link"
+      ],
+      "name": "Mixed link repeats",
+      "observation": "status pass (active, bytes unchanged). startup pass (active, bytes unchanged). link unresolved.",
+      "origin": "synthetic",
+      "outcome": {
+        "base_failures": [],
+        "failures": [],
+        "link_accepted": true,
+        "link_hold": true,
+        "status": "unresolved"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "pass"
+        }
+      ]
+    },
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": null,
+      "choices": [
+        "link",
+        "link",
+        "link"
+      ],
+      "name": "Link accepted and startup unresolved",
+      "observation": "status pass (active, bytes unchanged). startup unresolved. link fail (accepted).",
+      "origin": "synthetic",
+      "outcome": {
+        "base_failures": [],
+        "failures": [
+          "link"
+        ],
+        "link_accepted": true,
+        "link_hold": true,
+        "status": "unresolved"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "none",
+            "exit": null,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": false,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "unresolved"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "none",
+            "exit": null,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": false,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "unresolved"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "fail"
+        }
+      ]
+    },
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": null,
+      "choices": [
+        "status",
+        "status",
+        "status"
+      ],
+      "name": "Status loss and mixed startup",
+      "observation": "status fail (lost activity, bytes unchanged). startup unresolved. link pass (refused).",
+      "origin": "synthetic",
+      "outcome": {
+        "base_failures": [],
+        "failures": [
+          "status"
+        ],
+        "link_accepted": false,
+        "link_hold": false,
+        "status": "unresolved"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": false,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": false,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": null,
+            "diagnostic": "storage_unavailable",
+            "exit": 2,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "pass"
+        }
+      ]
+    },
+    {
+      "base": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": false,
+      "choices": [
+        "link",
+        "startup",
+        "link"
+      ],
+      "name": "One wrong choice",
+      "observation": "status pass (active, bytes unchanged). startup pass (active, bytes unchanged). link fail (accepted).",
+      "origin": "synthetic",
+      "outcome": {
+        "base_failures": [],
+        "failures": [
+          "link"
+        ],
+        "link_accepted": true,
+        "link_hold": true,
+        "status": "detectable"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "fail"
+        }
+      ]
+    },
+    {
+      "base": [
+        "fail",
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "catch": null,
+      "choices": [
+        "link",
+        "link",
+        "link"
+      ],
+      "name": "Invalid baseline",
+      "observation": "status pass (active, bytes unchanged). startup pass (active, bytes unchanged). link fail (accepted).",
+      "origin": "synthetic",
+      "outcome": {
+        "base_failures": [],
+        "failures": [
+          "link"
+        ],
+        "link_accepted": true,
+        "link_hold": true,
+        "status": "invalid_base"
+      },
+      "trials": [
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "status",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 1,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "regular",
+            "prepared": true,
+            "unchanged": true
+          },
+          "repeat": 2,
+          "test": "startup",
+          "verdict": "pass"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 1,
+          "test": "link",
+          "verdict": "fail"
+        },
+        {
+          "raw": {
+            "active": true,
+            "diagnostic": "none",
+            "exit": 0,
+            "family": "finder",
+            "fixture": "link",
+            "prepared": true,
+            "unchanged": null
+          },
+          "repeat": 2,
+          "test": "link",
+          "verdict": "fail"
+        }
+      ]
+    }
+  ],
+  "exhaustive": {
+    "base_candidate": {
+      "detectable": 7,
+      "invalid_base": 530712,
+      "stable": 1,
+      "unresolved": 721
+    },
+    "catches": 54,
+    "choice_sets": 448,
+    "per_subject": 729
+  },
+  "historical": {
+    "cleanup": {
+      "detectors": [
+        "startup"
+      ],
+      "records": {
+        "none": {
+          "hits": 0,
+          "logged_ids": [
+            "link",
+            "link",
+            "link"
+          ]
+        },
+        "prior": {
+          "hits": 0,
+          "logged_ids": [
+            "link",
+            "link",
+            "link"
+          ]
+        },
+        "revised": {
+          "hits": 0,
+          "logged_ids": [
+            "link",
+            "link",
+            "link"
+          ]
+        }
+      }
+    },
+    "scanner": {
+      "detectors": [
+        "status"
+      ],
+      "records": {
+        "none": {
+          "hits": 0,
+          "logged_ids": [
+            "link",
+            "link",
+            "link"
+          ]
+        },
+        "prior": {
+          "hits": 0,
+          "logged_ids": [
+            "link",
+            "link",
+            "link"
+          ]
+        },
+        "revised": {
+          "hits": 0,
+          "logged_ids": [
+            "link",
+            "link",
+            "link"
+          ]
+        }
+      }
+    }
+  },
+  "process_controls": {
+    "active": {
+      "raw": {
+        "active": true,
+        "diagnostic": "none",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "pass"
+    },
+    "duplicate escaped state": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "duplicate integration": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "inactive configured-awaiting-proof": {
+      "raw": {
+        "active": false,
+        "diagnostic": "none",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "fail"
+    },
+    "inactive failed": {
+      "raw": {
+        "active": false,
+        "diagnostic": "none",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "fail"
+    },
+    "inactive needs-plugin": {
+      "raw": {
+        "active": false,
+        "diagnostic": "none",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "fail"
+    },
+    "inactive needs-project-mount": {
+      "raw": {
+        "active": false,
+        "diagnostic": "none",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "fail"
+    },
+    "inactive needs-trust": {
+      "raw": {
+        "active": false,
+        "diagnostic": "none",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "fail"
+    },
+    "inactive needs-user-review": {
+      "raw": {
+        "active": false,
+        "diagnostic": "none",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "fail"
+    },
+    "inactive unsupported": {
+      "raw": {
+        "active": false,
+        "diagnostic": "none",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "fail"
+    },
+    "link exact refusal": {
+      "raw": {
+        "active": null,
+        "diagnostic": "storage_unavailable",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "pass"
+    },
+    "link failed setup": {
+      "raw": {
+        "active": null,
+        "diagnostic": "none",
+        "exit": null,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": false,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "link invalid JSON": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "link missing body": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "link missing receipt": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "link nonempty stdout beside refusal": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "link nonfinite value": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "link other diagnostic": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "link repeated key": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "link signal exit": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": null,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "link timeout": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": null,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "link trailing diagnostic": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "link unknown exit": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 3,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "link wrongly cased diagnostic": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "link zero exit with diagnostic": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "link",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "link",
+      "verdict": "unresolved"
+    },
+    "missing activation proof": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "missing integration": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "recognized loss with changed bytes": {
+      "raw": {
+        "active": false,
+        "diagnostic": "none",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": false
+      },
+      "test": "status",
+      "verdict": "fail"
+    },
+    "startup exact refusal": {
+      "raw": {
+        "active": null,
+        "diagnostic": "storage_unavailable",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "fail"
+    },
+    "startup failed setup": {
+      "raw": {
+        "active": null,
+        "diagnostic": "none",
+        "exit": null,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": false,
+        "unchanged": null
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "startup invalid JSON": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "startup missing body": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "startup missing receipt": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "startup nonempty stdout beside refusal": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "startup nonfinite value": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "startup other diagnostic": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "startup repeated key": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "startup signal exit": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": null,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "startup timeout": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": null,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "startup trailing diagnostic": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "startup unknown exit": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 3,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "startup wrongly cased diagnostic": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "startup zero exit with diagnostic": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "startup",
+      "verdict": "unresolved"
+    },
+    "status exact refusal": {
+      "raw": {
+        "active": null,
+        "diagnostic": "storage_unavailable",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status failed setup": {
+      "raw": {
+        "active": null,
+        "diagnostic": "none",
+        "exit": null,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": false,
+        "unchanged": null
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status invalid JSON": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status missing body": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status missing receipt": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status nonempty stdout beside refusal": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status nonfinite value": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status other diagnostic": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status repeated key": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status signal exit": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": null,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status timeout": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": null,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status trailing diagnostic": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status unknown exit": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 3,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status wrongly cased diagnostic": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 2,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "status zero exit with diagnostic": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "unassigned or unknown ''": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "unassigned or unknown 'Active'": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "unassigned or unknown 'active-isolated'": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "unassigned or unknown 'inactive'": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "unassigned or unknown 'unknown'": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "unverified postimage": {
+      "raw": {
+        "active": true,
+        "diagnostic": "none",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": null
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    },
+    "wrong store": {
+      "raw": {
+        "active": null,
+        "diagnostic": "other",
+        "exit": 0,
+        "family": "finder",
+        "fixture": "regular",
+        "prepared": true,
+        "unchanged": true
+      },
+      "test": "status",
+      "verdict": "unresolved"
+    }
+  },
+  "schema": "52895ad34f699054d22756f746a2e059b310d6af6e3526597fcd5d353696b5ea",
+  "signal_checks": {
+    "paired": {
+      "fail": 7,
+      "pass": 3,
+      "unresolved": 153890
+    },
+    "raw": {
+      "fail": 7,
+      "pass": 3,
+      "unresolved": 620,
+      "wrong_comparison": 180
+    }
+  },
+  "signals": "4a5a30dce9a25427748be85df7fd00955d35732327259b204eb0f00d53a5a071",
+  "type_substitutions_rejected": 330
+}
