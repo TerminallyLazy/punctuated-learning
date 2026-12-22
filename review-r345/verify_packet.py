@@ -121,11 +121,11 @@ def review():
     assert len([r for r in matrix if int(r["Action"][1:]) >= 6]) == 26
     consolidated = (ROOT / "review-fresh/consolidated_review_report.md").read_text()
     status = re.findall(r"^\| \[(R\d\d)\]\(#r.*? \| (Resolved|Open) \|$", consolidated, re.M)
-    assert status == [(f"R{n:02}", "Resolved" if n <= 12 else "Open") for n in range(1,15)]
-    assert Counter(dict(status)[r["Action"]] for r in matrix) == {"Resolved":33,"Open":8}
+    assert status == [(f"R{n:02}", "Resolved" if n <= 13 else "Open") for n in range(1,15)]
+    assert Counter(dict(status)[r["Action"]] for r in matrix) == {"Resolved":39,"Open":2}
     index = (ROOT / "review-fresh/index.html").read_text()
-    assert 'const resolved=new Set(["R01","R02","R03","R04","R05","R06","R07","R08","R09","R10","R11","R12"]);' in index
-    assert "Open 2" in index and "Resolved 12" in index and "<b>33</b>resolved" in index
+    assert 'const resolved=new Set(["R01","R02","R03","R04","R05","R06","R07","R08","R09","R10","R11","R12","R13"]);' in index
+    assert "Open 1" in index and "Resolved 13" in index and "<b>39</b>resolved" in index
     assert len(subset) == len(data["issues"]) == 5
     assert set(subset) == {f["id"] for f in data["issues"]} == {"C03","D01","D02","C01","F05"}
     assert Counter(r["Action"] for r in subset.values()) == {"R03":3,"R04":1,"R05":1}

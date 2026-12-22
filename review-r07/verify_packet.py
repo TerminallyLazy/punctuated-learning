@@ -110,9 +110,9 @@ def verify_text():
     assert set(data["actions"]) == {"R07"} and (action["known"], action["upper"]) == (70, 105)
     tracker = (ROOT / "review-fresh/consolidated_review_report.md").read_text()
     state = re.findall(r"^\| \[(R\d\d)\]\(#r.*? \| (Resolved|Open) \|$", tracker, re.MULTILINE)
-    assert state == [(f"R{i:02}", "Resolved" if i <= 12 else "Open") for i in range(1, 15)]
+    assert state == [(f"R{i:02}", "Resolved" if i <= 13 else "Open") for i in range(1, 15)]
     matrix = read_csv(ROOT / "review-fresh/traceability.csv")
-    assert Counter(dict(state)[r["Action"]] for r in matrix) == {"Resolved": 33, "Open": 8}
+    assert Counter(dict(state)[r["Action"]] for r in matrix) == {"Resolved": 39, "Open": 2}
     rows = read_csv(HERE / "changes.csv")
     blocks = re.findall(r"^~~~markdown\n(.*?)\n~~~$", report, re.MULTILINE | re.DOTALL)
     assert len(rows) == len(data["edits"]) == len(blocks) == 17

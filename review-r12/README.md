@@ -1,6 +1,6 @@
 # R12 · Test the actual amended runner and handoff
 
-**Resolved on 22 December 2026.** The author approved [14 edits](changes.csv) covering [P06 and K05](../review-fresh/consolidated_review_report.md#L192-L200). The [approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md#how-to-test-an-amended-build) assigns an entry point to each test suite and identifies the build behind every result.
+**Resolved on 22 December 2026.** The author approved [14 edits](changes.csv) covering [P06 and K05](../review-fresh/consolidated_review_report.md#L192-L200). The [approved R12 copy](../review-evidence/after-r12/2026-12-21-tree-ring-repository-lessons-design.md#how-to-test-an-amended-build) assigns an entry point to each test suite and identifies the build behind every result.
 
 [Explore the failure](index.html) · [Read the findings](goldfish_review_report.md) · [Inspect the design patch](r12.patch) · [Rebuild the example](lesson-transfer/README.md)
 
@@ -23,4 +23,4 @@ python3 -B review-r12/verify_packet.py
 
 The [verifier](verify_packet.py) checks the [preserved R11 design](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lessons-design.md), all 14 replacements, both patch directions and the saved measurements. The [pre-approval archive](before-approval.zip) contains the reviewed manifest and original versions of files changed at approval. Use the [five live commands](lesson-transfer/README.md#execute-the-five-commands) to test a fresh copy.
 
-The [remaining design actions](../review-fresh/consolidated_review_report.md#priorities) are R13 and R14. Eight findings remain open. Shared deployment requires independent authenticated review.
+R12 left eight findings open. The [R13 decision](../review-r13/README.md) closed six more. Shared deployment requires independent authenticated review.

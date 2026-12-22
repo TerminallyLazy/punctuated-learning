@@ -2,7 +2,7 @@ Status: resolved
 
 # Goldfish Annotated Review Report
 
-**Target:** [Tree Ring Memory · Which team lessons still apply?](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–559 after application)
+**Target:** [Tree Ring Memory · Which team lessons still apply?](../review-evidence/after-r12/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–559 after application)
 
 **R12 resolved on 22 December 2026** · All 14 edits accepted and applied
 
@@ -250,4 +250,4 @@ Before [522](../review-evidence/after-r11/2026-12-21-tree-ring-repository-lesson
 
 ## Remaining scope
 
-The [fresh review](../review-fresh/consolidated_review_report.md#priorities) has 33 of 41 findings resolved. Eight remain across R13 and R14. [R13](../review-fresh/consolidated_review_report.md#r13-distinguish-filing-approval-and-model-access) concerns filing, approval and model access. One trusted operator controls the local pilot. Shared deployment requires independent authenticated review.
+Of the [41 findings](../review-fresh/consolidated_review_report.md#priorities), 33 were resolved at the close of R12. [R13](../review-r13/README.md) subsequently closed six more. Shared deployment requires independent authenticated review.

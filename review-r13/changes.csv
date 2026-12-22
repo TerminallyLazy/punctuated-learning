@@ -1,0 +1,15 @@
+Edit,Action,Findings,Before first,Before last,Applied first,Applied last,Change
+E220,R13,F03,75,75,75,75,Name who reads the ledger and what the model receives
+E221,R13,F01,83,83,83,85,Prepare a measured failure or keep the result on hold
+E222,R13,T05,89,89,91,91,Point to the complete command and its two inputs
+E223,R13,F01,117,117,119,119,Make recovery conditional on the evidence behind the pending ID
+E224,R13,F01,119,119,121,123,Explain how a pending result can become usable
+E225,R13,S02 C05 F02,127,127,131,131,Put local field selection and its zero-call guarantee together
+E226,R13,F02 S02 C05 F03,128,128,132,132,Keep both dispatch checks and their timing limits beside ask
+E227,R13,T05,223,223,227,227,Identify command fragments and the complete Bash examples
+E228,R13,F01 T05,244,244,248,248,Bind the filing bytes and the original receipt to the returned ID
+E229,R13,F01 T05,247,247,251,251,"Require a conclusive result, guidance and an exact review"
+E230,R13,T05 F01,255,255,259,298,"Show the complete record, read, investigate and approve commands"
+E231,R13,F03 C05 F02 T05,277,277,320,332,Give display and model selection their own host rules and examples
+E232,R13,F02 S02 C05 F03,283,286,338,341,Assign the checks to the wrapper and distinguish an unknown call count
+E233,R13,F01 F02 F03 C05 T05,541,541,596,597,"Test recovery, both host versions and suppression through the public commands"

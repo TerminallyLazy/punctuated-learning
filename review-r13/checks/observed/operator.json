@@ -1,0 +1,2440 @@
+{
+  "cases": [
+    {
+      "case": "inconclusive",
+      "events": [
+        {
+          "body": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T09:22:47.213573+00:00",
+            "outcome": "worked",
+            "previous": null,
+            "receipt": "d5c641d15f32eabd80406a65bf3410b141dfe2d1c91791b2f21606bbc03d9182",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "before-stop/report.json",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "command": "record",
+          "file": "3e5a336a696517da9160d52b5ff3d6486027bee52ca296f3d389ba2498a37da2",
+          "id": "0b7fcad42c2acfb218b6d8dc17643954214cca608375ac156a5d54031b2c10d6",
+          "probe": "before-stop",
+          "result": "filed",
+          "status": "pending_review",
+          "used_bytes": 0
+        },
+        {
+          "approved": "2026-12-22T09:22:47.502303668Z",
+          "command": "approve",
+          "due": "2027-01-21T09:22:47.213573Z",
+          "expires": "2027-03-22T09:22:47.213573Z",
+          "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+          "id": "0b7fcad42c2acfb218b6d8dc17643954214cca608375ac156a5d54031b2c10d6",
+          "investigate": "no_comparable_reversal",
+          "probe": "before-stop",
+          "result": "approved",
+          "status": "ready",
+          "used_bytes": 1314
+        },
+        {
+          "command": "suspend",
+          "confirmed": "2026-12-22T09:22:47.705366+00:00",
+          "cutoff": "2026-12-22T09:22:47.612518315Z",
+          "id": "0b7fcad42c2acfb218b6d8dc17643954214cca608375ac156a5d54031b2c10d6",
+          "probe": "before-stop",
+          "result": "stopped",
+          "status": "suspended",
+          "used_bytes": 0
+        },
+        {
+          "body": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": null,
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "The check could not establish its expected controls.",
+            "observed_at": "2026-12-22T09:22:47.828693+00:00",
+            "outcome": "inconclusive",
+            "previous": "0b7fcad42c2acfb218b6d8dc17643954214cca608375ac156a5d54031b2c10d6",
+            "receipt": "73c018c533c7c78f4feacda2dcf7b1a819846e3e612c53b041f5cf246ad4c693",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "no-controls/report.json",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "command": "record",
+          "file": "2cf4533fcc2daad967d1efc9c85a037b2b8fe5682439c335cddf163691e2e96f",
+          "id": "a809ffd1a7e8e14e623080da0755a18fc5dfef81272d38f9a72fefbbfe7837a8",
+          "probe": "no-controls",
+          "result": "filed",
+          "status": "pending_review",
+          "used_bytes": 0
+        },
+        {
+          "command": "approve",
+          "exit": 2,
+          "id": "a809ffd1a7e8e14e623080da0755a18fc5dfef81272d38f9a72fefbbfe7837a8",
+          "probe": "no-controls",
+          "reason": "invalid lesson review",
+          "result": "refused",
+          "status": "pending_review",
+          "used_bytes": 0
+        },
+        {
+          "body": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": "Keep the explicit-name check. This build did not return the note when Willow-A was supplied explicitly. Recheck before relying on it.",
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "The check could not establish its expected controls.",
+            "observed_at": "2026-12-22T09:22:47.828693+00:00",
+            "outcome": "inconclusive",
+            "previous": "a809ffd1a7e8e14e623080da0755a18fc5dfef81272d38f9a72fefbbfe7837a8",
+            "receipt": "73c018c533c7c78f4feacda2dcf7b1a819846e3e612c53b041f5cf246ad4c693",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "no-controls/report.json",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "command": "record",
+          "exit": 2,
+          "file": "7865c784f6444685ce444a85878b71142d858e82f87f3b0c3cf1b293e69f6b1f",
+          "id": "a809ffd1a7e8e14e623080da0755a18fc5dfef81272d38f9a72fefbbfe7837a8",
+          "probe": "no-controls",
+          "reason": "inconclusive trial cannot prescribe guidance",
+          "result": "refused",
+          "status": "pending_review",
+          "used_bytes": 0
+        },
+        {
+          "body": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T09:22:50.670716+00:00",
+            "outcome": "worked",
+            "previous": "a809ffd1a7e8e14e623080da0755a18fc5dfef81272d38f9a72fefbbfe7837a8",
+            "receipt": "540e1f2f57538792e806b22937afa31b8e44fdb57757fb7c0ac2239df4bfd862",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "remeasured/report.json",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "command": "record",
+          "file": "c1039908ec9ce138368e78051f0bed9233910ff8b243768ef3f9ab64a6bb5a40",
+          "id": "aa3abd50bd614facb46a14ec4b9f4e81e30f1f9f62258cd4a0bf9f21baae3c07",
+          "probe": "remeasured",
+          "result": "filed",
+          "status": "pending_review",
+          "used_bytes": 0
+        },
+        {
+          "approved": "2026-12-22T09:22:51.027968393Z",
+          "command": "approve",
+          "due": "2027-01-21T09:22:50.670716Z",
+          "expires": "2027-03-22T09:22:50.670716Z",
+          "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+          "id": "aa3abd50bd614facb46a14ec4b9f4e81e30f1f9f62258cd4a0bf9f21baae3c07",
+          "investigate": "no_comparable_reversal",
+          "probe": "remeasured",
+          "result": "approved",
+          "status": "ready",
+          "used_bytes": 1313
+        }
+      ],
+      "key": "writer_boundaries",
+      "probes": {
+        "before-stop": {
+          "before": "missing",
+          "digests": {
+            "at": "2026-12-22T09:22:47.213573+00:00",
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "proof": "d5c641d15f32eabd80406a65bf3410b141dfe2d1c91791b2f21606bbc03d9182",
+            "report": "68bf78b8fecc2a0902687e89597d7186a6bc69da7e32fb42946d32c203645d0f",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "trial": "1d21be000294e4fb4b0116d94e2228bdc3dc409ff7b7c556c11a014523e1124e"
+          },
+          "draft": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T09:22:47.213573+00:00",
+            "outcome": "worked",
+            "previous": null,
+            "receipt": "d5c641d15f32eabd80406a65bf3410b141dfe2d1c91791b2f21606bbc03d9182",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "proof": {
+            "check": "trm.writer_boundaries",
+            "host_revision": null,
+            "inputs": {
+              "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+              "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+            },
+            "lesson": "writer_boundaries",
+            "measurement": "all_passed",
+            "observed_at": "2026-12-22T09:22:47.213573+00:00",
+            "outcome": "worked",
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "report": "68bf78b8fecc2a0902687e89597d7186a6bc69da7e32fb42946d32c203645d0f",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1"
+          },
+          "report": {
+            "binary": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+            "case": "writer_boundaries",
+            "host_revision": null,
+            "observed": "all_passed",
+            "observed_at": "2026-12-22T09:22:47.213573+00:00",
+            "ok": true,
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "tests": [
+              {
+                "measurements": {
+                  "decoy": {
+                    "label": "Other-B",
+                    "visible": false
+                  },
+                  "explicit": {
+                    "label": "Willow-A",
+                    "visible": true
+                  },
+                  "implicit": {
+                    "label": "Willow-A",
+                    "visible": true
+                  }
+                },
+                "passed": {
+                  "decoy": true,
+                  "explicit": true,
+                  "implicit": true
+                }
+              },
+              {
+                "measurements": {
+                  "decoy": {
+                    "label": "Other-B",
+                    "visible": false
+                  },
+                  "explicit": {
+                    "label": "Willow-A",
+                    "visible": true
+                  },
+                  "implicit": {
+                    "label": "Willow-A",
+                    "visible": true
+                  }
+                },
+                "passed": {
+                  "decoy": true,
+                  "explicit": true,
+                  "implicit": true
+                }
+              }
+            ]
+          }
+        },
+        "no-controls": {
+          "before": "suspended",
+          "digests": {
+            "at": "2026-12-22T09:22:47.828693+00:00",
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "proof": "73c018c533c7c78f4feacda2dcf7b1a819846e3e612c53b041f5cf246ad4c693",
+            "report": "2177571ba308b2aff0ee4e8aee5c18283d2a4e44b5cafb5de59379213e5657ae",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "trial": "c70648e5b0e91dedd550b3d52c83549a04d5f319c9a0977acba52501150c1466"
+          },
+          "draft": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": null,
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "The check could not establish its expected controls.",
+            "observed_at": "2026-12-22T09:22:47.828693+00:00",
+            "outcome": "inconclusive",
+            "previous": "0b7fcad42c2acfb218b6d8dc17643954214cca608375ac156a5d54031b2c10d6",
+            "receipt": "73c018c533c7c78f4feacda2dcf7b1a819846e3e612c53b041f5cf246ad4c693",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "proof": {
+            "check": "trm.writer_boundaries",
+            "host_revision": null,
+            "inputs": {
+              "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+              "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+            },
+            "lesson": "writer_boundaries",
+            "measurement": "probe_unavailable",
+            "observed_at": "2026-12-22T09:22:47.828693+00:00",
+            "outcome": "inconclusive",
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "report": "2177571ba308b2aff0ee4e8aee5c18283d2a4e44b5cafb5de59379213e5657ae",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1"
+          },
+          "report": {
+            "binary": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+            "case": "writer_boundaries",
+            "host_revision": null,
+            "observed": "probe_unavailable",
+            "observed_at": "2026-12-22T09:22:47.828693+00:00",
+            "ok": null,
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "tests": []
+          }
+        },
+        "remeasured": {
+          "before": "pending_review",
+          "digests": {
+            "at": "2026-12-22T09:22:50.670716+00:00",
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "proof": "540e1f2f57538792e806b22937afa31b8e44fdb57757fb7c0ac2239df4bfd862",
+            "report": "83f6ccd40b62c8e3745bb92f415171cd42ee9bc7470eec9b3b87a89ad2bbfaf4",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "trial": "d3264cd14e6b05fc206392687d0bbdc3be57a2f6e96118f48a68c2433b597591"
+          },
+          "draft": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": "Exercise explicit and omitted names separately and confirm isolation with a note addressed to another project.",
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T09:22:50.670716+00:00",
+            "outcome": "worked",
+            "previous": "a809ffd1a7e8e14e623080da0755a18fc5dfef81272d38f9a72fefbbfe7837a8",
+            "receipt": "540e1f2f57538792e806b22937afa31b8e44fdb57757fb7c0ac2239df4bfd862",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "proof": {
+            "check": "trm.writer_boundaries",
+            "host_revision": null,
+            "inputs": {
+              "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+              "crates/tree-ring-memory-cli/src/main.rs": "100644 fd32d6973991dcd4a3d1fce30561bb8c1a492016",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+            },
+            "lesson": "writer_boundaries",
+            "measurement": "all_passed",
+            "observed_at": "2026-12-22T09:22:50.670716+00:00",
+            "outcome": "worked",
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "report": "83f6ccd40b62c8e3745bb92f415171cd42ee9bc7470eec9b3b87a89ad2bbfaf4",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1"
+          },
+          "report": {
+            "binary": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+            "case": "writer_boundaries",
+            "host_revision": null,
+            "observed": "all_passed",
+            "observed_at": "2026-12-22T09:22:50.670716+00:00",
+            "ok": true,
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "tests": [
+              {
+                "measurements": {
+                  "decoy": {
+                    "label": "Other-B",
+                    "visible": false
+                  },
+                  "explicit": {
+                    "label": "Willow-A",
+                    "visible": true
+                  },
+                  "implicit": {
+                    "label": "Willow-A",
+                    "visible": true
+                  }
+                },
+                "passed": {
+                  "decoy": true,
+                  "explicit": true,
+                  "implicit": true
+                }
+              },
+              {
+                "measurements": {
+                  "decoy": {
+                    "label": "Other-B",
+                    "visible": false
+                  },
+                  "explicit": {
+                    "label": "Willow-A",
+                    "visible": true
+                  },
+                  "implicit": {
+                    "label": "Willow-A",
+                    "visible": true
+                  }
+                },
+                "passed": {
+                  "decoy": true,
+                  "explicit": true,
+                  "implicit": true
+                }
+              }
+            ]
+          }
+        }
+      },
+      "views": {
+        "docs-changed": {
+          "action": "show",
+          "exit": 2,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "aa3abd50bd614facb46a14ec4b9f4e81e30f1f9f62258cd4a0bf9f21baae3c07",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "action": "Repeat the test on this commit, even if the watched files match.",
+            "changed_paths": [],
+            "check": "trm.writer_boundaries",
+            "lesson": "writer_boundaries",
+            "status": "recheck_revision"
+          },
+          "subject": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+          "trace": [
+            {
+              "bytes": 0,
+              "event": "read",
+              "id": "aa3abd50bd614facb46a14ec4b9f4e81e30f1f9f62258cd4a0bf9f21baae3c07",
+              "status": "recheck_revision"
+            }
+          ]
+        },
+        "held": {
+          "action": "show",
+          "exit": 2,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "a809ffd1a7e8e14e623080da0755a18fc5dfef81272d38f9a72fefbbfe7837a8",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "action": "Keep the result private. Review the current attempt and its receipt.",
+            "changed_paths": [],
+            "check": "trm.writer_boundaries",
+            "lesson": "writer_boundaries",
+            "status": "pending_review"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "bytes": 0,
+              "event": "read",
+              "id": "a809ffd1a7e8e14e623080da0755a18fc5dfef81272d38f9a72fefbbfe7837a8",
+              "status": "pending_review"
+            }
+          ]
+        },
+        "new-result": {
+          "action": "show",
+          "exit": 0,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "aa3abd50bd614facb46a14ec4b9f4e81e30f1f9f62258cd4a0bf9f21baae3c07",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "checkout": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "field": "observed",
+            "lesson": "writer_boundaries",
+            "model_calls": 0,
+            "quotes": [
+              {
+                "field": "observed",
+                "host_revision": null,
+                "id": "aa3abd50bd614facb46a14ec4b9f4e81e30f1f9f62258cd4a0bf9f21baae3c07",
+                "observed_at": "2026-12-22T09:22:50.670716Z",
+                "quote": "Both runs agreed. The note with an explicit label returned. The note with an inferred label returned. The other project's note stayed hidden.",
+                "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+                "source": "remeasured/report.json",
+                "time": "current"
+              }
+            ],
+            "status": "ready",
+            "time": "current"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "bytes": 1313,
+              "event": "read",
+              "id": "aa3abd50bd614facb46a14ec4b9f4e81e30f1f9f62258cd4a0bf9f21baae3c07",
+              "status": "ready"
+            }
+          ]
+        },
+        "not-sent": {
+          "action": "ask",
+          "exit": 2,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "a809ffd1a7e8e14e623080da0755a18fc5dfef81272d38f9a72fefbbfe7837a8",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "action": "Keep the result private. Review the current attempt and its receipt.",
+            "checkout": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "context_bytes": 0,
+            "lesson": "writer_boundaries",
+            "model_calls": 0,
+            "reader_host": null,
+            "status": "pending_review",
+            "tested": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "time": "current",
+            "trial": "a809ffd1a7e8e14e623080da0755a18fc5dfef81272d38f9a72fefbbfe7837a8"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "event": "reader"
+            },
+            {
+              "bytes": 0,
+              "event": "read",
+              "id": "a809ffd1a7e8e14e623080da0755a18fc5dfef81272d38f9a72fefbbfe7837a8",
+              "status": "pending_review"
+            }
+          ]
+        },
+        "writer-changed": {
+          "action": "ask",
+          "exit": 2,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "aa3abd50bd614facb46a14ec4b9f4e81e30f1f9f62258cd4a0bf9f21baae3c07",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "action": "Inspect the changed files and run the current check again.",
+            "checkout": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "context_bytes": 0,
+            "lesson": "writer_boundaries",
+            "model_calls": 0,
+            "reader_host": null,
+            "status": "changed_inputs",
+            "tested": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "time": "current",
+            "trial": "aa3abd50bd614facb46a14ec4b9f4e81e30f1f9f62258cd4a0bf9f21baae3c07"
+          },
+          "subject": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+          "trace": [
+            {
+              "event": "reader"
+            },
+            {
+              "bytes": 0,
+              "event": "read",
+              "id": "aa3abd50bd614facb46a14ec4b9f4e81e30f1f9f62258cd4a0bf9f21baae3c07",
+              "status": "changed_inputs"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "plugin_0101",
+      "events": [
+        {
+          "body": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.plugin_0101",
+            "guidance": "Confirm both a reply and global recall proof on this exact host.",
+            "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+            "lesson": "plugin_0101",
+            "observed": "Both runs agreed. One reply arrived. The Global layer and receipt were present.",
+            "observed_at": "2026-12-22T09:22:52.829191+00:00",
+            "outcome": "worked",
+            "previous": null,
+            "receipt": "b3987b058ded2fb633a3da0ffdb34173e1e7900d7f891be2fc30f865d0669d28",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "capture-plugin_0101/report.json",
+            "tried": "Performed an ordinary scripted turn with the repository plugin on a0lite 0.10.1 and checked the global layer and receipt.",
+            "watch": [
+              "extensions/tree_ring.py",
+              "plugin.json"
+            ],
+            "why": null
+          },
+          "command": "record",
+          "file": "af7e03584860c304e72e5a25906e6d08de2da6d1258913c07d4f9591d8c6b174",
+          "id": "af8159c314b80ab647dbc2ce9df7e44b2d140444bc0e1d3b13fd22cd6c137356",
+          "probe": "capture-plugin_0101",
+          "result": "filed",
+          "status": "pending_review",
+          "used_bytes": 0
+        },
+        {
+          "approved": "2026-12-22T09:22:53.238720125Z",
+          "command": "approve",
+          "due": "2027-01-21T09:22:52.829191Z",
+          "expires": "2027-03-22T09:22:52.829191Z",
+          "guidance": "Confirm both a reply and global recall proof on this exact host.",
+          "id": "af8159c314b80ab647dbc2ce9df7e44b2d140444bc0e1d3b13fd22cd6c137356",
+          "investigate": "no_comparable_reversal",
+          "probe": "capture-plugin_0101",
+          "result": "approved",
+          "status": "ready",
+          "used_bytes": 1202
+        }
+      ],
+      "key": "plugin_0101",
+      "probes": {
+        "capture-plugin_0101": {
+          "before": "missing",
+          "digests": {
+            "at": "2026-12-22T09:22:52.829191+00:00",
+            "probe": "ebd398aa917eb99024015ccc93d670483ccfc2c108008dfe12dd01d3fb36b1a7",
+            "proof": "b3987b058ded2fb633a3da0ffdb34173e1e7900d7f891be2fc30f865d0669d28",
+            "report": "8176d261b6a1e55681db13cb97564b2ef9ffb29d8e8440227bc192f431b2cd62",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "trial": "6a79a6700d58249082ddad4599a773c28106d710b292b6b593159c8060adcdd4"
+          },
+          "draft": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.plugin_0101",
+            "guidance": "Confirm both a reply and global recall proof on this exact host.",
+            "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+            "lesson": "plugin_0101",
+            "observed": "Both runs agreed. One reply arrived. The Global layer and receipt were present.",
+            "observed_at": "2026-12-22T09:22:52.829191+00:00",
+            "outcome": "worked",
+            "previous": null,
+            "receipt": "b3987b058ded2fb633a3da0ffdb34173e1e7900d7f891be2fc30f865d0669d28",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+            "tried": "Performed an ordinary scripted turn with the repository plugin on a0lite 0.10.1 and checked the global layer and receipt.",
+            "watch": [
+              "extensions/tree_ring.py",
+              "plugin.json"
+            ],
+            "why": null
+          },
+          "proof": {
+            "check": "trm.plugin_0101",
+            "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+            "inputs": {
+              "extensions/tree_ring.py": "100644 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+              "plugin.json": "100644 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+            },
+            "lesson": "plugin_0101",
+            "measurement": "all_passed",
+            "observed_at": "2026-12-22T09:22:52.829191+00:00",
+            "outcome": "worked",
+            "probe": "ebd398aa917eb99024015ccc93d670483ccfc2c108008dfe12dd01d3fb36b1a7",
+            "report": "8176d261b6a1e55681db13cb97564b2ef9ffb29d8e8440227bc192f431b2cd62",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1"
+          },
+          "report": {
+            "binary": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+            "case": "plugin_0101",
+            "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+            "observed": "all_passed",
+            "observed_at": "2026-12-22T09:22:52.829191+00:00",
+            "ok": true,
+            "probe": "ebd398aa917eb99024015ccc93d670483ccfc2c108008dfe12dd01d3fb36b1a7",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "tests": [
+              {
+                "measurements": {
+                  "global_active": true,
+                  "host": "0.10.1",
+                  "model_calls": 1,
+                  "observed": "turn_and_global_receipt",
+                  "ok": true,
+                  "receipt": true
+                },
+                "passed": {
+                  "proof": true,
+                  "reply": true
+                }
+              },
+              {
+                "measurements": {
+                  "global_active": true,
+                  "host": "0.10.1",
+                  "model_calls": 1,
+                  "observed": "turn_and_global_receipt",
+                  "ok": true,
+                  "receipt": true
+                },
+                "passed": {
+                  "proof": true,
+                  "reply": true
+                }
+              }
+            ]
+          }
+        }
+      },
+      "views": {
+        "matching": {
+          "action": "show",
+          "exit": 0,
+          "host": "997174eae2e1c316df3e00796e805f0177ade1e0",
+          "host_tree": "57fd3801fb41ae118160718021701a416ee90c85",
+          "id": "af8159c314b80ab647dbc2ce9df7e44b2d140444bc0e1d3b13fd22cd6c137356",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "checkout": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "field": "observed",
+            "lesson": "plugin_0101",
+            "model_calls": 0,
+            "quotes": [
+              {
+                "field": "observed",
+                "host_revision": "997174eae2e1c316df3e00796e805f0177ade1e0",
+                "id": "af8159c314b80ab647dbc2ce9df7e44b2d140444bc0e1d3b13fd22cd6c137356",
+                "observed_at": "2026-12-22T09:22:52.829191Z",
+                "quote": "Both runs agreed. One reply arrived. The Global layer and receipt were present.",
+                "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+                "source": "capture-plugin_0101/report.json",
+                "time": "current"
+              }
+            ],
+            "status": "ready",
+            "time": "current"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "bytes": 1202,
+              "event": "read",
+              "id": "af8159c314b80ab647dbc2ce9df7e44b2d140444bc0e1d3b13fd22cd6c137356",
+              "status": "ready"
+            }
+          ]
+        },
+        "unverified": {
+          "action": "ask",
+          "exit": 2,
+          "host": "997174eae2e1c316df3e00796e805f0177ade1e0",
+          "host_tree": "57fd3801fb41ae118160718021701a416ee90c85",
+          "id": "af8159c314b80ab647dbc2ce9df7e44b2d140444bc0e1d3b13fd22cd6c137356",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "action": "No usable result. Discard earlier context and inspect the ledger and checkout.",
+            "context_bytes": null,
+            "lesson": "plugin_0101",
+            "model_calls": null,
+            "status": "reader_error"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "event": "reader"
+            },
+            {
+              "bytes": 1202,
+              "event": "read",
+              "id": "af8159c314b80ab647dbc2ce9df7e44b2d140444bc0e1d3b13fd22cd6c137356",
+              "status": "ready"
+            }
+          ]
+        },
+        "wrong-host": {
+          "action": "ask",
+          "exit": 2,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "af8159c314b80ab647dbc2ce9df7e44b2d140444bc0e1d3b13fd22cd6c137356",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "action": "Recheck the integration on the intended host.",
+            "checkout": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "context_bytes": 0,
+            "lesson": "plugin_0101",
+            "model_calls": 0,
+            "reader_host": null,
+            "status": "changed_host",
+            "tested": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "time": "current",
+            "trial": "af8159c314b80ab647dbc2ce9df7e44b2d140444bc0e1d3b13fd22cd6c137356"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "event": "reader"
+            },
+            {
+              "bytes": 0,
+              "event": "read",
+              "id": "af8159c314b80ab647dbc2ce9df7e44b2d140444bc0e1d3b13fd22cd6c137356",
+              "status": "changed_host"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "plugin_0190",
+      "events": [
+        {
+          "body": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.plugin_0190",
+            "guidance": "Confirm both a reply and global recall proof on this exact host.",
+            "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+            "lesson": "plugin_0190",
+            "observed": "Both runs agreed. One reply arrived. The Global layer and receipt were present.",
+            "observed_at": "2026-12-22T09:22:56.064098+00:00",
+            "outcome": "worked",
+            "previous": null,
+            "receipt": "d057e6ece09317e9e32e4ff0dfddd21888ad545573802e52827f42309ba1d7ae",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "capture-plugin_0190/report.json",
+            "tried": "Performed an ordinary scripted turn with the repository plugin on a0lite 0.19.0 and checked the global layer and receipt.",
+            "watch": [
+              "extensions/tree_ring.py",
+              "plugin.json"
+            ],
+            "why": null
+          },
+          "command": "record",
+          "file": "54fb0c4e364a182ef64274aabfb743872b10bd45a516042da93be4e9d1420a69",
+          "id": "8fdb17e16d18e67cba2cdbca373e306906c918dbde8c7c1e896339f0dcc19a0e",
+          "probe": "capture-plugin_0190",
+          "result": "filed",
+          "status": "pending_review",
+          "used_bytes": 0
+        },
+        {
+          "approved": "2026-12-22T09:22:56.470823738Z",
+          "command": "approve",
+          "due": "2027-01-21T09:22:56.064098Z",
+          "expires": "2027-03-22T09:22:56.064098Z",
+          "guidance": "Confirm both a reply and global recall proof on this exact host.",
+          "id": "8fdb17e16d18e67cba2cdbca373e306906c918dbde8c7c1e896339f0dcc19a0e",
+          "investigate": "no_comparable_reversal",
+          "probe": "capture-plugin_0190",
+          "result": "approved",
+          "status": "ready",
+          "used_bytes": 1202
+        }
+      ],
+      "key": "plugin_0190",
+      "probes": {
+        "capture-plugin_0190": {
+          "before": "missing",
+          "digests": {
+            "at": "2026-12-22T09:22:56.064098+00:00",
+            "probe": "ebd398aa917eb99024015ccc93d670483ccfc2c108008dfe12dd01d3fb36b1a7",
+            "proof": "d057e6ece09317e9e32e4ff0dfddd21888ad545573802e52827f42309ba1d7ae",
+            "report": "c5cd89ee042cd751a58c47fcd8d1311fe6e822821e90db1052fa59f027dca0bb",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "trial": "bc8bc0334525ce993623598a43e990f6806ceaa51abb4b2e96b7ca2cf6c03be6"
+          },
+          "draft": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.plugin_0190",
+            "guidance": "Confirm both a reply and global recall proof on this exact host.",
+            "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+            "lesson": "plugin_0190",
+            "observed": "Both runs agreed. One reply arrived. The Global layer and receipt were present.",
+            "observed_at": "2026-12-22T09:22:56.064098+00:00",
+            "outcome": "worked",
+            "previous": null,
+            "receipt": "d057e6ece09317e9e32e4ff0dfddd21888ad545573802e52827f42309ba1d7ae",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+            "tried": "Performed an ordinary scripted turn with the repository plugin on a0lite 0.19.0 and checked the global layer and receipt.",
+            "watch": [
+              "extensions/tree_ring.py",
+              "plugin.json"
+            ],
+            "why": null
+          },
+          "proof": {
+            "check": "trm.plugin_0190",
+            "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+            "inputs": {
+              "extensions/tree_ring.py": "100644 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+              "plugin.json": "100644 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+            },
+            "lesson": "plugin_0190",
+            "measurement": "all_passed",
+            "observed_at": "2026-12-22T09:22:56.064098+00:00",
+            "outcome": "worked",
+            "probe": "ebd398aa917eb99024015ccc93d670483ccfc2c108008dfe12dd01d3fb36b1a7",
+            "report": "c5cd89ee042cd751a58c47fcd8d1311fe6e822821e90db1052fa59f027dca0bb",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1"
+          },
+          "report": {
+            "binary": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+            "case": "plugin_0190",
+            "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+            "observed": "all_passed",
+            "observed_at": "2026-12-22T09:22:56.064098+00:00",
+            "ok": true,
+            "probe": "ebd398aa917eb99024015ccc93d670483ccfc2c108008dfe12dd01d3fb36b1a7",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "tests": [
+              {
+                "measurements": {
+                  "global_active": true,
+                  "host": "0.19.0",
+                  "model_calls": 1,
+                  "observed": "turn_and_global_receipt",
+                  "ok": true,
+                  "receipt": true
+                },
+                "passed": {
+                  "proof": true,
+                  "reply": true
+                }
+              },
+              {
+                "measurements": {
+                  "global_active": true,
+                  "host": "0.19.0",
+                  "model_calls": 1,
+                  "observed": "turn_and_global_receipt",
+                  "ok": true,
+                  "receipt": true
+                },
+                "passed": {
+                  "proof": true,
+                  "reply": true
+                }
+              }
+            ]
+          }
+        }
+      },
+      "views": {
+        "matching": {
+          "action": "show",
+          "exit": 0,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "8fdb17e16d18e67cba2cdbca373e306906c918dbde8c7c1e896339f0dcc19a0e",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "checkout": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "field": "observed",
+            "lesson": "plugin_0190",
+            "model_calls": 0,
+            "quotes": [
+              {
+                "field": "observed",
+                "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+                "id": "8fdb17e16d18e67cba2cdbca373e306906c918dbde8c7c1e896339f0dcc19a0e",
+                "observed_at": "2026-12-22T09:22:56.064098Z",
+                "quote": "Both runs agreed. One reply arrived. The Global layer and receipt were present.",
+                "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+                "source": "capture-plugin_0190/report.json",
+                "time": "current"
+              }
+            ],
+            "status": "ready",
+            "time": "current"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "bytes": 1202,
+              "event": "read",
+              "id": "8fdb17e16d18e67cba2cdbca373e306906c918dbde8c7c1e896339f0dcc19a0e",
+              "status": "ready"
+            }
+          ]
+        },
+        "modern": {
+          "action": "ask",
+          "exit": 0,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "8fdb17e16d18e67cba2cdbca373e306906c918dbde8c7c1e896339f0dcc19a0e",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "checkout": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "context_bytes": 249,
+            "lesson": "plugin_0190",
+            "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+            "model_calls": 1,
+            "output_tokens": 1,
+            "prompt_tokens": 166,
+            "quotes": [
+              {
+                "field": "observed",
+                "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+                "id": "8fdb17e16d18e67cba2cdbca373e306906c918dbde8c7c1e896339f0dcc19a0e",
+                "observed_at": "2026-12-22T09:22:56.064098Z",
+                "quote": "Both runs agreed. One reply arrived. The Global layer and receipt were present.",
+                "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+                "source": "capture-plugin_0190/report.json",
+                "time": "current"
+              }
+            ],
+            "reader_host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+            "role": "The reader chose a field. Each quotation is copied from the reviewed evidence.",
+            "status": "ready",
+            "tested": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "time": "current",
+            "trial": "8fdb17e16d18e67cba2cdbca373e306906c918dbde8c7c1e896339f0dcc19a0e"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "event": "reader"
+            },
+            {
+              "bytes": 1202,
+              "event": "read",
+              "id": "8fdb17e16d18e67cba2cdbca373e306906c918dbde8c7c1e896339f0dcc19a0e",
+              "status": "ready"
+            },
+            {
+              "bytes": 1202,
+              "event": "read",
+              "id": "8fdb17e16d18e67cba2cdbca373e306906c918dbde8c7c1e896339f0dcc19a0e",
+              "status": "ready"
+            },
+            {
+              "event": "request"
+            },
+            {
+              "event": "receipt"
+            },
+            {
+              "event": "entry"
+            },
+            {
+              "event": "returned",
+              "selection": "observed",
+              "usage": {
+                "completion_tokens": 1,
+                "prompt_tokens": 166,
+                "total_tokens": 167
+              }
+            },
+            {
+              "bytes": 1202,
+              "event": "read",
+              "id": "8fdb17e16d18e67cba2cdbca373e306906c918dbde8c7c1e896339f0dcc19a0e",
+              "status": "ready"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "send",
+      "events": [
+        {
+          "body": {
+            "basis": "source_report",
+            "by": "fixture",
+            "check": "trm.finder",
+            "guidance": "For receipt failures, inspect the entry type. This check permits regular Finder metadata only. A symlink still fails.",
+            "host_revision": null,
+            "lesson": "finder",
+            "observed": "Startup accepted the regular file without modifying it and rejected the symlink.",
+            "observed_at": "2026-12-22T09:23:05.786883+00:00",
+            "outcome": "worked",
+            "previous": null,
+            "receipt": "0183bb2949aa503bc27c82c3012bb64bd6b1d2e1e70fb8bdcea22f06770c52a1",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "finder-test/report.json",
+            "tried": "Started the a0lite hook cleanly, then beside a regular .DS_Store, then beside a symlink with that name.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+            ],
+            "why": "Receipt enumeration treated Finder metadata as a worker entry. The revised scan distinguishes a regular file from a link."
+          },
+          "command": "record",
+          "file": "ce3a7b1b12f304e3584677a553ed14028bdf4152eedcfc049d19b2d46183efa9",
+          "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+          "probe": "finder-test",
+          "result": "filed",
+          "status": "pending_review",
+          "used_bytes": 0
+        },
+        {
+          "approved": "2026-12-22T09:23:06.118139237Z",
+          "command": "approve",
+          "due": "2027-01-21T09:23:05.786883Z",
+          "expires": "2027-03-22T09:23:05.786883Z",
+          "guidance": "For receipt failures, inspect the entry type. This check permits regular Finder metadata only. A symlink still fails.",
+          "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+          "investigate": "no_comparable_reversal",
+          "probe": "finder-test",
+          "result": "approved",
+          "status": "ready",
+          "used_bytes": 1312
+        }
+      ],
+      "key": "finder",
+      "probes": {
+        "finder-test": {
+          "before": "missing",
+          "digests": {
+            "at": "2026-12-22T09:23:05.786883+00:00",
+            "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+            "proof": "0183bb2949aa503bc27c82c3012bb64bd6b1d2e1e70fb8bdcea22f06770c52a1",
+            "report": "12c62365af2325290e2d93b91ec6a0ba12ab7de529cbf90554c4cef8e6b129cd",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "trial": "ee46d38f8cd8224e3e5d46fddc94de3609a74ed00e61ea39e45edac210865690"
+          },
+          "draft": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.finder",
+            "guidance": "For receipt failures, inspect the entry type. This check permits regular Finder metadata only. A symlink still fails.",
+            "host_revision": null,
+            "lesson": "finder",
+            "observed": "Startup accepted the regular file without modifying it and rejected the symlink.",
+            "observed_at": "2026-12-22T09:23:05.786883+00:00",
+            "outcome": "worked",
+            "previous": null,
+            "receipt": "0183bb2949aa503bc27c82c3012bb64bd6b1d2e1e70fb8bdcea22f06770c52a1",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+            "tried": "Started the a0lite hook cleanly, then beside a regular .DS_Store, then beside a symlink with that name.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+            ],
+            "why": null
+          },
+          "proof": {
+            "check": "trm.finder",
+            "host_revision": null,
+            "inputs": {
+              "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 98ac51d3879c1eaf77cd31ac16e9ffdc2bbb3157",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd"
+            },
+            "lesson": "finder",
+            "measurement": "regular_ignored",
+            "observed_at": "2026-12-22T09:23:05.786883+00:00",
+            "outcome": "worked",
+            "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+            "report": "12c62365af2325290e2d93b91ec6a0ba12ab7de529cbf90554c4cef8e6b129cd",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1"
+          },
+          "report": {
+            "binary": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+            "case": "finder",
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "host_revision": null,
+            "observed": "regular_ignored",
+            "observed_at": "2026-12-22T09:23:05.786883+00:00",
+            "ok": true,
+            "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1"
+          }
+        }
+      },
+      "views": {
+        "display": {
+          "action": "show",
+          "exit": 0,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "checkout": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "field": "observed",
+            "lesson": "finder",
+            "model_calls": 0,
+            "quotes": [
+              {
+                "field": "observed",
+                "host_revision": null,
+                "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+                "observed_at": "2026-12-22T09:23:05.786883Z",
+                "quote": "Startup accepted the regular file without modifying it and rejected the symlink.",
+                "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+                "source": "finder-test/report.json",
+                "time": "current"
+              }
+            ],
+            "status": "ready",
+            "time": "current"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "bytes": 1312,
+              "event": "read",
+              "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+              "status": "ready"
+            }
+          ]
+        },
+        "held": {
+          "action": "show",
+          "exit": 2,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "action": "Keep it stopped. Measure after the stop and review the new attempt.",
+            "changed_paths": [],
+            "check": "trm.finder",
+            "lesson": "finder",
+            "status": "suspended"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "bytes": 0,
+              "event": "read",
+              "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+              "status": "suspended"
+            }
+          ]
+        },
+        "late-stop": {
+          "action": "ask",
+          "exit": 2,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+          "instrumented": true,
+          "mode": "after",
+          "result": {
+            "action": "The final check found different evidence. Discard the answer and recheck before reuse.",
+            "checkout": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "context_bytes": 386,
+            "lesson": "finder",
+            "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+            "model_calls": 1,
+            "output_tokens": 1,
+            "prompt_tokens": 203,
+            "reader_host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+            "status": "changed_after_delivery",
+            "tested": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "time": "current",
+            "trial": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "event": "reader"
+            },
+            {
+              "bytes": 1312,
+              "event": "read",
+              "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+              "status": "ready"
+            },
+            {
+              "bytes": 1312,
+              "event": "read",
+              "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+              "status": "ready"
+            },
+            {
+              "event": "request"
+            },
+            {
+              "event": "receipt"
+            },
+            {
+              "event": "entry"
+            },
+            {
+              "event": "returned",
+              "selection": "observed",
+              "usage": {
+                "completion_tokens": 1,
+                "prompt_tokens": 203,
+                "total_tokens": 204
+              }
+            },
+            {
+              "event": "suspend",
+              "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c"
+            },
+            {
+              "bytes": 0,
+              "event": "read",
+              "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+              "status": "suspended"
+            }
+          ]
+        },
+        "lost-check": {
+          "action": "ask",
+          "exit": 2,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+          "instrumented": true,
+          "mode": "error",
+          "result": {
+            "action": "No usable result. Discard earlier context and inspect the ledger and checkout.",
+            "context_bytes": null,
+            "lesson": "finder",
+            "model_calls": null,
+            "status": "reader_error"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "event": "reader"
+            },
+            {
+              "bytes": 1312,
+              "event": "read",
+              "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+              "status": "ready"
+            },
+            {
+              "bytes": 1312,
+              "event": "read",
+              "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+              "status": "ready"
+            },
+            {
+              "event": "request"
+            },
+            {
+              "event": "receipt"
+            },
+            {
+              "event": "entry"
+            },
+            {
+              "event": "returned",
+              "selection": "observed",
+              "usage": {
+                "completion_tokens": 1,
+                "prompt_tokens": 203,
+                "total_tokens": 204
+              }
+            },
+            {
+              "event": "unavailable"
+            }
+          ]
+        },
+        "ordinary": {
+          "action": "ask",
+          "exit": 0,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "checkout": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "context_bytes": 386,
+            "lesson": "finder",
+            "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+            "model_calls": 1,
+            "output_tokens": 1,
+            "prompt_tokens": 203,
+            "quotes": [
+              {
+                "field": "observed",
+                "host_revision": null,
+                "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+                "observed_at": "2026-12-22T09:23:05.786883Z",
+                "quote": "Startup accepted the regular file without modifying it and rejected the symlink.",
+                "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+                "source": "finder-test/report.json",
+                "time": "current"
+              }
+            ],
+            "reader_host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+            "role": "The reader chose a field. Each quotation is copied from the reviewed evidence.",
+            "status": "ready",
+            "tested": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "time": "current",
+            "trial": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "event": "reader"
+            },
+            {
+              "bytes": 1312,
+              "event": "read",
+              "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+              "status": "ready"
+            },
+            {
+              "bytes": 1312,
+              "event": "read",
+              "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+              "status": "ready"
+            },
+            {
+              "event": "request"
+            },
+            {
+              "event": "receipt"
+            },
+            {
+              "event": "entry"
+            },
+            {
+              "event": "returned",
+              "selection": "observed",
+              "usage": {
+                "completion_tokens": 1,
+                "prompt_tokens": 203,
+                "total_tokens": 204
+              }
+            },
+            {
+              "bytes": 1312,
+              "event": "read",
+              "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+              "status": "ready"
+            }
+          ]
+        },
+        "plain": {
+          "action": "ask",
+          "exit": 0,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+          "instrumented": false,
+          "mode": "ordinary",
+          "result": {
+            "checkout": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "context_bytes": 386,
+            "lesson": "finder",
+            "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+            "model_calls": 1,
+            "output_tokens": 1,
+            "prompt_tokens": 203,
+            "quotes": [
+              {
+                "field": "observed",
+                "host_revision": null,
+                "id": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c",
+                "observed_at": "2026-12-22T09:23:05.786883Z",
+                "quote": "Startup accepted the regular file without modifying it and rejected the symlink.",
+                "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+                "source": "finder-test/report.json",
+                "time": "current"
+              }
+            ],
+            "reader_host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+            "role": "The reader chose a field. Each quotation is copied from the reviewed evidence.",
+            "status": "ready",
+            "tested": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "time": "current",
+            "trial": "de25aaa213f656d225486f382e044b5c62ac66db169d436f6c57833c0f6dfe5c"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": []
+        }
+      }
+    },
+    {
+      "case": "before",
+      "events": [
+        {
+          "body": {
+            "basis": "source_report",
+            "by": "fixture",
+            "check": "trm.finder",
+            "guidance": "For receipt failures, inspect the entry type. This check permits regular Finder metadata only. A symlink still fails.",
+            "host_revision": null,
+            "lesson": "finder",
+            "observed": "Startup accepted the regular file without modifying it and rejected the symlink.",
+            "observed_at": "2026-12-22T09:23:33.328640+00:00",
+            "outcome": "worked",
+            "previous": null,
+            "receipt": "7ccbb5aa38e7296fd6fc27d779152915f0cb2036a9a1e6c70a0ee4ba6bbb67d5",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "finder-stop/report.json",
+            "tried": "Started the a0lite hook cleanly, then beside a regular .DS_Store, then beside a symlink with that name.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+            ],
+            "why": "Receipt enumeration treated Finder metadata as a worker entry. The revised scan distinguishes a regular file from a link."
+          },
+          "command": "record",
+          "file": "192226795a4d07ead9c4f76f49b9d293a06df3fae20c592314e45e8dba2693de",
+          "id": "2b06464d6f4fb89a20485acb8e707930cd040195a09b363402e9e5c70341d35d",
+          "probe": "finder-stop",
+          "result": "filed",
+          "status": "pending_review",
+          "used_bytes": 0
+        },
+        {
+          "approved": "2026-12-22T09:23:33.623061530Z",
+          "command": "approve",
+          "due": "2027-01-21T09:23:33.328640Z",
+          "expires": "2027-03-22T09:23:33.328640Z",
+          "guidance": "For receipt failures, inspect the entry type. This check permits regular Finder metadata only. A symlink still fails.",
+          "id": "2b06464d6f4fb89a20485acb8e707930cd040195a09b363402e9e5c70341d35d",
+          "investigate": "no_comparable_reversal",
+          "probe": "finder-stop",
+          "result": "approved",
+          "status": "ready",
+          "used_bytes": 1312
+        }
+      ],
+      "key": "finder",
+      "probes": {
+        "finder-stop": {
+          "before": "missing",
+          "digests": {
+            "at": "2026-12-22T09:23:33.328640+00:00",
+            "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+            "proof": "7ccbb5aa38e7296fd6fc27d779152915f0cb2036a9a1e6c70a0ee4ba6bbb67d5",
+            "report": "5dc82524f5ed64b53c3ed3443173d34ebe1b8ce33448c0cfd07c8483d206fd1e",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "trial": "345bc44e0d3bbb9cd2d02a01149fa439a4c641ea9788e52165288123d22684e2"
+          },
+          "draft": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.finder",
+            "guidance": "For receipt failures, inspect the entry type. This check permits regular Finder metadata only. A symlink still fails.",
+            "host_revision": null,
+            "lesson": "finder",
+            "observed": "Startup accepted the regular file without modifying it and rejected the symlink.",
+            "observed_at": "2026-12-22T09:23:33.328640+00:00",
+            "outcome": "worked",
+            "previous": null,
+            "receipt": "7ccbb5aa38e7296fd6fc27d779152915f0cb2036a9a1e6c70a0ee4ba6bbb67d5",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/78",
+            "tried": "Started the a0lite hook cleanly, then beside a regular .DS_Store, then beside a symlink with that name.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/activation/manifest.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs"
+            ],
+            "why": null
+          },
+          "proof": {
+            "check": "trm.finder",
+            "host_revision": null,
+            "inputs": {
+              "crates/tree-ring-memory-cli/src/activation/manifest.rs": "100644 98ac51d3879c1eaf77cd31ac16e9ffdc2bbb3157",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd"
+            },
+            "lesson": "finder",
+            "measurement": "regular_ignored",
+            "observed_at": "2026-12-22T09:23:33.328640+00:00",
+            "outcome": "worked",
+            "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+            "report": "5dc82524f5ed64b53c3ed3443173d34ebe1b8ce33448c0cfd07c8483d206fd1e",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1"
+          },
+          "report": {
+            "binary": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+            "case": "finder",
+            "controls": [
+              "clean_start",
+              "metadata_preserved",
+              "symlink_refused"
+            ],
+            "host_revision": null,
+            "observed": "regular_ignored",
+            "observed_at": "2026-12-22T09:23:33.328640+00:00",
+            "ok": true,
+            "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+            "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1"
+          }
+        }
+      },
+      "views": {
+        "early-stop": {
+          "action": "ask",
+          "exit": 2,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "2b06464d6f4fb89a20485acb8e707930cd040195a09b363402e9e5c70341d35d",
+          "instrumented": true,
+          "mode": "before",
+          "result": {
+            "action": "The evidence changed. Start a fresh checked read.",
+            "checkout": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "context_bytes": 0,
+            "lesson": "finder",
+            "model_calls": 0,
+            "reader_host": null,
+            "status": "changed_before_delivery",
+            "tested": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+            "time": "current",
+            "trial": "2b06464d6f4fb89a20485acb8e707930cd040195a09b363402e9e5c70341d35d"
+          },
+          "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+          "trace": [
+            {
+              "event": "reader"
+            },
+            {
+              "bytes": 1312,
+              "event": "read",
+              "id": "2b06464d6f4fb89a20485acb8e707930cd040195a09b363402e9e5c70341d35d",
+              "status": "ready"
+            },
+            {
+              "event": "suspend",
+              "id": "2b06464d6f4fb89a20485acb8e707930cd040195a09b363402e9e5c70341d35d"
+            },
+            {
+              "bytes": 0,
+              "event": "read",
+              "id": "2b06464d6f4fb89a20485acb8e707930cd040195a09b363402e9e5c70341d35d",
+              "status": "suspended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "caution",
+      "events": [
+        {
+          "body": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": "Keep the explicit-name check. This build did not return the note when Willow-A was supplied explicitly. Recheck before relying on it.",
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T09:23:56.609714+00:00",
+            "outcome": "failed",
+            "previous": null,
+            "receipt": "788b06e51731d4d4f96d3aa17e083c2e86991076576e6885da6793b031fde10c",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "source": "regression/report.json",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "command": "record",
+          "file": "969cb1873a98901b232803ec013b3b37350e1cda0bd8f565bfcff5b8a648df6c",
+          "id": "8b13633e849d2e983a0533e7c5cb97a4a8399e1f092847013aa6e3e7b4cd93ec",
+          "probe": "regression",
+          "result": "filed",
+          "status": "pending_review",
+          "used_bytes": 0
+        },
+        {
+          "command": "approve",
+          "exit": 2,
+          "id": "8b13633e849d2e983a0533e7c5cb97a4a8399e1f092847013aa6e3e7b4cd93ec",
+          "probe": "regression",
+          "reason": "check the current attempt",
+          "result": "refused",
+          "status": "pending_review",
+          "submitted": "0000000000000000000000000000000000000000000000000000000000000000",
+          "used_bytes": 0
+        },
+        {
+          "command": "approve",
+          "exit": 2,
+          "id": "8b13633e849d2e983a0533e7c5cb97a4a8399e1f092847013aa6e3e7b4cd93ec",
+          "probe": "regression",
+          "reason": "receipt does not match",
+          "result": "refused",
+          "status": "pending_review",
+          "submitted": "c69b948516735ee5bc2db24447d61452d6b34760ac3ff08732837997fee246de",
+          "used_bytes": 0
+        },
+        {
+          "approved": "2026-12-22T09:23:57.348377964Z",
+          "command": "approve",
+          "due": "2027-01-21T09:23:56.609714Z",
+          "expires": "2027-03-22T09:23:56.609714Z",
+          "guidance": "Keep the explicit-name check. This build did not return the note when Willow-A was supplied explicitly. Recheck before relying on it.",
+          "id": "8b13633e849d2e983a0533e7c5cb97a4a8399e1f092847013aa6e3e7b4cd93ec",
+          "investigate": "no_comparable_reversal",
+          "probe": "regression",
+          "result": "approved",
+          "status": "ready",
+          "used_bytes": 1344
+        }
+      ],
+      "key": "writer_boundaries",
+      "probes": {
+        "regression": {
+          "before": "missing",
+          "digests": {
+            "at": "2026-12-22T09:23:56.609714+00:00",
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "proof": "788b06e51731d4d4f96d3aa17e083c2e86991076576e6885da6793b031fde10c",
+            "report": "7e6a894be09b3a24f305b9ba10a33cf0a539c50cf602cf00465e8d5bdfe07dd1",
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "trial": "5a7d4c469c40d8fd77d7126ba17cc80876583a616045f0dd30c045c4ba2569f7"
+          },
+          "draft": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": null,
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T09:23:56.609714+00:00",
+            "outcome": "failed",
+            "previous": null,
+            "receipt": "788b06e51731d4d4f96d3aa17e083c2e86991076576e6885da6793b031fde10c",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "proof": {
+            "check": "trm.writer_boundaries",
+            "host_revision": null,
+            "inputs": {
+              "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+              "crates/tree-ring-memory-cli/src/main.rs": "100644 50f19c3efa756dccb010df78ea852b300207ac52",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+            },
+            "lesson": "writer_boundaries",
+            "measurement": "missed_explicit",
+            "observed_at": "2026-12-22T09:23:56.609714+00:00",
+            "outcome": "failed",
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "report": "7e6a894be09b3a24f305b9ba10a33cf0a539c50cf602cf00465e8d5bdfe07dd1",
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd"
+          },
+          "report": {
+            "binary": "3937230a4d222f88f01fada6709fc7563e6a24acd7cabb1bab16a777901dab20",
+            "case": "writer_boundaries",
+            "host_revision": null,
+            "observed": "missed_explicit",
+            "observed_at": "2026-12-22T09:23:56.609714+00:00",
+            "ok": false,
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "tests": [
+              {
+                "measurements": {
+                  "decoy": {
+                    "label": "Other_B",
+                    "visible": false
+                  },
+                  "explicit": {
+                    "label": "Willow_A",
+                    "visible": false
+                  },
+                  "implicit": {
+                    "label": "Willow-A",
+                    "visible": true
+                  }
+                },
+                "passed": {
+                  "decoy": true,
+                  "explicit": false,
+                  "implicit": true
+                }
+              },
+              {
+                "measurements": {
+                  "decoy": {
+                    "label": "Other_B",
+                    "visible": false
+                  },
+                  "explicit": {
+                    "label": "Willow_A",
+                    "visible": false
+                  },
+                  "implicit": {
+                    "label": "Willow-A",
+                    "visible": true
+                  }
+                },
+                "passed": {
+                  "decoy": true,
+                  "explicit": false,
+                  "implicit": true
+                }
+              }
+            ]
+          }
+        }
+      },
+      "views": {
+        "failed-observation": {
+          "action": "show",
+          "exit": 0,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "8b13633e849d2e983a0533e7c5cb97a4a8399e1f092847013aa6e3e7b4cd93ec",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "checkout": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "field": "observed",
+            "lesson": "writer_boundaries",
+            "model_calls": 0,
+            "quotes": [
+              {
+                "field": "observed",
+                "host_revision": null,
+                "id": "8b13633e849d2e983a0533e7c5cb97a4a8399e1f092847013aa6e3e7b4cd93ec",
+                "observed_at": "2026-12-22T09:23:56.609714Z",
+                "quote": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+                "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+                "source": "regression/report.json",
+                "time": "current"
+              }
+            ],
+            "status": "ready",
+            "time": "current"
+          },
+          "subject": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+          "trace": [
+            {
+              "bytes": 1344,
+              "event": "read",
+              "id": "8b13633e849d2e983a0533e7c5cb97a4a8399e1f092847013aa6e3e7b4cd93ec",
+              "status": "ready"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "correction",
+      "events": [
+        {
+          "body": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": null,
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T09:23:58.987969+00:00",
+            "outcome": "failed",
+            "previous": null,
+            "receipt": "6efa4a9d820a5916b63d71c57f513d186a7c159487027bd077b0eb2f8dc84c3c",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "source": "no-caution/report.json",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "command": "record",
+          "file": "b831714c433c0d7b115511012bf2d01939ba7592d2cbb8997b7e6aafa8994f8f",
+          "id": "51fa047fcd509dfa347966a0ed464b902da717d98edd7d5a012627eb9f41c0d0",
+          "probe": "no-caution",
+          "result": "filed",
+          "status": "pending_review",
+          "used_bytes": 0
+        },
+        {
+          "command": "approve",
+          "exit": 2,
+          "id": "51fa047fcd509dfa347966a0ed464b902da717d98edd7d5a012627eb9f41c0d0",
+          "probe": "no-caution",
+          "reason": "invalid lesson review",
+          "result": "refused",
+          "status": "pending_review",
+          "used_bytes": 0
+        },
+        {
+          "body": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": "Keep the explicit-name check. This build did not return the note when Willow-A was supplied explicitly. Recheck before relying on it.",
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T09:23:58.987969+00:00",
+            "outcome": "failed",
+            "previous": "51fa047fcd509dfa347966a0ed464b902da717d98edd7d5a012627eb9f41c0d0",
+            "receipt": "6efa4a9d820a5916b63d71c57f513d186a7c159487027bd077b0eb2f8dc84c3c",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "source": "no-caution/report.json",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "command": "record",
+          "file": "ecf5591532f4e733d9ec186b690a611c7e8416f5bcfc3aeab68b373d558fa9f2",
+          "id": "44a61ce0fef1bad41f469054f20d4b451cda1e7a6db88e36060f0d5c36477f8b",
+          "probe": "no-caution",
+          "result": "filed",
+          "status": "pending_review",
+          "used_bytes": 0
+        },
+        {
+          "command": "approve",
+          "exit": 2,
+          "id": "44a61ce0fef1bad41f469054f20d4b451cda1e7a6db88e36060f0d5c36477f8b",
+          "probe": "no-caution",
+          "reason": "check the current attempt",
+          "result": "refused",
+          "status": "pending_review",
+          "submitted": "51fa047fcd509dfa347966a0ed464b902da717d98edd7d5a012627eb9f41c0d0",
+          "used_bytes": 0
+        },
+        {
+          "approved": "2026-12-22T09:24:01.253594642Z",
+          "command": "approve",
+          "due": "2027-01-21T09:23:58.987969Z",
+          "expires": "2027-03-22T09:23:58.987969Z",
+          "guidance": "Keep the explicit-name check. This build did not return the note when Willow-A was supplied explicitly. Recheck before relying on it.",
+          "id": "44a61ce0fef1bad41f469054f20d4b451cda1e7a6db88e36060f0d5c36477f8b",
+          "investigate": "no_comparable_reversal",
+          "probe": "no-caution",
+          "result": "approved",
+          "status": "ready",
+          "used_bytes": 1344
+        }
+      ],
+      "key": "writer_boundaries",
+      "probes": {
+        "no-caution": {
+          "before": "missing",
+          "digests": {
+            "at": "2026-12-22T09:23:58.987969+00:00",
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "proof": "6efa4a9d820a5916b63d71c57f513d186a7c159487027bd077b0eb2f8dc84c3c",
+            "report": "0c87dfad9d88de02036273266ab76b32f9b83c19816aa29e7f9d772f83f945b7",
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "trial": "c21d1bf3f2e97f1579e34e7fe83cda3c81d66c10d4a88ace0f0bd6db00ed956b"
+          },
+          "draft": {
+            "basis": "unknown",
+            "by": "fixture",
+            "check": "trm.writer_boundaries",
+            "guidance": null,
+            "host_revision": null,
+            "lesson": "writer_boundaries",
+            "observed": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+            "observed_at": "2026-12-22T09:23:58.987969+00:00",
+            "outcome": "failed",
+            "previous": null,
+            "receipt": "6efa4a9d820a5916b63d71c57f513d186a7c159487027bd077b0eb2f8dc84c3c",
+            "retain_days": 90,
+            "review_days": 30,
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/74",
+            "tried": "Used three fresh projects named Willow-A. Wrote with the project omitted, with the correct label and with an unrelated label. Opened a second workflow in each.",
+            "watch": [
+              "crates/tree-ring-memory-cli/src/main.rs",
+              "crates/tree-ring-memory-cli/src/actions/remember.rs",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs"
+            ],
+            "why": null
+          },
+          "proof": {
+            "check": "trm.writer_boundaries",
+            "host_revision": null,
+            "inputs": {
+              "crates/tree-ring-memory-cli/src/actions/remember.rs": "100644 39597ced1e8128773832889d02921b11a02d6ddc",
+              "crates/tree-ring-memory-cli/src/activation/bridge.rs": "100644 956f5dfd350b894f63f3dc0bf463425abcffc15e",
+              "crates/tree-ring-memory-cli/src/activation/mod.rs": "100644 c4b257cde424a1f547d64446428fccea6d1a8ba8",
+              "crates/tree-ring-memory-cli/src/activation/preflight.rs": "100644 95bcd5c1d5b2ff205cc5c95397e1ab5449d84bfd",
+              "crates/tree-ring-memory-cli/src/main.rs": "100644 50f19c3efa756dccb010df78ea852b300207ac52",
+              "crates/tree-ring-memory-sqlite/src/session_recall.rs": "100644 eaa107eb652760f8fee7c40dbde1e5ad21ff0b6d"
+            },
+            "lesson": "writer_boundaries",
+            "measurement": "missed_explicit",
+            "observed_at": "2026-12-22T09:23:58.987969+00:00",
+            "outcome": "failed",
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "report": "0c87dfad9d88de02036273266ab76b32f9b83c19816aa29e7f9d772f83f945b7",
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd"
+          },
+          "report": {
+            "binary": "3937230a4d222f88f01fada6709fc7563e6a24acd7cabb1bab16a777901dab20",
+            "case": "writer_boundaries",
+            "host_revision": null,
+            "observed": "missed_explicit",
+            "observed_at": "2026-12-22T09:23:58.987969+00:00",
+            "ok": false,
+            "probe": "d3c93795209a7d6725084acfb6433c30422966b6d71353c8fb50667aadf115b1",
+            "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "tests": [
+              {
+                "measurements": {
+                  "decoy": {
+                    "label": "Other_B",
+                    "visible": false
+                  },
+                  "explicit": {
+                    "label": "Willow_A",
+                    "visible": false
+                  },
+                  "implicit": {
+                    "label": "Willow-A",
+                    "visible": true
+                  }
+                },
+                "passed": {
+                  "decoy": true,
+                  "explicit": false,
+                  "implicit": true
+                }
+              },
+              {
+                "measurements": {
+                  "decoy": {
+                    "label": "Other_B",
+                    "visible": false
+                  },
+                  "explicit": {
+                    "label": "Willow_A",
+                    "visible": false
+                  },
+                  "implicit": {
+                    "label": "Willow-A",
+                    "visible": true
+                  }
+                },
+                "passed": {
+                  "decoy": true,
+                  "explicit": false,
+                  "implicit": true
+                }
+              }
+            ]
+          }
+        }
+      },
+      "views": {
+        "corrected": {
+          "action": "show",
+          "exit": 0,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "44a61ce0fef1bad41f469054f20d4b451cda1e7a6db88e36060f0d5c36477f8b",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "checkout": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "field": "observed",
+            "lesson": "writer_boundaries",
+            "model_calls": 0,
+            "quotes": [
+              {
+                "field": "observed",
+                "host_revision": null,
+                "id": "44a61ce0fef1bad41f469054f20d4b451cda1e7a6db88e36060f0d5c36477f8b",
+                "observed_at": "2026-12-22T09:23:58.987969Z",
+                "quote": "Both runs agreed. The note with an explicit label was missing. The note with an inferred label returned. The other project's note stayed hidden.",
+                "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+                "source": "no-caution/report.json",
+                "time": "current"
+              }
+            ],
+            "status": "ready",
+            "time": "current"
+          },
+          "subject": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+          "trace": [
+            {
+              "bytes": 1344,
+              "event": "read",
+              "id": "44a61ce0fef1bad41f469054f20d4b451cda1e7a6db88e36060f0d5c36477f8b",
+              "status": "ready"
+            }
+          ]
+        },
+        "held": {
+          "action": "show",
+          "exit": 2,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "51fa047fcd509dfa347966a0ed464b902da717d98edd7d5a012627eb9f41c0d0",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "action": "Keep the result private. Review the current attempt and its receipt.",
+            "changed_paths": [],
+            "check": "trm.writer_boundaries",
+            "lesson": "writer_boundaries",
+            "status": "pending_review"
+          },
+          "subject": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+          "trace": [
+            {
+              "bytes": 0,
+              "event": "read",
+              "id": "51fa047fcd509dfa347966a0ed464b902da717d98edd7d5a012627eb9f41c0d0",
+              "status": "pending_review"
+            }
+          ]
+        },
+        "not-sent": {
+          "action": "ask",
+          "exit": 2,
+          "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+          "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+          "id": "51fa047fcd509dfa347966a0ed464b902da717d98edd7d5a012627eb9f41c0d0",
+          "instrumented": true,
+          "mode": "ordinary",
+          "result": {
+            "action": "Keep the result private. Review the current attempt and its receipt.",
+            "checkout": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "context_bytes": 0,
+            "lesson": "writer_boundaries",
+            "model_calls": 0,
+            "reader_host": null,
+            "status": "pending_review",
+            "tested": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+            "time": "current",
+            "trial": "51fa047fcd509dfa347966a0ed464b902da717d98edd7d5a012627eb9f41c0d0"
+          },
+          "subject": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+          "trace": [
+            {
+              "event": "reader"
+            },
+            {
+              "bytes": 0,
+              "event": "read",
+              "id": "51fa047fcd509dfa347966a0ed464b902da717d98edd7d5a012627eb9f41c0d0",
+              "status": "pending_review"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "changes": [
+    {
+      "child": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+      "parent": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "path": "README.md",
+      "sha256": "8b81f4165f0ecc5285077ab8827e50c13e54a48813b32f192b07422499d956b4",
+      "tree": "351a82a19dd2834334676702f71cf7d4ca6a1700"
+    },
+    {
+      "child": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+      "parent": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+      "path": "crates/tree-ring-memory-cli/src/main.rs",
+      "sha256": "182b3f3c90d8f3f476e821a1860076005b1959ba1f81611dc2e94bfe750a85a6",
+      "tree": "3ff117895e58ed9372ba2a512a3a8e7472ebe963"
+    }
+  ],
+  "events": [
+    {
+      "case": "inconclusive",
+      "end": "2026-12-22T09:22:51.673373+00:00",
+      "start": "2026-12-22T09:22:46.568177+00:00",
+      "subject": 0
+    },
+    {
+      "case": "plugin_0101",
+      "end": "2026-12-22T09:22:55.230336+00:00",
+      "start": "2026-12-22T09:22:51.728710+00:00",
+      "subject": 0
+    },
+    {
+      "case": "plugin_0190",
+      "end": "2026-12-22T09:23:05.149781+00:00",
+      "start": "2026-12-22T09:22:55.285178+00:00",
+      "subject": 0
+    },
+    {
+      "case": "send",
+      "end": "2026-12-22T09:23:33.048812+00:00",
+      "start": "2026-12-22T09:23:05.200713+00:00",
+      "subject": 0
+    },
+    {
+      "case": "before",
+      "end": "2026-12-22T09:23:37.345500+00:00",
+      "start": "2026-12-22T09:23:33.098134+00:00",
+      "subject": 0
+    },
+    {
+      "case": "new-revision",
+      "end": "2026-12-22T09:23:46.334706+00:00",
+      "start": "2026-12-22T09:23:45.927222+00:00",
+      "subject": 1
+    },
+    {
+      "case": "changed-inputs",
+      "end": "2026-12-22T09:23:55.870860+00:00",
+      "start": "2026-12-22T09:23:55.048259+00:00",
+      "subject": 2
+    },
+    {
+      "case": "caution",
+      "end": "2026-12-22T09:23:58.223669+00:00",
+      "start": "2026-12-22T09:23:55.915798+00:00",
+      "subject": 2
+    },
+    {
+      "case": "correction",
+      "end": "2026-12-22T09:24:01.848792+00:00",
+      "start": "2026-12-22T09:23:58.284268+00:00",
+      "subject": 2
+    }
+  ],
+  "finished": "2026-12-22T09:24:02.922064+00:00",
+  "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "labels": [
+    {
+      "built": "2026-12-22T09:22:46.458392+00:00",
+      "checks": {
+        "absent_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "continuity": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "finder": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "host": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "inferred_project": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "local_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "owner_edit": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "same_name": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af"
+      },
+      "cli": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+      "ledger": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "reader": "78cce5a20e6b74e5bb0a24566bd03a8f28b1210b8b746cfa0646d5b68169727a",
+      "revision": "21d0a92f32748e263646e64510c9d703c63ad8b1",
+      "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+      "tree": "bc60aa44ba511a918d47870761f929922ae5a820"
+    },
+    {
+      "built": "2026-12-22T09:23:45.878962+00:00",
+      "checks": {
+        "absent_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "continuity": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "finder": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "host": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "inferred_project": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "local_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "owner_edit": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "same_name": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af"
+      },
+      "cli": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+      "ledger": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "reader": "78cce5a20e6b74e5bb0a24566bd03a8f28b1210b8b746cfa0646d5b68169727a",
+      "revision": "a6f10e08ccc2df013cbcb76400c4027ee50b25ad",
+      "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+      "tree": "351a82a19dd2834334676702f71cf7d4ca6a1700"
+    },
+    {
+      "built": "2026-12-22T09:23:55.004113+00:00",
+      "checks": {
+        "absent_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "continuity": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "finder": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "host": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "inferred_project": "5d63684dab6b950c8ffc686d2fc47b1d0b5b675ff8e0949bb204a3ab664d3bbe",
+        "local_root": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "owner_edit": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+        "same_name": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af"
+      },
+      "cli": "3937230a4d222f88f01fada6709fc7563e6a24acd7cabb1bab16a777901dab20",
+      "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+      "host_tree": "ab0a166d219f9a5c5966278f82510b18f111fbb1",
+      "ledger": "59cfe3d28e6617b29f430b1313b3630339c75d629d8a666a1defe47812fbb454",
+      "reader": "78cce5a20e6b74e5bb0a24566bd03a8f28b1210b8b746cfa0646d5b68169727a",
+      "revision": "f4c1fe31bfb570f99ecbe7bc7c94251573e36ffd",
+      "runner": "0ceff4caa3ebef8464da4bccc0d55f894953a8b94fed6466059a309ad91b40f0",
+      "tree": "3ff117895e58ed9372ba2a512a3a8e7472ebe963"
+    }
+  ],
+  "legacy": "997174eae2e1c316df3e00796e805f0177ade1e0",
+  "legacy_tree": "57fd3801fb41ae118160718021701a416ee90c85",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "scripts": {
+    "commands.py": "4350922ec8237c0a386c219efccdefa7ce771d528457748cfbbf0789baddb3ab",
+    "exercise.py": "d0e463890b28e2bc1a0dfce89f742bf1b7971ec07d28caf4e18a80e7fc8bb531",
+    "meter.py": "d3d6b8f50f797e43ba4f81d2b6dd77da889ed8a57307356eb0e087ab85a8e8fc"
+  },
+  "started": "2026-12-22T09:22:05.247601+00:00",
+  "subject": "21d0a92f32748e263646e64510c9d703c63ad8b1"
+}
