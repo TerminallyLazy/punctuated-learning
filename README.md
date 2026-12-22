@@ -4,7 +4,7 @@
 
 A worker picks the wrong test three times. A teammate spots the pattern. The worker learns a rule, tries it on later tasks without its teacher and checks whether the change breaks anything it used to get right. The old policy stays active until a local operator reviews the evidence.
 
-This is a runnable, local **punctuated equilibrium** experiment. It changes the agent's choice among actions you supply. Those actions can be regression tests, proof strategies, parsers, tools or playbooks. You can use it without Git. Model weights and application source stay untouched.
+This local **punctuated equilibrium** experiment changes the agent's choice among actions you supply. Those actions can be regression tests, proof strategies, parsers, tools or playbooks. You can use it without Git. Model weights and application source stay untouched.
 
 [Quickstart](#try-it) · [Your own workflow](docs/bring-your-own-task.md) · [Coding agents and MCP](docs/coding-agents.md) · [a0lite and AnTT](docs/reproduce.md) · [Research and design reviews](RESEARCH.md)
 
@@ -20,17 +20,28 @@ python3 -m punctuated demo
 
 The demo rebuilds three proposed policies from recorded a0lite turns and measured outcomes. It compares the choices, restarts the recipient, then rolls every change back inside a temporary directory. **The first command replays saved proof evidence.** Run `python3 -m punctuated demo --cold` with [AnTT installed](docs/reproduce.md) to regenerate the release proofs. The [live classroom](examples/run_lab.py) reruns the model turns locally.
 
-For a short example that actually executes the chosen action, run `python3 examples/without_git.py`. The worker initially splits `"Nevada, US",9` into three fields. After seeing several bad imports it chooses a CSV parser for quoted rows, even after restart. It preserves the literal parser for a second data source that needs the original quotation marks.
+To execute a learned action, run `python3 examples/without_git.py`. The worker initially splits `"Nevada, US",9` into three fields. After seeing several bad imports it chooses a CSV parser for quoted rows, even after restart. It preserves the literal parser for a second data source that needs the original quotation marks.
+
+## Explore every decision
+
+[![Correct first choices for the previous, learned, solo, feedback-only and copy-everywhere policies in three exercises. Full figures follow.](docs/learning-lab.png)](docs/learning-lab.html)
+
+**[Download the offline walkthrough](https://raw.githubusercontent.com/TerminallyLazy/punctuated-learning/main/docs/learning-lab.html)** or open `docs/learning-lab.html` from the clone. Select any of the 24 cases to compare what the agents proposed with the actual observation. Expand a kernel receipt to inspect the generated AnTT proof.
 
 ## What changed in the Tree Ring worker?
 
 Tree Ring Memory was the first workload. We built 16 controlled changes to its writer and ran three checks twice per change, plus the original and restored builds. Each task asks which check to run **first**. A choice earns credit when it exposes the change in both runs and the controls pass.
+
+<details>
+<summary>See the complete comparison as a text table</summary>
 
 | Later tasks | Previous policy | Learned policy | Solo retry learner | Feedback only | Copy the proposed action everywhere |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Tree Ring · project names supplied by the caller | 1/3 | **3/3** | 3/3 | 3/3 | 2/3 |
 | Tree Ring · conflicting project destinations | 3/5 | **5/5** | 5/5 | 5/5 | 2/5 |
 | AnTT · equality goals with new functions and binders | 2/4 | **4/4** | 4/4 | 4/4 | 2/4 |
+
+</details>
 
 The second Tree Ring round starts from the policy learned in the first. Its new rule checks for cross-project leakage when a change affects destination precedence. It keeps the supplied-name check learned earlier.
 
