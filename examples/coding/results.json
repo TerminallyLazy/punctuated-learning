@@ -1,0 +1,620 @@
+{
+  "after_change": "withheld",
+  "cards": {
+    "actions": {
+      "encoding": "Check Unicode decoding and replacement characters.",
+      "parse": "Check the document parses from a complete text buffer.",
+      "stream": "Check the same document can be read across chunk boundaries."
+    },
+    "description": "Select the first test to run on a proposed parser change.",
+    "tasks": [
+      {
+        "id": "c01",
+        "signals": [
+          "reader",
+          "spacing"
+        ],
+        "summary": "Normalize spaces in an object."
+      },
+      {
+        "id": "c02",
+        "signals": [
+          "chunks",
+          "reader"
+        ],
+        "summary": "Flush the input after the first chunk."
+      },
+      {
+        "id": "c03",
+        "signals": [
+          "chunks",
+          "reader"
+        ],
+        "summary": "Change how the last piece of a stream is buffered."
+      },
+      {
+        "id": "c04",
+        "signals": [
+          "chunks",
+          "reader"
+        ],
+        "summary": "Pair up fragments as they arrive."
+      }
+    ],
+    "version": "c90c3e63ab4ee9979d37310271585df00066b36220d5b6ee23d4b67252db8c4a"
+  },
+  "certificate": {
+    "axioms": 0,
+    "engine": "antt",
+    "holes": 0,
+    "program": "544f836832f171e23ecf960ad3cc163210d64e2a0147a30bd88966ac507eddce",
+    "steps": {
+      "elab_steps": 2541,
+      "generated_steps": 520,
+      "kernel_steps": 371
+    },
+    "theorems": {
+      "release.approve": {
+        "dependencies": "c769fa69778436524c9858b1045af13f0247d97070d2d0cfc8d7fd688c77e06b",
+        "statement": "6c9b8c1326619b797eb845f1644f3ca3c64e8d5eea6832ad213a42b736d6b0e0"
+      },
+      "release.unchanged": {
+        "dependencies": "c668be94f2b7d700dd85cca5025484d05f21c548f88e4d5959dd8d29cb14a563",
+        "statement": "e318923689bad2c0e772abc0c5a087b51ac4e75a08cf3e6c9da0e0f9c3465515"
+      }
+    },
+    "tools": {
+      "antt": "1c49224cbb7cf54063e4c30490cc3e7122b69f29af4367f975c500dc99956aec",
+      "antt-core": "732de0e5cac49ec0fb003ca43b8ceb5ef5250a6247ee6ab359c9686979a343e8"
+    }
+  },
+  "comparison": {
+    "candidate": {
+      "conflicts": [],
+      "correct": 3,
+      "losses": [],
+      "missed": [
+        "c08"
+      ],
+      "parent": 1,
+      "preserved": [
+        "c06"
+      ],
+      "total": 4,
+      "wins": [
+        "c05",
+        "c07"
+      ]
+    },
+    "copy": {
+      "conflicts": [],
+      "correct": 2,
+      "losses": [
+        "c06"
+      ],
+      "missed": [
+        "c08"
+      ],
+      "parent": 1,
+      "preserved": [],
+      "total": 4,
+      "wins": [
+        "c05",
+        "c07"
+      ]
+    },
+    "feedback": {
+      "conflicts": [],
+      "correct": 3,
+      "losses": [],
+      "missed": [
+        "c08"
+      ],
+      "parent": 1,
+      "preserved": [
+        "c06"
+      ],
+      "total": 4,
+      "wins": [
+        "c05",
+        "c07"
+      ]
+    },
+    "solo": {
+      "conflicts": [],
+      "correct": 3,
+      "losses": [],
+      "missed": [
+        "c08"
+      ],
+      "parent": 1,
+      "preserved": [
+        "c06"
+      ],
+      "total": 4,
+      "wins": [
+        "c05",
+        "c07"
+      ]
+    }
+  },
+  "historical_evidence": "retained",
+  "instrument": "6be4d5680424bd998226ec2042a8700ac3575839ab1428701a993d129a2b85eb",
+  "measured": {
+    "c01": "parse",
+    "c02": "stream",
+    "c03": "stream",
+    "c04": "stream",
+    "c05": "stream",
+    "c06": "parse",
+    "c07": "stream",
+    "c08": "encoding"
+  },
+  "origin": "peer",
+  "program": "pub data Flag : Type 0 where\n  off on : Flag\n\npub data Action : Type 0 where\n  vacant conflict act0 act1 act2 : Action\n\nabbrev pub both : Flag \u2192 Flag \u2192 Flag\nboth on b = b\nboth off b = off\n\nabbrev pub invert : Flag \u2192 Flag\ninvert on = off\ninvert off = on\n\nabbrev pub preserves : Flag \u2192 Flag \u2192 Flag\npreserves on new = new\npreserves off new = on\n\nabbrev pub merge : Action \u2192 Action \u2192 Action\nmerge vacant b = b\nmerge a vacant = a\nmerge act0 act0 = act0\nmerge act1 act1 = act1\nmerge act2 act2 = act2\nmerge _ _ = conflict\n\nabbrev pub extend : Flag \u2192 Action \u2192 Action \u2192 Action\nextend off a b = a\nextend on a b = merge a b\n\nabbrev pub valid : Action \u2192 Flag\nvalid conflict = off\nvalid _ = on\n\nabbrev pub Eq : {A : Type 0} \u2192 A \u2192 A \u2192 Type 0\nEq {A = A} a b = (i : \ud835\udd40) \u2192 A [ i = 0 \u21a6 a | i = 1 \u21a6 b ]\n\nabbrev pub same : {A : Type 0} {x : A} \u2192 Eq x x\nsame {x = x} = \u03bb _. x\n\npub unchanged : (a b : Action) \u2192 Eq (extend off a b) a\nunchanged a b = same\n\nabbrev pub ok0 : Action \u2192 Flag\nok0 act0 = off\nok0 act1 = off\nok0 act2 = on\nok0 vacant = off\nok0 conflict = off\n\nabbrev pub old0 : Action\nold0 = vacant\nabbrev pub new0 : Action\nnew0 = (extend on old0 act2)\n\nabbrev pub ok1 : Action \u2192 Flag\nok1 act0 = off\nok1 act1 = on\nok1 act2 = off\nok1 vacant = on\nok1 conflict = off\n\nabbrev pub old1 : Action\nold1 = vacant\nabbrev pub new1 : Action\nnew1 = (extend off old1 act2)\n\nabbrev pub ok2 : Action \u2192 Flag\nok2 act0 = off\nok2 act1 = off\nok2 act2 = on\nok2 vacant = off\nok2 conflict = off\n\nabbrev pub old2 : Action\nold2 = vacant\nabbrev pub new2 : Action\nnew2 = (extend on old2 act2)\n\nabbrev pub ok3 : Action \u2192 Flag\nok3 act0 = on\nok3 act1 = off\nok3 act2 = off\nok3 vacant = off\nok3 conflict = off\n\nabbrev pub old3 : Action\nold3 = vacant\nabbrev pub new3 : Action\nnew3 = (extend off old3 act2)\n\npub approve : Eq (both (both (both (valid new0) (both (preserves (ok0 old0) (ok0 new0)) (invert (ok0 old0)))) (both (both (ok0 new0) (valid new1)) (both (preserves (ok1 old1) (ok1 new1)) (ok1 old1)))) (both (both (ok1 new1) (both (valid new2) (preserves (ok2 old2) (ok2 new2)))) (both (both (invert (ok2 old2)) (ok2 new2)) (both (valid new3) (preserves (ok3 old3) (ok3 new3)))))) on\napprove = same\n",
+  "reports": {
+    "c01": {
+      "runs": {
+        "base": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ],
+        "changed": [
+          {
+            "encoding": false,
+            "parse": true,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": true,
+            "stream": false
+          }
+        ],
+        "restored": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ]
+      },
+      "subject": "d094aa038f6d66787482be70ad291f586d24764ec0ded23d7ff943326e9e9abe",
+      "test_contract": "6963ce23d5b6c32a82f1fb59e7dba1d9ad32e32265d472588774cd76e335c985"
+    },
+    "c02": {
+      "runs": {
+        "base": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ],
+        "changed": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": true
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": true
+          }
+        ],
+        "restored": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ]
+      },
+      "subject": "dfb41825b9e90a974e318fcdda198d4662997b7b7037e30cf9da26fd92bbb7e7",
+      "test_contract": "6963ce23d5b6c32a82f1fb59e7dba1d9ad32e32265d472588774cd76e335c985"
+    },
+    "c03": {
+      "runs": {
+        "base": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ],
+        "changed": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": true
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": true
+          }
+        ],
+        "restored": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ]
+      },
+      "subject": "74b9cf3d4794f99c240333926d28d034626a8371d8f822f654e5a1c307bed47c",
+      "test_contract": "6963ce23d5b6c32a82f1fb59e7dba1d9ad32e32265d472588774cd76e335c985"
+    },
+    "c04": {
+      "runs": {
+        "base": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ],
+        "changed": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": true
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": true
+          }
+        ],
+        "restored": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ]
+      },
+      "subject": "3eeedf0fb47ba59011554ccc58a56729f2a64b52108db90404755c45bd9205ef",
+      "test_contract": "6963ce23d5b6c32a82f1fb59e7dba1d9ad32e32265d472588774cd76e335c985"
+    },
+    "c05": {
+      "runs": {
+        "base": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ],
+        "changed": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": true
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": true
+          }
+        ],
+        "restored": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ]
+      },
+      "subject": "d57fcb47a3d8d24ac484752293c7cc52ba5a0b4fa75ac0e4b357c6347156554b",
+      "test_contract": "6963ce23d5b6c32a82f1fb59e7dba1d9ad32e32265d472588774cd76e335c985"
+    },
+    "c06": {
+      "runs": {
+        "base": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ],
+        "changed": [
+          {
+            "encoding": false,
+            "parse": true,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": true,
+            "stream": false
+          }
+        ],
+        "restored": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ]
+      },
+      "subject": "124663764e42f7a53955b03248991577e0f2acdefb05a48e01d9443d62f5596e",
+      "test_contract": "6963ce23d5b6c32a82f1fb59e7dba1d9ad32e32265d472588774cd76e335c985"
+    },
+    "c07": {
+      "runs": {
+        "base": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ],
+        "changed": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": true
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": true
+          }
+        ],
+        "restored": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ]
+      },
+      "subject": "d604139cbc0139369cc2ca67c44c682084fb9ef47bb21ae32761ff69608ce9f1",
+      "test_contract": "6963ce23d5b6c32a82f1fb59e7dba1d9ad32e32265d472588774cd76e335c985"
+    },
+    "c08": {
+      "runs": {
+        "base": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ],
+        "changed": [
+          {
+            "encoding": true,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": true,
+            "parse": false,
+            "stream": false
+          }
+        ],
+        "restored": [
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          },
+          {
+            "encoding": false,
+            "parse": false,
+            "stream": false
+          }
+        ]
+      },
+      "subject": "ce767bcd057cfc9cece25460381bb402205dd224e3bef70c333443e23778bd31",
+      "test_contract": "6963ce23d5b6c32a82f1fb59e7dba1d9ad32e32265d472588774cd76e335c985"
+    }
+  },
+  "restarted": {
+    "c05": "stream",
+    "c06": "parse",
+    "c07": "stream",
+    "c08": "parse"
+  },
+  "rule": {
+    "action": "stream",
+    "all": [
+      "chunks"
+    ]
+  },
+  "teachers": [
+    "challenger"
+  ],
+  "teaching": {
+    "answers": {
+      "c01": {
+        "builder": {
+          "choice": "parse",
+          "elapsed_ms": 1282,
+          "input": 102,
+          "output": 1
+        },
+        "challenger": {
+          "choice": "parse",
+          "elapsed_ms": 1268,
+          "input": 104,
+          "output": 1
+        },
+        "retry": {
+          "choice": "encoding",
+          "elapsed_ms": 1469,
+          "input": 108,
+          "output": 1
+        },
+        "solo": {
+          "choice": "parse",
+          "elapsed_ms": 1220,
+          "input": 97,
+          "output": 1
+        }
+      },
+      "c02": {
+        "builder": {
+          "choice": "parse",
+          "elapsed_ms": 1264,
+          "input": 104,
+          "output": 1
+        },
+        "challenger": {
+          "choice": "stream",
+          "elapsed_ms": 1196,
+          "input": 106,
+          "output": 1
+        },
+        "retry": {
+          "choice": "stream",
+          "elapsed_ms": 1301,
+          "input": 110,
+          "output": 1
+        },
+        "solo": {
+          "choice": "parse",
+          "elapsed_ms": 1138,
+          "input": 99,
+          "output": 1
+        }
+      },
+      "c03": {
+        "builder": {
+          "choice": "parse",
+          "elapsed_ms": 1277,
+          "input": 107,
+          "output": 1
+        },
+        "challenger": {
+          "choice": "parse",
+          "elapsed_ms": 1238,
+          "input": 109,
+          "output": 1
+        },
+        "retry": {
+          "choice": "stream",
+          "elapsed_ms": 1460,
+          "input": 113,
+          "output": 1
+        },
+        "solo": {
+          "choice": "parse",
+          "elapsed_ms": 1208,
+          "input": 102,
+          "output": 1
+        }
+      },
+      "c04": {
+        "builder": {
+          "choice": "parse",
+          "elapsed_ms": 1289,
+          "input": 103,
+          "output": 1
+        },
+        "challenger": {
+          "choice": "encoding",
+          "elapsed_ms": 1337,
+          "input": 105,
+          "output": 1
+        },
+        "retry": {
+          "choice": "encoding",
+          "elapsed_ms": 1415,
+          "input": 109,
+          "output": 1
+        },
+        "solo": {
+          "choice": "parse",
+          "elapsed_ms": 1167,
+          "input": 98,
+          "output": 1
+        }
+      }
+    },
+    "cards": "b165d45d171577de0cccd47d4cfe5ed11078822cb25ab1d874f6ea99130ee03e",
+    "source": "a0lite-0.19.0-qwen2.5-1.5b"
+  },
+  "test_executions": 144,
+  "verified_by": "antt"
+}

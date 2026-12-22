@@ -6,6 +6,42 @@ A coding agent can ask which test to run first and why. An independent runner su
 
 Working without a repository or test runner is fine. Start with [plain notes](portable.md). The agent can search existing reports while you decide how to measure a result. In this mode `status` returns `observing` and action requests are withheld. A tool that can only report one observed result should file a note through the operator. Filling in guesses for the other actions would invalidate the comparison.
 
+## Watch a rule fail
+
+Try the [JSON reader exercise](../examples/coding/demo.py) from the project root or the extracted portable ZIP. It writes eight fixed variants into a new temporary directory. It cannot run an arbitrary submitted patch or touch your project. The standard ZIP replay needs no installer. This separate experiment uses pytest to produce real JUnit reports.
+
+~~~sh
+python3 -m venv .coding-demo
+.coding-demo/bin/python -m pip install pytest
+.coding-demo/bin/python examples/coding/demo.py
+~~~
+
+The worker commits four test choices before receiving any outcomes. Pytest runs all three tests twice on each clean, changed and restored implementation. After three misses, the worker learns to check fragment handling first when a patch changes how chunks are joined. It freezes that proposal before predicting on four later edits. The example then restarts the worker and changes the test contract. Delivery stops while the earlier result remains visible as history.
+
+| Later edit | First test after learning | Test that caught it |
+| --- | --- | --- |
+| Insert a separator between chunks | `stream` | `stream` |
+| Move spaces before commas | `parse` | `parse` |
+| Skip tiny fragments | `stream` | `stream` |
+| Drop non-ASCII characters | `parse` | **`encoding`** |
+
+First-choice accuracy went from 1/4 to 3/4 in this controlled exercise. **The full suite still matters.** Only the encoding test detected that the last change damaged the city name Málaga. The example records that miss and never labels an untried action a success.
+
+The default demonstration uses direct feedback and a disposable empirical review. Add `--cold` with [AnTT installed](reproduce.md) to require a release proof. Add `--json` to inspect every detection, comparison and the generated proof input. Real pilots use the configuration you set independently. The demo cannot approve a change in an existing pilot.
+
+### What did a teammate add?
+
+In the [recorded a0lite run](../examples/coding/results.json), the builder chose `parse` on all four teaching cards. The challenger chose `stream` for the early flush in c02. That gave the learner a verified example to test against the other misses. The solo retry also found `stream`. Both learners and direct feedback achieved 3/4, while copying `stream` unconditionally scored 2/4. This is a constructed case with human-assigned signals. It shows how a proposal travels between agents and where it fails.
+
+To repeat the teacher run, use the full checkout, the model environment, `HOST` and `MODEL` from the [local model setup](reproduce.md#run-real-a0lite-turns-on-a-local-cpu). Use the Python interpreter from that model environment to launch the demo. Keep pytest in the separate environment created above.
+
+~~~sh
+python3 -B examples/coding/demo.py --runner "$PWD/.coding-demo/bin/python" \
+  --host "$HOST" --gguf "$MODEL" --cold --json
+~~~
+
+The public record contains all repeated Boolean verdicts, task cards, role choices, measurements, proof program and kernel receipt. It omits raw XML and local paths. [The offline test](../tests/test_coding.py) rebuilds the comparison from those verdicts. Use the actual experiment to regenerate the test runs.
+
 ## Make a local pilot
 
 From the project root, choose an unused state path. The example parser has three tests. The operator must replace [the checks](../examples/coding/checks.json) and [the action descriptions](../examples/coding/pilot.json) for real work. Include the actual checker, project dependency manifest and any relevant source files in the watch list. Give the operator and agent the same state path.

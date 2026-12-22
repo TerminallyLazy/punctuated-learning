@@ -43,6 +43,10 @@ Look for the quoted city in the output. The worker learns when to choose a CSV r
 
 When you have a decision to measure, prepare a [configuration](https://github.com/TerminallyLazy/punctuated-learning/blob/main/docs/bring-your-own-task.md). Use `python3 punctuated.zip --state "$STATE" configure decision.json` from the folder with the ZIP. The measured pilot starts with zero training cases. Your earlier notes keep their original expiration dates and remain searchable through `recall import --notes`. Report fresh outcomes with `predict` and `feedback`. The default release check requires a separate [AnTT installation](https://github.com/TerminallyLazy/punctuated-learning/blob/main/docs/reproduce.md).
 
+## Run real tests
+
+The extracted ZIP includes a [coding exercise](https://github.com/TerminallyLazy/punctuated-learning/blob/main/docs/coding-agents.md#watch-a-rule-fail). In a Python environment with pytest installed, run `python3 examples/coding/demo.py`. It measures eight fixed changes in a temporary directory, teaches the worker when to check chunk boundaries and shows the Unicode bug that rule misses. It does not use your code or a Git checkout.
+
 ## Connect an agent
 
 Use `python3 punctuated.zip --state "$STATE" mcp` for the read-only interface. Set absolute paths in the client's configuration. See [coding agents and JUnit](https://github.com/TerminallyLazy/punctuated-learning/blob/main/docs/coding-agents.md) for the operator workflow. Keep state outside the agent's write permissions. A single trusted local operator makes release decisions. Shared deployment needs independent authenticated review and is outside this pilot.

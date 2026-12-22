@@ -14,7 +14,7 @@ INPUTS = [
     "punctuated/samples/antt.json", "punctuated/samples/tree_ring.json",
     "examples/without_git.py", "examples/coding/checks.json", "examples/coding/pilot.json",
     "examples/coding/task.json", "examples/coding/feedback.json", "examples/coding/junit.py",
-    "docs/learning-lab.html",
+    "examples/coding/demo.py", "docs/learning-lab.html",
 ]
 
 

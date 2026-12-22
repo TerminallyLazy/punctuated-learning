@@ -1,5 +1,6 @@
 """Behavioral tests. No model, Git checkout, credentials or external commands needed."""
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 import sqlite3
@@ -299,10 +300,10 @@ class SystemTest(unittest.TestCase):
     def test_changed_evidence_and_corrupt_log_are_rejected(self):
         self.release()
         proof = self.pilot.inspect("case2")["proof"]
-        with sqlite3.connect(self.pilot.store.path) as db:
+        with closing(sqlite3.connect(self.pilot.store.path)) as db, db:
             db.execute("UPDATE artifacts SET content=? WHERE digest=?", (b"{}\n", proof))
         self.assertEqual(self.pilot.status()["phase"], "withheld")
-        with sqlite3.connect(self.pilot.store.path) as db:
+        with closing(sqlite3.connect(self.pilot.store.path)) as db, db:
             db.execute("DELETE FROM events WHERE seq=2")
         with self.assertRaises(Blocked):
             self.pilot.recommend(card(12))

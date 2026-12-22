@@ -20,6 +20,8 @@ The demo rebuilds three proposed policies from recorded a0lite turns and measure
 
 To see a learned action run, unzip the file and execute `python3 examples/without_git.py` from the extracted directory. The worker initially splits `"Nevada, US",9` into three fields. After seeing several bad imports it chooses a CSV parser for quoted rows, even after restart. It preserves the literal parser for a second data source that needs the original quotation marks.
 
+**Working with a coding agent?** In an environment with pytest, try `python3 examples/coding/demo.py`. It runs 144 checks against eight controlled JSON reader changes in a temporary folder. The worker learns to test streaming first, still misses a Unicode regression, then withholds advice when its test contract changes. [Inspect the miss and reproduce it](docs/coding-agents.md#watch-a-rule-fail).
+
 ## Start with an observation
 
 You can collect useful history before you know which actions to compare. Use a fresh directory and keep private data out of shell history.
