@@ -1,0 +1,16 @@
+{
+  "name": "first-regression-test",
+  "description": "Select the first test to run on a proposed parser change.",
+  "default": "parse",
+  "actions": {
+    "parse": "Check the document parses from a complete text buffer.",
+    "stream": "Check the same document can be read across chunk boundaries.",
+    "encoding": "Check Unicode decoding and replacement characters."
+  },
+  "watch": ["checks.json", "junit.py"],
+  "trigger": {"misses": 3, "window": 5},
+  "min_gains": 2,
+  "review_days": 30,
+  "retain_days": 90,
+  "require_antt": true
+}

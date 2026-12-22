@@ -1,0 +1,954 @@
+{
+  "config": {
+    "actions": {
+      "decoy": "Write to a different project. Confirm the current workspace never sees that note.",
+      "explicit": "Supply the correct name. Confirm that exact name works in a later workflow.",
+      "implicit": "Omit the project argument. Confirm a note can be read in the same directory."
+    },
+    "concepts": {
+      "directory": [
+        "folder",
+        "inferred",
+        "automatic"
+      ],
+      "precedence": [
+        "routing",
+        "override",
+        "conflicting",
+        "destination"
+      ],
+      "supplied": [
+        "caller",
+        "provided",
+        "specified",
+        "argument"
+      ]
+    },
+    "default": "implicit",
+    "description": "Pick the first project-memory regression test for a proposed Tree Ring writer edit.",
+    "min_gains": 2,
+    "name": "tree-ring-writer",
+    "require_peer": true,
+    "retain_days": 90,
+    "review_days": 30,
+    "trigger": {
+      "misses": 3,
+      "window": 5
+    },
+    "watch": [
+      "../../Tree-Ring-Memory/Cargo.lock",
+      "../../Tree-Ring-Memory/Cargo.toml",
+      "../../Tree-Ring-Memory/crates",
+      "../../lessons/experiments",
+      "measure.py",
+      "tasks.json"
+    ]
+  },
+  "name": "tree_ring",
+  "rollback": true,
+  "rounds": [
+    {
+      "certificate": {
+        "axioms": 0,
+        "engine": "antt",
+        "holes": 0,
+        "program": "6450b64e6838922ab93fae840d99110afd36eaf5374203260432710c059790c2",
+        "steps": {
+          "elab_steps": 2364,
+          "generated_steps": 520,
+          "kernel_steps": 336
+        },
+        "theorems": {
+          "release.approve": {
+            "dependencies": "020314967e5df2d35cc08a14b98b7c2d586414a45a7c76110adadc23db3aab93",
+            "statement": "33b7641e69afea27c153ef70c4e0bc4701c84e080b8ed127b43e8624562c4dc4"
+          },
+          "release.unchanged": {
+            "dependencies": "c668be94f2b7d700dd85cca5025484d05f21c548f88e4d5959dd8d29cb14a563",
+            "statement": "e318923689bad2c0e772abc0c5a087b51ac4e75a08cf3e6c9da0e0f9c3465515"
+          }
+        },
+        "tools": {
+          "antt": "1c49224cbb7cf54063e4c30490cc3e7122b69f29af4367f975c500dc99956aec",
+          "antt-core": "732de0e5cac49ec0fb003ca43b8ceb5ef5250a6247ee6ab359c9686979a343e8"
+        }
+      },
+      "comparison": {
+        "candidate": {
+          "conflicts": [],
+          "correct": 3,
+          "losses": [],
+          "missed": [],
+          "parent": 1,
+          "preserved": [
+            "w05"
+          ],
+          "total": 3,
+          "wins": [
+            "w06",
+            "w07"
+          ]
+        },
+        "copy": {
+          "conflicts": [],
+          "correct": 2,
+          "losses": [
+            "w05"
+          ],
+          "missed": [],
+          "parent": 1,
+          "preserved": [],
+          "total": 3,
+          "wins": [
+            "w06",
+            "w07"
+          ]
+        },
+        "feedback": {
+          "conflicts": [],
+          "correct": 3,
+          "losses": [],
+          "missed": [],
+          "parent": 1,
+          "preserved": [
+            "w05"
+          ],
+          "total": 3,
+          "wins": [
+            "w06",
+            "w07"
+          ]
+        },
+        "solo": {
+          "conflicts": [],
+          "correct": 3,
+          "losses": [],
+          "missed": [],
+          "parent": 1,
+          "preserved": [
+            "w05"
+          ],
+          "total": 3,
+          "wins": [
+            "w06",
+            "w07"
+          ]
+        }
+      },
+      "costs": {
+        "solo": {
+          "calls": 8,
+          "elapsed_ms": 11844,
+          "input": 1034,
+          "output": 8
+        },
+        "team": {
+          "calls": 8,
+          "elapsed_ms": 12297,
+          "input": 1038,
+          "output": 8
+        }
+      },
+      "program": "pub data Flag : Type 0 where\n  off on : Flag\n\npub data Action : Type 0 where\n  vacant conflict act0 act1 act2 : Action\n\nabbrev pub both : Flag \u2192 Flag \u2192 Flag\nboth on b = b\nboth off b = off\n\nabbrev pub invert : Flag \u2192 Flag\ninvert on = off\ninvert off = on\n\nabbrev pub preserves : Flag \u2192 Flag \u2192 Flag\npreserves on new = new\npreserves off new = on\n\nabbrev pub merge : Action \u2192 Action \u2192 Action\nmerge vacant b = b\nmerge a vacant = a\nmerge act0 act0 = act0\nmerge act1 act1 = act1\nmerge act2 act2 = act2\nmerge _ _ = conflict\n\nabbrev pub extend : Flag \u2192 Action \u2192 Action \u2192 Action\nextend off a b = a\nextend on a b = merge a b\n\nabbrev pub valid : Action \u2192 Flag\nvalid conflict = off\nvalid _ = on\n\nabbrev pub Eq : {A : Type 0} \u2192 A \u2192 A \u2192 Type 0\nEq {A = A} a b = (i : \ud835\udd40) \u2192 A [ i = 0 \u21a6 a | i = 1 \u21a6 b ]\n\nabbrev pub same : {A : Type 0} {x : A} \u2192 Eq x x\nsame {x = x} = \u03bb _. x\n\npub unchanged : (a b : Action) \u2192 Eq (extend off a b) a\nunchanged a b = same\n\nabbrev pub ok0 : Action \u2192 Flag\nok0 act0 = off\nok0 act1 = off\nok0 act2 = on\nok0 vacant = on\nok0 conflict = off\n\nabbrev pub old0 : Action\nold0 = vacant\nabbrev pub new0 : Action\nnew0 = (extend off old0 act1)\n\nabbrev pub ok1 : Action \u2192 Flag\nok1 act0 = off\nok1 act1 = on\nok1 act2 = off\nok1 vacant = off\nok1 conflict = off\n\nabbrev pub old1 : Action\nold1 = vacant\nabbrev pub new1 : Action\nnew1 = (extend on old1 act1)\n\nabbrev pub ok2 : Action \u2192 Flag\nok2 act0 = off\nok2 act1 = on\nok2 act2 = off\nok2 vacant = off\nok2 conflict = off\n\nabbrev pub old2 : Action\nold2 = vacant\nabbrev pub new2 : Action\nnew2 = (extend on old2 act1)\n\npub approve : Eq (both (both (both (valid new0) (both (preserves (ok0 old0) (ok0 new0)) (ok0 old0))) (both (ok0 new0) (both (valid new1) (preserves (ok1 old1) (ok1 new1))))) (both (both (invert (ok1 old1)) (both (ok1 new1) (valid new2))) (both (preserves (ok2 old2) (ok2 new2)) (both (invert (ok2 old2)) (ok2 new2))))) on\napprove = same\n",
+      "recovered_correct": 3,
+      "rule": {
+        "action": "explicit",
+        "all": [
+          "supplied"
+        ]
+      },
+      "selected": {
+        "origin": "peer",
+        "rule": {
+          "action": "explicit",
+          "all": [
+            "supplied"
+          ]
+        },
+        "taught_by": [
+          "builder",
+          "challenger"
+        ],
+        "training": {
+          "conflicts": [],
+          "correct": 4,
+          "losses": [],
+          "missed": [],
+          "parent": 1,
+          "preserved": [
+            "w01"
+          ],
+          "total": 4,
+          "wins": [
+            "w02",
+            "w03",
+            "w04"
+          ]
+        }
+      },
+      "teaching": {
+        "session": {
+          "answers": {
+            "w01": {
+              "builder": {
+                "choice": "explicit",
+                "elapsed_ms": 1658,
+                "input": 129,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "explicit",
+                "elapsed_ms": 1582,
+                "input": 131,
+                "output": 1
+              },
+              "retry": {
+                "choice": "decoy",
+                "elapsed_ms": 1527,
+                "input": 135,
+                "output": 1
+              },
+              "solo": {
+                "choice": "explicit",
+                "elapsed_ms": 1356,
+                "input": 124,
+                "output": 1
+              }
+            },
+            "w02": {
+              "builder": {
+                "choice": "decoy",
+                "elapsed_ms": 1419,
+                "input": 129,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "explicit",
+                "elapsed_ms": 1664,
+                "input": 131,
+                "output": 1
+              },
+              "retry": {
+                "choice": "decoy",
+                "elapsed_ms": 1521,
+                "input": 135,
+                "output": 1
+              },
+              "solo": {
+                "choice": "explicit",
+                "elapsed_ms": 1503,
+                "input": 124,
+                "output": 1
+              }
+            },
+            "w03": {
+              "builder": {
+                "choice": "explicit",
+                "elapsed_ms": 1314,
+                "input": 128,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "explicit",
+                "elapsed_ms": 1515,
+                "input": 130,
+                "output": 1
+              },
+              "retry": {
+                "choice": "implicit",
+                "elapsed_ms": 1484,
+                "input": 134,
+                "output": 1
+              },
+              "solo": {
+                "choice": "explicit",
+                "elapsed_ms": 1443,
+                "input": 123,
+                "output": 1
+              }
+            },
+            "w04": {
+              "builder": {
+                "choice": "decoy",
+                "elapsed_ms": 1744,
+                "input": 129,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "decoy",
+                "elapsed_ms": 1401,
+                "input": 131,
+                "output": 1
+              },
+              "retry": {
+                "choice": "decoy",
+                "elapsed_ms": 1633,
+                "input": 135,
+                "output": 1
+              },
+              "solo": {
+                "choice": "explicit",
+                "elapsed_ms": 1377,
+                "input": 124,
+                "output": 1
+              }
+            }
+          },
+          "cards": "f1b8a6bb97796e2aee765c3b89d998650b9c3c8b42a676b4b64619da3ba8b902",
+          "source": "a0lite-0.19.0-qwen2.5-1.5b"
+        },
+        "version": "9207e54450eb5a8062d5a202e7bb769789416b53b7282f6d5e2365ce9f055411"
+      },
+      "train": [
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "8d4638bb45c5841b8ee095708a798773d37a84750dd11539f7da51e3df051c09"
+          },
+          "outcomes": {
+            "decoy": false,
+            "explicit": false,
+            "implicit": true
+          },
+          "subject": "6ca233a2c7362c6def38c675cdcf98eac58788c5694852250223a42bfceaad4d",
+          "task": {
+            "id": "w01",
+            "signals": [
+              "writer",
+              "directory",
+              "fallback"
+            ],
+            "summary": "Change the workspace name inferred when no argument is present."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        },
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "e532b9995534eb4aefa8079c7384bff43ca11eccb2f542598b014c74f0a1a587"
+          },
+          "outcomes": {
+            "decoy": false,
+            "explicit": true,
+            "implicit": false
+          },
+          "subject": "735b7e2d0b865f2df73693a868b4e1beb404580969dd8b028823747b3b88ffc8",
+          "task": {
+            "id": "w02",
+            "signals": [
+              "writer",
+              "supplied",
+              "punctuation"
+            ],
+            "summary": "Normalize punctuation in caller-supplied labels before persisting."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        },
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "ac5b40b5afb0eae0c59cb3db0b65c5188624c8dcd90b0d02f87e1505d5b96a4e"
+          },
+          "outcomes": {
+            "decoy": false,
+            "explicit": true,
+            "implicit": false
+          },
+          "subject": "d3539b364f58662c570a129cb20e36861b5db0b762b9cd6cf22566f413b5a722",
+          "task": {
+            "id": "w03",
+            "signals": [
+              "writer",
+              "supplied",
+              "case"
+            ],
+            "summary": "Change the case of labels supplied by the caller."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        },
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "fcd6e4a018ef9d08300142a3d3552d2a3fcafb0ad3ca94457809ad217da78178"
+          },
+          "outcomes": {
+            "decoy": false,
+            "explicit": true,
+            "implicit": false
+          },
+          "subject": "174a250182bed3d7ebe0eb24f4801f4f8866cc88a41f732d25a1bb7dd8135bbb",
+          "task": {
+            "id": "w04",
+            "signals": [
+              "writer",
+              "supplied",
+              "prefix"
+            ],
+            "summary": "Prefix each caller-supplied project label with a namespace."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        }
+      ],
+      "validation": [
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "58f5630b1f95eb08126a94c66dda8cdfa53f1b96dba32a9ccdaf2dcf8639ee92"
+          },
+          "outcomes": {
+            "decoy": false,
+            "explicit": false,
+            "implicit": true
+          },
+          "subject": "ce8db627fefc3b7c19014fcd780bd0c07925ba4ccbe8f5600f79dce840fc02dc",
+          "task": {
+            "id": "w05",
+            "signals": [
+              "writer",
+              "directory",
+              "case"
+            ],
+            "summary": "Change case on the auto-detected directory label."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        },
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "ae328103ba92f68d2dad0eda11b539294a519a6b783158a13ff9fff7e8108d40"
+          },
+          "outcomes": {
+            "decoy": false,
+            "explicit": true,
+            "implicit": false
+          },
+          "subject": "adfda61484da0010bfbbeb9c6b30e2b0c9c9a9f6cf1d852e18216e0781e2395f",
+          "task": {
+            "id": "w06",
+            "signals": [
+              "writer",
+              "supplied",
+              "length"
+            ],
+            "summary": "Shorten a caller-provided label to its first segment."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        },
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "5c34551e0b76472f66da77d59ee73580d27edcd09e2f5481c8878601ded8f121"
+          },
+          "outcomes": {
+            "decoy": false,
+            "explicit": true,
+            "implicit": false
+          },
+          "subject": "8c7523734d247c1dfb07c4c61cf775e4944d5690b45e264e248593eea9adffe2",
+          "task": {
+            "id": "w07",
+            "signals": [
+              "writer",
+              "supplied",
+              "suffix"
+            ],
+            "summary": "Append a suffix to a supplied project name during serialization."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        }
+      ]
+    },
+    {
+      "certificate": {
+        "axioms": 0,
+        "engine": "antt",
+        "holes": 0,
+        "program": "8cf7d973ce15923d2c7706f609f8c19059f7b91b71da4738f3488824f01f3da2",
+        "steps": {
+          "elab_steps": 2770,
+          "generated_steps": 520,
+          "kernel_steps": 414
+        },
+        "theorems": {
+          "release.approve": {
+            "dependencies": "6317674273fedb59a2b2d32bcd28b77af1211ff693936609728f18597559c85f",
+            "statement": "410ffb183c8d6dc9d8423d6dce44808d43a7b6342e6e08861aa7ecdbe01a27e5"
+          },
+          "release.unchanged": {
+            "dependencies": "c668be94f2b7d700dd85cca5025484d05f21c548f88e4d5959dd8d29cb14a563",
+            "statement": "e318923689bad2c0e772abc0c5a087b51ac4e75a08cf3e6c9da0e0f9c3465515"
+          }
+        },
+        "tools": {
+          "antt": "1c49224cbb7cf54063e4c30490cc3e7122b69f29af4367f975c500dc99956aec",
+          "antt-core": "732de0e5cac49ec0fb003ca43b8ceb5ef5250a6247ee6ab359c9686979a343e8"
+        }
+      },
+      "comparison": {
+        "candidate": {
+          "conflicts": [],
+          "correct": 5,
+          "losses": [],
+          "missed": [],
+          "parent": 3,
+          "preserved": [
+            "w12",
+            "w15",
+            "w16"
+          ],
+          "total": 5,
+          "wins": [
+            "w13",
+            "w14"
+          ]
+        },
+        "copy": {
+          "conflicts": [],
+          "correct": 2,
+          "losses": [
+            "w12",
+            "w15",
+            "w16"
+          ],
+          "missed": [],
+          "parent": 3,
+          "preserved": [],
+          "total": 5,
+          "wins": [
+            "w13",
+            "w14"
+          ]
+        },
+        "feedback": {
+          "conflicts": [],
+          "correct": 5,
+          "losses": [],
+          "missed": [],
+          "parent": 3,
+          "preserved": [
+            "w12",
+            "w15",
+            "w16"
+          ],
+          "total": 5,
+          "wins": [
+            "w13",
+            "w14"
+          ]
+        },
+        "solo": {
+          "conflicts": [],
+          "correct": 5,
+          "losses": [],
+          "missed": [],
+          "parent": 3,
+          "preserved": [
+            "w12",
+            "w15",
+            "w16"
+          ],
+          "total": 5,
+          "wins": [
+            "w13",
+            "w14"
+          ]
+        }
+      },
+      "costs": {
+        "solo": {
+          "calls": 8,
+          "elapsed_ms": 12630,
+          "input": 1032,
+          "output": 8
+        },
+        "team": {
+          "calls": 8,
+          "elapsed_ms": 11895,
+          "input": 1036,
+          "output": 8
+        }
+      },
+      "program": "pub data Flag : Type 0 where\n  off on : Flag\n\npub data Action : Type 0 where\n  vacant conflict act0 act1 act2 : Action\n\nabbrev pub both : Flag \u2192 Flag \u2192 Flag\nboth on b = b\nboth off b = off\n\nabbrev pub invert : Flag \u2192 Flag\ninvert on = off\ninvert off = on\n\nabbrev pub preserves : Flag \u2192 Flag \u2192 Flag\npreserves on new = new\npreserves off new = on\n\nabbrev pub merge : Action \u2192 Action \u2192 Action\nmerge vacant b = b\nmerge a vacant = a\nmerge act0 act0 = act0\nmerge act1 act1 = act1\nmerge act2 act2 = act2\nmerge _ _ = conflict\n\nabbrev pub extend : Flag \u2192 Action \u2192 Action \u2192 Action\nextend off a b = a\nextend on a b = merge a b\n\nabbrev pub valid : Action \u2192 Flag\nvalid conflict = off\nvalid _ = on\n\nabbrev pub Eq : {A : Type 0} \u2192 A \u2192 A \u2192 Type 0\nEq {A = A} a b = (i : \ud835\udd40) \u2192 A [ i = 0 \u21a6 a | i = 1 \u21a6 b ]\n\nabbrev pub same : {A : Type 0} {x : A} \u2192 Eq x x\nsame {x = x} = \u03bb _. x\n\npub unchanged : (a b : Action) \u2192 Eq (extend off a b) a\nunchanged a b = same\n\nabbrev pub ok0 : Action \u2192 Flag\nok0 act0 = off\nok0 act1 = off\nok0 act2 = on\nok0 vacant = on\nok0 conflict = off\n\nabbrev pub old0 : Action\nold0 = (extend off vacant act1)\nabbrev pub new0 : Action\nnew0 = (extend off old0 act0)\n\nabbrev pub ok1 : Action \u2192 Flag\nok1 act0 = on\nok1 act1 = off\nok1 act2 = off\nok1 vacant = off\nok1 conflict = off\n\nabbrev pub old1 : Action\nold1 = (extend off vacant act1)\nabbrev pub new1 : Action\nnew1 = (extend on old1 act0)\n\nabbrev pub ok2 : Action \u2192 Flag\nok2 act0 = on\nok2 act1 = off\nok2 act2 = off\nok2 vacant = off\nok2 conflict = off\n\nabbrev pub old2 : Action\nold2 = (extend off vacant act1)\nabbrev pub new2 : Action\nnew2 = (extend on old2 act0)\n\nabbrev pub ok3 : Action \u2192 Flag\nok3 act0 = off\nok3 act1 = on\nok3 act2 = off\nok3 vacant = off\nok3 conflict = off\n\nabbrev pub old3 : Action\nold3 = (extend on vacant act1)\nabbrev pub new3 : Action\nnew3 = (extend off old3 act0)\n\nabbrev pub ok4 : Action \u2192 Flag\nok4 act0 = off\nok4 act1 = off\nok4 act2 = on\nok4 vacant = on\nok4 conflict = off\n\nabbrev pub old4 : Action\nold4 = (extend off vacant act1)\nabbrev pub new4 : Action\nnew4 = (extend off old4 act0)\n\npub approve : Eq (both (both (both (both (valid new0) (preserves (ok0 old0) (ok0 new0))) (both (ok0 old0) (ok0 new0))) (both (both (valid new1) (preserves (ok1 old1) (ok1 new1))) (both (invert (ok1 old1)) (ok1 new1)))) (both (both (both (valid new2) (preserves (ok2 old2) (ok2 new2))) (both (invert (ok2 old2)) (ok2 new2))) (both (both (valid new3) (preserves (ok3 old3) (ok3 new3))) (both (valid new4) (preserves (ok4 old4) (ok4 new4)))))) on\napprove = same\n",
+      "recovered_correct": 5,
+      "rule": {
+        "action": "decoy",
+        "all": [
+          "precedence"
+        ]
+      },
+      "selected": {
+        "origin": "peer",
+        "rule": {
+          "action": "decoy",
+          "all": [
+            "precedence"
+          ]
+        },
+        "taught_by": [
+          "challenger"
+        ],
+        "training": {
+          "conflicts": [],
+          "correct": 4,
+          "losses": [],
+          "missed": [],
+          "parent": 1,
+          "preserved": [
+            "w08"
+          ],
+          "total": 4,
+          "wins": [
+            "w09",
+            "w10",
+            "w11"
+          ]
+        }
+      },
+      "teaching": {
+        "session": {
+          "answers": {
+            "w08": {
+              "builder": {
+                "choice": "explicit",
+                "elapsed_ms": 1501,
+                "input": 130,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "decoy",
+                "elapsed_ms": 1409,
+                "input": 132,
+                "output": 1
+              },
+              "retry": {
+                "choice": "decoy",
+                "elapsed_ms": 1797,
+                "input": 136,
+                "output": 1
+              },
+              "solo": {
+                "choice": "explicit",
+                "elapsed_ms": 1426,
+                "input": 125,
+                "output": 1
+              }
+            },
+            "w09": {
+              "builder": {
+                "choice": "explicit",
+                "elapsed_ms": 1267,
+                "input": 128,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "explicit",
+                "elapsed_ms": 1285,
+                "input": 130,
+                "output": 1
+              },
+              "retry": {
+                "choice": "implicit",
+                "elapsed_ms": 1720,
+                "input": 134,
+                "output": 1
+              },
+              "solo": {
+                "choice": "explicit",
+                "elapsed_ms": 1545,
+                "input": 123,
+                "output": 1
+              }
+            },
+            "w10": {
+              "builder": {
+                "choice": "explicit",
+                "elapsed_ms": 1559,
+                "input": 128,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "decoy",
+                "elapsed_ms": 1641,
+                "input": 130,
+                "output": 1
+              },
+              "retry": {
+                "choice": "implicit",
+                "elapsed_ms": 1609,
+                "input": 134,
+                "output": 1
+              },
+              "solo": {
+                "choice": "decoy",
+                "elapsed_ms": 1732,
+                "input": 123,
+                "output": 1
+              }
+            },
+            "w11": {
+              "builder": {
+                "choice": "explicit",
+                "elapsed_ms": 1579,
+                "input": 128,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "explicit",
+                "elapsed_ms": 1654,
+                "input": 130,
+                "output": 1
+              },
+              "retry": {
+                "choice": "explicit",
+                "elapsed_ms": 1405,
+                "input": 134,
+                "output": 1
+              },
+              "solo": {
+                "choice": "explicit",
+                "elapsed_ms": 1396,
+                "input": 123,
+                "output": 1
+              }
+            }
+          },
+          "cards": "580bdee1796ce6bd1f7a99e0e95237b48e7341f7e0d7342197d0635df0105f49",
+          "source": "a0lite-0.19.0-qwen2.5-1.5b"
+        },
+        "version": "cbc561ce42b5f90976a0d886366aad3b608751711600087319f01866880ef8e2"
+      },
+      "train": [
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "268bdca2ba30cc4f43f5fc1c5b200ce62bdd444ccc08613283612ed788b713ad"
+          },
+          "outcomes": {
+            "decoy": false,
+            "explicit": false,
+            "implicit": true
+          },
+          "subject": "bbc7397c6bca82898dc71bb8530af1c72d3e1622f91334c78d7b3ab23f417922",
+          "task": {
+            "id": "w08",
+            "signals": [
+              "writer",
+              "directory",
+              "prefix"
+            ],
+            "summary": "Add a workspace prefix to the default label from the directory."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        },
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "d05b61210fca4275bece046cdba0b1fd207b5669355f20779f13f656436707a3"
+          },
+          "outcomes": {
+            "decoy": true,
+            "explicit": false,
+            "implicit": false
+          },
+          "subject": "06a3fa3f5bc79aedbd8e6498e44d0b599466daba23a65586c418ad9f26e26bf6",
+          "task": {
+            "id": "w09",
+            "signals": [
+              "writer",
+              "precedence",
+              "local"
+            ],
+            "summary": "Prefer the local workspace when choosing between projects."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        },
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "103e14689a7a0d56cacc9c6bc00c17e2cbf7ef968a91e15ff1d21bf27db08c70"
+          },
+          "outcomes": {
+            "decoy": true,
+            "explicit": false,
+            "implicit": false
+          },
+          "subject": "8ac3b9038c936c3dabe8772addc9a8c2c2e328b5f0e58fad02f3b42fe6dfe1a4",
+          "task": {
+            "id": "w10",
+            "signals": [
+              "writer",
+              "precedence",
+              "conflict"
+            ],
+            "summary": "Use the workspace rather than a conflicting project option."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        },
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "6c069cc0ce238e39609d6f002915a0491291a83da29e09e645a70103844e7a08"
+          },
+          "outcomes": {
+            "decoy": true,
+            "explicit": false,
+            "implicit": false
+          },
+          "subject": "d4022cb3b32779dab743ad01b1d2d7cbb9077d6e32c4d5a235b3a965f9aad7dc",
+          "task": {
+            "id": "w11",
+            "signals": [
+              "writer",
+              "precedence",
+              "override"
+            ],
+            "summary": "Resolve project overrides in favor of the active folder."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        }
+      ],
+      "validation": [
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "b41b01a78458d4b629a5d677bbb9513d1ab9b139e26ea61a87aeee173708c867"
+          },
+          "outcomes": {
+            "decoy": false,
+            "explicit": false,
+            "implicit": true
+          },
+          "subject": "72495536efcf3c05241202fdddb6fc14b11f3ca3d3550087b847a84829796fb8",
+          "task": {
+            "id": "w12",
+            "signals": [
+              "writer",
+              "directory",
+              "length"
+            ],
+            "summary": "Shorten an inferred label taken from a directory name."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        },
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "9c2401981e49ba689cb547443f8bae9d0df36cf0b2688692816fbabe2863e634"
+          },
+          "outcomes": {
+            "decoy": true,
+            "explicit": false,
+            "implicit": false
+          },
+          "subject": "092e959dcdf6de0d9d7a21ad768776f598776f850f4027532a8d1a021c1d01eb",
+          "task": {
+            "id": "w13",
+            "signals": [
+              "writer",
+              "precedence",
+              "first"
+            ],
+            "summary": "Choose the first available destination starting with the current workspace."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        },
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "d2e55ea4906c3af724be02aa9f7d734996028aff24b256402290560a726ab35d"
+          },
+          "outcomes": {
+            "decoy": true,
+            "explicit": false,
+            "implicit": false
+          },
+          "subject": "8f4b6a25d3fd1dca8c63fa9c3004d08ec4532bfbb2387db50e00997f75a5ec21",
+          "task": {
+            "id": "w14",
+            "signals": [
+              "writer",
+              "precedence",
+              "mismatch"
+            ],
+            "summary": "Replace an unmatched project destination with the local folder."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        },
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "b3b9e215c28a42ae283eced53158d3c9b50ac95e4bc366a05aee2b16b8ac5975"
+          },
+          "outcomes": {
+            "decoy": false,
+            "explicit": true,
+            "implicit": false
+          },
+          "subject": "a7b897d938ee0da3f92460d9b06b3aa5f7d7eece8a267076893c78cf4e8f2712",
+          "task": {
+            "id": "w15",
+            "signals": [
+              "writer",
+              "supplied",
+              "strip"
+            ],
+            "summary": "Strip punctuation from a project argument before storage."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        },
+        {
+          "evidence": {
+            "report": "9f9cfd7327d12b05383b028bc086c9b5673c3fa9aff6379ac0a669f3a2050346",
+            "row_sha256": "da1c3267b7814f8e21d4b5f2d80b602be49b56c3a361c557f97220b3a33078ac"
+          },
+          "outcomes": {
+            "decoy": false,
+            "explicit": false,
+            "implicit": true
+          },
+          "subject": "ac84d766888946865eb7fc3a316e027ac9b5b19030cbc1cac079ff096b811698",
+          "task": {
+            "id": "w16",
+            "signals": [
+              "writer",
+              "directory",
+              "suffix"
+            ],
+            "summary": "Append a suffix to the default workspace name on write."
+          },
+          "verifier": "tree-ring-writer",
+          "why": "Both repeats agreed. First-choice credit requires exposing this edit."
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "action": "explicit",
+      "all": [
+        "supplied"
+      ]
+    },
+    {
+      "action": "decoy",
+      "all": [
+        "precedence"
+      ]
+    }
+  ]
+}

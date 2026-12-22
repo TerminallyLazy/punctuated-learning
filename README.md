@@ -1,60 +1,70 @@
 # Punctuated Learning
 
-**When the code changes, which team lessons can an agent still use?**
+**Give an agent a way to learn from a teammate’s failure without changing its behavior on every turn.**
 
-In one [controlled test](lessons/team_round.md), a writer stored a note under `Willow_A`. The next workflow looked under `Willow-A`. The note disappeared from recall even though two other checks still passed. Restoring the writer brought it back. A smaller suite chosen because it caught every earlier fault missed this one.
+A worker picks the wrong test three times. A teammate spots the pattern. The worker learns a rule, tries it on later tasks without its teacher and checks whether the change breaks anything it used to get right. The old policy stays active until a local operator reviews the evidence.
 
-The useful memory includes the failed attempt, the competing explanations, the test that distinguished them and the exact code it ran against. **Tree Ring Memory is the first workload.** The team uses its memory system to investigate changes to the memory system itself.
+This is a runnable, local **punctuated equilibrium** experiment. It changes the agent's choice among actions you supply. Those actions can be regression tests, proof strategies, parsers, tools or playbooks. You can use it without Git. Model weights and application source stay untouched.
 
-[Approved design](docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) · [Pilot results](lessons/evidence.md) · [Review decisions](review-fresh/consolidated_review_report.md) · [Reproduction guide](lessons/REPRODUCE.md)
+[Quickstart](#try-it) · [Your own workflow](docs/bring-your-own-task.md) · [Coding agents and MCP](docs/coding-agents.md) · [a0lite and AnTT](docs/reproduce.md) · [Research and design reviews](RESEARCH.md)
 
-## Try the failure offline
+## Try it
 
-From a clone on Linux with Git and Python 3.12, run the following commands. They read saved, public examples and need no model, account or private database.
+Use Python 3.11 or newer on Linux or macOS. The replay has no external Python dependencies, model downloads or API keys.
 
 ~~~sh
 git clone https://github.com/TerminallyLazy/punctuated-learning.git
 cd punctuated-learning
-python3 -B lessons/rehearse.py
+python3 -m punctuated demo
+~~~
+
+The demo rebuilds three proposed policies from recorded a0lite turns and measured outcomes. It compares the choices, restarts the recipient, then rolls every change back inside a temporary directory. **The first command replays saved proof evidence.** Run `python3 -m punctuated demo --cold` with [AnTT installed](docs/reproduce.md) to regenerate the release proofs. The [live classroom](examples/run_lab.py) reruns the model turns locally.
+
+For a short example that actually executes the chosen action, run `python3 examples/without_git.py`. The worker initially splits `"Nevada, US",9` into three fields. After seeing several bad imports it chooses a CSV parser for quoted rows, even after restart. It preserves the literal parser for a second data source that needs the original quotation marks.
+
+## What changed in the Tree Ring worker?
+
+Tree Ring Memory was the first workload. We built 16 controlled changes to its writer and ran three checks twice per change, plus the original and restored builds. Each task asks which check to run **first**. A choice earns credit when it exposes the change in both runs and the controls pass.
+
+| Later tasks | Previous policy | Learned policy | Solo retry learner | Feedback only | Copy the proposed action everywhere |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Tree Ring · project names supplied by the caller | 1/3 | **3/3** | 3/3 | 3/3 | 2/3 |
+| Tree Ring · conflicting project destinations | 3/5 | **5/5** | 5/5 | 5/5 | 2/5 |
+| AnTT · equality goals with new functions and binders | 2/4 | **4/4** | 4/4 | 4/4 | 2/4 |
+
+The second Tree Ring round starts from the policy learned in the first. Its new rule checks for cross-project leakage when a change affects destination precedence. It keeps the supplied-name check learned earlier.
+
+**The team did not beat the solo or feedback-only learner.** These are small, constructed exercises with human-specified input signals and known answers available to the evaluator. They demonstrate a working learning loop. They do not establish benefits on unfamiliar repositories, prove that extra model calls pay for themselves or settle which review schedule is best.
+
+[Writer measurements](examples/tree_ring/measurements.json) · [Tree Ring teaching and costs](punctuated/samples/tree_ring.json) · [AnTT teaching and costs](punctuated/samples/antt.json)
+
+## How the loop works
+
+| Phase | What the operator can inspect |
+| --- | --- |
+| **Stasis** | The worker commits its choice before feedback. A private journal binds the task, version, action, evidence and verifier to the attempt. Three misses involving the same successful alternative in five recent cases trigger review by default. |
+| **Team learning** | An isolated [a0lite](https://github.com/agent0ai/a0lite) builder and challenger receive the tasks without the results. A solo worker gets two attempts. The student looks for one or two observable signals that separate a repeatable improvement from a counterexample. |
+| **Shadow** | Freeze the rule. The current policy still serves every request. Compare it with the candidate, a solo learner, direct feedback and indiscriminate copying on later subjects. Teachers cannot join these turns. |
+| **Review** | Require two wins by default, at least one preserved success, no losses and no action conflicts. [AnTT](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt) checks the finite release proposition. A clean cache supplies the objects for `antt-core`. The operator approves the exact review digest. |
+| **New equilibrium** | A restarted worker uses the versioned rule. Changed watched dependencies, expired or withdrawn evidence and explicit stops block dependent advice. An operator can restore the parent. |
+
+The [policy engine](punctuated/pilot.py) controls transitions. The [learner](punctuated/learning.py) searches a bounded rule language. The [proof compiler](punctuated/verification.py) generates terms without inserting model text. The [memory reader](punctuated/memory.py) retrieves whole observations with timestamps and provenance under a byte budget. The [worker](punctuated/worker.py) binds action IDs to local callables.
+
+## Use it in real work
+
+- **Coding agents** can ask a [read-only MCP server](docs/coding-agents.md) for a recommendation and the history behind it. An operator can [import repeatable JUnit outcomes](examples/coding/junit.py) from an existing test runner.
+- **Other workflows** can use [JSON or Python](docs/bring-your-own-task.md). Start with a small action menu, observable signals and a verifier independent of the actor. A [complete example](examples/without_git.py) uses neither version control nor an LLM.
+- **Researchers** can [rerun the measurements and model turns](docs/reproduce.md), inspect [the original studies](RESEARCH.md), or read the [Tree Ring design](docs/designs/2026-12-21-tree-ring-repository-lessons-design.md). The general Python pilot is separate from the archived Rust companion and its open design review.
+
+~~~sh
+python3 -m unittest discover -s tests -v
 python3 -B tools/verify.py
 ~~~
 
-The rehearsal walks through the lost note, the failed shortcut and the correction. The verifier checks the saved files, recomputes study results, audits the attempts and tests the design patches in temporary copies. The [full reproduction guide](lessons/REPRODUCE.md) covers builds and fresh measurements.
+The first command tests the learning loop. The second audits the historical research archive from a Git clone. For an installed command, run `python3 -m pip install .` in a virtual environment and use `punctuated --help`.
 
-For an interactive version, open [lessons/lesson_lab.html](lessons/lesson_lab.html) **locally** in a browser. Choose **Finder · scanner**, try the status check, then try the same check under **Finder · cleanup**. Both failures involve Finder metadata. They need different tests. GitHub displays the HTML source.
+## Trust boundary
 
-## What changes, and when
+One trusted operator controls a private local pilot. The operator supplies the action menu and owns the measurements. A receipt checks consistency. It cannot establish whether someone told the truth, or whether a new situation resembles the measured ones. The formal proof covers the supplied verdicts and rule semantics. Shared deployment requires independent authenticated review, which this prototype does not implement. Keep it local and use read-only actions.
 
-1. **Record during ordinary work.** Keep the attempt, outcome, reason or explicit uncertainty, time, source, test and relevant repository and host versions. Recording a failure leaves the agents' working rules alone.
-2. **Pause advice as soon as its evidence fails.** Recheck the actual inputs on read. A changed path can direct the investigation. The test determines whether behavior changed. A deliberate operator stop persists across rollback.
-3. **Compare explanations in a short review.** Reproduce the failure and restoration. Give a fresh [a0lite](https://github.com/agent0ai/a0lite) reader the evidence without the teacher. Keep the counterexample as a regression test.
-4. **Review before reuse.** After a stop, a new measurement and explicit approval are required. One trusted operator can conduct the local pilot. Shared deployment requires independent authenticated review. No model weights, agent defaults or shared permissions change automatically.
-
-The [operator guide](lessons/operator.md) covers the implemented local companion. The [design](docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) also describes work still to build and evaluate. The review has closed R01–R05, covering 15 of 41 findings in the [fresh review](review-fresh/traceability.csv). R06–R14 remain open.
-
-## How far the evidence goes
-
-The pilot saved **64 attempts across 10 lessons, including 17 failures**. In one reader experiment, 32 questions appeared in three answer orders. Each column below counts 96 selections on those same questions.
-
-| Evidence available to the reader | Correct choices |
-| --- | ---: |
-| No record | 57 / 96 |
-| Current record | 76 / 96 |
-| Current and earlier records | 80 / 96 |
-
-The four extra successes came on questions about the past. In a separate [six-edit test](lessons/evidence.md), the revised evidence and the no-record condition each scored **5/18**. No condition found the right check for any edit in all three orders. Remembering what happened improved on this fixture. Choosing a test for a new fault remains an open problem.
-
-## Explore the project
-
-| Question | Read | Try locally |
-| --- | --- | --- |
-| When should a team teach a change? | [Research report](research/field_report.pdf) and [evidence ledger](research/evidence.md) | [Peer comparisons](research/peer_explorer.html) · [Recompute](research/reproduction/README.md) |
-| How should an agent retrieve, compress and retire dated evidence? | [Memory field note](tree-ring/field_note.pdf) and [measurements](tree-ring/measurements.md) | [Memory lab](tree-ring/memory_lab.html) · [Recompute](tree-ring/REPRODUCE.md) |
-| Can the team tell when its own advice has gone stale? | [Workload](lessons/README.md) and [operator guide](lessons/operator.md) | [Lesson lab](lessons/lesson_lab.html) · [Inspect the Rust companion](Tree-Ring-Memory/crates/tree-ring-memory-cli/src/lessons/main.rs) |
-| Which issues changed the design? | [First review](consolidated_review_report.md), [fresh review](review-fresh/consolidated_review_report.md), [R01–R02](review-r/README.md) and [R03–R05](review-r345/README.md) | [Review explorer](review-fresh/index.html) · [Archive guide](archives/README.md) |
-
-### Source and scope
-
-[Tree-Ring-Memory/](Tree-Ring-Memory/) is a source snapshot of experimental commit `3ad0746213952b8d98fb5f0e093b47f9cb843025`. This repository has its own history. For a test that checks commit identity, restore the separate checkout with the [Git bundle and pinned public base](lessons/REPRODUCE.md#2-recover-the-exact-source-and-build-the-companion). Keep the [Tree Ring license](Tree-Ring-Memory/LICENSE) with its source.
-
-Archived packets preserve their original status, paths and dates. References to `/workspace` inside those packets describe the research machine. Start with the approved design above for current decisions. The public files omit private stores, raw session material, local credentials, model weights and build caches. The recorded experiments do not authorize deployment.
+The bundled [Tree Ring source](Tree-Ring-Memory/) retains its [license](Tree-Ring-Memory/LICENSE). Upstream tools and model weights have their own terms.

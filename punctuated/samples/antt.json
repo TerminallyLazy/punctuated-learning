@@ -1,0 +1,471 @@
+{
+  "config": {
+    "actions": {
+      "invert": "Map the witness, then use symmetry to reverse the equality.",
+      "lift": "Map the witness through the functions, preserving orientation."
+    },
+    "default": "lift",
+    "description": "Choose an equality proof for this goal. The witness p goes from the first variable to the second.",
+    "min_gains": 2,
+    "name": "path-transport",
+    "require_peer": true,
+    "trigger": {
+      "misses": 3,
+      "window": 5
+    },
+    "watch": [
+      "measure.py",
+      "Path.antt",
+      "tasks.json"
+    ]
+  },
+  "name": "antt",
+  "rollback": true,
+  "rounds": [
+    {
+      "certificate": {
+        "axioms": 0,
+        "engine": "antt",
+        "holes": 0,
+        "program": "53e4242837cd6592d40a2b82cb92a22fceaaa6d44f9071999a74df9acab21d0f",
+        "steps": {
+          "elab_steps": 2374,
+          "generated_steps": 457,
+          "kernel_steps": 320
+        },
+        "theorems": {
+          "release.approve": {
+            "dependencies": "29190ba2737d3563339ce25c24b4c91e90bb340456ae3b76040d324e01ec254f",
+            "statement": "dd07bdf9d9c335b001bfa3eddacc6752e23f01a40d44fa19c132d47d5ca195f3"
+          },
+          "release.unchanged": {
+            "dependencies": "fc2637e3e0d7228926ff0316d0d158d0ebbf02f4cffe4b1261afba75b58f487a",
+            "statement": "e318923689bad2c0e772abc0c5a087b51ac4e75a08cf3e6c9da0e0f9c3465515"
+          }
+        },
+        "tools": {
+          "antt": "1c49224cbb7cf54063e4c30490cc3e7122b69f29af4367f975c500dc99956aec",
+          "antt-core": "732de0e5cac49ec0fb003ca43b8ceb5ef5250a6247ee6ab359c9686979a343e8"
+        }
+      },
+      "comparison": {
+        "candidate": {
+          "conflicts": [],
+          "correct": 4,
+          "losses": [],
+          "missed": [],
+          "parent": 2,
+          "preserved": [
+            "p05",
+            "p08"
+          ],
+          "total": 4,
+          "wins": [
+            "p06",
+            "p07"
+          ]
+        },
+        "copy": {
+          "conflicts": [],
+          "correct": 2,
+          "losses": [
+            "p05",
+            "p08"
+          ],
+          "missed": [],
+          "parent": 2,
+          "preserved": [],
+          "total": 4,
+          "wins": [
+            "p06",
+            "p07"
+          ]
+        },
+        "feedback": {
+          "conflicts": [],
+          "correct": 4,
+          "losses": [],
+          "missed": [],
+          "parent": 2,
+          "preserved": [
+            "p05",
+            "p08"
+          ],
+          "total": 4,
+          "wins": [
+            "p06",
+            "p07"
+          ]
+        },
+        "solo": {
+          "conflicts": [],
+          "correct": 4,
+          "losses": [],
+          "missed": [],
+          "parent": 2,
+          "preserved": [
+            "p05",
+            "p08"
+          ],
+          "total": 4,
+          "wins": [
+            "p06",
+            "p07"
+          ]
+        }
+      },
+      "costs": {
+        "solo": {
+          "calls": 8,
+          "elapsed_ms": 11367,
+          "input": 880,
+          "output": 8
+        },
+        "team": {
+          "calls": 8,
+          "elapsed_ms": 12197,
+          "input": 884,
+          "output": 8
+        }
+      },
+      "program": "pub data Flag : Type 0 where\n  off on : Flag\n\npub data Action : Type 0 where\n  vacant conflict act0 act1 : Action\n\nabbrev pub both : Flag \u2192 Flag \u2192 Flag\nboth on b = b\nboth off b = off\n\nabbrev pub invert : Flag \u2192 Flag\ninvert on = off\ninvert off = on\n\nabbrev pub preserves : Flag \u2192 Flag \u2192 Flag\npreserves on new = new\npreserves off new = on\n\nabbrev pub merge : Action \u2192 Action \u2192 Action\nmerge vacant b = b\nmerge a vacant = a\nmerge act0 act0 = act0\nmerge act1 act1 = act1\nmerge _ _ = conflict\n\nabbrev pub extend : Flag \u2192 Action \u2192 Action \u2192 Action\nextend off a b = a\nextend on a b = merge a b\n\nabbrev pub valid : Action \u2192 Flag\nvalid conflict = off\nvalid _ = on\n\nabbrev pub Eq : {A : Type 0} \u2192 A \u2192 A \u2192 Type 0\nEq {A = A} a b = (i : \ud835\udd40) \u2192 A [ i = 0 \u21a6 a | i = 1 \u21a6 b ]\n\nabbrev pub same : {A : Type 0} {x : A} \u2192 Eq x x\nsame {x = x} = \u03bb _. x\n\npub unchanged : (a b : Action) \u2192 Eq (extend off a b) a\nunchanged a b = same\n\nabbrev pub ok0 : Action \u2192 Flag\nok0 act0 = off\nok0 act1 = on\nok0 vacant = on\nok0 conflict = off\n\nabbrev pub old0 : Action\nold0 = vacant\nabbrev pub new0 : Action\nnew0 = (extend off old0 act0)\n\nabbrev pub ok1 : Action \u2192 Flag\nok1 act0 = on\nok1 act1 = off\nok1 vacant = off\nok1 conflict = off\n\nabbrev pub old1 : Action\nold1 = vacant\nabbrev pub new1 : Action\nnew1 = (extend on old1 act0)\n\nabbrev pub ok2 : Action \u2192 Flag\nok2 act0 = on\nok2 act1 = off\nok2 vacant = off\nok2 conflict = off\n\nabbrev pub old2 : Action\nold2 = vacant\nabbrev pub new2 : Action\nnew2 = (extend on old2 act0)\n\nabbrev pub ok3 : Action \u2192 Flag\nok3 act0 = off\nok3 act1 = on\nok3 vacant = on\nok3 conflict = off\n\nabbrev pub old3 : Action\nold3 = vacant\nabbrev pub new3 : Action\nnew3 = (extend off old3 act0)\n\npub approve : Eq (both (both (both (valid new0) (both (preserves (ok0 old0) (ok0 new0)) (ok0 old0))) (both (both (ok0 new0) (valid new1)) (both (preserves (ok1 old1) (ok1 new1)) (invert (ok1 old1))))) (both (both (ok1 new1) (both (valid new2) (preserves (ok2 old2) (ok2 new2)))) (both (both (invert (ok2 old2)) (ok2 new2)) (both (valid new3) (preserves (ok3 old3) (ok3 new3)))))) on\napprove = same\n",
+      "recovered_correct": 4,
+      "rule": {
+        "action": "invert",
+        "all": [
+          "permuted"
+        ]
+      },
+      "selected": {
+        "origin": "peer",
+        "rule": {
+          "action": "invert",
+          "all": [
+            "permuted"
+          ]
+        },
+        "taught_by": [
+          "builder",
+          "challenger"
+        ],
+        "training": {
+          "conflicts": [],
+          "correct": 4,
+          "losses": [],
+          "missed": [],
+          "parent": 1,
+          "preserved": [
+            "p01"
+          ],
+          "total": 4,
+          "wins": [
+            "p02",
+            "p03",
+            "p04"
+          ]
+        }
+      },
+      "teaching": {
+        "session": {
+          "answers": {
+            "p01": {
+              "builder": {
+                "choice": "invert",
+                "elapsed_ms": 1368,
+                "input": 106,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "invert",
+                "elapsed_ms": 1190,
+                "input": 108,
+                "output": 1
+              },
+              "retry": {
+                "choice": "lift",
+                "elapsed_ms": 1232,
+                "input": 112,
+                "output": 1
+              },
+              "solo": {
+                "choice": "invert",
+                "elapsed_ms": 1255,
+                "input": 101,
+                "output": 1
+              }
+            },
+            "p02": {
+              "builder": {
+                "choice": "lift",
+                "elapsed_ms": 1296,
+                "input": 106,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "lift",
+                "elapsed_ms": 1420,
+                "input": 108,
+                "output": 1
+              },
+              "retry": {
+                "choice": "lift",
+                "elapsed_ms": 1370,
+                "input": 112,
+                "output": 1
+              },
+              "solo": {
+                "choice": "invert",
+                "elapsed_ms": 1257,
+                "input": 101,
+                "output": 1
+              }
+            },
+            "p03": {
+              "builder": {
+                "choice": "invert",
+                "elapsed_ms": 1753,
+                "input": 111,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "invert",
+                "elapsed_ms": 1795,
+                "input": 113,
+                "output": 1
+              },
+              "retry": {
+                "choice": "lift",
+                "elapsed_ms": 1574,
+                "input": 117,
+                "output": 1
+              },
+              "solo": {
+                "choice": "invert",
+                "elapsed_ms": 1518,
+                "input": 106,
+                "output": 1
+              }
+            },
+            "p04": {
+              "builder": {
+                "choice": "lift",
+                "elapsed_ms": 1648,
+                "input": 115,
+                "output": 1
+              },
+              "challenger": {
+                "choice": "lift",
+                "elapsed_ms": 1727,
+                "input": 117,
+                "output": 1
+              },
+              "retry": {
+                "choice": "invert",
+                "elapsed_ms": 1613,
+                "input": 121,
+                "output": 1
+              },
+              "solo": {
+                "choice": "lift",
+                "elapsed_ms": 1548,
+                "input": 110,
+                "output": 1
+              }
+            }
+          },
+          "cards": "2149d016b07580db22e230f3113149efea983e5eb77633366ad7f83d64069cb7",
+          "source": "a0lite-0.19.0-qwen2.5-1.5b"
+        },
+        "version": "a734018491c9aaac0e8f5340d639de8e2e8578880f14c6f87d78f3d733659198"
+      },
+      "train": [
+        {
+          "evidence": {
+            "report": "f0caa347152d92729aea2ad1b00b819e8988dd77f8e2cdc9a7e3490be61d0daa",
+            "row_sha256": "2fa3c9e32d589589d7501bb020e6eb5837c7221a6393fc9f87ac35b75ba2d84b"
+          },
+          "outcomes": {
+            "invert": false,
+            "lift": true
+          },
+          "subject": "324834e2b5eb06a11c4e216104d8ff05cdcf27d27a5204f6fc0d3c42e0369532",
+          "task": {
+            "id": "p01",
+            "signals": [
+              "equality",
+              "aligned",
+              "depth-0"
+            ],
+            "summary": "Given x = y, prove x = y."
+          },
+          "verifier": "antt",
+          "why": "The accepted term inhabits the fixed goal. The other term failed type checking."
+        },
+        {
+          "evidence": {
+            "report": "f0caa347152d92729aea2ad1b00b819e8988dd77f8e2cdc9a7e3490be61d0daa",
+            "row_sha256": "520e08112e3af28a18ef16579e539ad9d9fe0dc64dac2108d6e08e676327199d"
+          },
+          "outcomes": {
+            "invert": true,
+            "lift": false
+          },
+          "subject": "06edb6ba858fd072dad0747be8425122f508853e04d09ed328908c670af18c3e",
+          "task": {
+            "id": "p02",
+            "signals": [
+              "equality",
+              "permuted",
+              "depth-0"
+            ],
+            "summary": "Given x = y, prove y = x."
+          },
+          "verifier": "antt",
+          "why": "The accepted term inhabits the fixed goal. The other term failed type checking."
+        },
+        {
+          "evidence": {
+            "report": "f0caa347152d92729aea2ad1b00b819e8988dd77f8e2cdc9a7e3490be61d0daa",
+            "row_sha256": "06f62d2838bc5079f8814e2128ed3d3cb0c6c1d415faeb5b140be6ccdf93c102"
+          },
+          "outcomes": {
+            "invert": true,
+            "lift": false
+          },
+          "subject": "5e9a87127ca53c10cba0b3b30a373913dfa92560d7da22537f86536c20936721",
+          "task": {
+            "id": "p03",
+            "signals": [
+              "equality",
+              "permuted",
+              "depth-1"
+            ],
+            "summary": "Given u = v, prove (f v) = (f u)."
+          },
+          "verifier": "antt",
+          "why": "The accepted term inhabits the fixed goal. The other term failed type checking."
+        },
+        {
+          "evidence": {
+            "report": "f0caa347152d92729aea2ad1b00b819e8988dd77f8e2cdc9a7e3490be61d0daa",
+            "row_sha256": "2db8336c3dce03a9fcadb6dcbaeec0cfbb2111a147567f58fc3c1b6ad5a7c595"
+          },
+          "outcomes": {
+            "invert": true,
+            "lift": false
+          },
+          "subject": "4adc460e795bb10c2745f34e1a41bbaa92d55f313c24e36ff577092fa8a8587a",
+          "task": {
+            "id": "p04",
+            "signals": [
+              "equality",
+              "permuted",
+              "depth-2"
+            ],
+            "summary": "Given x = z, prove (g (f z)) = (g (f x))."
+          },
+          "verifier": "antt",
+          "why": "The accepted term inhabits the fixed goal. The other term failed type checking."
+        }
+      ],
+      "validation": [
+        {
+          "evidence": {
+            "report": "f0caa347152d92729aea2ad1b00b819e8988dd77f8e2cdc9a7e3490be61d0daa",
+            "row_sha256": "b6ae89d83a9b8ee4f53488d6e693e562c8e463719233bb5dc7182cf018f4606a"
+          },
+          "outcomes": {
+            "invert": false,
+            "lift": true
+          },
+          "subject": "0e2725f2d0dbae3fb933539badd550ad3874dce92eae1edfa4db2115c3905476",
+          "task": {
+            "id": "p05",
+            "signals": [
+              "equality",
+              "aligned",
+              "depth-1"
+            ],
+            "summary": "Given s = t, prove (h s) = (h t)."
+          },
+          "verifier": "antt",
+          "why": "The accepted term inhabits the fixed goal. The other term failed type checking."
+        },
+        {
+          "evidence": {
+            "report": "f0caa347152d92729aea2ad1b00b819e8988dd77f8e2cdc9a7e3490be61d0daa",
+            "row_sha256": "cab412089b20c207735e30f27c683e08f5a6ff7c517660a6f3400cb8dfeb5d9c"
+          },
+          "outcomes": {
+            "invert": true,
+            "lift": false
+          },
+          "subject": "f316447e6ed1cae5751b41fe21eb728af567ad908a9c246e1179676906f072da",
+          "task": {
+            "id": "p06",
+            "signals": [
+              "equality",
+              "permuted",
+              "depth-3"
+            ],
+            "summary": "Given a = b, prove (k (h (g b))) = (k (h (g a)))."
+          },
+          "verifier": "antt",
+          "why": "The accepted term inhabits the fixed goal. The other term failed type checking."
+        },
+        {
+          "evidence": {
+            "report": "f0caa347152d92729aea2ad1b00b819e8988dd77f8e2cdc9a7e3490be61d0daa",
+            "row_sha256": "31106636a957a2ce4707e42504731178245837220d17125fc6806b019afff7b3"
+          },
+          "outcomes": {
+            "invert": true,
+            "lift": false
+          },
+          "subject": "32d2e3af352f90b5d212b76c180bf4adb6787310408adb381b02bb5100e1e1dd",
+          "task": {
+            "id": "p07",
+            "signals": [
+              "equality",
+              "permuted",
+              "depth-4"
+            ],
+            "summary": "Given p0 = p1, prove (g (k (h (f p1)))) = (g (k (h (f p0))))."
+          },
+          "verifier": "antt",
+          "why": "The accepted term inhabits the fixed goal. The other term failed type checking."
+        },
+        {
+          "evidence": {
+            "report": "f0caa347152d92729aea2ad1b00b819e8988dd77f8e2cdc9a7e3490be61d0daa",
+            "row_sha256": "5fdb0b8f5ed07d128734e502b45600ae3431249bac705143a134fe5896fef83d"
+          },
+          "outcomes": {
+            "invert": false,
+            "lift": true
+          },
+          "subject": "c1c9d42211679560dcf651e8943c8898d3a675f295cb304c0fdf4e6ae3dda06d",
+          "task": {
+            "id": "p08",
+            "signals": [
+              "equality",
+              "aligned",
+              "depth-3"
+            ],
+            "summary": "Given u = v, prove (k (g (f u))) = (k (g (f v)))."
+          },
+          "verifier": "antt",
+          "why": "The accepted term inhabits the fixed goal. The other term failed type checking."
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "action": "invert",
+      "all": [
+        "permuted"
+      ]
+    }
+  ]
+}

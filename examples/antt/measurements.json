@@ -1,0 +1,248 @@
+{
+  "cases": [
+    {
+      "goal": "324834e2b5eb06a11c4e216104d8ff05cdcf27d27a5204f6fc0d3c42e0369532",
+      "id": "p01",
+      "trials": {
+        "invert": {
+          "errors": [
+            "TypeMismatch"
+          ],
+          "kernel": null,
+          "source": "ebd3b28431e59ed50610ad21eab956c4532c6b1abecc78a53a51d27f92b09c79",
+          "steps": {
+            "elab_steps": 561,
+            "generated_steps": 0,
+            "kernel_steps": 29
+          },
+          "verdict": "rejected:user"
+        },
+        "lift": {
+          "errors": [],
+          "kernel": "fa435da0f5ae7ad85af1b6612bcd11c4079bb38acdf077f4ac19e100d7f931dc",
+          "source": "c998a02877f9c43f1bc5dac3ea3dcd01418751c382872035623ebb5eda232470",
+          "steps": {
+            "elab_steps": 464,
+            "generated_steps": 0,
+            "kernel_steps": 35
+          },
+          "verdict": "accepted"
+        }
+      }
+    },
+    {
+      "goal": "06edb6ba858fd072dad0747be8425122f508853e04d09ed328908c670af18c3e",
+      "id": "p02",
+      "trials": {
+        "invert": {
+          "errors": [],
+          "kernel": "2c231274ba64bb095c5fb759f344d3afbd97a39c9e4f480a792f823953107836",
+          "source": "043d6b28f02007943ea5614a7aa13944be7b14be0fa2862cbb038f9b52bf15f3",
+          "steps": {
+            "elab_steps": 476,
+            "generated_steps": 0,
+            "kernel_steps": 35
+          },
+          "verdict": "accepted"
+        },
+        "lift": {
+          "errors": [
+            "TypeMismatch"
+          ],
+          "kernel": null,
+          "source": "f4c3ba64e13366237b9e33af66da572125801425906ae4704ac8a10198f8c456",
+          "steps": {
+            "elab_steps": 556,
+            "generated_steps": 0,
+            "kernel_steps": 29
+          },
+          "verdict": "rejected:user"
+        }
+      }
+    },
+    {
+      "goal": "5e9a87127ca53c10cba0b3b30a373913dfa92560d7da22537f86536c20936721",
+      "id": "p03",
+      "trials": {
+        "invert": {
+          "errors": [],
+          "kernel": "2fde5ccf997a9505e9025f45e01beb28ac49b2fbf1558b777fcbdd07bc286e6a",
+          "source": "c44da2caea3677587b9aafe6240c2388e90e6c736828c3aac439c8a5c8684ebc",
+          "steps": {
+            "elab_steps": 559,
+            "generated_steps": 0,
+            "kernel_steps": 37
+          },
+          "verdict": "accepted"
+        },
+        "lift": {
+          "errors": [
+            "TypeMismatch"
+          ],
+          "kernel": null,
+          "source": "ee252e800f9311a493153ec5f0ed1548fb4790a068f68c691c8162337fdfbd72",
+          "steps": {
+            "elab_steps": 661,
+            "generated_steps": 0,
+            "kernel_steps": 31
+          },
+          "verdict": "rejected:user"
+        }
+      }
+    },
+    {
+      "goal": "4adc460e795bb10c2745f34e1a41bbaa92d55f313c24e36ff577092fa8a8587a",
+      "id": "p04",
+      "trials": {
+        "invert": {
+          "errors": [],
+          "kernel": "2f1e7236dac9f1d78fabb4c5df7487041152ab526c3bcd8c62ccf3abe656a640",
+          "source": "ac1581ad1133e1d8d635d61132e83bdd958acd40ac8a322b75394a672b92d3b9",
+          "steps": {
+            "elab_steps": 639,
+            "generated_steps": 0,
+            "kernel_steps": 41
+          },
+          "verdict": "accepted"
+        },
+        "lift": {
+          "errors": [
+            "TypeMismatch"
+          ],
+          "kernel": null,
+          "source": "2e30732f7a4cb172bc6fce8753ea11cbbb5fe0fe8186c4dcdf8a1ebfc6e64d2d",
+          "steps": {
+            "elab_steps": 804,
+            "generated_steps": 0,
+            "kernel_steps": 35
+          },
+          "verdict": "rejected:user"
+        }
+      }
+    },
+    {
+      "goal": "0e2725f2d0dbae3fb933539badd550ad3874dce92eae1edfa4db2115c3905476",
+      "id": "p05",
+      "trials": {
+        "invert": {
+          "errors": [
+            "TypeMismatch"
+          ],
+          "kernel": null,
+          "source": "76d0bb0bc6eed496db9f11f48f3bdf34edaadd9c8af7f1c31dcb944daf9bbf08",
+          "steps": {
+            "elab_steps": 731,
+            "generated_steps": 0,
+            "kernel_steps": 33
+          },
+          "verdict": "rejected:user"
+        },
+        "lift": {
+          "errors": [],
+          "kernel": "eaeef5381ea162198d7f760e92d612c931b115bad3effadfc4485b36a1645598",
+          "source": "6f3a2dea9ff9b35bccb4dffd7d789dc04e14a4e54456c129f6e560910b263d6c",
+          "steps": {
+            "elab_steps": 521,
+            "generated_steps": 0,
+            "kernel_steps": 36
+          },
+          "verdict": "accepted"
+        }
+      }
+    },
+    {
+      "goal": "f316447e6ed1cae5751b41fe21eb728af567ad908a9c246e1179676906f072da",
+      "id": "p06",
+      "trials": {
+        "invert": {
+          "errors": [],
+          "kernel": "90dc9596ad473d4a3a1355dd9c1d38965b13f093adbb1f59c1ae4ae45000738d",
+          "source": "ba42085003425f662044ef5206a956a9b9db6c7b47ced3f26b974f106037c303",
+          "steps": {
+            "elab_steps": 716,
+            "generated_steps": 0,
+            "kernel_steps": 45
+          },
+          "verdict": "accepted"
+        },
+        "lift": {
+          "errors": [
+            "TypeMismatch"
+          ],
+          "kernel": null,
+          "source": "b70d257d25d3d36b9408329befd9099a1a0fc1603f98468235bdbe3d4a5824fd",
+          "steps": {
+            "elab_steps": 949,
+            "generated_steps": 0,
+            "kernel_steps": 40
+          },
+          "verdict": "rejected:user"
+        }
+      }
+    },
+    {
+      "goal": "32d2e3af352f90b5d212b76c180bf4adb6787310408adb381b02bb5100e1e1dd",
+      "id": "p07",
+      "trials": {
+        "invert": {
+          "errors": [],
+          "kernel": "c83a8236bf03ff5e877f8de383c03237583598757c7e5c7cb2998a21ebd1f967",
+          "source": "c557444236eb4652dcdc38d2b2b5354a2a763409114128e8641f3192bf561af7",
+          "steps": {
+            "elab_steps": 801,
+            "generated_steps": 0,
+            "kernel_steps": 49
+          },
+          "verdict": "accepted"
+        },
+        "lift": {
+          "errors": [
+            "TypeMismatch"
+          ],
+          "kernel": null,
+          "source": "9260164970a796717531e71a4de5a0738017d5e9a4c1c7b5cb9f60f404f2c657",
+          "steps": {
+            "elab_steps": 1099,
+            "generated_steps": 0,
+            "kernel_steps": 46
+          },
+          "verdict": "rejected:user"
+        }
+      }
+    },
+    {
+      "goal": "c1c9d42211679560dcf651e8943c8898d3a675f295cb304c0fdf4e6ae3dda06d",
+      "id": "p08",
+      "trials": {
+        "invert": {
+          "errors": [
+            "TypeMismatch"
+          ],
+          "kernel": null,
+          "source": "25b8fdc0971fcda5aad013e9a1e76d6daee1b44c655c6840cbcc0f4abb0c21a1",
+          "steps": {
+            "elab_steps": 1024,
+            "generated_steps": 0,
+            "kernel_steps": 43
+          },
+          "verdict": "rejected:user"
+        },
+        "lift": {
+          "errors": [],
+          "kernel": "75fb6fb9d8b1621e935175aebff81616cf57e7b2d85311bd111aa2381069fd2b",
+          "source": "f51be5ce42c3e0682fc93f04ec770abb815da1843576476a91da89ac951f3423",
+          "steps": {
+            "elab_steps": 676,
+            "generated_steps": 0,
+            "kernel_steps": 42
+          },
+          "verdict": "accepted"
+        }
+      }
+    }
+  ],
+  "prover": {
+    "antt": "1c49224cbb7cf54063e4c30490cc3e7122b69f29af4367f975c500dc99956aec",
+    "antt-core": "732de0e5cac49ec0fb003ca43b8ceb5ef5250a6247ee6ab359c9686979a343e8"
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "p01",
+    "signals": [
+      "equality",
+      "aligned",
+      "depth-0"
+    ],
+    "summary": "Given x = y, prove x = y."
+  },
+  {
+    "id": "p02",
+    "signals": [
+      "equality",
+      "permuted",
+      "depth-0"
+    ],
+    "summary": "Given x = y, prove y = x."
+  },
+  {
+    "id": "p03",
+    "signals": [
+      "equality",
+      "permuted",
+      "depth-1"
+    ],
+    "summary": "Given u = v, prove (f v) = (f u)."
+  },
+  {
+    "id": "p04",
+    "signals": [
+      "equality",
+      "permuted",
+      "depth-2"
+    ],
+    "summary": "Given x = z, prove (g (f z)) = (g (f x))."
+  },
+  {
+    "id": "p05",
+    "signals": [
+      "equality",
+      "aligned",
+      "depth-1"
+    ],
+    "summary": "Given s = t, prove (h s) = (h t)."
+  },
+  {
+    "id": "p06",
+    "signals": [
+      "equality",
+      "permuted",
+      "depth-3"
+    ],
+    "summary": "Given a = b, prove (k (h (g b))) = (k (h (g a)))."
+  },
+  {
+    "id": "p07",
+    "signals": [
+      "equality",
+      "permuted",
+      "depth-4"
+    ],
+    "summary": "Given p0 = p1, prove (g (k (h (f p1)))) = (g (k (h (f p0))))."
+  },
+  {
+    "id": "p08",
+    "signals": [
+      "equality",
+      "aligned",
+      "depth-3"
+    ],
+    "summary": "Given u = v, prove (k (g (f u))) = (k (g (f v)))."
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "path-transport",
+  "description": "Choose an equality proof for this goal. The witness p goes from the first variable to the second.",
+  "actions": {
+    "lift": "Map the witness through the functions, preserving orientation.",
+    "invert": "Map the witness, then use symmetry to reverse the equality."
+  },
+  "default": "lift",
+  "watch": ["measure.py", "Path.antt", "tasks.json"],
+  "require_peer": true,
+  "min_gains": 2,
+  "trigger": {"misses": 3, "window": 5}
+}

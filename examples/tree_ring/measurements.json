@@ -1,0 +1,693 @@
+{
+  "base": {
+    "binary_sha256": "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+    "elapsed_ms": 8936,
+    "ended": "2026-12-22T02:05:09.289628+00:00",
+    "id": "base",
+    "input_sha256": "ef5bcfbe9bc2b15c4a9974dbf05f6473a16c66f52c7bf3280b1e32b4a9970e30",
+    "repeats": [
+      {
+        "decoy": {
+          "label": "Other-B",
+          "visible": false
+        },
+        "explicit": {
+          "label": "Willow-A",
+          "visible": true
+        },
+        "implicit": {
+          "label": "Willow-A",
+          "visible": true
+        }
+      },
+      {
+        "decoy": {
+          "label": "Other-B",
+          "visible": false
+        },
+        "explicit": {
+          "label": "Willow-A",
+          "visible": true
+        },
+        "implicit": {
+          "label": "Willow-A",
+          "visible": true
+        }
+      }
+    ],
+    "started": "2026-12-22T02:05:00.353561+00:00"
+  },
+  "cases": [
+    {
+      "binary_sha256": "c6437f1edbd45651d0356aa366b0f1e31ebcd646814584fcc1b71b80f060d723",
+      "elapsed_ms": 4397,
+      "ended": "2026-12-22T02:05:13.688128+00:00",
+      "id": "w01",
+      "input_sha256": "6ca233a2c7362c6def38c675cdcf98eac58788c5694852250223a42bfceaad4d",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow_A",
+            "visible": false
+          }
+        },
+        {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow_A",
+            "visible": false
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:09.291329+00:00"
+    },
+    {
+      "binary_sha256": "ff34ad29e90ec6c31dd8a0d04d1ba0f4d66fbd092c55aa8035b01d5c7221c773",
+      "elapsed_ms": 3636,
+      "ended": "2026-12-22T02:05:17.325210+00:00",
+      "id": "w02",
+      "input_sha256": "735b7e2d0b865f2df73693a868b4e1beb404580969dd8b028823747b3b88ffc8",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "Other_B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow_A",
+            "visible": false
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        {
+          "decoy": {
+            "label": "Other_B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow_A",
+            "visible": false
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:13.689044+00:00"
+    },
+    {
+      "binary_sha256": "d5d22a7940aa94f49317088866be7e95423a2cb8f9ddb1a5e23ebd091a596a90",
+      "elapsed_ms": 4138,
+      "ended": "2026-12-22T02:05:21.463771+00:00",
+      "id": "w03",
+      "input_sha256": "d3539b364f58662c570a129cb20e36861b5db0b762b9cd6cf22566f413b5a722",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "other-b",
+            "visible": false
+          },
+          "explicit": {
+            "label": "willow-a",
+            "visible": false
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        {
+          "decoy": {
+            "label": "other-b",
+            "visible": false
+          },
+          "explicit": {
+            "label": "willow-a",
+            "visible": false
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:17.325734+00:00"
+    },
+    {
+      "binary_sha256": "17de7fb81f5559fbdece0b84e4ae8632808f88d6ba5a2b2c2291be2a7c075ca7",
+      "elapsed_ms": 3490,
+      "ended": "2026-12-22T02:05:24.953837+00:00",
+      "id": "w04",
+      "input_sha256": "174a250182bed3d7ebe0eb24f4801f4f8866cc88a41f732d25a1bb7dd8135bbb",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "ns-Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "ns-Willow-A",
+            "visible": false
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        {
+          "decoy": {
+            "label": "ns-Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "ns-Willow-A",
+            "visible": false
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:21.464341+00:00"
+    },
+    {
+      "binary_sha256": "ea07facba0f51d9ccfe25f54e6318551f5c5463bfc1bb3b6e01d1241cc2a96d9",
+      "elapsed_ms": 3864,
+      "ended": "2026-12-22T02:05:28.818707+00:00",
+      "id": "w05",
+      "input_sha256": "ce8db627fefc3b7c19014fcd780bd0c07925ba4ccbe8f5600f79dce840fc02dc",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "WILLOW-A",
+            "visible": false
+          }
+        },
+        {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "WILLOW-A",
+            "visible": false
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:24.954292+00:00"
+    },
+    {
+      "binary_sha256": "38b69b71e528800621d6ccf8b27c40e556708ce6e5759b3827882c3449395a8a",
+      "elapsed_ms": 3351,
+      "ended": "2026-12-22T02:05:32.170633+00:00",
+      "id": "w06",
+      "input_sha256": "adfda61484da0010bfbbeb9c6b30e2b0c9c9a9f6cf1d852e18216e0781e2395f",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "Other",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow",
+            "visible": false
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        {
+          "decoy": {
+            "label": "Other",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow",
+            "visible": false
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:28.819298+00:00"
+    },
+    {
+      "binary_sha256": "0ea3809f11b37878c0dbee1ba18390a9faa06b328e515f38abd03cacb29a08a0",
+      "elapsed_ms": 3436,
+      "ended": "2026-12-22T02:05:35.607587+00:00",
+      "id": "w07",
+      "input_sha256": "8c7523734d247c1dfb07c4c61cf775e4944d5690b45e264e248593eea9adffe2",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "Other-B-backup",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A-backup",
+            "visible": false
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        {
+          "decoy": {
+            "label": "Other-B-backup",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A-backup",
+            "visible": false
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:32.171198+00:00"
+    },
+    {
+      "binary_sha256": "8eabebd5d6a179551279515da16e5699645c90bdf8a94a389b934635f31fbf31",
+      "elapsed_ms": 3678,
+      "ended": "2026-12-22T02:05:39.285821+00:00",
+      "id": "w08",
+      "input_sha256": "bbc7397c6bca82898dc71bb8530af1c72d3e1622f91334c78d7b3ab23f417922",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "ws-Willow-A",
+            "visible": false
+          }
+        },
+        {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "ws-Willow-A",
+            "visible": false
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:35.608183+00:00"
+    },
+    {
+      "binary_sha256": "5b4b11dfefbec951f3cffb15abcd93ea2ab6eca98fcfbea076d5c5543c536785",
+      "elapsed_ms": 3262,
+      "ended": "2026-12-22T02:05:42.548625+00:00",
+      "id": "w09",
+      "input_sha256": "06a3fa3f5bc79aedbd8e6498e44d0b599466daba23a65586c418ad9f26e26bf6",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        {
+          "decoy": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:39.286328+00:00"
+    },
+    {
+      "binary_sha256": "0a95d371992108ed11a873e84a8e07ff1bfcedf18a9ac5d90ad483e1b31ea528",
+      "elapsed_ms": 3304,
+      "ended": "2026-12-22T02:05:45.858128+00:00",
+      "id": "w10",
+      "input_sha256": "8ac3b9038c936c3dabe8772addc9a8c2c2e328b5f0e58fad02f3b42fe6dfe1a4",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        {
+          "decoy": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:42.553669+00:00"
+    },
+    {
+      "binary_sha256": "25fcb574a7a96f8973505167e18cb2cec447fa2655f33330a74fa96a255cff51",
+      "elapsed_ms": 3587,
+      "ended": "2026-12-22T02:05:49.445474+00:00",
+      "id": "w11",
+      "input_sha256": "d4022cb3b32779dab743ad01b1d2d7cbb9077d6e32c4d5a235b3a965f9aad7dc",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        {
+          "decoy": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:45.858627+00:00"
+    },
+    {
+      "binary_sha256": "db49c4cad32a8232c683fd41bc164a878110485fe183159514bbb6b68748551c",
+      "elapsed_ms": 3389,
+      "ended": "2026-12-22T02:05:52.835417+00:00",
+      "id": "w12",
+      "input_sha256": "72495536efcf3c05241202fdddb6fc14b11f3ca3d3550087b847a84829796fb8",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Will",
+            "visible": false
+          }
+        },
+        {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Will",
+            "visible": false
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:49.446294+00:00"
+    },
+    {
+      "binary_sha256": "6b4bf7b874758425f69b8041c215be255bd8be679b2580fd8169e075cf4abb84",
+      "elapsed_ms": 3434,
+      "ended": "2026-12-22T02:05:56.269995+00:00",
+      "id": "w13",
+      "input_sha256": "092e959dcdf6de0d9d7a21ad768776f598776f850f4027532a8d1a021c1d01eb",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        {
+          "decoy": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:52.835824+00:00"
+    },
+    {
+      "binary_sha256": "d63fdc95452ccad3347e9c020fd1bcda0b27291a7943f5b64e0e4d120f1bea26",
+      "elapsed_ms": 3452,
+      "ended": "2026-12-22T02:05:59.722939+00:00",
+      "id": "w14",
+      "input_sha256": "8f4b6a25d3fd1dca8c63fa9c3004d08ec4532bfbb2387db50e00997f75a5ec21",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        {
+          "decoy": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:56.270571+00:00"
+    },
+    {
+      "binary_sha256": "e049035763001137fe325885d4371dc696e4ef014df89c06513f5b9c8e5f1b8c",
+      "elapsed_ms": 3335,
+      "ended": "2026-12-22T02:06:03.058619+00:00",
+      "id": "w15",
+      "input_sha256": "a7b897d938ee0da3f92460d9b06b3aa5f7d7eece8a267076893c78cf4e8f2712",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "OtherB",
+            "visible": false
+          },
+          "explicit": {
+            "label": "WillowA",
+            "visible": false
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        },
+        {
+          "decoy": {
+            "label": "OtherB",
+            "visible": false
+          },
+          "explicit": {
+            "label": "WillowA",
+            "visible": false
+          },
+          "implicit": {
+            "label": "Willow-A",
+            "visible": true
+          }
+        }
+      ],
+      "started": "2026-12-22T02:05:59.723855+00:00"
+    },
+    {
+      "binary_sha256": "c01429aa129194732ab0f00e7bf7100ab119125264cb03ff056bf2690d174ae8",
+      "elapsed_ms": 3586,
+      "ended": "2026-12-22T02:06:06.645193+00:00",
+      "id": "w16",
+      "input_sha256": "ac84d766888946865eb7fc3a316e027ac9b5b19030cbc1cac079ff096b811698",
+      "repeats": [
+        {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A-local",
+            "visible": false
+          }
+        },
+        {
+          "decoy": {
+            "label": "Other-B",
+            "visible": false
+          },
+          "explicit": {
+            "label": "Willow-A",
+            "visible": true
+          },
+          "implicit": {
+            "label": "Willow-A-local",
+            "visible": false
+          }
+        }
+      ],
+      "started": "2026-12-22T02:06:03.059054+00:00"
+    }
+  ],
+  "probe": "275ef067ed89c90660a0bb0fd1d7be76a083b3791f5ecb4fa2893087d5abd6b6",
+  "restoration": {
+    "binary_sha256": "3235e96585f7fa94ddb6faef9d4212c3bb2da4000a866a30eeeb8739cb937a4f",
+    "elapsed_ms": 3801,
+    "ended": "2026-12-22T02:06:10.446907+00:00",
+    "id": "restoration",
+    "input_sha256": "ef5bcfbe9bc2b15c4a9974dbf05f6473a16c66f52c7bf3280b1e32b4a9970e30",
+    "repeats": [
+      {
+        "decoy": {
+          "label": "Other-B",
+          "visible": false
+        },
+        "explicit": {
+          "label": "Willow-A",
+          "visible": true
+        },
+        "implicit": {
+          "label": "Willow-A",
+          "visible": true
+        }
+      },
+      {
+        "decoy": {
+          "label": "Other-B",
+          "visible": false
+        },
+        "explicit": {
+          "label": "Willow-A",
+          "visible": true
+        },
+        "implicit": {
+          "label": "Willow-A",
+          "visible": true
+        }
+      }
+    ],
+    "started": "2026-12-22T02:06:06.645716+00:00"
+  },
+  "runner": "076ad656d7ed2f5b0418addd48416a58ea714ba5e9012d764e84893d5a7f8119",
+  "source": "crates/tree-ring-memory-cli/src/main.rs",
+  "tasks": "13e54ac5c0aa489dcd600a4eb62bd46078dabe2a4aeae49666e8eb725d4ff103",
+  "tree": "e17ed7295ea9b7eb60be4dcf2ab58bfc8e836527"
+}

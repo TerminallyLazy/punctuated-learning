@@ -1,0 +1,28 @@
+{
+  "name": "tree-ring-writer",
+  "description": "Pick the first project-memory regression test for a proposed Tree Ring writer edit.",
+  "actions": {
+    "implicit": "Omit the project argument. Confirm a note can be read in the same directory.",
+    "explicit": "Supply the correct name. Confirm that exact name works in a later workflow.",
+    "decoy": "Write to a different project. Confirm the current workspace never sees that note."
+  },
+  "default": "implicit",
+  "trigger": {"misses": 3, "window": 5},
+  "require_peer": true,
+  "min_gains": 2,
+  "review_days": 30,
+  "retain_days": 90,
+  "watch": [
+    "../../Tree-Ring-Memory/Cargo.lock",
+    "../../Tree-Ring-Memory/Cargo.toml",
+    "../../Tree-Ring-Memory/crates",
+    "../../lessons/experiments",
+    "measure.py",
+    "tasks.json"
+  ],
+  "concepts": {
+    "supplied": ["caller", "provided", "specified", "argument"],
+    "directory": ["folder", "inferred", "automatic"],
+    "precedence": ["routing", "override", "conflicting", "destination"]
+  }
+}

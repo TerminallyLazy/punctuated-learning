@@ -1,0 +1,18 @@
+[
+  {"id":"w01","summary":"Change the workspace name inferred when no argument is present.","signals":["writer","directory","fallback"]},
+  {"id":"w02","summary":"Normalize punctuation in caller-supplied labels before persisting.","signals":["writer","supplied","punctuation"]},
+  {"id":"w03","summary":"Change the case of labels supplied by the caller.","signals":["writer","supplied","case"]},
+  {"id":"w04","summary":"Prefix each caller-supplied project label with a namespace.","signals":["writer","supplied","prefix"]},
+  {"id":"w05","summary":"Change case on the auto-detected directory label.","signals":["writer","directory","case"]},
+  {"id":"w06","summary":"Shorten a caller-provided label to its first segment.","signals":["writer","supplied","length"]},
+  {"id":"w07","summary":"Append a suffix to a supplied project name during serialization.","signals":["writer","supplied","suffix"]},
+  {"id":"w08","summary":"Add a workspace prefix to the default label from the directory.","signals":["writer","directory","prefix"]},
+  {"id":"w09","summary":"Prefer the local workspace when choosing between projects.","signals":["writer","precedence","local"]},
+  {"id":"w10","summary":"Use the workspace rather than a conflicting project option.","signals":["writer","precedence","conflict"]},
+  {"id":"w11","summary":"Resolve project overrides in favor of the active folder.","signals":["writer","precedence","override"]},
+  {"id":"w12","summary":"Shorten an inferred label taken from a directory name.","signals":["writer","directory","length"]},
+  {"id":"w13","summary":"Choose the first available destination starting with the current workspace.","signals":["writer","precedence","first"]},
+  {"id":"w14","summary":"Replace an unmatched project destination with the local folder.","signals":["writer","precedence","mismatch"]},
+  {"id":"w15","summary":"Strip punctuation from a project argument before storage.","signals":["writer","supplied","strip"]},
+  {"id":"w16","summary":"Append a suffix to the default workspace name on write.","signals":["writer","directory","suffix"]}
+]

@@ -1,0 +1,8 @@
+{
+  "id": "change-001",
+  "subject": "independent-build-001",
+  "verifier": "operator-replay",
+  "outcomes": {"parse": false, "stream": true, "encoding": false},
+  "why": "Only the streaming test caught the problem. The other two passed on the broken build.",
+  "evidence": {"fixture": "illustrative-report", "repetitions": 2}
+}

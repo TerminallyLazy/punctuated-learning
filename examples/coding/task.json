@@ -1,0 +1,5 @@
+{
+  "id": "change-001",
+  "summary": "Reduce the input buffer size on the streaming path.",
+  "signals": ["parser", "chunks", "buffer-size"]
+}

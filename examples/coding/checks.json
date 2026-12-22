@@ -1,0 +1,5 @@
+{
+  "parse": "test_import#test_whole",
+  "stream": "test_import#test_chunks",
+  "encoding": "test_import#test_unicode"
+}
