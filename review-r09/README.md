@@ -1,6 +1,6 @@
 # R09 · Did the team choose that test?
 
-**Resolved on 22 December 2026.** The [approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md#check-the-sent-message-and-the-released-choice) adds checks for the assignment, message, choice and log. It keeps the existing seven closures and applies a new format only to future decision rows. The [prior version](../review-evidence/after-r08/2026-12-21-tree-ring-repository-lessons-design.md) and [original findings](../review-fresh/consolidated_review_report.md#L162-L170) remain available.
+**Resolved on 22 December 2026.** The [approved R09 copy](../review-evidence/after-r09/2026-12-21-tree-ring-repository-lessons-design.md#check-the-sent-message-and-the-released-choice) adds checks for the assignment, message, choice and log. It keeps the existing seven closures and applies a new format only to future decision rows. The [prior version](../review-evidence/after-r08/2026-12-21-tree-ring-repository-lessons-design.md) and [original findings](../review-fresh/consolidated_review_report.md#L162-L170) remain available.
 
 [Run the replay](index.html) · [Read the findings](goldfish_review_report.md) · [Inspect the 13 edits](changes.csv) · [View the patch](r09.patch) · [Check the evidence](checks/README.md)
 
@@ -27,4 +27,4 @@ python3 -B review-r09/verify_packet.py
 
 The [pre-approval archive](before-approval.zip) retains the original manifest and all files that changed at acceptance. The verifier reconstructs the reviewed packet, checks the previous approval, traces both findings to the original reports, compares the viewer and all replacement blocks, applies and reverses the patch on a temporary file, and reruns the offline exercises. The [optional local replay](checks/README.md#repeat-the-local-probe) is separate.
 
-The [fresh review](../review-fresh/consolidated_review_report.md#priorities) has 15 findings open across R10–R14. The next action asks whether a stop preceded delivery. The local pilot uses one trusted operator. Shared deployment requires independent authenticated review.
+R09 left 15 findings open. The subsequent [R10 decision](../review-fresh/consolidated_review_report.md#r10-establish-whether-a-stop-preceded-receipt) closed three more. Shared deployment still requires independent authenticated review.

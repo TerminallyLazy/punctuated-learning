@@ -2,7 +2,7 @@ Status: resolved
 
 # Goldfish Annotated Review Report
 
-**Target:** [Tree Ring Memory · Which team lessons still apply?](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–500 after application)
+**Target:** [Tree Ring Memory · Which team lessons still apply?](../review-evidence/after-r09/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–500 after application)
 
 **R09 resolved on 22 December 2026** · All 13 edits accepted and applied
 
@@ -222,4 +222,4 @@ Before [477](../review-evidence/after-r08/2026-12-21-tree-ring-repository-lesson
 
 ## Remaining scope
 
-Of the [41 findings](../review-fresh/consolidated_review_report.md#priorities), 26 are resolved and 15 remain open across R10–R14. [R10](../review-fresh/consolidated_review_report.md#L172-L180) asks whether a stop preceded receipt. A receipt and a suppressed answer do not answer that question. The approved changes specify future study behavior. The diagnostic cases cannot establish transfer, approve lessons or authorize shared deployment.
+Of the [41 findings](../review-fresh/consolidated_review_report.md#priorities), 26 were resolved at the close of R09. [R10](../review-fresh/consolidated_review_report.md#L172-L180) subsequently closed three more. The diagnostic cases cannot establish transfer, approve lessons or authorize shared deployment.

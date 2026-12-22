@@ -1,0 +1,15 @@
+Edit,Action,Findings,Before first,Before last,Applied first,Applied last,Change
+E176,R10,M01 P05,34,34,34,34,Give a stopped delivery its own measurable outcome
+E177,R10,M01 P05,252,252,252,252,Preserve the earliest defensible stop bounds across retries
+E178,R10,M01 P05,286,286,286,288,Remove an unsupported timing claim from the amended reader
+E179,R10,M01 P05 T02,290,290,292,292,Define receipt at successful verification of the whole assigned body
+E180,R10,M01 P05,300,302,302,304,"Collect, verify and report a timing record for each decision"
+E181,R10,M01 P05,333,333,335,335,Link the observation to the exact decision and frozen pair
+E182,R10,M01 P05,361,361,363,380,Classify the order without guessing when a transaction committed
+E183,R10,M01 P05 T02,418,418,437,437,Count uncertainty and suppression without losing confirmed exposure
+E184,R10,M01 P05,447,447,466,466,Keep the decision schema and add one closed companion record
+E185,R10,M01 P05,455,455,474,474,"Pin the observer, ordering rule and retention schedule"
+E186,R10,M01 P05,461,463,480,482,Seal and recheck both logs without changing historical runs
+E187,R10,M01 P05 T02,484,484,503,505,Calibrate the 14 delivery cases and seven timing cases separately
+E188,R10,M01 P05 T02,489,489,510,511,"Exercise both orders, incomplete evidence and a stop in another store"
+E189,R10,M01 P05,492,492,514,514,Treat a confirmed stale receipt as a safety failure even without an answer

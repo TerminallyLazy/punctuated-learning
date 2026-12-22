@@ -16,6 +16,7 @@ The individual files in the main repository are the easiest way to browse this w
 | R07 | [Accepted packet](tree-ring-resolved-r07.zip) | [Record rules](../review-r07/checks/contract.md) · [Report](../review-r07/goldfish_review_report.md) |
 | R08 | [Accepted packet](tree-ring-resolved-r08.zip) | [Try the Finder checks](../review-r08/index.html) · [Report](../review-r08/goldfish_review_report.md) |
 | R09 | [Accepted packet](tree-ring-resolved-r09.zip) | [Replay the choices](../review-r09/index.html) · [Report](../review-r09/goldfish_review_report.md) |
+| R10 | [Accepted packet](tree-ring-resolved-r10.zip) | [Compare stop and receipt](../review-r10/index.html) · [Report](../review-r10/goldfish_review_report.md) |
 
 Five earlier proposal and review ZIPs remain at repository root. Historical manifests and patch checks address them by those exact paths. The [initial draft](../design_draft.md) and root review reports are historical, too. Use the [approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) to see the current rules.
 

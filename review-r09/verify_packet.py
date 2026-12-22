@@ -20,7 +20,7 @@ ROOT = HERE.parent
 NAME = "2026-12-21-tree-ring-repository-lessons-design.md"
 REL = Path("docs/designs") / NAME
 OLD, NEW = ROOT / "review-evidence/after-r08" / NAME, HERE / "design" / NAME
-APPLIED = ROOT / REL
+APPLIED = ROOT / "review-evidence/after-r09" / NAME
 ORIGINAL = "412496f73feda8b2fa956c27cc082c274202dfd501f552dd0afdb9bd1e352534"
 CHECKS = HERE / "checks"
 BASE = "2928bbbaa7912bc23b31a106440f7c13448c1c089211357a26906ec315dd4126"
@@ -59,13 +59,17 @@ def manifest():
         frozen = {}
         for row in raw.decode().splitlines():
             expected, item = row.split("  ", 1)
-            path = (ROOT / item).resolve(strict=True)
+            path = APPLIED if item == REL.as_posix() else (ROOT / item).resolve(strict=True)
             assert path in seen and item not in frozen
             body = original.read(item) if item in keys else path.read_bytes()
             assert sha256(body).hexdigest() == expected, item
             frozen[item] = expected
         assert len(frozen) == 399 and frozen["review-r08/packet.sha256"] == PREVIOUS
-        assert keys == {index} | {k for k, h in frozen.items() if digest(ROOT / k) != h}
+        assert keys == {index} | {
+            k
+            for k, h in frozen.items()
+            if digest(APPLIED if k == REL.as_posix() else ROOT / k) != h
+        }
         assert original.read(str(REL)) == OLD.read_bytes()
         assert frozen["review-r09/design/" + NAME] == DRAFT
         report = original.read("review-r09/goldfish_review_report.md").decode()
@@ -102,7 +106,7 @@ def verify_text():
     assert "Awaiting author decision" not in report and "Design changes approved" in html
     assert report.startswith("Status: resolved\n\n# Goldfish Annotated Review Report")
     assert 'target("../review-evidence/after-r08/"+name,e.start,e.end)' in html
-    assert 'target("../docs/designs/"+name,e.new_start,e.new_end)' in html
+    assert 'target("../review-evidence/after-r09/"+name,e.new_start,e.new_end)' in html
     for path in (
         HERE / "r09.patch",
         CHECKS / "live.json",
@@ -127,9 +131,9 @@ def verify_text():
     assert len({(c["edit"], c["condition"]) for c in data["cases"]}) == 18
     tracker = (ROOT / "review-fresh/consolidated_review_report.md").read_text()
     state = re.findall(r"^\| \[(R\d\d)\]\(#r.*? \| (Resolved|Open) \|$", tracker, re.MULTILINE)
-    assert state == [(f"R{i:02}", "Resolved" if i <= 9 else "Open") for i in range(1, 15)]
+    assert state == [(f"R{i:02}", "Resolved" if i <= 10 else "Open") for i in range(1, 15)]
     matrix = read_csv(ROOT / "review-fresh/traceability.csv")
-    assert Counter(dict(state)[r["Action"]] for r in matrix) == {"Resolved": 26, "Open": 15}
+    assert Counter(dict(state)[r["Action"]] for r in matrix) == {"Resolved": 29, "Open": 12}
     rows = read_csv(HERE / "changes.csv")
     blocks = re.findall(r"^~~~markdown\n(.*?)\n~~~$", report, re.MULTILINE | re.DOTALL)
     assert len(rows) == len(data["edits"]) == len(blocks) == 13
@@ -219,9 +223,7 @@ def main():
     print(
         f"Verified {size} manifest entries, two original Nit findings, 13 edits and both patch directions."
     )
-    print(
-        "The 500-line R09 design matches the approval. R10–R14 still cover 15 open findings."
-    )
+    print("Verified the preserved 500-line R09 approval.")
 
 
 if __name__ == "__main__":

@@ -2,9 +2,9 @@
 
 **21 December 2026** · [362-line review copy](design/2026-12-21-tree-ring-repository-lessons-design.md) · [Interactive review](index.html) · [Findings as CSV](traceability.csv) · [Reproduction notes](README.md)
 
-**Resolution update · 22 December 2026.** The author accepted R01–R09. The first 15 edits separated teaching from candidate measurement and specified how to check the previous entry without reading lesson text. The next 30 edits established when to halt delivery, preserved both deadlines for each measurement and required the same failure and recovery evidence for team and solo readers. The 18 R06 edits require the operator to verify the assigned proof, report, filing copy and instrument for both observations. The 17 R07 edits define the study records, require seven successive seals and exclude comparisons when any budget cannot be verified. The ten R08 edits separate active status, regular startup and symbolic link refusal. A failed safety check remains visible even when the proposal cannot be scored. The 13 R09 edits require independent checks of the received message, decoded position and resulting log. The accepted design has 500 lines. The transfer study and shared deployment remain on hold.
+**Resolution update · 22 December 2026.** The author accepted R01–R10. The first 15 edits separated teaching from candidate measurement and specified how to check the previous entry without reading lesson text. The next 30 edits established when to halt delivery, preserved both deadlines for each measurement and required the same failure and recovery evidence for team and solo readers. The 18 R06 edits require the operator to verify the assigned proof, report, filing copy and instrument for both observations. The 17 R07 edits define the study records, require seven successive seals and exclude comparisons when any budget cannot be verified. The ten R08 edits separate active status, regular startup and symbolic link refusal. A failed safety check remains visible even when the proposal cannot be scored. The 13 R09 edits require independent checks of the received message, decoded position and resulting log. The 14 R10 edits separate confirmed stale receipt, later suppression and uncertain order. The accepted design has 522 lines. The transfer study and shared deployment remain on hold.
 
-**26 of 41 observations resolved.** Nine actions are closed at the design stage. Five remain open, covering 15 observations. Start with [R10, stop and delivery order](#r10-establish-whether-a-stop-preceded-receipt). The [priority table](#priorities) shows current design status. The source reports and their ratings are unchanged.
+**29 of 41 observations resolved.** Ten actions are closed at the design stage. Four remain open, covering 12 observations. Start with [R11, interrupted rounds](#r11-report-a-round-even-when-it-stops-early). The [priority table](#priorities) shows current design status. The source reports and their ratings are unchanged.
 
 **Original assessment · 21 December 2026.** This review covers the 362-line version below. Its recommendations, reviewer ratings and source line references describe that version.
 
@@ -15,7 +15,7 @@
 | Team transfer study | Resolve R01 first. Freeze the evidence rule in R05 before collecting predictions. | Both implementation reviewers identified the teaching dependency cycle. Failure and restoration can be recorded without the failure reaching the reader. |
 | Shared deployment | Keep it blocked. | The trusted local operator cannot establish reviewer independence. The design still requires independent authenticated review. |
 
-**Author decision after review.** The four [A13–A14 edits](../review-minor/goldfish_review_report.md) have been applied to the [preserved input](../review-evidence/after-major/2026-12-21-tree-ring-repository-lessons-design.md). The [preserved A14 file](../review-evidence/after-minor/2026-12-21-tree-ring-repository-lessons-design.md) matches this review copy. Later batches took this version to 383, 419, 438, 464, 487 and then 500 lines. No code, lesson or deployment authority changed.
+**Author decision after review.** The four [A13–A14 edits](../review-minor/goldfish_review_report.md) have been applied to the [preserved input](../review-evidence/after-major/2026-12-21-tree-ring-repository-lessons-design.md). The [preserved A14 file](../review-evidence/after-minor/2026-12-21-tree-ring-repository-lessons-design.md) matches this review copy. Later batches took this version to 383, 419, 438, 464, 487, 500 and then 522 lines. No code, lesson or deployment authority changed.
 
 ## What the next agent could miss
 
@@ -69,7 +69,7 @@ All passes used the same frozen text. The [75-file reading list](context.txt) wa
 | [R07](#r07-specify-immutable-files-and-budget-accounting) | Major | Study records | Specify immutable files and budget accounting | Resolved |
 | [R08](#r08-classify-each-finder-result-before-scoring) | Major | Measurement | Classify each Finder result before scoring | Resolved |
 | [R09](#r09-check-both-the-message-sent-and-the-option-chosen) | Major | Decision integrity | Check both the message sent and the option chosen | Resolved |
-| [R10](#r10-establish-whether-a-stop-preceded-receipt) | Major | Safety measurement | Establish whether a stop preceded receipt | Open |
+| [R10](#r10-establish-whether-a-stop-preceded-receipt) | Major | Safety measurement | Establish whether a stop preceded receipt | Resolved |
 | [R11](#r11-report-a-round-even-when-it-stops-early) | Major | Study reporting | Report a round even when it stops early | Open |
 | [R12](#r12-test-the-actual-amended-runner-and-handoff) | Major | Amended build | Test the actual amended runner and handoff | Open |
 | [R13](#r13-distinguish-filing-approval-and-model-access) | Major | Operator instructions | Distinguish filing, approval and model access | Open |

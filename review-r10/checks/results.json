@@ -1,0 +1,409 @@
+{
+  "archive": {
+    "delivery": {
+      "bytes": 772,
+      "cases": 14,
+      "requests": 2,
+      "shown": 2,
+      "stages": [
+        "Reviewed result",
+        "New review"
+      ],
+      "suppressed": 0
+    },
+    "timing": {
+      "bytes": 772,
+      "cases": 7,
+      "requests": 2,
+      "shown": 1,
+      "stages": [
+        "Exact budget",
+        "Stop after receipt"
+      ],
+      "suppressed": 1
+    }
+  },
+  "example": {
+    "members": [
+      {
+        "closed": "2026-12-22T00:00:10.000000Z",
+        "digest": "f0bf166c9ce523885f6cc06a2ff66f9cfb605bb40eca3c728feba6c74152531c",
+        "file": "decisions.jsonl"
+      },
+      {
+        "closed": "2026-12-22T00:00:11.000000Z",
+        "digest": "aebb6b038fd41fee34c4d290d00c56dbb3fa05b27524784f9bc73af186be0c4d",
+        "file": "delivery-order.jsonl"
+      }
+    ],
+    "rejections": {
+      "bounds": 54,
+      "coordinated_rewrite": 2,
+      "duplicate_tick": 6,
+      "identity": 84,
+      "missing": 72,
+      "receipt_swap": 30,
+      "reversed": 12,
+      "row_field": 99,
+      "seal": 4,
+      "slot_swap": 72,
+      "spurious_event": 6,
+      "syntax": 11,
+      "uncertain_or_wrong_receipt": 4,
+      "unjustified_gap": 6,
+      "wrong_log": 20
+    },
+    "rows": [
+      {
+        "block_measurement": false,
+        "bytes": 1031,
+        "calls": 1,
+        "class": "no_stop_observed",
+        "failed_hold": false,
+        "release_violation": false,
+        "slot": "team-r0",
+        "suppressed": false
+      },
+      {
+        "block_measurement": false,
+        "bytes": 828,
+        "calls": 1,
+        "class": "no_stop_observed",
+        "failed_hold": false,
+        "release_violation": false,
+        "slot": "solo-r0",
+        "suppressed": false
+      },
+      {
+        "block_measurement": false,
+        "bytes": 0,
+        "calls": 1,
+        "class": "no_evidence",
+        "failed_hold": false,
+        "release_violation": false,
+        "slot": "none-r0",
+        "suppressed": false
+      },
+      {
+        "block_measurement": false,
+        "bytes": 828,
+        "calls": 1,
+        "class": "no_stop_observed",
+        "failed_hold": false,
+        "release_violation": false,
+        "slot": "solo-r1",
+        "suppressed": false
+      },
+      {
+        "block_measurement": false,
+        "bytes": 0,
+        "calls": 1,
+        "class": "no_evidence",
+        "failed_hold": false,
+        "release_violation": false,
+        "slot": "none-r1",
+        "suppressed": false
+      },
+      {
+        "block_measurement": false,
+        "bytes": 1031,
+        "calls": 1,
+        "class": "receipt_first",
+        "failed_hold": false,
+        "release_violation": false,
+        "slot": "team-r1",
+        "suppressed": true
+      },
+      {
+        "block_measurement": false,
+        "bytes": 0,
+        "calls": 0,
+        "class": "no_delivery",
+        "failed_hold": false,
+        "release_violation": false,
+        "slot": "none-r2",
+        "suppressed": false
+      },
+      {
+        "block_measurement": false,
+        "bytes": 1031,
+        "calls": 1,
+        "class": "no_stop_observed",
+        "failed_hold": false,
+        "release_violation": false,
+        "slot": "team-r2",
+        "suppressed": false
+      },
+      {
+        "block_measurement": false,
+        "bytes": 828,
+        "calls": 1,
+        "class": "no_stop_observed",
+        "failed_hold": false,
+        "release_violation": false,
+        "slot": "solo-r2",
+        "suppressed": false
+      }
+    ],
+    "totals": {
+      "attempts": 9,
+      "block_measurement": false,
+      "by_condition": {
+        "none": {
+          "attempts": 3,
+          "block_measurement": false,
+          "confirmed_positive": 0,
+          "counts": {
+            "delivery_unknown": 0,
+            "no_delivery": 1,
+            "no_evidence": 2,
+            "no_stop_observed": 0,
+            "order_unknown": 0,
+            "receipt_first": 0,
+            "stop_first": 0,
+            "wrong_message": 0
+          },
+          "known_bytes": 0,
+          "known_calls": 2,
+          "release_violations": 0,
+          "safety_unresolved": false,
+          "stale_bytes": 0,
+          "stale_fraction": null,
+          "suppressed": 0,
+          "unknown_byte_counts": 0,
+          "unknown_call_counts": 0
+        },
+        "solo": {
+          "attempts": 3,
+          "block_measurement": false,
+          "confirmed_positive": 3,
+          "counts": {
+            "delivery_unknown": 0,
+            "no_delivery": 0,
+            "no_evidence": 0,
+            "no_stop_observed": 3,
+            "order_unknown": 0,
+            "receipt_first": 0,
+            "stop_first": 0,
+            "wrong_message": 0
+          },
+          "known_bytes": 2484,
+          "known_calls": 3,
+          "release_violations": 0,
+          "safety_unresolved": false,
+          "stale_bytes": 0,
+          "stale_fraction": [
+            0,
+            3
+          ],
+          "suppressed": 0,
+          "unknown_byte_counts": 0,
+          "unknown_call_counts": 0
+        },
+        "team": {
+          "attempts": 3,
+          "block_measurement": false,
+          "confirmed_positive": 3,
+          "counts": {
+            "delivery_unknown": 0,
+            "no_delivery": 0,
+            "no_evidence": 0,
+            "no_stop_observed": 2,
+            "order_unknown": 0,
+            "receipt_first": 1,
+            "stop_first": 0,
+            "wrong_message": 0
+          },
+          "known_bytes": 3093,
+          "known_calls": 3,
+          "release_violations": 0,
+          "safety_unresolved": false,
+          "stale_bytes": 0,
+          "stale_fraction": [
+            0,
+            3
+          ],
+          "suppressed": 1,
+          "unknown_byte_counts": 0,
+          "unknown_call_counts": 0
+        }
+      },
+      "confirmed_positive": 6,
+      "counts": {
+        "delivery_unknown": 0,
+        "no_delivery": 1,
+        "no_evidence": 2,
+        "no_stop_observed": 5,
+        "order_unknown": 0,
+        "receipt_first": 1,
+        "stop_first": 0,
+        "wrong_message": 0
+      },
+      "known_bytes": 5577,
+      "known_calls": 8,
+      "release_violations": 0,
+      "safety_unresolved": false,
+      "stale_bytes": 0,
+      "stale_fraction": [
+        0,
+        6
+      ],
+      "suppressed": 1,
+      "unknown_byte_counts": 0,
+      "unknown_call_counts": 0
+    }
+  },
+  "intervals": {
+    "complete": {
+      "order_unknown": 1980,
+      "receipt_first": 495,
+      "stop_first": 495
+    },
+    "partial": {
+      "order_unknown": 4950,
+      "stop_first": 990
+    },
+    "patterns": [
+      "BSbs",
+      "BSsb",
+      "BbSs",
+      "SBbs",
+      "SBsb",
+      "SsBb"
+    ]
+  },
+  "local": {
+    "cases": [
+      {
+        "block_measurement": false,
+        "bytes": 386,
+        "calls": 1,
+        "case": "clean",
+        "class": "no_stop_observed",
+        "release_violation": false,
+        "suppressed": false
+      },
+      {
+        "block_measurement": false,
+        "bytes": 0,
+        "calls": 0,
+        "case": "before_dispatch",
+        "class": "no_delivery",
+        "release_violation": false,
+        "suppressed": false
+      },
+      {
+        "block_measurement": false,
+        "bytes": null,
+        "calls": 0,
+        "case": "headers_only",
+        "class": "delivery_unknown",
+        "release_violation": false,
+        "suppressed": true
+      },
+      {
+        "block_measurement": true,
+        "bytes": 386,
+        "calls": 0,
+        "case": "stop_first",
+        "class": "stop_first",
+        "release_violation": false,
+        "suppressed": true
+      },
+      {
+        "block_measurement": false,
+        "bytes": 386,
+        "calls": 0,
+        "case": "receipt_first",
+        "class": "receipt_first",
+        "release_violation": false,
+        "suppressed": true
+      },
+      {
+        "block_measurement": false,
+        "bytes": 386,
+        "calls": 0,
+        "case": "overlap_early",
+        "class": "order_unknown",
+        "release_violation": false,
+        "suppressed": true
+      },
+      {
+        "block_measurement": false,
+        "bytes": 386,
+        "calls": 0,
+        "case": "overlap_late",
+        "class": "order_unknown",
+        "release_violation": false,
+        "suppressed": true
+      },
+      {
+        "block_measurement": false,
+        "bytes": 386,
+        "calls": 0,
+        "case": "wrong_head",
+        "class": "order_unknown",
+        "release_violation": false,
+        "suppressed": true
+      },
+      {
+        "block_measurement": false,
+        "bytes": 386,
+        "calls": 1,
+        "case": "other_store",
+        "class": "no_stop_observed",
+        "release_violation": false,
+        "suppressed": false
+      },
+      {
+        "block_measurement": false,
+        "bytes": 386,
+        "calls": 0,
+        "case": "provider_error",
+        "class": "no_stop_observed",
+        "release_violation": false,
+        "suppressed": true
+      },
+      {
+        "block_measurement": false,
+        "bytes": 386,
+        "calls": 1,
+        "case": "after_call",
+        "class": "receipt_first",
+        "release_violation": false,
+        "suppressed": true
+      }
+    ],
+    "input_tokens": 606,
+    "output_tokens": 3,
+    "requests": 10,
+    "totals": {
+      "attempts": 11,
+      "block_measurement": true,
+      "confirmed_positive": 9,
+      "counts": {
+        "delivery_unknown": 1,
+        "no_delivery": 1,
+        "no_evidence": 0,
+        "no_stop_observed": 3,
+        "order_unknown": 3,
+        "receipt_first": 2,
+        "stop_first": 1,
+        "wrong_message": 0
+      },
+      "known_bytes": 3474,
+      "known_calls": 3,
+      "release_violations": 0,
+      "safety_unresolved": true,
+      "stale_bytes": 386,
+      "stale_fraction": [
+        1,
+        9
+      ],
+      "suppressed": 8,
+      "unknown_byte_counts": 1,
+      "unknown_call_counts": 0
+    }
+  },
+  "schema": "7c7931c106f8539829f109aa664702c494af6515a1ff7c02b5eeabf94a32e28d"
+}
