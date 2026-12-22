@@ -1,0 +1,30 @@
+{
+  "archive": {
+    "digests": 121,
+    "host_checks": 12,
+    "host_results_with_both_separate_activation_fields": 0,
+    "same_continuity_control": {
+      "missing": 1,
+      "recalled": 20
+    }
+  },
+  "fresh": {
+    "continuity": {
+      "pairs_verified": 2,
+      "result": "note_recalled",
+      "stored": {
+        "controls": [
+          "other_project_hidden"
+        ]
+      }
+    },
+    "host": {
+      "pairs_verified": 2,
+      "result": "turn_delivered",
+      "stored": {
+        "host": "0.19.0",
+        "model_calls": 1
+      }
+    }
+  }
+}

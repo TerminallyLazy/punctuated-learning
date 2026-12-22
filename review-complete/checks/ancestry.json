@@ -1,0 +1,40 @@
+{
+  "cli_calls": 29,
+  "history": [
+    "B",
+    "E",
+    "C"
+  ],
+  "stores": {
+    "descendant_control": {
+      "E_in_history": true,
+      "checkout": "C",
+      "comparison": "reversed",
+      "independent_approval_control": "ready",
+      "investigate": "reversed",
+      "matched_both_ids": true,
+      "procedure_stops": false,
+      "tree_matches_B": true
+    },
+    "solo": {
+      "E_in_history": false,
+      "checkout": "B",
+      "comparison": "reversed",
+      "independent_approval_control": "ready",
+      "investigate": "both observed revisions must be in this checkout history",
+      "matched_both_ids": true,
+      "procedure_stops": true,
+      "tree_matches_B": true
+    },
+    "team": {
+      "E_in_history": false,
+      "checkout": "B",
+      "comparison": "reversed",
+      "independent_approval_control": "ready",
+      "investigate": "both observed revisions must be in this checkout history",
+      "matched_both_ids": true,
+      "procedure_stops": true,
+      "tree_matches_B": true
+    }
+  }
+}

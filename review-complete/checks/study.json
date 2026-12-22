@@ -1,0 +1,80 @@
+{
+  "accounting": {
+    "candidate": {
+      "assertions": 12,
+      "hypothetical_host_turns": {
+        "one_turn_per_host": 8,
+        "separate_reply_and_activation_turns": 16
+      }
+    },
+    "teach": {
+      "assertions": 24,
+      "hypothetical_host_turns": {
+        "one_turn_per_host": 16,
+        "separate_reply_and_activation_turns": 32
+      }
+    }
+  },
+  "enrollment": {
+    "candidates": [
+      {
+        "arrived": 2,
+        "created": 1,
+        "proposal": "P17"
+      },
+      {
+        "arrived": 1,
+        "created": 2,
+        "proposal": "P18"
+      }
+    ],
+    "fictional_selections": [
+      {
+        "first": "P17",
+        "order": "created",
+        "r07": "accept"
+      },
+      {
+        "first": "P18",
+        "order": "arrived",
+        "r07": "accept"
+      }
+    ],
+    "same_prior_exclusions": [
+      {
+        "proposal": "P16",
+        "reason": "known_replay"
+      }
+    ],
+    "teaching_closure": "de6dd9c10d3303577edef82aeaefc0b788b5badcd4294bbb7e6e617987ab4b37"
+  },
+  "selector": {
+    "both": {
+      "current_explanation_shown": true,
+      "quotes_by_selection": {
+        "A": 2,
+        "B": 2,
+        "C": 0,
+        "D": 0
+      }
+    },
+    "current": {
+      "current_explanation_shown": true,
+      "quotes_by_selection": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 0
+      }
+    },
+    "past": {
+      "current_explanation_shown": false,
+      "quotes_by_selection": {
+        "A": 1,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      }
+    }
+  }
+}

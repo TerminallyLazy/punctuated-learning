@@ -66,6 +66,7 @@ def main():
     node = shutil.which("node")
     if node and int(subprocess.check_output([node, "-p", "process.versions.node.split('.')[0]"])) >= 20:
         run("review-r14/verify_packet.py")
+        run("review-complete/verify_packet.py", "--node")
     else:
         verify_files(".", "review-r14/packet.sha256")
         run("review-r06/verify_packet.py")
@@ -76,6 +77,7 @@ def main():
         run("review-r12/checks/verify.py")
         run("review-r13/checks/verify.py")
         run("review-r14/checks/verify.py")
+        run("review-complete/verify_packet.py")
         print("R14 digests and Python checks passed. The R07, R09, R10 and R11 cross-checks require Node 20 or newer.")
     print("Offline checks passed. These checks reuse saved observations and run no model.")
 

@@ -1,0 +1,18 @@
+{
+  "duplicate": {
+    "input_fields": [
+      "other",
+      "reader"
+    ],
+    "pilot_value": "reader",
+    "strict_reference": "rejected",
+    "valid_control": "accepted"
+  },
+  "unknown": {
+    "basis": "unknown",
+    "capture_draft": "null member",
+    "same_filing_bytes": false,
+    "same_ledger_id": true,
+    "status": "pending_review"
+  }
+}

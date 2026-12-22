@@ -1,0 +1,12 @@
+{
+  "binary": "8da6a24b373d1e4148dc7574ecb72490942f4abcf4497ad799f8ad2faf4ba4f4",
+  "case": "host",
+  "host": "0.19.0",
+  "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "model_calls": 1,
+  "observed": "turn_delivered",
+  "observed_at": "2026-12-22T10:58:57.724683+00:00",
+  "ok": true,
+  "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+  "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+}

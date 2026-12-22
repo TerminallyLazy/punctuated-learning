@@ -1,0 +1,25 @@
+{
+  "basis": "unknown",
+  "by": "fixture",
+  "check": "trm.continuity",
+  "guidance": "Check the project and profile first when a later workflow misses a note. A matching session ID was unnecessary here.",
+  "host_revision": null,
+  "lesson": "continuity",
+  "observed": "Preflight returned the note and withheld the unrelated project.",
+  "observed_at": "2026-12-22T10:58:57.212215+00:00",
+  "outcome": "worked",
+  "previous": null,
+  "receipt": "e754bd33ce56575f7f87a02c49bcd54d8bfead8af4a67241b232f821baa789a8",
+  "retain_days": 90,
+  "review_days": 30,
+  "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+  "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/60",
+  "tried": "Saved a project note under one workflow and started another with the same agent profile. The writer supplied --project.",
+  "watch": [
+    "crates/tree-ring-memory-cli/src/activation/preflight.rs",
+    "crates/tree-ring-memory-sqlite/src/lib.rs",
+    "crates/tree-ring-memory-sqlite/src/session_recall.rs",
+    "crates/tree-ring-memory-cli/src/actions/remember.rs"
+  ],
+  "why": null
+}

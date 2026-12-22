@@ -80,7 +80,7 @@ The [policy engine](punctuated/pilot.py) controls transitions. The [learner](pun
 
 - **Coding agents** can ask a [read-only MCP server](docs/coding-agents.md) for a recommendation and the history behind it. An operator can [import repeatable JUnit outcomes](examples/coding/junit.py) from an existing test runner.
 - **Other workflows** can use [JSON or Python](docs/bring-your-own-task.md). Start with a small action menu, observable signals and a verifier independent of the actor. A [complete example](examples/without_git.py) uses neither version control nor an LLM.
-- **Researchers** can [rerun the measurements and model turns](docs/reproduce.md), inspect [the original studies](RESEARCH.md), or read the [Tree Ring design](docs/designs/2026-12-21-tree-ring-repository-lessons-design.md). The general Python pilot is separate from the archived Rust companion and its open design review.
+- **Researchers** can [rerun the measurements and model turns](docs/reproduce.md), inspect [the original studies](RESEARCH.md), or read the [Tree Ring design](docs/designs/2026-12-21-tree-ring-repository-lessons-design.md). The [complete design review](review-complete/consolidated_review_report.md) explains why the Tree Ring study comparing team and solo learning is on hold. The general Python pilot runs independently of the archived Rust companion.
 
 ### Work from source
 

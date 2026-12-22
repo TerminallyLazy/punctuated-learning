@@ -6,7 +6,13 @@ In one [controlled test](lessons/team_round.md), a writer stored a note under `W
 
 The useful memory includes the failed attempt, the competing explanations, the test that distinguished them and the exact code it ran against. **Tree Ring Memory is the first workload.** The team uses its memory system to investigate changes to the memory system itself.
 
-[Approved design](docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) · [Pilot results](lessons/evidence.md) · [Review decisions](review-fresh/consolidated_review_report.md) · [Reproduction guide](lessons/REPRODUCE.md)
+[Approved design](docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) · [Pilot results](lessons/evidence.md) · [Complete design review](review-complete/consolidated_review_report.md) · [Earlier decisions](review-fresh/consolidated_review_report.md) · [Reproduction guide](lessons/REPRODUCE.md)
+
+## Can the team run the transfer study?
+
+**The study is on hold.** On the original base commit, the required investigation cannot see the later teaching edit in its history. The filing order also overlaps the two stores’ charges. A separate local recovery problem can leave an expired or withdrawn lesson paused indefinitely.
+
+The [review of all 621 lines](review-complete/README.md) groups 53 findings into 21 open actions. [Inspect the five cases](review-complete/checks/README.md), [trace each finding](review-complete/traceability.csv) or extract the [offline review packet](archives/tree-ring-complete-review.zip) and open `review-complete/index.html`. The [previous R14 approval](review-r14/goldfish_review_report.md) stands. The new recommendations have not changed the design or runtime.
 
 ## Try the failure offline
 

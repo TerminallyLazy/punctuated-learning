@@ -1,0 +1,41 @@
+{
+  "finder_fixture": {
+    "omitting_unprepared": "expected each test and repeat in order",
+    "only_prepared_slots": 4,
+    "refusal": {
+      "link": "pass",
+      "startup": "fail"
+    },
+    "six_slots": {
+      "base_failures": [],
+      "failures": [
+        "link"
+      ],
+      "link_accepted": true,
+      "link_hold": true,
+      "status": "unresolved"
+    }
+  },
+  "simulated_host": {
+    "malformed": {
+      "host_turn": "turn_delivered",
+      "intervention_host": "turn_and_global_receipt",
+      "layer_active": true
+    },
+    "missing": {
+      "host_turn": "assertion stopped",
+      "intervention_host": "assertion stopped",
+      "layer_active": true
+    },
+    "unrelated": {
+      "host_turn": "turn_delivered",
+      "intervention_host": "turn_and_global_receipt",
+      "layer_active": true
+    },
+    "unrelated_inactive_layer": {
+      "host_turn": "assertion stopped",
+      "intervention_host": "assertion stopped",
+      "layer_active": false
+    }
+  }
+}

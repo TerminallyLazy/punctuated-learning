@@ -1,0 +1,155 @@
+{
+  "cases": [
+    {
+      "both_E_before_B": false,
+      "filing_intervals_ms": {
+        "solo": [
+          11,
+          21
+        ],
+        "team": [
+          0,
+          10
+        ]
+      },
+      "first_failed_rule": null,
+      "order": [
+        "team-E",
+        "team-B",
+        "solo-E",
+        "solo-B"
+      ],
+      "overlap_ms": 0,
+      "v1": "accept"
+    },
+    {
+      "both_E_before_B": true,
+      "filing_intervals_ms": {
+        "solo": [
+          6,
+          21
+        ],
+        "team": [
+          0,
+          15
+        ]
+      },
+      "first_failed_rule": "serial charge order (read.py:197)",
+      "order": [
+        "team-E",
+        "solo-E",
+        "team-B",
+        "solo-B"
+      ],
+      "overlap_ms": 9,
+      "v1": "reject"
+    },
+    {
+      "both_E_before_B": true,
+      "filing_intervals_ms": {
+        "solo": [
+          6,
+          15
+        ],
+        "team": [
+          0,
+          21
+        ]
+      },
+      "first_failed_rule": "serial charge order (read.py:197)",
+      "order": [
+        "team-E",
+        "solo-E",
+        "solo-B",
+        "team-B"
+      ],
+      "overlap_ms": 9,
+      "v1": "reject"
+    },
+    {
+      "both_E_before_B": true,
+      "filing_intervals_ms": {
+        "solo": [
+          0,
+          21
+        ],
+        "team": [
+          6,
+          15
+        ]
+      },
+      "first_failed_rule": "serial charge order (read.py:197)",
+      "order": [
+        "solo-E",
+        "team-E",
+        "team-B",
+        "solo-B"
+      ],
+      "overlap_ms": 9,
+      "v1": "reject"
+    },
+    {
+      "both_E_before_B": true,
+      "filing_intervals_ms": {
+        "solo": [
+          0,
+          15
+        ],
+        "team": [
+          6,
+          21
+        ]
+      },
+      "first_failed_rule": "serial charge order (read.py:197)",
+      "order": [
+        "solo-E",
+        "team-E",
+        "solo-B",
+        "team-B"
+      ],
+      "overlap_ms": 9,
+      "v1": "reject"
+    },
+    {
+      "both_E_before_B": false,
+      "filing_intervals_ms": {
+        "solo": [
+          0,
+          10
+        ],
+        "team": [
+          11,
+          21
+        ]
+      },
+      "first_failed_rule": "serial charge order (read.py:197)",
+      "order": [
+        "solo-E",
+        "solo-B",
+        "team-E",
+        "team-B"
+      ],
+      "overlap_ms": 0,
+      "v1": "reject"
+    }
+  ],
+  "synthetic_event_slots_ms": [
+    [
+      0,
+      4
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      17,
+      21
+    ]
+  ],
+  "type": "fictional Writer records"
+}

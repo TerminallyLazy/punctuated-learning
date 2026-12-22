@@ -1,0 +1,44 @@
+{
+  "cli_calls": 58,
+  "in_order_control": {
+    "adjacent_comparison": "reversed",
+    "approved_without_contrast": false,
+    "current_is_latest_measurement": true,
+    "current_result": "worked",
+    "earlier_measurement": "failed",
+    "explicit_contrast": "approved",
+    "filed_first": "failed",
+    "first_still_ready_after_refusal": true,
+    "later_measurement": "worked",
+    "stale_predecessor": "refused",
+    "updated_predecessor": "pending_review"
+  },
+  "reverse_order": [
+    {
+      "adjacent_comparison": "reversed",
+      "approved_without_contrast": true,
+      "current_is_latest_measurement": false,
+      "current_result": "failed",
+      "earlier_measurement": "failed",
+      "explicit_contrast": "refused",
+      "filed_first": "worked",
+      "first_still_ready_after_refusal": true,
+      "later_measurement": "worked",
+      "stale_predecessor": "refused",
+      "updated_predecessor": "pending_review"
+    },
+    {
+      "adjacent_comparison": "reversed",
+      "approved_without_contrast": true,
+      "current_is_latest_measurement": false,
+      "current_result": "worked",
+      "earlier_measurement": "worked",
+      "explicit_contrast": "refused",
+      "filed_first": "failed",
+      "first_still_ready_after_refusal": true,
+      "later_measurement": "failed",
+      "stale_predecessor": "refused",
+      "updated_predecessor": "pending_review"
+    }
+  ]
+}

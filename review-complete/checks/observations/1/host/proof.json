@@ -1,0 +1,15 @@
+{
+  "check": "trm.host",
+  "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "inputs": {
+    "extensions/tree_ring.py": "100644 44893d06554539def0b5f8b05f11bf4ca4cc151d",
+    "plugin.json": "100644 97fcfd84504c027ba7db2d607157b27e48f66d2e"
+  },
+  "lesson": "host",
+  "measurement": "turn_delivered",
+  "observed_at": "2026-12-22T10:58:56.872038+00:00",
+  "outcome": "worked",
+  "probe": "2daa9e7d56ee2f8baab4f68aa74f6f4f194ed4cf89b3d916f2eefaa06db5d5af",
+  "report": "94a9fc0814c5fedc467df2c2d65f6cbbcf01748a98b3afa555882febac270c67",
+  "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025"
+}

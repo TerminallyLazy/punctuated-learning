@@ -1,0 +1,78 @@
+{
+  "cli_calls": 62,
+  "expiry": {
+    "command": "suspended",
+    "first_following_read": {
+      "same_id": true,
+      "status": "expired",
+      "used_bytes": 0
+    },
+    "pre_stop_successor": "take a fresh measurement after suspension or withdrawal",
+    "retry": "suspension requires the current, retained attempt"
+  },
+  "host_absent": {
+    "host_restored_after_confirmed_stop": "suspended",
+    "host_restored_after_error": "ready",
+    "with_absent_host_option": "checkout path unavailable",
+    "without_host_after_stop": {
+      "same_id": true,
+      "status": "suspended",
+      "used_bytes": 0
+    },
+    "without_host_before_stop": {
+      "same_id": true,
+      "status": "missing_host",
+      "used_bytes": 0
+    }
+  },
+  "markers": [
+    {
+      "after_explicit_approval": "ready",
+      "after_retry": {
+        "same_id": true,
+        "status": "expired",
+        "used_bytes": 0
+      },
+      "case": "expired",
+      "initial": {
+        "same_id": true,
+        "status": "expired",
+        "used_bytes": 0
+      },
+      "refusal": "suspension requires the current, retained attempt",
+      "synthetic_successor": "pending_review"
+    },
+    {
+      "after_explicit_approval": "ready",
+      "after_retry": {
+        "same_id": true,
+        "status": "expired",
+        "used_bytes": 0
+      },
+      "case": "pruned",
+      "initial": {
+        "same_id": true,
+        "status": "expired",
+        "used_bytes": 0
+      },
+      "refusal": "suspension requires the current, retained attempt",
+      "synthetic_successor": "pending_review"
+    },
+    {
+      "after_explicit_approval": "ready",
+      "after_retry": {
+        "same_id": true,
+        "status": "withdrawn",
+        "used_bytes": 0
+      },
+      "case": "withdrawn",
+      "initial": {
+        "same_id": true,
+        "status": "withdrawn",
+        "used_bytes": 0
+      },
+      "refusal": "suspension requires the current, retained attempt",
+      "synthetic_successor": "pending_review"
+    }
+  ]
+}

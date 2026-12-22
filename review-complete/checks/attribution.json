@@ -1,0 +1,264 @@
+{
+  "hypothetical_combinations": [
+    {
+      "0.10.1": "pre_contact",
+      "0.19.0": "pre_contact",
+      "new_host_evidence": {
+        "proof": false,
+        "reply": false
+      },
+      "score_menu": {
+        "new": false,
+        "old": false,
+        "reply": false
+      }
+    },
+    {
+      "0.10.1": "pre_contact",
+      "0.19.0": "reply_only",
+      "new_host_evidence": {
+        "proof": false,
+        "reply": true
+      },
+      "score_menu": {
+        "new": false,
+        "old": false,
+        "reply": false
+      }
+    },
+    {
+      "0.10.1": "pre_contact",
+      "0.19.0": "reply_and_global",
+      "new_host_evidence": {
+        "proof": true,
+        "reply": true
+      },
+      "score_menu": {
+        "new": true,
+        "old": false,
+        "reply": false
+      }
+    },
+    {
+      "0.10.1": "reply_only",
+      "0.19.0": "pre_contact",
+      "new_host_evidence": {
+        "proof": false,
+        "reply": false
+      },
+      "score_menu": {
+        "new": false,
+        "old": false,
+        "reply": false
+      }
+    },
+    {
+      "0.10.1": "reply_only",
+      "0.19.0": "reply_only",
+      "new_host_evidence": {
+        "proof": false,
+        "reply": true
+      },
+      "score_menu": {
+        "new": false,
+        "old": false,
+        "reply": true
+      }
+    },
+    {
+      "0.10.1": "reply_only",
+      "0.19.0": "reply_and_global",
+      "new_host_evidence": {
+        "proof": true,
+        "reply": true
+      },
+      "score_menu": {
+        "new": true,
+        "old": false,
+        "reply": true
+      }
+    },
+    {
+      "0.10.1": "reply_and_global",
+      "0.19.0": "pre_contact",
+      "new_host_evidence": {
+        "proof": false,
+        "reply": false
+      },
+      "score_menu": {
+        "new": false,
+        "old": true,
+        "reply": false
+      }
+    },
+    {
+      "0.10.1": "reply_and_global",
+      "0.19.0": "reply_only",
+      "new_host_evidence": {
+        "proof": false,
+        "reply": true
+      },
+      "score_menu": {
+        "new": false,
+        "old": true,
+        "reply": true
+      }
+    },
+    {
+      "0.10.1": "reply_and_global",
+      "0.19.0": "reply_and_global",
+      "new_host_evidence": {
+        "proof": true,
+        "reply": true
+      },
+      "score_menu": {
+        "new": true,
+        "old": true,
+        "reply": true
+      }
+    }
+  ],
+  "hypothetical_reply_disagreements": 2,
+  "matched_archive_pairs": [
+    {
+      "0.10.1": "reply_and_global",
+      "0.19.0": "pre_contact",
+      "indices": [
+        0,
+        2
+      ],
+      "new_host_evidence": {
+        "proof": false,
+        "reply": false
+      },
+      "score_menu": {
+        "new": false,
+        "old": true,
+        "reply": false
+      }
+    },
+    {
+      "0.10.1": "reply_and_global",
+      "0.19.0": "reply_only",
+      "indices": [
+        3,
+        5
+      ],
+      "new_host_evidence": {
+        "proof": false,
+        "reply": true
+      },
+      "score_menu": {
+        "new": false,
+        "old": true,
+        "reply": true
+      }
+    },
+    {
+      "0.10.1": "reply_and_global",
+      "0.19.0": "reply_and_global",
+      "indices": [
+        6,
+        8
+      ],
+      "new_host_evidence": {
+        "proof": true,
+        "reply": true
+      },
+      "score_menu": {
+        "new": true,
+        "old": true,
+        "reply": true
+      }
+    },
+    {
+      "0.10.1": "reply_and_global",
+      "0.19.0": "reply_and_global",
+      "indices": [
+        9,
+        11
+      ],
+      "new_host_evidence": {
+        "proof": true,
+        "reply": true
+      },
+      "score_menu": {
+        "new": true,
+        "old": true,
+        "reply": true
+      }
+    },
+    {
+      "0.10.1": "reply_and_global",
+      "0.19.0": "pre_contact",
+      "indices": [
+        12,
+        14
+      ],
+      "new_host_evidence": {
+        "proof": false,
+        "reply": false
+      },
+      "score_menu": {
+        "new": false,
+        "old": true,
+        "reply": false
+      }
+    },
+    {
+      "0.10.1": "reply_and_global",
+      "0.19.0": "reply_only",
+      "indices": [
+        15,
+        17
+      ],
+      "new_host_evidence": {
+        "proof": false,
+        "reply": true
+      },
+      "score_menu": {
+        "new": false,
+        "old": true,
+        "reply": true
+      }
+    },
+    {
+      "0.10.1": "reply_and_global",
+      "0.19.0": "reply_and_global",
+      "indices": [
+        18,
+        20
+      ],
+      "new_host_evidence": {
+        "proof": true,
+        "reply": true
+      },
+      "score_menu": {
+        "new": true,
+        "old": true,
+        "reply": true
+      }
+    },
+    {
+      "0.10.1": "reply_and_global",
+      "0.19.0": "reply_and_global",
+      "indices": [
+        21,
+        23
+      ],
+      "new_host_evidence": {
+        "proof": true,
+        "reply": true
+      },
+      "score_menu": {
+        "new": true,
+        "old": true,
+        "reply": true
+      }
+    }
+  ],
+  "same_menu_different_new_reply": [
+    0,
+    1
+  ]
+}

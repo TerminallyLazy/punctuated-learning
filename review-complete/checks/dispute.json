@@ -1,0 +1,49 @@
+{
+  "cases": {
+    "disputed": {
+      "after": {
+        "contrast": null,
+        "current": "C",
+        "status": "ready"
+      },
+      "before": {
+        "contrast": "A",
+        "current": "B",
+        "status": "ready"
+      },
+      "disputed_source_reappeared": true,
+      "historical_source_predates_stop": true,
+      "later": {
+        "contrast": "A",
+        "current": "D",
+        "status": "ready"
+      },
+      "operator_disputed": "A",
+      "stop_bytes": 0,
+      "suspended": "B"
+    },
+    "other_source": {
+      "after": {
+        "contrast": null,
+        "current": "C",
+        "status": "ready"
+      },
+      "before": {
+        "contrast": "A",
+        "current": "B",
+        "status": "ready"
+      },
+      "disputed_source_reappeared": false,
+      "historical_source_predates_stop": true,
+      "later": {
+        "contrast": "F",
+        "current": "D",
+        "status": "ready"
+      },
+      "operator_disputed": "A",
+      "stop_bytes": 0,
+      "suspended": "B"
+    }
+  },
+  "cli_calls": 56
+}

@@ -1,0 +1,23 @@
+{
+  "basis": "unknown",
+  "by": "fixture",
+  "check": "trm.host",
+  "guidance": "When a turn fails before reaching the provider, compare the host revision with the plugin’s configuration checks. Verify a receipt as well as a completed turn.",
+  "host_revision": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "lesson": "host",
+  "observed": "The provider received one call, the turn completed and global Tree Ring recall produced a receipt.",
+  "observed_at": "2026-12-22T10:58:56.872038+00:00",
+  "outcome": "worked",
+  "previous": null,
+  "receipt": "ce4945dd6c5393a7b478e8fa990fd1ffda298b9d6f6a198a1211073b36a12c06",
+  "retain_days": 90,
+  "review_days": 30,
+  "revision": "3ad0746213952b8d98fb5f0e093b47f9cb843025",
+  "source": "https://github.com/TerminallyLazy/Tree-Ring-Memory/pull/77",
+  "tried": "Loaded the Tree Ring plugin into a fresh a0lite process and requested a turn through a scripted provider.",
+  "watch": [
+    "extensions/tree_ring.py",
+    "plugin.json"
+  ],
+  "why": null
+}
