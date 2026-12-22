@@ -1,0 +1,2431 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "git": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "utc": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{3}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9][.][0-9]{6}Z$"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}(?:/[A-Za-z0-9][A-Za-z0-9._-]{0,95}){0,7}$"
+    },
+    "subject": {
+      "type": "object",
+      "properties": {
+        "commit": {
+          "$ref": "#/$defs/git"
+        },
+        "tree": {
+          "$ref": "#/$defs/git"
+        }
+      },
+      "required": [
+        "commit",
+        "tree"
+      ],
+      "additionalProperties": false
+    },
+    "charge": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "start": {
+          "$ref": "#/$defs/utc"
+        },
+        "finish": {
+          "$ref": "#/$defs/utc"
+        },
+        "permit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "complete",
+            "failed",
+            "suppressed",
+            "withheld",
+            "incomplete"
+          ]
+        },
+        "input_tokens": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calls": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tests": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "elapsed_ms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operator_ms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "finish",
+        "permit",
+        "state",
+        "input_tokens",
+        "output_tokens",
+        "calls",
+        "tests",
+        "elapsed_ms",
+        "operator_ms"
+      ],
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "tests": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "operator_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "tokens",
+        "tests",
+        "elapsed_ms",
+        "operator_ms"
+      ],
+      "additionalProperties": false
+    },
+    "prediction_pool": {
+      "type": "object",
+      "properties": {
+        "tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "tests": {
+          "const": 0
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "operator_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "tokens",
+        "tests",
+        "elapsed_ms",
+        "operator_ms"
+      ],
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/path"
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "closed": {
+          "$ref": "#/$defs/utc"
+        }
+      },
+      "required": [
+        "file",
+        "digest",
+        "closed"
+      ],
+      "additionalProperties": false
+    },
+    "seal": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kind": {
+          "const": "seal"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "step": {
+          "enum": [
+            "plan",
+            "teach",
+            "lessons",
+            "case",
+            "decisions",
+            "measured",
+            "score"
+          ]
+        },
+        "previous": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/binding"
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "closed": {
+          "$ref": "#/$defs/utc"
+        }
+      },
+      "required": [
+        "v",
+        "kind",
+        "run",
+        "step",
+        "previous",
+        "members",
+        "closed"
+      ],
+      "additionalProperties": false
+    },
+    "anchor": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kind": {
+          "const": "anchor"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "step": {
+          "enum": [
+            "plan",
+            "teach",
+            "lessons",
+            "case",
+            "decisions",
+            "measured",
+            "score"
+          ]
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "closed": {
+          "$ref": "#/$defs/utc"
+        }
+      },
+      "required": [
+        "v",
+        "kind",
+        "run",
+        "step",
+        "digest",
+        "closed"
+      ],
+      "additionalProperties": false
+    },
+    "permit": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kind": {
+          "const": "permit"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "attempt": {
+          "$ref": "#/$defs/id"
+        },
+        "parent": {
+          "$ref": "#/$defs/sha256"
+        },
+        "issued": {
+          "$ref": "#/$defs/utc"
+        },
+        "controller": {
+          "$ref": "#/$defs/sha256"
+        },
+        "control": {
+          "$ref": "#/$defs/sha256"
+        },
+        "ceilings": {
+          "type": "object",
+          "properties": {
+            "input_tokens": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/count"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "output_tokens": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/count"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "calls": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/count"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tests": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/count"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "elapsed_ms": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/count"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "operator_ms": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/count"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "input_tokens",
+            "output_tokens",
+            "calls",
+            "tests",
+            "elapsed_ms",
+            "operator_ms"
+          ],
+          "additionalProperties": false
+        },
+        "guards": {
+          "type": "object",
+          "properties": {
+            "input_tokens": {
+              "anyOf": [
+                {
+                  "const": "formatted_input_check"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "output_tokens": {
+              "anyOf": [
+                {
+                  "const": "decoder_limit"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "calls": {
+              "anyOf": [
+                {
+                  "const": "entry_gate"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tests": {
+              "anyOf": [
+                {
+                  "const": "execution_quota"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "elapsed_ms": {
+              "anyOf": [
+                {
+                  "const": "watchdog"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "operator_ms": {
+              "anyOf": [
+                {
+                  "const": "attended_limit"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "input_tokens",
+            "output_tokens",
+            "calls",
+            "tests",
+            "elapsed_ms",
+            "operator_ms"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "v",
+        "kind",
+        "run",
+        "attempt",
+        "parent",
+        "issued",
+        "controller",
+        "control",
+        "ceilings",
+        "guards"
+      ],
+      "additionalProperties": false
+    },
+    "retention": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "$ref": "#/$defs/id"
+        },
+        "location": {
+          "$ref": "#/$defs/path"
+        },
+        "readers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "delete_at": {
+          "$ref": "#/$defs/utc"
+        },
+        "method": {
+          "enum": [
+            "unlink",
+            "destroy_volume"
+          ]
+        }
+      },
+      "required": [
+        "owner",
+        "location",
+        "readers",
+        "delete_at",
+        "method"
+      ],
+      "additionalProperties": false
+    },
+    "hosts": {
+      "type": "object",
+      "properties": {
+        "reader": {
+          "$ref": "#/$defs/git"
+        },
+        "old": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/git"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "new": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/git"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "reader",
+        "old",
+        "new"
+      ],
+      "additionalProperties": false
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kind": {
+          "const": "plan"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "base": {
+          "$ref": "#/$defs/subject"
+        },
+        "edit": {
+          "$ref": "#/$defs/subject"
+        },
+        "restoration": {
+          "$ref": "#/$defs/subject"
+        },
+        "parent": {
+          "$ref": "#/$defs/git"
+        },
+        "family": {
+          "enum": [
+            "writer",
+            "finder",
+            "plugin"
+          ]
+        },
+        "key": {
+          "$ref": "#/$defs/id"
+        },
+        "check": {
+          "$ref": "#/$defs/id"
+        },
+        "probe": {
+          "$ref": "#/$defs/sha256"
+        },
+        "dependencies": {
+          "$ref": "#/$defs/sha256"
+        },
+        "hosts": {
+          "$ref": "#/$defs/hosts"
+        },
+        "model": {
+          "$ref": "#/$defs/sha256"
+        },
+        "controller": {
+          "$ref": "#/$defs/sha256"
+        },
+        "enforcement": {
+          "$ref": "#/$defs/sha256"
+        },
+        "menu": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "scripts": {
+          "type": "object",
+          "properties": {
+            "decide": {
+              "$ref": "#/$defs/sha256"
+            },
+            "measure": {
+              "$ref": "#/$defs/sha256"
+            },
+            "score": {
+              "$ref": "#/$defs/sha256"
+            },
+            "provenance": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "decide",
+            "measure",
+            "score",
+            "provenance"
+          ],
+          "additionalProperties": false
+        },
+        "problem": {
+          "$ref": "#/$defs/sha256"
+        },
+        "prompt_templates": {
+          "$ref": "#/$defs/sha256"
+        },
+        "interleaving": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "team",
+              "solo",
+              "none"
+            ]
+          },
+          "minItems": 9,
+          "maxItems": 9
+        },
+        "review": {
+          "const": "operator_b_only"
+        },
+        "cause": {
+          "const": "sole_distinguishing_match"
+        },
+        "evidence": {
+          "const": "current_observed_tried_then_historical_observed"
+        },
+        "attribution": {
+          "const": "role_revision_time_host_reference"
+        },
+        "missing_pair": {
+          "const": "withhold_both"
+        },
+        "context_tokens": {
+          "const": 2048
+        },
+        "reply_tokens": {
+          "const": 1
+        },
+        "packet_bytes": {
+          "const": 6000
+        },
+        "prepare": {
+          "$ref": "#/$defs/limits"
+        },
+        "prediction_pool": {
+          "$ref": "#/$defs/prediction_pool"
+        },
+        "use": {
+          "$ref": "#/$defs/limits"
+        },
+        "retention": {
+          "type": "object",
+          "properties": {
+            "reports": {
+              "$ref": "#/$defs/retention"
+            },
+            "drafts": {
+              "$ref": "#/$defs/retention"
+            },
+            "proofs": {
+              "$ref": "#/$defs/retention"
+            },
+            "filings": {
+              "$ref": "#/$defs/retention"
+            },
+            "lookup": {
+              "$ref": "#/$defs/retention"
+            },
+            "cases": {
+              "$ref": "#/$defs/retention"
+            },
+            "logs": {
+              "$ref": "#/$defs/retention"
+            },
+            "pins": {
+              "$ref": "#/$defs/retention"
+            },
+            "seals": {
+              "$ref": "#/$defs/retention"
+            },
+            "results": {
+              "$ref": "#/$defs/retention"
+            },
+            "exports": {
+              "$ref": "#/$defs/retention"
+            },
+            "copies": {
+              "$ref": "#/$defs/retention"
+            }
+          },
+          "required": [
+            "reports",
+            "drafts",
+            "proofs",
+            "filings",
+            "lookup",
+            "cases",
+            "logs",
+            "pins",
+            "seals",
+            "results",
+            "exports",
+            "copies"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "v",
+        "kind",
+        "run",
+        "base",
+        "edit",
+        "restoration",
+        "parent",
+        "family",
+        "key",
+        "check",
+        "probe",
+        "dependencies",
+        "hosts",
+        "model",
+        "controller",
+        "enforcement",
+        "menu",
+        "scripts",
+        "problem",
+        "prompt_templates",
+        "interleaving",
+        "review",
+        "cause",
+        "evidence",
+        "attribution",
+        "missing_pair",
+        "context_tokens",
+        "reply_tokens",
+        "packet_bytes",
+        "prepare",
+        "prediction_pool",
+        "use",
+        "retention"
+      ],
+      "additionalProperties": false
+    },
+    "forecast": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "enum": [
+            "base",
+            "edit",
+            "restored"
+          ]
+        },
+        "test": {
+          "$ref": "#/$defs/id"
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        }
+      },
+      "required": [
+        "stage",
+        "test",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "prediction": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kind": {
+          "const": "prediction"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "plan": {
+          "$ref": "#/$defs/sha256"
+        },
+        "arm": {
+          "enum": [
+            "team",
+            "solo"
+          ]
+        },
+        "pass_no": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "at": {
+          "$ref": "#/$defs/utc"
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 420,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "test": {
+          "$ref": "#/$defs/id"
+        },
+        "refutes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 420,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "forecasts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/forecast"
+          },
+          "minItems": 9,
+          "maxItems": 9
+        },
+        "cost": {
+          "$ref": "#/$defs/charge"
+        }
+      },
+      "required": [
+        "v",
+        "kind",
+        "run",
+        "plan",
+        "arm",
+        "pass_no",
+        "at",
+        "claim",
+        "test",
+        "refutes",
+        "forecasts",
+        "cost"
+      ],
+      "additionalProperties": false
+    },
+    "host_signal": {
+      "type": "object",
+      "properties": {
+        "contact": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reply": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layer": {
+          "enum": [
+            "global",
+            "other",
+            "unavailable"
+          ]
+        },
+        "receipt": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recognized_precontact": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "contact",
+        "reply",
+        "layer",
+        "receipt",
+        "recognized_precontact"
+      ],
+      "additionalProperties": false
+    },
+    "raw": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "family": {
+              "const": "writer"
+            },
+            "stored_label": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96,
+                  "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "visible": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "family",
+            "stored_label",
+            "visible"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "family": {
+              "const": "finder"
+            },
+            "fixture": {
+              "enum": [
+                "regular",
+                "link"
+              ]
+            },
+            "prepared": {
+              "type": "boolean"
+            },
+            "exit": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/count"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "active": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "diagnostic": {
+              "enum": [
+                "none",
+                "storage_unavailable",
+                "other"
+              ]
+            },
+            "unchanged": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "family",
+            "fixture",
+            "prepared",
+            "exit",
+            "active",
+            "diagnostic",
+            "unchanged"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "family": {
+              "const": "plugin"
+            },
+            "old": {
+              "$ref": "#/$defs/host_signal"
+            },
+            "new": {
+              "$ref": "#/$defs/host_signal"
+            }
+          },
+          "required": [
+            "family",
+            "old",
+            "new"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "trial": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "enum": [
+            "base",
+            "edit",
+            "restored",
+            "approval",
+            "candidate"
+          ]
+        },
+        "expected": {
+          "$ref": "#/$defs/subject"
+        },
+        "observed": {
+          "$ref": "#/$defs/subject"
+        },
+        "binary": {
+          "$ref": "#/$defs/sha256"
+        },
+        "hosts": {
+          "$ref": "#/$defs/hosts"
+        },
+        "probe": {
+          "$ref": "#/$defs/sha256"
+        },
+        "test": {
+          "$ref": "#/$defs/id"
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "raw": {
+          "$ref": "#/$defs/raw"
+        },
+        "verdict": {
+          "enum": [
+            "pass",
+            "fail",
+            "unresolved"
+          ]
+        },
+        "cost": {
+          "$ref": "#/$defs/charge"
+        }
+      },
+      "required": [
+        "stage",
+        "expected",
+        "observed",
+        "binary",
+        "hosts",
+        "probe",
+        "test",
+        "repeat",
+        "raw",
+        "verdict",
+        "cost"
+      ],
+      "additionalProperties": false
+    },
+    "originals": {
+      "type": "object",
+      "properties": {
+        "report": {
+          "$ref": "#/$defs/sha256"
+        },
+        "proof": {
+          "$ref": "#/$defs/sha256"
+        },
+        "draft": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "report",
+        "proof",
+        "draft"
+      ],
+      "additionalProperties": false
+    },
+    "controls": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kind": {
+          "const": "controls"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "plan": {
+          "$ref": "#/$defs/sha256"
+        },
+        "predictions": {
+          "$ref": "#/$defs/sha256"
+        },
+        "contrast": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/originals"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "key": {
+          "$ref": "#/$defs/id"
+        },
+        "menu": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "check": {
+          "$ref": "#/$defs/id"
+        },
+        "probe": {
+          "$ref": "#/$defs/sha256"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "setup": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/charge"
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "trials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trial"
+          },
+          "minItems": 0,
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "v",
+        "kind",
+        "run",
+        "plan",
+        "predictions",
+        "contrast",
+        "key",
+        "menu",
+        "check",
+        "probe",
+        "complete",
+        "reason",
+        "setup",
+        "trials"
+      ],
+      "additionalProperties": false
+    },
+    "member": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/path"
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "file",
+        "digest"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "enum": [
+            "current",
+            "historical_contrast_only"
+          ]
+        },
+        "trial": {
+          "$ref": "#/$defs/sha256"
+        },
+        "reference": {
+          "$ref": "#/$defs/path"
+        },
+        "stage": {
+          "enum": [
+            "approval",
+            "edit"
+          ]
+        },
+        "subject": {
+          "$ref": "#/$defs/subject"
+        },
+        "host": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/git"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed": {
+          "$ref": "#/$defs/utc"
+        },
+        "review_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "retain_days": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 365
+        },
+        "due": {
+          "$ref": "#/$defs/utc"
+        },
+        "expires": {
+          "$ref": "#/$defs/utc"
+        },
+        "inputs": {
+          "$ref": "#/$defs/sha256"
+        },
+        "report": {
+          "$ref": "#/$defs/member"
+        },
+        "proof": {
+          "$ref": "#/$defs/member"
+        },
+        "draft": {
+          "$ref": "#/$defs/member"
+        },
+        "filing": {
+          "$ref": "#/$defs/member"
+        },
+        "controls": {
+          "$ref": "#/$defs/member"
+        },
+        "stage_file": {
+          "$ref": "#/$defs/member"
+        }
+      },
+      "required": [
+        "role",
+        "trial",
+        "reference",
+        "stage",
+        "subject",
+        "host",
+        "observed",
+        "review_days",
+        "retain_days",
+        "due",
+        "expires",
+        "inputs",
+        "report",
+        "proof",
+        "draft",
+        "filing",
+        "controls",
+        "stage_file"
+      ],
+      "additionalProperties": false
+    },
+    "store": {
+      "type": "object",
+      "properties": {
+        "store": {
+          "$ref": "#/$defs/id"
+        },
+        "key": {
+          "$ref": "#/$defs/id"
+        },
+        "check": {
+          "$ref": "#/$defs/id"
+        },
+        "probe": {
+          "$ref": "#/$defs/sha256"
+        },
+        "current": {
+          "$ref": "#/$defs/source"
+        },
+        "contrast": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "required": [
+        "store",
+        "key",
+        "check",
+        "probe",
+        "current",
+        "contrast"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kind": {
+          "const": "sources"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "team": {
+          "$ref": "#/$defs/store"
+        },
+        "solo": {
+          "$ref": "#/$defs/store"
+        }
+      },
+      "required": [
+        "v",
+        "kind",
+        "run",
+        "team",
+        "solo"
+      ],
+      "additionalProperties": false
+    },
+    "lesson_source": {
+      "type": "object",
+      "properties": {
+        "trial": {
+          "$ref": "#/$defs/sha256"
+        },
+        "report": {
+          "$ref": "#/$defs/sha256"
+        },
+        "proof": {
+          "$ref": "#/$defs/sha256"
+        },
+        "draft": {
+          "$ref": "#/$defs/sha256"
+        },
+        "filing": {
+          "$ref": "#/$defs/sha256"
+        },
+        "due": {
+          "$ref": "#/$defs/utc"
+        },
+        "expires": {
+          "$ref": "#/$defs/utc"
+        },
+        "reference": {
+          "$ref": "#/$defs/path"
+        },
+        "subject": {
+          "$ref": "#/$defs/subject"
+        },
+        "host": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/git"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verdict": {
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "trial",
+        "report",
+        "proof",
+        "draft",
+        "filing",
+        "due",
+        "expires",
+        "reference",
+        "subject",
+        "host",
+        "verdict",
+        "derived_from"
+      ],
+      "additionalProperties": false
+    },
+    "pair": {
+      "type": "object",
+      "properties": {
+        "store": {
+          "$ref": "#/$defs/id"
+        },
+        "current": {
+          "$ref": "#/$defs/lesson_source"
+        },
+        "contrast": {
+          "$ref": "#/$defs/lesson_source"
+        },
+        "packet": {
+          "$ref": "#/$defs/sha256"
+        },
+        "facts": {
+          "$ref": "#/$defs/sha256"
+        },
+        "basis": {
+          "enum": [
+            "unknown",
+            "controlled_test"
+          ]
+        },
+        "cause_pass": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "filing_cost": {
+          "$ref": "#/$defs/charge"
+        }
+      },
+      "required": [
+        "store",
+        "current",
+        "contrast",
+        "packet",
+        "facts",
+        "basis",
+        "cause_pass",
+        "filing_cost"
+      ],
+      "additionalProperties": false
+    },
+    "lessons": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kind": {
+          "const": "lessons"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "plan": {
+          "$ref": "#/$defs/sha256"
+        },
+        "predictions": {
+          "$ref": "#/$defs/sha256"
+        },
+        "controls": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sources": {
+          "$ref": "#/$defs/sha256"
+        },
+        "key": {
+          "$ref": "#/$defs/id"
+        },
+        "check": {
+          "$ref": "#/$defs/id"
+        },
+        "probe": {
+          "$ref": "#/$defs/sha256"
+        },
+        "menu": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "team": {
+          "$ref": "#/$defs/pair"
+        },
+        "solo": {
+          "$ref": "#/$defs/pair"
+        },
+        "shared": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/charge"
+          },
+          "minItems": 1,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "v",
+        "kind",
+        "run",
+        "plan",
+        "predictions",
+        "controls",
+        "sources",
+        "key",
+        "check",
+        "probe",
+        "menu",
+        "team",
+        "solo",
+        "shared"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kind": {
+          "const": "input"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "plan": {
+          "$ref": "#/$defs/sha256"
+        },
+        "lessons": {
+          "$ref": "#/$defs/sha256"
+        },
+        "proposal": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 420,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "key": {
+          "$ref": "#/$defs/id"
+        },
+        "menu": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "team",
+              "solo",
+              "none"
+            ]
+          },
+          "minItems": 9,
+          "maxItems": 9
+        }
+      },
+      "required": [
+        "v",
+        "kind",
+        "run",
+        "plan",
+        "lessons",
+        "proposal",
+        "description",
+        "key",
+        "menu",
+        "order"
+      ],
+      "additionalProperties": false
+    },
+    "excluded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "proposal": {
+            "$ref": "#/$defs/id"
+          },
+          "reason": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "required": [
+          "proposal",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 128
+    },
+    "case": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kind": {
+          "const": "case"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "input": {
+          "$ref": "#/$defs/sha256"
+        },
+        "proposal": {
+          "$ref": "#/$defs/id"
+        },
+        "base": {
+          "$ref": "#/$defs/subject"
+        },
+        "candidate": {
+          "$ref": "#/$defs/subject"
+        },
+        "excluded": {
+          "$ref": "#/$defs/excluded"
+        },
+        "frozen": {
+          "$ref": "#/$defs/utc"
+        },
+        "setup": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/charge"
+          },
+          "minItems": 1,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "v",
+        "kind",
+        "run",
+        "input",
+        "proposal",
+        "base",
+        "candidate",
+        "excluded",
+        "frozen",
+        "setup"
+      ],
+      "additionalProperties": false
+    },
+    "packet": {
+      "type": "object",
+      "properties": {
+        "head": {
+          "$ref": "#/$defs/sha256"
+        },
+        "contrast": {
+          "$ref": "#/$defs/sha256"
+        },
+        "context": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "head",
+        "contrast",
+        "context"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kind": {
+          "const": "decision"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "input": {
+          "$ref": "#/$defs/sha256"
+        },
+        "proposal": {
+          "$ref": "#/$defs/id"
+        },
+        "arm": {
+          "enum": [
+            "team",
+            "solo",
+            "none"
+          ]
+        },
+        "rotation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/packet"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/packet"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "selected",
+            "abstain",
+            "invalid",
+            "withheld",
+            "suppressed"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dispatch": {
+          "type": "boolean"
+        },
+        "receipt": {
+          "enum": [
+            "none",
+            "confirmed",
+            "unknown"
+          ]
+        },
+        "evidence_bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "released": {
+          "type": "boolean"
+        },
+        "cost": {
+          "$ref": "#/$defs/charge"
+        }
+      },
+      "required": [
+        "v",
+        "kind",
+        "run",
+        "input",
+        "proposal",
+        "arm",
+        "rotation",
+        "order",
+        "expected",
+        "observed",
+        "status",
+        "reason",
+        "selected",
+        "dispatch",
+        "receipt",
+        "evidence_bytes",
+        "released",
+        "cost"
+      ],
+      "additionalProperties": false
+    },
+    "measurements": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kind": {
+          "const": "measurements"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "case": {
+          "$ref": "#/$defs/sha256"
+        },
+        "decisions": {
+          "$ref": "#/$defs/sha256"
+        },
+        "start": {
+          "$ref": "#/$defs/utc"
+        },
+        "finish": {
+          "$ref": "#/$defs/utc"
+        },
+        "key": {
+          "$ref": "#/$defs/id"
+        },
+        "check": {
+          "$ref": "#/$defs/id"
+        },
+        "probe": {
+          "$ref": "#/$defs/sha256"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "setup": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/charge"
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "trials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trial"
+          },
+          "minItems": 0,
+          "maxItems": 12
+        }
+      },
+      "required": [
+        "v",
+        "kind",
+        "run",
+        "case",
+        "decisions",
+        "start",
+        "finish",
+        "key",
+        "check",
+        "probe",
+        "complete",
+        "reason",
+        "setup",
+        "trials"
+      ],
+      "additionalProperties": false
+    },
+    "range": {
+      "type": "object",
+      "properties": {
+        "known": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "actual": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "known",
+        "actual",
+        "upper"
+      ],
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "input_tokens": {
+          "$ref": "#/$defs/range"
+        },
+        "output_tokens": {
+          "$ref": "#/$defs/range"
+        },
+        "calls": {
+          "$ref": "#/$defs/range"
+        },
+        "tests": {
+          "$ref": "#/$defs/range"
+        },
+        "elapsed_ms": {
+          "$ref": "#/$defs/range"
+        },
+        "operator_ms": {
+          "$ref": "#/$defs/range"
+        }
+      },
+      "required": [
+        "input_tokens",
+        "output_tokens",
+        "calls",
+        "tests",
+        "elapsed_ms",
+        "operator_ms"
+      ],
+      "additionalProperties": false
+    },
+    "costs": {
+      "type": "object",
+      "properties": {
+        "preparation": {
+          "type": "object",
+          "properties": {
+            "team": {
+              "$ref": "#/$defs/summary"
+            },
+            "solo": {
+              "$ref": "#/$defs/summary"
+            },
+            "shared": {
+              "$ref": "#/$defs/summary"
+            }
+          },
+          "required": [
+            "team",
+            "solo",
+            "shared"
+          ],
+          "additionalProperties": false
+        },
+        "use": {
+          "type": "object",
+          "properties": {
+            "team": {
+              "$ref": "#/$defs/summary"
+            },
+            "solo": {
+              "$ref": "#/$defs/summary"
+            },
+            "none": {
+              "$ref": "#/$defs/summary"
+            },
+            "shared": {
+              "$ref": "#/$defs/summary"
+            }
+          },
+          "required": [
+            "team",
+            "solo",
+            "none",
+            "shared"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "preparation",
+        "use"
+      ],
+      "additionalProperties": false
+    },
+    "score": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kind": {
+          "const": "score"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "proposal": {
+          "$ref": "#/$defs/id"
+        },
+        "case": {
+          "$ref": "#/$defs/sha256"
+        },
+        "decisions": {
+          "$ref": "#/$defs/sha256"
+        },
+        "measurements": {
+          "$ref": "#/$defs/sha256"
+        },
+        "prior": {
+          "$ref": "#/$defs/sha256"
+        },
+        "status": {
+          "enum": [
+            "detectable",
+            "stable",
+            "invalid_base",
+            "unresolved",
+            "excluded"
+          ]
+        },
+        "budget": {
+          "enum": [
+            "exact",
+            "bounded",
+            "over",
+            "unbounded"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "status": {
+                "enum": [
+                  "selected",
+                  "abstain",
+                  "invalid",
+                  "withheld",
+                  "suppressed"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 9,
+          "maxItems": 9
+        },
+        "failures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 3
+        },
+        "excluded": {
+          "$ref": "#/$defs/excluded"
+        },
+        "comparisons": {
+          "type": "object",
+          "properties": {
+            "team_solo": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "gain",
+                    "loss",
+                    "tie"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "team_none": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "gain",
+                    "loss",
+                    "tie"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "solo_none": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "gain",
+                    "loss",
+                    "tie"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "team_solo",
+            "team_none",
+            "solo_none"
+          ],
+          "additionalProperties": false
+        },
+        "timing": {
+          "type": "object",
+          "properties": {
+            "first_failure_ms": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "measurement_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000
+            }
+          },
+          "required": [
+            "first_failure_ms",
+            "measurement_ms"
+          ],
+          "additionalProperties": false
+        },
+        "catches": {
+          "type": "object",
+          "properties": {
+            "team": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "solo": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "none": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "team",
+            "solo",
+            "none"
+          ],
+          "additionalProperties": false
+        },
+        "costs": {
+          "$ref": "#/$defs/costs"
+        }
+      },
+      "required": [
+        "v",
+        "kind",
+        "run",
+        "proposal",
+        "case",
+        "decisions",
+        "measurements",
+        "prior",
+        "status",
+        "budget",
+        "reason",
+        "slots",
+        "failures",
+        "excluded",
+        "comparisons",
+        "timing",
+        "catches",
+        "costs"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/plan"
+    },
+    {
+      "$ref": "#/$defs/prediction"
+    },
+    {
+      "$ref": "#/$defs/controls"
+    },
+    {
+      "$ref": "#/$defs/sources"
+    },
+    {
+      "$ref": "#/$defs/lessons"
+    },
+    {
+      "$ref": "#/$defs/input"
+    },
+    {
+      "$ref": "#/$defs/case"
+    },
+    {
+      "$ref": "#/$defs/decision"
+    },
+    {
+      "$ref": "#/$defs/measurements"
+    },
+    {
+      "$ref": "#/$defs/score"
+    },
+    {
+      "$ref": "#/$defs/seal"
+    },
+    {
+      "$ref": "#/$defs/anchor"
+    },
+    {
+      "$ref": "#/$defs/permit"
+    }
+  ]
+}

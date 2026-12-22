@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree Ring Memory · R07 · Does the round count?</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f6f5ee;--white:#fffefa;--ink:#17342d;--green:#145f4c;--forest:#10382f;--mint:#e0f1e2;--line:#d0dcd1;--muted:#50645a;--rust:#8b3a22;--sand:#fae8db;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+html{scroll-padding:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:3px solid #da7627;outline-offset:4px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2{line-height:1.14;font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(34px,4.4vw,60px);margin:7px 0 10px}
+h2{font-size:clamp(26px,2.4vw,35px)}
+h3{font-size:17px}
+code,pre{font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-size:.89em;color:#1b4336;background:#eaf0e7;border-radius:3px;padding:1px 4px}
+pre{margin:0;font-size:14px;line-height:1.65}
+.wrap{width:min(1140px,91%);margin:auto}
+.skip{position:absolute;top:-100px;left:10px;padding:8px;background:white}
+.skip:focus{top:12px}
+header{color:var(--white);background:var(--forest)}
+.bar,.brand,.hero,.status,.tabs,.tabs button,.labtop,.menu,.pick,.cap,footer,.mode,.refs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{font:12px var(--mono);padding:12px 0;color:#c1e0ce;border-bottom:1px solid #ffffff33}
+.brand{font:650 17px system-ui;color:#fff;gap:10px}
+.brand svg{width:36px;height:36px;color:#b1e4b4}
+.hero{gap:40px;padding:28px 0 32px}
+.hero p{max-width:675px;font-size:17px;color:#e4efe5}
+.label{font:600 12px var(--mono);letter-spacing:.095em;text-transform:uppercase;color:var(--green)}
+.hero .label{color:#c4e6ac}
+.links{flex-shrink:0;width:min(240px,30%);font-size:14px}
+.links a{display:flex;justify-content:space-between;color:#f7fff8;text-decoration:none;padding:8px 0;border-bottom:1px solid #ffffff40}
+.links a:hover,.links a:focus{text-decoration:underline}
+.status{font-size:14px;color:var(--muted);justify-content:flex-start;padding:18px 0 17px;gap:14px}
+.status strong{background:#e3eee0;border-radius:5px;color:#214b35;font-weight:650;padding:3px 9px}
+.tabs{gap:0}
+.tabs button{border:1px solid var(--line);width:50%;padding:16px 21px;text-align:left;background:var(--white);justify-content:flex-start;font-size:18px;font-weight:650}
+.tabs button:first-child{border-radius:10px 0 0 0}
+.tabs button:last-child{border-radius:0 10px 0 0}
+.tabs button span{font:600 13px var(--mono)}
+.tabs button .count{margin-left:auto;font-weight:400;font-size:13px}
+.tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.tabs button[aria-pressed=true] .count{color:#e7f8db}
+#evidence{background:var(--white);border:1px solid var(--line);border-top:none;padding:25px 27px 0;border-radius:0 0 10px 10px}
+.intro p{max-width:970px;color:var(--muted);margin-top:10px}
+.trace{margin:24px 0 16px}
+.labtop{font-size:13px}
+#stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+#stages button{text-align:left;border:1px solid var(--line);border-radius:7px;background:#f8faf5;padding:13px 15px;min-height:80px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+#stages button b{font-size:15px}
+#stages button span{font:13px/1.4 var(--mono);color:var(--green)}
+#stages button.issue span{color:var(--rust)}
+#stages button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 -3px var(--green);background:var(--mint)}
+#stages button.issue[aria-pressed=true]{border-color:var(--rust);box-shadow:inset 0 -3px var(--rust);background:var(--sand)}
+#stage-caption{font-size:15px;min-height:27px;padding:3px 0}
+details{border-top:1px solid var(--line)}
+summary{font-size:15px;font-weight:650;cursor:pointer;padding:15px 0}
+summary span{float:right;font-weight:400;color:var(--muted)}
+#findings>div{border-top:1px solid var(--line);padding:15px 0;display:grid;gap:8px;grid-template-columns:150px 1fr}
+#findings p{font-size:15px}
+#findings strong{font:600 13px/1.6 var(--mono)}
+.Blocker{color:var(--rust)}
+.Major{color:#79500d}
+.refs{justify-content:flex-start;font-size:13px;margin-top:6px;gap:8px;flex-wrap:wrap}
+.refs button{color:var(--green);background:#ecf2ea;padding:3px 7px;border-radius:4px;font:13px var(--mono)}
+button:hover:not([aria-pressed=true]):not(:disabled){box-shadow:inset 0 0 0 2px #70a48a}
+#edits{margin:36px 0 20px}
+.menu{margin-bottom:16px}
+.mode{gap:0;padding:3px;border:1px solid var(--line);background:var(--white);border-radius:7px}
+.mode button{border-radius:4px;padding:5px 12px;font-size:14px}
+.mode button[aria-pressed=true]{background:var(--forest);color:white}
+.pick{gap:15px}
+select{background:var(--white);padding:10px 12px;border:1px solid #b4c9bb;border-radius:6px;min-width:0;flex:1;font-weight:600}
+.steps{display:flex;gap:6px}
+.steps button{font-size:21px;background:var(--white);width:47px;height:45px;border:1px solid #b4c9bb;border-radius:6px}
+button:disabled{opacity:.38;cursor:default}
+#meta,.note,footer{font-size:13px;color:var(--muted)}
+#meta{margin:10px 0}
+#compare{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:14px}
+article{overflow-wrap:anywhere;background:var(--white);border-radius:9px;border:1px solid var(--line);overflow:hidden}
+article>div{padding:18px 20px}
+article p+p{margin-top:13px}
+.cap{padding:10px 20px;background:#edece5}
+.new .cap{background:var(--mint)}
+.cap span{font:13px var(--mono)}
+.note{margin-top:10px}
+aside{border-left:4px solid var(--green);padding:4px 0 4px 18px;margin:28px 0 40px;font-size:15px}
+aside p{margin:5px 0;max-width:80ch}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;justify-content:flex-start;gap:20px;flex-wrap:wrap}
+footer span{margin-right:auto}
+@media(max-width:800px){
+#stages{grid-template-columns:repeat(2,1fr)}
+#compare{grid-template-columns:minmax(0,1fr)}
+.hero{flex-direction:column;align-items:stretch;gap:18px}
+.links{display:flex;width:auto;gap:16px;flex-wrap:wrap}
+.links a{gap:7px}
+.status{flex-wrap:wrap;gap:5px}
+.tabs button{padding:12px;gap:8px}
+.tabs button .count{display:none}
+#findings>div{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+.wrap{width:92%}
+.brand{font-size:15px;gap:6px}.brand svg{width:28px;height:28px}.bar>span{font-size:11px;max-width:105px;text-align:right}
+.hero{padding:22px 0}.hero p{font-size:16px}
+.links{font-size:13px;row-gap:0}
+#evidence{padding:18px 15px 0}
+.status,.labtop a{font-size:13px}
+.tabs button{font-size:15px;gap:6px;justify-content:center;padding:14px 5px}
+.tabs button span{font-size:11px}
+#stages button{padding:10px 9px}
+#stages button b{font-size:14px}
+#stages button span{font-size:12px}
+summary span{display:none}
+.label{font-size:11px}.pick label{display:none}
+.menu{align-items:flex-start;gap:10px;flex-wrap:wrap}
+.mode button{font-size:13px;padding:6px 8px}
+.pick{gap:7px}
+select{padding:11px 4px;font-size:14px}
+.steps button{width:39px;height:44px}
+article>div{padding:13px 15px}
+footer{gap:14px}
+footer span{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.status{margin:4px 0 6px}
+#stage-caption,#compare a,#findings a{overflow-wrap:anywhere}
+.lab{display:grid;grid-template-columns:1fr 1.9fr;gap:30px;align-items:center;padding:4px 0 12px;font-size:15px}
+.moves label{display:flex;align-items:center;gap:8px;font-size:14px}
+.moves label:first-child{justify-content:space-between;font-weight:640}
+.moves input{accent-color:var(--green);cursor:pointer}
+.moves input[type=checkbox]{height:17px;width:17px;margin:0}
+#cap{width:100%;margin:8px 0 12px}
+#cap-value,#numbers b{font:600 15px/1.4 var(--mono)}
+#numbers{display:flex;gap:12px;justify-content:space-between;font-size:14px;color:var(--muted)}
+#numbers b{color:var(--ink);margin-left:4px}
+.rail{display:flex;position:relative;height:13px;background:#e5ebe4;margin:12px 0 11px;border-radius:4px}
+.rail .known{background:var(--green);border-radius:4px 0 0 4px}
+.rail .maybe{background:repeating-linear-gradient(125deg,#86b59e 0 3px,#d1e9da 3px 7px)}
+.rail .limit{position:absolute;height:25px;width:3px;background:#22291f;top:-6px;border-radius:4px}
+#decision{font-weight:640;color:var(--green);line-height:1.35}
+#decision[data-outcome=exclude]{color:var(--rust)}
+#stage-caption{font-size:14px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.sources{font-size:14px;padding:12px 0}
+#peer-caption{font-size:14px;color:var(--muted);padding:0 0 10px}
+#evidence{border-top:1px solid var(--line);border-radius:10px}
+@media(max-width:800px){.lab{grid-template-columns:minmax(0,1fr);gap:18px}.equation{padding:5px 0}#numbers b{display:block;margin:0}}
+@media(max-width:420px){#numbers{font-size:13px;gap:6px}#numbers b{font-size:14px}.moves label{font-size:13px}#decision{font-size:14px}.sources{font-size:13px}}</style>
+</head>
+<body>
+<a class="skip" href="#edits">Skip to changes</a>
+<header>
+ <div class="wrap">
+  <div class="bar"><div class="brand"><svg viewBox="0 0 46 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M24 2C36 2 43 14 43 24S34 44 22 44 2 35 3 23 11 2 24 2Z"/>
+<path d="M24 7C34 7 38 15 38 24S30 39 22 39 7 32 8 23 14 7 24 7Z"/>
+<path d="M24 12C32 12 33 19 33 24S27 34 22 34 12 29 13 23 18 12 24 12Z"/>
+<path d="M24 17C29 17 29 21 29 24S26 30 22 30 17 26 18 23 20 17 24 17Z"/>
+<path d="M23 24 39 10"/></svg>Tree Ring Memory</div><span>Design review <span aria-hidden="true">/</span> 22 Dec 2026</span></div>
+  <div class="hero">
+   <div><div class="label">Design changes approved</div>
+    <h1>Does the round count?</h1>
+    <p>A model call finished, but its token counts never arrived. Test which evidence lets a team keep the comparison and when it has to exclude everyone.</p>
+   </div>
+   <div class="links">
+    <a href="goldfish_review_report.md">Annotated report <span aria-hidden="true">→</span></a>
+    <a href="../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md">Approved design <span aria-hidden="true">→</span></a>
+    <a href="checks/contract.md">Record rules <span aria-hidden="true">→</span></a>
+    <a href="r07.patch">Exact patch <span aria-hidden="true">→</span></a>
+   </div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <p class="status"><strong>R07 resolved</strong><span>17 edits applied across two major findings. Implementation remains open.</span></p>
+ <section id="evidence" aria-labelledby="problem">
+  <div class="intro"><h2 id="problem"></h2><p id="explain"></p></div>
+  <div class="trace">
+   <div class="labtop"><span class="label" id="labname"></span><a href="checks/README.md">Method and limits →</a></div>
+   <div id="stages" role="group" aria-label="Choose an accounting example"></div>
+   <div class="lab">
+      <div class="moves">
+        <label for="cap">Token cap <output id="cap-value" for="cap">105</output></label>
+        <input id="cap" type="range" min="70" max="125" value="105" step="1">
+        <label for="guard"><input type="checkbox" id="guard" checked> Proof of the 35-token ceiling</label>
+      </div>
+      <div class="equation">
+        <div id="numbers"><span>Known <b id="known"></b></span><span>Actual <b id="actual"></b></span><span>Maximum <b id="maximum"></b></span></div>
+        <div class="rail" aria-hidden="true"><span class="known"></span><span class="maybe"></span><span class="limit"></span></div>
+        <p id="decision" role="status"></p>
+      </div>
+    </div>
+    <div id="peer-caption"></div>
+    <div id="stage-caption" aria-live="polite"></div>
+  </div>
+  <p class="sources"><a href="checks/provider.json">4 live calls</a> · <a href="checks/results.json">130 record checks</a> · <a href="checks/records.schema.json">JSON Schema</a></p>
+  <details id="observations"><summary>Two reviewer findings<span>Original ratings</span></summary><div id="findings"></div></details>
+ </section>
+ <section id="edits" aria-labelledby="panel-title">
+  <div class="menu"><h2 id="panel-title">Compare the edits</h2><div class="mode" role="group" aria-label="Text format">
+    <button data-mode="read" type="button" aria-pressed="true">Read</button><button data-mode="raw" type="button" aria-pressed="false">Markdown</button>
+  </div></div>
+  <div class="pick"><label for="selector" class="label">Change</label><select id="selector" aria-label="Select edit"></select>
+   <div class="steps"><button id="back" aria-label="Previous edit" type="button">←</button><button id="forward" aria-label="Next edit" type="button">→</button></div>
+  </div>
+  <div id="meta" aria-live="polite"></div>
+  <div id="compare">
+   <article class="old"><div class="cap"><h3>Before · 438 lines</h3><span id="old-target"></span></div><div id="old-text"></div></article>
+   <article class="new"><div class="cap"><h3>Applied · 464 lines</h3><span id="new-target"></span></div><div id="new-text"></div></article>
+  </div>
+  <p class="note">Read view simplifies Markdown. Switch to Markdown for the exact text. Line numbers refer to each version separately.</p>
+ </section>
+ <aside><div class="label">Still open</div><p id="limit"></p><a id="next-action" href="../review-fresh/index.html#R08">R08 · Finder measurement →</a></aside>
+ <noscript>Use the <a href="goldfish_review_report.md">annotated report</a> to read the findings and exact changes without JavaScript.</noscript>
+</main>
+<footer class="wrap"><span>Local pilot · 3ad0746</span><a href="../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md">Approved design</a><a href="changes.csv">Change index</a><a href="../review-fresh/index.html">Full review</a></footer>
+<script id="records" type="application/json">{"name":"2026-12-21-tree-ring-repository-lessons-design.md","actions":{"R07":{"name":"Fictional Writer round · choose a case","problem":"Two calls used 70 tokens. What about the third?","explain":"The team lost one answer after dispatch. Try a different cap or remove the proof. All other resource limits are met. A suppressed choice still costs the team its catch.","data":"checks/results.json","known":70,"upper":105,"limit":"The author approved R07. The remaining 19 findings cover R08–R14. Next comes the Finder test. The local probe tested metering. No new Tree Ring proposal was scored.","stages":[["Cap of 105","Count round","The third call was limited to one entry, 34 input tokens and one generated token. The actual total stays **unknown** even when the maximum fits.",false],["Cap of 104","Exclude all","One token less changes the answer. A maximum above the cap leaves compliance unproven, even if the actual amount could have been lower.",true],["No proof","Exclude all","The cap alone cannot tell us how many tokens the third call used. Keep the known subtotal and exclude **all three conditions**.",true],["Meter survived","Count round","A later failure can suppress an answer after usage has arrived. Preserve the full **105 measured tokens**. A ceiling is unnecessary for known values.",false]]}},"edits":[{"action":"R07","code":"E136","title":"Keep confirmed exposure when the usage report is missing","short":"Lost usage","ids":["P03","K06"],"start":290,"end":290,"old":"The existing selector can lose counts after an exception. For the proposed study, `decide.py` tracks dispatch, provider receipt, inference and release separately under the same decision ID. At the [local provider](../../lessons/experiments/isolated.py), record receipt and the exact UTF-8 length of the evidence excerpt as soon as the expected request body is verified, before inference. Count invocation at model entry. Adapt [the timing probe](../../lessons/experiments/quote_timing.py) without modifying the archive. A request header alone cannot establish which evidence arrived. Preserve confirmed counts through later errors. If delivery is uncertain, record `unknown` and a null count, never an inferred zero. Store no prompt or response text.","change":"The [selector](../../lessons/experiments/selection.py#L142-L157) can lose usage after an exception. In the proposed study, `decide.py` tracks dispatch, provider receipt, inference and release under one decision ID. At the [local provider](../../lessons/experiments/isolated.py#L54-L93), record receipt and the exact UTF-8 length of the evidence excerpt when the expected request body is verified, before inference. Count a call at model entry. Adapt [the timing probe](../../lessons/experiments/quote_timing.py) without modifying the archive. A header alone cannot establish receipt. Preserve every confirmed value through later errors. For uncertain delivery use `receipt=unknown` and null evidence bytes. Keep a missing usage count null even if a [verified ceiling](#when-a-count-is-missing) exists. Store no prompt or response text.","new_start":290,"new_end":290},{"action":"R07","code":"E137","title":"Require independent agreement on the records and the cost decision","short":"Acceptance tests","ids":["P03","K06"],"start":303,"end":303,"old":"| `lesson-transfer/test_transfer.py` | Run teaching with four predictions and no proposal. Verify the fourth measurement, historical draft, both current drafts and cleanup after success and failure. Test no eligible edit failure, filing from the wrong revision, a missing, swapped or overdue comparison, unequal observations, an unknown cause and a complete pair beyond each size limit. Before the first build in each phase, reject a mixed command, changed plan, wrong edit or restoration, missing prediction, altered digest, unsealed log or eight decisions. Require the same probe in both phases. Cover a known catch, miss, abstention, stable edit, invalid base and unstable repeat. Reject missing, duplicated or late rows, altered target or digest and candidate data in a blinded input. Test equivalent lessons, unequal budgets, a same-base successor between rotations, an in-flight stop, provider failure after receipt, final-read failure and uncertain receipt. Require zero calls on unsupported host reads. Test reply without proof, link-only failure in both repeats and a separate failed fixture. |","change":"| `lesson-transfer/test_transfer.py` | Run teaching with four predictions and no proposal. Verify the fourth measurement, historical draft, both current drafts and cleanup after success and failure. Test no eligible edit failure, filing from the wrong revision, a missing, swapped or overdue comparison, unequal observations, an unknown cause and a complete pair beyond each size limit. Before the first build in each phase, reject a mixed command, changed plan, wrong edit or restoration, missing prediction, altered digest, unsealed log or eight decisions. Require the same probe in both phases. Cover a known catch, miss, abstention, stable edit, invalid base and unstable repeat. Reject missing, duplicated or late rows, altered target or digest and candidate data in a blinded input. Test equivalent lessons, unequal budgets, a same-base successor between rotations, an in-flight stop, provider failure after receipt, final-read failure and uncertain receipt. Require zero calls on unsupported host reads. Test reply without proof, link-only failure in both repeats and a separate failed fixture. |\n| `lesson-transfer/test_records.py` | Run [both readers](../../review-r07/checks/README.md) against the same complete Writer example. Require identical costs, failures and scores. Reject an altered seal, duplicate decoded key, malformed row, wrong predecessor and repeated charge. Test a lost meter with and without an independently enforced limit, a failure after known usage, a fractional shared cost, a cap met exactly and the same cap lowered by one. Require all three conditions to leave the comparison together when compliance cannot be proved. Repeat these checks against the implemented study tools. |","new_start":303,"new_end":304},{"action":"R07","code":"E138","title":"Freeze two equal cap sets and a limit for each prediction pass","short":"Equal allocations","ids":["P03","K06"],"start":319,"end":319,"old":"1. **Freeze the teaching plan.** Choose a family, key and ordered menu. Pin a clean base B and a single reviewed teaching edit E whose sole parent is B. Record both commits and trees. Verify that the trees differ by exactly the intended change. Restoration means checking out B itself, including its original tree. Give both conditions the same problem, edit, menu, role prompts and total limits. Require identical positive caps for input plus output tokens, test executions, elapsed seconds and operator minutes. Split the prediction budget equally between passes. Charge shared tests equally and count failed attempts. Use separate fresh builder and challenger sessions. The solo agent sees its first response on pass two. Keep the conditions blind to each other. For each pass save a claim, a test and refuting outcome, and a pass or fail prediction for every assertion on B, E and restored B. Close all four rows before testing.","change":"1. **Freeze the teaching plan.** Choose a family, key and ordered menu. Pin a clean base B and a single reviewed teaching edit E whose sole parent is B. Record both commits and trees. Verify that the trees differ by exactly the intended change. Restoration means checking out B itself, including its original tree. Give both conditions the same problem, edit, menu, role prompts and total limits. Set equal positive caps for team and solo during preparation and for team, solo and no record during use. Cap input plus output tokens, test executions, elapsed seconds and operator minutes separately. Record both time limits in whole milliseconds. Within preparation reserve the same prediction pool for each arm and split it equally between passes. Predictions execute no tests. Charge shared work and failures under the [cost rule](#how-to-count-the-work). Use separate fresh builder and challenger sessions. The solo agent sees its first response on pass two. Keep the conditions blind to each other. For each pass save a claim, a test and refuting outcome, and a pass or fail prediction for every assertion on B, E and restored B. Close all four rows before testing.","new_start":320,"new_end":320},{"action":"R07","code":"E139","title":"Keep a decision and its cost under the same unique ID","short":"Decision rows","ids":["P03","K06"],"start":332,"end":332,"old":"   Each row in `decisions.jsonl` records input digest, proposal ID, condition (`team`, `solo` or `none`), rotation (0–2), ordered test IDs, decision ID, start and completion times, expected and observed lesson IDs and packet digests, reason, decision status, selected test ID or null, dispatch, receipt, evidence bytes, calls, token counts, elapsed milliseconds and release. Dispatch and release are Boolean. Here `receipt` is the provider acknowledgement for this decision, with value `confirmed`, `none` or `unknown`. Record the mapped test ID only for a released choice. Use null for inapplicable evidence IDs. A withheld decision keeps its original slot. A replacement ID can be logged as a hold but cannot supply evidence for that slot. Reject any scored choice from the wrong record. A missing row invalidates the comparison.","change":"   Each `decisions.jsonl` row binds the input digest and proposal to a condition (`team`, `solo` or `none`), rotation (0–2) and ordered test IDs. Its nested `cost.id` is the decision ID, for example `team-r0`. Record start, finish, calls, tokens, tests, elapsed time, operator time and the permit digest or null in `cost`. Keep the expected and observed B and E IDs and packet digests. Both sets are null for no record. A missing observation cannot authorize delivery.\n\n   Record status, reason, mapped test or null, Boolean dispatch and release, provider receipt (`confirmed`, `none` or `unknown`) and evidence bytes. Only a released selection carries a test ID. Keep a withheld or suppressed turn in its original slot. A replacement ID may explain a hold but cannot supply evidence for that slot. Reject any scored choice from the wrong record. A missing row invalidates the comparison.","new_start":333,"new_end":335},{"action":"R07","code":"E140","title":"Exclude all conditions if any cap cannot be verified","short":"Eligibility","ids":["P03","K06"],"start":368,"end":368,"old":"First verify the frozen inputs, equal assigned budgets, compliance with the limits, and the nine distinct decision slots. A missing, duplicate, late or contaminated row invalidates the comparison, as does an unequal allocation or an overrun. Actual spending can differ within the caps. Record why and omit it from paired results. A documented hold in its assigned slot is a valid row. Never drop just the condition that missed.","change":"First verify the frozen inputs, equal allocations and nine distinct decision slots. A missing, duplicate, late or contaminated row invalidates the comparison. Check every cap using measured amounts and the [upper limit for each unknown](#when-a-count-is-missing). Actual spending may differ. If any allocation differs, any limit is exceeded or compliance cannot be proved, record the reason and exclude the **whole proposal** from paired results. Keep all recorded attempts and costs. A documented hold in its assigned slot is valid. Never drop just the condition that missed.","new_start":371,"new_end":371},{"action":"R07","code":"E141","title":"Allocate shared work once and prove the maximum possible spend","short":"Cost and proof","ids":["P03","K06"],"start":383,"end":383,"old":"**Timing and cost.** Report each decision’s start-to-completion time, proposal freeze to the earliest second confirming failure, and the duration of the full measurement run separately. Leave absent times null. Running every check cannot demonstrate time saved by the first choice. Split preparation and use costs by condition, including tokens, calls, test executions, elapsed time and operator minutes. Show shared measurement costs once.","change":"#### How to count the work\n\nReport decision duration, proposal freeze to the earliest second confirming failure, and the full measurement interval separately. Leave absent times null. Running all checks cannot demonstrate time saved by the first choice.\n\nGive every operation one charge ID. Count failed, withheld and suppressed attempts, including work before a block. Track input and output tokens, calls, assertion executions, elapsed milliseconds and operator milliseconds separately. A completed failing test still costs one execution. Charge operator attention within its own limit. Keep personal and shared totals separate.\n\n| Phase | Charge to the condition | Share equally, reporting the physical cost once |\n|---|---|---|\n| Preparation, two conditions | Both prediction passes and that store’s filing | Setup, 24 teaching executions and common review |\n| Use, three conditions | That condition’s three assigned decisions | Case setup, measurement setup and 12 test executions |\n\nFor each cap, let `n` be the number of conditions. Compare `n × private + shared ≤ n × cap` using exact integers. Combine input and output for the token limit. Charge 12 teaching executions per preparation condition and four measurement executions per use condition. Check `2 × pass ≤ prediction pool` for each pass and each resource as well. Count each pass once in preparation. No rounding down, transfers or free retries.\n\n#### When a count is missing\n\nReport the known subtotal, actual total and upper total separately. If a required actual is unknown, its total stays null. For the upper total add each missing charge’s proven maximum to the known subtotal. Use a maximum only if the operator held a [permit](../../review-r07/checks/contract.md#when-an-actual-is-unknown) **before the attempt**. Match the run, attempt ID, preceding seal, controller and planned enforcement policy. Verify that the named guard actually limited this operation, including any possible retries. A declared budget or a similar call is insufficient.\n\nUse `exact` for known costs within limits and `bounded` when every worst case fits. A missing proof gives `unbounded`. A measured amount or proven maximum above the remaining allocation gives `over`. The last two exclude all conditions. Stop before the next phase if already known. Keep the reason and all available evidence.\n\nFor example, two decisions used 70 tokens in total. A third lost its usage report after model entry. A verified limit of one call, at most 34 input tokens and one output token gives a maximum of 105 for the three. With no shared token cost and all other checks satisfied, a cap of 105 qualifies. A cap of 104 or a missing guard excludes the comparison. The actual total remains unknown. Suppression still costs the condition its catch. See the [worked example and local probe](../../review-r07/checks/README.md).","new_start":386,"new_end":405},{"action":"R07","code":"E142","title":"Define one wire format and a chain of seven write-once seals","short":"Files and seals","ids":["P03"],"start":391,"end":391,"old":"Use schema version 1, nonempty string IDs, 40-character lowercase Git IDs, 64-character lowercase SHA-256 digests, UTC timestamps with microseconds and nonnegative integer counters. Use null for a counted quantity only if it is genuinely unknown or inapplicable. Save each JSON file once as UTF-8 with a final LF. JSONL has one object per line, including a final LF. Reject duplicate fields, malformed records and unexpected fields. Hash the exact closed file bytes, including separators and final LF. For an embedded context, hash its UTF-8 bytes without adding a newline. The operator retains each digest and closure time outside the files being checked. A file’s new self-reported hash cannot replace an expected digest.","change":"Use the [version 1 field definitions](../../review-r07/checks/records.schema.json) and [record rules](../../review-r07/checks/contract.md) together. Pin these definitions before collection. The schema fixes the names, types, nesting, units by field, allowed values and null positions. Require `v=1`, the assigned kind and the same run ID. Reject missing or extra fields, duplicate decoded keys at any depth and malformed records. Check these before a parser discards duplicate names. Keep the ledger’s existing file formats unchanged.\n\nSave each file once in UTF-8 without BOM or CR and with one final LF. JSONL has one object per line. Hash exact closed bytes with SHA-256 including line separators and final LF. For an embedded context hash the validated string’s UTF-8 bytes without adding a newline. Use full lowercase Git IDs and digests, UTC instants with six fractional digits, integer counters and explicit nulls for allowed unknown or inapplicable fields.\n\nClose the seven stages below in order. The operator creates `NN-name.seal.json` once per stage. List only that stage’s new files, in order, with their original digests and closure times. Record the seal’s own closure time and the preceding seal file’s digest in `previous`, null only at `01-plan`. Keep each expected seal digest and time in a separate operator-held `NN-name.json` anchor before dependent work. Recheck the entire prefix against these originals. Never revise a seal to add a later result. A file’s new self-reported hash cannot replace an expected digest.","new_start":413,"new_end":417},{"action":"R07","code":"E143","title":"Close the plan before any prediction","short":"01 · Plan","ids":["P03","K06"],"start":395,"end":395,"old":"| Before predictions | Close `plan.json` with run ID, base, edit and expected restoration (full commits and trees), family, key, check, probe and dependency identities, pinned hosts, model and script digests, ordered menu, interleaving, numerical limits, allocations and review rule. Declare which two observations and procedure to include, the attribution format, cause rule, size limits and missing-pair exclusions before prediction. Keep the plan digest and closure time independently before the first prediction. Include a retention schedule for reports, drafts, proofs, cases, logs, independent digests, results, exports and copies. For each class specify owner, private location, permitted readers, UTC deletion date and disposal method. Stop before collection if any entry is missing. |","change":"| `01-plan` · Before predictions | Close `plan.json` with run ID, base, edit and expected restoration (full commits and trees), family, key, check, probe and dependency identities, pinned hosts, model, script, controller and enforcement digests, ordered menu, interleaving, `prepare` and `use` caps, `prediction_pool` and review rule. Declare which two observations and procedure to include, the attribution format, cause rule, size limits and missing-pair exclusions before prediction. Keep the plan digest and closure time independently before the first prediction. Include a retention schedule for reports, drafts, proofs, filings, lookup, cases, logs, independent pins and permits, seals, results, exports and copies. For each class specify owner, private location, permitted readers, UTC deletion date and disposal method. Stop before collection if any entry is missing. |","new_start":421,"new_end":421},{"action":"R07","code":"E144","title":"Close four predictions before any test","short":"02 · Predictions","ids":["P03","K06"],"start":396,"end":396,"old":"| Before teaching tests | Close `predictions.jsonl` with plan digest, condition, pass number, timestamp, claim, test, refuting outcome, complete predictions and costs. Require passes 1 and 2 once each for team and solo. Each timestamp must follow plan closure and precede prediction closure. The operator supplies `TEACH_SEAL` separately with the original plan and prediction digests and both closure times. |","change":"| `02-teach` · Before teaching tests | Close `predictions.jsonl` with the plan digest, condition, pass number, timestamp, claim, test, refuting outcome, nine ordered forecasts and a charge per row. Require team passes 1 and 2 then solo passes 1 and 2. Each timestamp equals the charge finish, strictly after the plan seal and before prediction closure. Verify both pass allocations. The operator supplies `02-teach.seal.json` independently with its anchor and the previous seal. |","new_start":422,"new_end":422},{"action":"R07","code":"E145","title":"Give the teaching command the sealed prediction history","short":"Teaching input","ids":["P03"],"start":397,"end":397,"old":"| Teaching measurement | `measure.py teach --plan PLAN --predictions PREDICTIONS --seal TEACH_SEAL --repo REPO --out TEACH` uses a clean disposable checkout at B with E locally available. Verify the seal, all four rows, identities, parent and trees before building. Ensure the planned base and restoration are identical. Reject candidate, case and decision arguments or data. Use trusted local tools outside the switching checkout. Build for each stage on the exact clean commit and tree. Verify both, the binary, applicable hosts and probe before and after each repeat. A mismatch stops the run. |","change":"| Teaching measurement | `measure.py teach --plan PLAN --predictions PREDICTIONS --seal 02-teach.seal.json --repo REPO --out TEACH` uses a clean disposable checkout at B with E locally available. Verify both seals, their anchors, all four rows, identities, parent and trees before building. Ensure the planned base and restoration are identical. Reject candidate, case and decision arguments or data. Use trusted local tools outside the switching checkout. Build for each stage on the exact clean commit and tree. Verify both, the binary, applicable hosts and probe before and after each repeat. A mismatch stops the run. |","new_start":423,"new_end":423},{"action":"R07","code":"E146","title":"Keep each teaching result and setup cost in the control record","short":"Teaching costs","ids":["P03","K06"],"start":398,"end":398,"old":"| Teaching outputs | While on E, stage `TEACH/contrast/{report,proof,trial}.json` from E’s verified repeats. Bind the plan and predictions to that report. Write `TEACH/controls.json` with both input digests, the historical file digests, key, menu, check, probe, expected and observed commits and trees, binary and host identities. For baseline, edit, restoration and approval record stage, subject, repeat, raw signals, outcomes, UTC start and finish, and costs. Preserve incomplete attempts with the reason. Only a completed run may supply `report.json`, `proof.json` and `trial.json` in each of `TEACH/team/` and `TEACH/solo/`. Drafts carry no authority. |","change":"| Teaching outputs | While on E, stage `TEACH/contrast/{report,proof,trial}.json` from E’s verified repeats. Bind the plan and predictions to that report. Write `TEACH/controls.json` with both input digests, the historical file digests, key, menu, check, probe, expected and observed commits and trees, binary and host identities. Charge common setup once. For each of base, edit, restored and approval, record both repeats of each test in menu order. Bind the planned and observed subject, binary, hosts, probe, family-specific raw signals, verdict and one timed charge per repeat. Preserve incomplete attempts with the reason and confirmed costs. Only a completed run may supply `report.json`, `proof.json` and `trial.json` in each of `TEACH/team/` and `TEACH/solo/`. Drafts carry no authority. |","new_start":424,"new_end":424},{"action":"R07","code":"E147","title":"Bind the completed teaching pair and the independent source lookup","short":"03 · Lessons","ids":["P03","K06"],"start":399,"end":399,"old":"| Before choosing a proposal | Close `lessons.json` after both B approvals. Bind plan, predictions and controls. For each ledger bind both source IDs, report, proof, draft and filing digests, original deadlines, source references, check, probe, host, revision, conclusive outcome and its derivation. Include the expected packet digest per condition, a shared digest over the identical formatted facts before any explanation, and actual preparation costs. Verify the exact pair in each store using the [source check](#verify-the-assigned-evidence). Bind the independently held `SOURCES` digest. Exclude physical paths from the reader’s packet. Freeze the digest before naming a proposal. |","change":"| `03-lessons` · Before choosing a proposal | After both B approvals close the operator’s `sources.json` lookup, then `lessons.json`. Bind plan, predictions, controls and lookup. For each ledger bind both source IDs, report, proof, draft and filing digests, original deadlines, source references, check, probe, host, revision, conclusive outcome and its derivation. Include the expected packet digest per condition, a shared digest over the identical formatted facts before any explanation, a separate filing charge per condition and common review charges. Verify the exact pair in each store using the [source check](#verify-the-assigned-evidence). Check preparation limits. Seal `controls.json`, `sources.json` and `lessons.json` in that order. Keep `SOURCES` private. Exclude physical paths from the reader’s packet. Freeze the digest before naming a proposal. |","new_start":425,"new_end":425},{"action":"R07","code":"E148","title":"Close the blinded input and the private case in order","short":"04 · Case","ids":["P03","K06"],"start":400,"end":400,"old":"| Before a decision | The operator closes `input.json` with run and opaque proposal IDs, the plan and lessons digests, neutral description, key, menu and order. Keep `case.json` private. Bind the input digest, proposal ID, full base and candidate commits and trees, excluded proposal IDs with reasons, and freeze time. Never include target identity, code, expected results, teaching dialogue or commands in the blinded input. |","change":"| `04-case` · Before a decision | The operator closes `input.json` with run and opaque proposal IDs, the plan and lessons digests, neutral description, key, menu and order. Keep `case.json` private. Bind the input digest, proposal ID, full base and candidate commits and trees, excluded proposal IDs with reasons, freeze time and shared case setup. Freeze after input closure. Seal input then case without giving the private seal to the decider. Never include target identity, code, expected results, teaching dialogue or commands in the blinded input. |","new_start":426,"new_end":426},{"action":"R07","code":"E149","title":"Bind all nine slots before candidate work","short":"05 · Decisions","ids":["P03","K06"],"start":401,"end":401,"old":"| Decisions | `decide.py --plan PLAN --lessons LESSONS --input INPUT --out DECISIONS` runs only after the operator verifies the three inputs against the held digests. The controller loads the assigned `SOURCES` configuration independently of the blinded input and checks it afresh for each evidence read. Write `decisions.jsonl` in the planned order. Require one row per proposal, condition and rotation. The operator closes and independently records its digest and time after all nine rows, before any candidate build or measurement. |","change":"| `05-decisions` · After all nine turns | `decide.py --plan PLAN --lessons LESSONS --input INPUT --out DECISIONS` runs only after the operator verifies the three inputs against the held digests. The controller loads the assigned `SOURCES` configuration independently of the blinded input and checks it afresh for each evidence read. Write `decisions.jsonl` in the planned order. Require one row per proposal, condition and rotation. Preserve every hold and failure with its own charge. Before any candidate build or measurement the operator checks spending so far, closes the nine rows and seals the log. |","new_start":427,"new_end":427},{"action":"R07","code":"E150","title":"Read the decision seal and create a distinct measurement seal","short":"06 · Measurement","ids":["P03","K06"],"start":402,"end":402,"old":"| Candidate measurement | `measure.py candidate --case CASE --decisions DECISIONS --seal SEAL --base BASE --candidate TARGET --out MEASUREMENTS` takes the two checkout paths and the operator’s separate file of held digests and closure times. Resolve the other named files beside the private case. Verify the chain including the teaching outputs, both subjects and all nine sealed rows before any build in this phase. Reject teaching options. Write no drafts. Write `measurements.json` with case and log digests, start and finish times, subject and binary identities, key, check, instrument digest, host IDs, per-test signals, start and finish times, costs and outcomes for each subject and repeat. For a base retest retain the same outcome definition used at approval. Never substitute a candidate result for the base. The operator adds this digest to the held list. |","change":"| `06-measured` · Candidate measurement | `measure.py candidate --case CASE --decisions DECISIONS --seal 05-decisions.seal.json --base BASE --candidate TARGET --out MEASUREMENTS` takes the two checkout paths and the operator’s decision seal. Resolve run files beside the private case and operator-held records through the separate private configuration. Verify the chain including the teaching outputs, both subjects and all nine sealed rows before any build in this phase. Reject teaching options. Write no drafts. Write `measurements.json` with case and log digests, start and finish times, subject and binary identities, key, check, instrument digest, host IDs, per-test signals, start and finish times, costs and outcomes for each subject and repeat. For a base retest retain the same outcome definition used at approval. Never substitute a candidate result for the base. Charge shared setup once and each execution once. The operator closes the file and creates `06-measured.seal.json` linked to the unmodified decision seal. |","new_start":428,"new_end":428},{"action":"R07","code":"E151","title":"Recompute the score from raw repeats and individual charges","short":"07 · Score","ids":["P03","K06"],"start":403,"end":403,"old":"| Scoring | `score.py --case CASE --seal SEAL --decisions DECISIONS --measurements MEASUREMENTS --out SCORE` independently verifies the chain, subject identities and chronology. Recompute outcomes from control signals. Write `score.json` with input digests, decision statuses, exclusions, per-proposal comparisons and preparation and use costs. Keep invalid rounds visible with a reason and no paired claim. |","change":"| `07-score` · Scoring | `score.py --case CASE --seal 06-measured.seal.json --decisions DECISIONS --measurements MEASUREMENTS --out SCORE` independently verifies the chain, subjects and chronology. Recompute outcomes from raw repeats and costs from unique charges. Write `score.json` with `prior` set to the measurement seal digest. Bind case, decisions and measurements. Include the nine statuses, exclusions, confirmed failures, proposal status, catches, comparisons, timing, costs and budget decision. On exclusion keep the reason and null paired results. The operator closes the score, creates `07-score.seal.json` and verifies the final chain before reporting. |","new_start":429,"new_end":429},{"action":"R07","code":"E152","title":"Check the held history before each dependent action","short":"Trust and order","ids":["P03"],"start":405,"end":405,"old":"The file arguments name the records above. Require a complete chain before each dependent step. Start teaching tests strictly after prediction closure. Complete teaching and freeze the approved pair before choosing a proposal. Require all nine decisions to follow the private case freeze, the final decision to precede log closure, and log closure to precede all candidate-phase builds and tests. Reject changes of target, digest, subject or order and missing, duplicate, late or mixed-condition rows. Never save full prompts, private dialogue or model reasoning. Keep study files separate from ledger approval. At closeout reconcile every copy to the plan, verify disposal when due and record exceptions with the owner. Test that an incomplete schedule blocks collection and that changing an external dependency with the same Git ID blocks approval until rechecked. These are operator duties in the local pilot.","change":"The file arguments name the records above. Use the private run directory as `TEACH`. Resolve seals, anchors, permits and `SOURCES` through the operator’s separate configuration. Only the trusted verifier may open the complete history. Require the exact ordered prefix of seals and anchors before each dependent step. A newly supplied file cannot replace an original. Start teaching tests strictly after prediction closure. Complete teaching and freeze the approved pair before choosing a proposal. Require all nine decisions to follow the private case freeze, the final decision to precede log closure, and log closure to precede all candidate-phase builds and tests. Reject changes of target, digest, subject or order and missing, duplicate, late or mixed-condition rows. Never save full prompts, private dialogue or model reasoning. Keep study files separate from ledger approval. At closeout reconcile every copy to the plan, verify disposal when due and record exceptions with the owner. Test that an incomplete schedule blocks collection and that changing an external dependency with the same Git ID blocks approval until rechecked. These are operator duties in the local pilot.","new_start":431,"new_end":431}],"issues":[{"id":"P03","action":"R07","title":"The strict file formats and cost rules need a common definition","observation":"Strict records lack field definitions, seal versioning and rules for attributing shared or failed costs.","reviewer":"Implementation readiness","persona":"egm-implementation-readiness","severity":"Major","source":"../review-fresh/implementation_readiness_report.md#L17","stage":"9","scope":"[290](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L290) (5. Hand a checked observation to a fresh a0lite reader) · [303](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L303) (6. Test whether the next agent chooses a better check) · [319](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L319) (6. Test whether the next agent chooses a better check) · [332](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L332) (6. Test whether the next agent chooses a better check) · [368](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L368) (How to score a proposal) · [383](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L383) (How to score a proposal) · [387–405](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L387-L405) (Round files and commands)","original":"[289](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L289) · [301](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L301) · [316](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L316) · [320–333](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L320-L333)","rationale":"Lines 289, 301, 316 and 320–333 require exact validation but describe only groups of fields. Define names, types, nesting, null values and versioning for the separate seal, budgets, predictions, assertion signals and condition costs. Resolve the tension between saving each file once and adding the measurement digest later. Define shared and failed costs under each cap. Supply one valid complete example and malformed variants so independent implementations agree.","why":"The [candidate step](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L402) takes a held history and adds a digest to it. The [file rule](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L391) requires write-once bytes. Reusing the same file can lose the exact evidence available before candidate work. Each step needs a new seal, a separately retained anchor and precise field rules. The [Python](checks/read.py) and [Node](checks/read.mjs) readers independently reconstruct the chain, count the costs and recompute the outcome. They agree on [130 cases](checks/results.json), including changed seals and malformed content with fresh outer hashes. The shared contract is explicit so other implementers can test their own readers.","summary":"Use one versioned contract, keep each stage immutable, separate held records from study inputs, give shared work one owner and verify the same record set in two readers.","edits":["E136","E137","E138","E139","E140","E141","E142","E143","E144","E145","E146","E147","E148","E149","E150","E151","E152"]},{"id":"K06","action":"R07","title":"Unknown token use can prevent a budget verdict","observation":"Uncertain usage needs a single rule for proving budget compliance or excluding a proposal.","reviewer":"Codebase details","persona":"egm-codebase-details","severity":"Major","source":"../review-fresh/implementation_readiness_report.md#L55","stage":"9","scope":"[290](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L290) (5. Hand a checked observation to a fresh a0lite reader) · [303](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L303) (6. Test whether the next agent chooses a better check) · [319](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L319) (6. Test whether the next agent chooses a better check) · [322–334](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L322-L334) (6. Test whether the next agent chooses a better check) · [368](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L368) (How to score a proposal) · [383](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L383) (How to score a proposal) · [391](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L391) (Round files and commands) · [395–403](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md#L395-L403) (Round files and commands)","original":"[285–291](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L285-L291) · [301](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L301) · [322](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L322) · [329–331](../review-fresh/design/2026-12-21-tree-ring-repository-lessons-design.md#L329-L331)","rationale":"Lines 285–291, 301, 322 and 329–331 permit unknown costs while requiring verified compliance. [Model entry](../lessons/experiments/isolated.py#L79-L93) precedes usage accounting, and [a later error](../lessons/experiments/isolated.py#L139-L156) can suppress a result. Require a justified upper bound for every uncertain cost if it is to qualify under the cap. Exclude the whole comparison when compliance cannot be established. Test both outcomes, leaving unknown actuals unknown.","why":"The [logging loop](../lessons/experiments/selection.py#L142-L157) obtains a result before saving usage. In the [local replay](checks/provider.json), one verified request entered the model and then lost both token counts. A different failure after metering retained them. Dropping either attempt would favor conditions that fail often. An independently enforced maximum can prove compliance while the actual stays null. A later guess cannot. The [boundary tests](checks/README.md) exclude all three conditions if the maximum no longer fits or cannot be verified.","summary":"Preserve known exposure, require pre-existing evidence for each unknown maximum and test every allocation. Withhold the entire comparison if spending cannot be proved within limits.","edits":["E136","E137","E138","E139","E140","E141","E143","E144","E146","E147","E148","E149","E150","E151"]}]}</script>
+<script>(()=>{
+"use strict";
+const q=s=>document.querySelector(s), nodes=s=>[...document.querySelectorAll(s)];
+const {actions,edits,issues,name}=JSON.parse(q("#records").textContent);
+const elem=(tag,text,cl)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cl)e.className=cl;return e};
+const link=(path,label)=>{let e=elem("a",label);e.setAttribute("href",path);return e};
+const press=(btn,bool)=>btn.setAttribute("aria-pressed",String(bool));
+function rich(el,raw){
+ raw.split(String.fromCharCode(96)).forEach((v,i)=>{
+  if(i%2)el.append(elem("code",v));
+  else v.split("**").forEach((s,j)=>el.append(j%2?elem("strong",s):document.createTextNode(s)));
+ });
+}
+function read(el,raw){
+ el.replaceChildren();
+ if(mode==="raw"){el.append(elem("pre",raw));return}
+ for(const line of raw.split("\n")){
+  let s=line.trim().replace(/\[([^\]]+)\]\([^\)]+\)/g,"$1");
+  if(!s||/^\|[-:| ]+\|$/.test(s))continue;
+  if(s.startsWith("|"))s=s.slice(1,-1).split("|").map(x=>x.trim()).join("  ·  ");
+  const p=elem("p");rich(p,s);el.append(p);
+ }
+}
+const shortTitles=["Lost usage", "Acceptance tests", "Equal allocations", "Decision rows", "Eligibility", "Cost and proof", "Files and seals", "01 · Plan", "02 · Predictions", "Teaching input", "Teaching costs", "03 · Lessons", "04 · Case", "05 · Decisions", "06 · Measurement", "07 · Score", "Trust and order"];
+const tiny=window.matchMedia("(max-width: 900px)");
+function optionTitle(e){return e.code+" · "+(tiny.matches?shortTitles[edits.indexOf(e)]:e.title)}
+let mode="read",selected,section="R07",list=[],index=0;
+
+let exact=false;
+const slider=q("#cap"), guard=q("#guard");
+function paint(changed=false){
+ const a=actions[section], cap=Number(slider.value), bound=exact||guard.checked,
+ ok=bound&&cap>=a.upper, measured=exact?a.upper:a.known;
+ q("#cap-value").textContent=cap;
+ q("#known").textContent=measured;
+ q("#actual").textContent=exact?a.upper:"Unknown";
+ q("#maximum").textContent=bound?a.upper:"Unknown";
+ q("#peer-caption").textContent="Solo used 104 tokens. No record used 81. "+(cap>=104?"Both fit under this cap.":cap>=81?"Solo also exceeds this cap.":"Both also exceed this cap.");
+ q(".known").style.width=(measured/125*100)+"%";
+ q(".maybe").style.width=((bound?a.upper:125)-measured)/125*100+"%";
+ q(".maybe").style.opacity=bound?1:.38;
+ q(".limit").style.left="calc("+(cap/125*100)+"% - 1px)";
+
+ q("#decision").dataset.outcome=ok?"accept":"exclude";
+ q("#decision").textContent=!bound?"Exclude all three. The remaining cost has no proven limit.":
+ (ok?"Count the round. ":"Exclude all three. ")+(exact?"Measured ":"At most ")+a.upper+" tokens against a cap of "+cap+".";
+ if(changed){
+    const picked=cap===105?(exact?3:bound?0:2):cap===104&&bound&&!exact?1:-1;
+    nodes("#stages button").forEach((b,j)=>press(b,picked===j));
+    const c=q("#stage-caption");
+    c.replaceChildren();
+    rich(c,picked>=0?a.stages[picked][2]:exact?"Known usage stays on the record, even after the answer was suppressed.":bound?"The green part shows the measured subtotal. Stripes show the additional maximum. The marker is the current cap.":"The shaded region is unknown. Increasing the cap cannot supply missing proof.");
+    c.append(" ",link(a.data,"View results →"));
+ }
+}
+slider.addEventListener("input",()=>paint(true));
+guard.addEventListener("change",()=>paint(true));
+function stage(i){
+ exact=i===3;
+ slider.value=i===1?104:105;
+ guard.disabled=exact;
+ guard.checked=i!==2&&!exact;
+ paint();
+
+ const a=actions[section], item=a.stages[i];
+ nodes("#stages button").forEach((b,j)=>press(b,i===j));
+ const caption=q("#stage-caption");
+ caption.replaceChildren();
+ rich(caption,item[2]+" ");
+ caption.append(link(a.data,"View results →"));
+}
+function drawAction(action,idx=0){
+ section=action;
+ const a=actions[action];
+ nodes("[data-action]").forEach(b=>press(b,b.dataset.action===action));
+ q("#problem").textContent=a.problem;
+ q("#explain").textContent=a.explain;
+ q("#labname").textContent=a.name;
+ q("#stages").replaceChildren();
+ a.stages.forEach(([title,outcome,_,warn],i)=>{
+  const b=elem("button",null,warn?"issue":"");b.type="button";
+  b.append(elem("b",title),elem("span",outcome));
+  b.addEventListener("click",()=>stage(i));q("#stages").append(b);
+ });
+ stage(0);
+ q("#limit").textContent=a.limit;
+ q("#findings").replaceChildren();
+ list=edits.filter(e=>e.action===action);
+ for(const f of issues.filter(f=>f.action===action)){
+  const row=elem("div"), detail=elem("div"), text=elem("p"), refs=elem("div",null,"refs");
+  text.textContent=f.observation;detail.append(text);
+  const origin=link(f.source,f.reviewer+" →");refs.append(origin);
+  for(const id of f.edits){
+   const b=elem("button",id);b.type="button";b.dataset.ref=id;
+   b.setAttribute("aria-label","Show edit "+id+" for "+f.id);
+   b.addEventListener("click",()=>{
+    drawEdit(list.findIndex(x=>x.code===id));
+    q("#selector").focus({preventScroll:true});q("#edits").scrollIntoView();
+   });
+   refs.append(b);
+  }
+  detail.append(refs);
+  row.append(elem("strong",f.id+" · "+f.severity,f.severity),detail);
+  q("#findings").append(row);
+ }
+ q("#selector").replaceChildren();
+ list.forEach(e=>q("#selector").add(new Option(optionTitle(e),e.code)));
+ drawEdit(idx);
+}
+function position(s,e){return "L"+s+(s===e?"":"–"+e)}
+function target(path,s,e){return link(path+"#L"+s+(s===e?"":"-L"+e),position(s,e)+" →")}
+function drawEdit(i){
+ index=i;
+ const e=list[i];selected=e.code;
+ try{history.replaceState(null,"","#"+selected)}catch(_){}
+ q("#selector").value=e.code;
+ q("#back").disabled=i===0;q("#forward").disabled=i+1===list.length;
+ q("#meta").replaceChildren(link("goldfish_review_report.md#"+e.code.toLowerCase(),e.code+" →"),
+  "  ·  "+(i+1)+" of "+list.length+"  ·  "+e.ids.join("  ·  "));
+ if(tiny.matches)q("#meta").append(elem("p",e.title));
+ q("#old-target").replaceChildren(target("../review-evidence/after-r06/"+name,e.start,e.end));
+ q("#new-target").replaceChildren(target("../docs/designs/"+name,e.new_start,e.new_end));
+ read(q("#old-text"),e.old);read(q("#new-text"),e.change);
+}
+q("#selector").addEventListener("change",e=>drawEdit(e.target.selectedIndex));
+q("#back").addEventListener("click",()=>drawEdit(index-1));
+q("#forward").addEventListener("click",()=>drawEdit(index+1));
+nodes("[data-action]").forEach(b=>b.addEventListener("click",()=>drawAction(b.dataset.action)));
+nodes("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
+ mode=b.dataset.mode;nodes("[data-mode]").forEach(t=>press(t,t===b));drawEdit(index);
+}));
+tiny.addEventListener("change",()=>{
+  list.forEach((e,i)=>q("#selector").options[i].textContent=optionTitle(e));drawEdit(index);
+});
+const fromURL=edits.find(e=>e.code===location.hash.slice(1).toUpperCase());
+if(fromURL){
+ drawAction(fromURL.action,edits.filter(e=>e.action===fromURL.action).findIndex(e=>e.code===fromURL.code));
+ q("#edits").scrollIntoView();
+}else drawAction("R07");
+})();</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # R06 · Which proof belongs to this lesson?
 
-**Resolved on 22 December 2026** · [Approved design](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) · [Prior version](../review-evidence/after-r05/2026-12-21-tree-ring-repository-lessons-design.md)
+**Resolved on 22 December 2026** · [Approved R06 copy](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md) · [Prior version](../review-evidence/after-r05/2026-12-21-tree-ring-repository-lessons-design.md)
 
 [Interactive comparison](index.html) · [Annotated findings](goldfish_review_report.md) · [Edit index](changes.csv) · [Evidence](checks/README.md)
 
@@ -8,7 +8,7 @@ The operator must be able to follow each selected observation back to its run, e
 
 The author accepted all 18 edits across five findings, three Major and two Nit. [The applied 438-line version](design/2026-12-21-tree-ring-repository-lessons-design.md) is identical to the reviewed text. The [patch](r06.patch) has already been applied. No agent gains authority to approve deployment. The approved controller still needs implementation and a transfer study.
 
-The [independent review](../review-fresh/consolidated_review_report.md#priorities) has 21 observations open under R07–R14. [R07](../review-fresh/consolidated_review_report.md#r07-specify-immutable-files-and-budget-accounting) addresses study records and accounting.
+R06 left 21 observations open. The subsequent [R07 decision](../review-fresh/consolidated_review_report.md#priorities) resolved two more. The approved study now requires immutable files and independent evidence for uncertain costs.
 
 ## Verify the packet
 

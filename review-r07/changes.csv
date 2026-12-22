@@ -1,0 +1,18 @@
+Edit,Action,Findings,Before first,Before last,Applied first,Applied last,Change
+E136,R07,P03 K06,290,290,290,290,Keep confirmed exposure when the usage report is missing
+E137,R07,P03 K06,303,303,303,304,Require independent agreement on the records and the cost decision
+E138,R07,P03 K06,319,319,320,320,Freeze two equal cap sets and a limit for each prediction pass
+E139,R07,P03 K06,332,332,333,335,Keep a decision and its cost under the same unique ID
+E140,R07,P03 K06,368,368,371,371,Exclude all conditions if any cap cannot be verified
+E141,R07,P03 K06,383,383,386,405,Allocate shared work once and prove the maximum possible spend
+E142,R07,P03,391,391,413,417,Define one wire format and a chain of seven write-once seals
+E143,R07,P03 K06,395,395,421,421,Close the plan before any prediction
+E144,R07,P03 K06,396,396,422,422,Close four predictions before any test
+E145,R07,P03,397,397,423,423,Give the teaching command the sealed prediction history
+E146,R07,P03 K06,398,398,424,424,Keep each teaching result and setup cost in the control record
+E147,R07,P03 K06,399,399,425,425,Bind the completed teaching pair and the independent source lookup
+E148,R07,P03 K06,400,400,426,426,Close the blinded input and the private case in order
+E149,R07,P03 K06,401,401,427,427,Bind all nine slots before candidate work
+E150,R07,P03 K06,402,402,428,428,Read the decision seal and create a distinct measurement seal
+E151,R07,P03 K06,403,403,429,429,Recompute the score from raw repeats and individual charges
+E152,R07,P03,405,405,431,431,Check the held history before each dependent action

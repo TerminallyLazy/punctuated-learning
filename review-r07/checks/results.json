@@ -1,0 +1,909 @@
+{
+  "counts": {
+    "accept": 12,
+    "exclude": 22,
+    "reject": 96
+  },
+  "example": {
+    "budget": "bounded",
+    "catches": {
+      "none": false,
+      "solo": true,
+      "team": false
+    },
+    "costs": {
+      "preparation": {
+        "shared": {
+          "calls": {
+            "actual": 0,
+            "known": 0,
+            "upper": 0
+          },
+          "elapsed_ms": {
+            "actual": 260,
+            "known": 260,
+            "upper": 260
+          },
+          "input_tokens": {
+            "actual": 0,
+            "known": 0,
+            "upper": 0
+          },
+          "operator_ms": {
+            "actual": 26,
+            "known": 26,
+            "upper": 26
+          },
+          "output_tokens": {
+            "actual": 0,
+            "known": 0,
+            "upper": 0
+          },
+          "tests": {
+            "actual": 24,
+            "known": 24,
+            "upper": 24
+          }
+        },
+        "solo": {
+          "calls": {
+            "actual": 2,
+            "known": 2,
+            "upper": 2
+          },
+          "elapsed_ms": {
+            "actual": 30,
+            "known": 30,
+            "upper": 30
+          },
+          "input_tokens": {
+            "actual": 90,
+            "known": 90,
+            "upper": 90
+          },
+          "operator_ms": {
+            "actual": 3,
+            "known": 3,
+            "upper": 3
+          },
+          "output_tokens": {
+            "actual": 10,
+            "known": 10,
+            "upper": 10
+          },
+          "tests": {
+            "actual": 0,
+            "known": 0,
+            "upper": 0
+          }
+        },
+        "team": {
+          "calls": {
+            "actual": 2,
+            "known": 2,
+            "upper": 2
+          },
+          "elapsed_ms": {
+            "actual": 30,
+            "known": 30,
+            "upper": 30
+          },
+          "input_tokens": {
+            "actual": 90,
+            "known": 90,
+            "upper": 90
+          },
+          "operator_ms": {
+            "actual": 3,
+            "known": 3,
+            "upper": 3
+          },
+          "output_tokens": {
+            "actual": 10,
+            "known": 10,
+            "upper": 10
+          },
+          "tests": {
+            "actual": 0,
+            "known": 0,
+            "upper": 0
+          }
+        }
+      },
+      "use": {
+        "none": {
+          "calls": {
+            "actual": 3,
+            "known": 3,
+            "upper": 3
+          },
+          "elapsed_ms": {
+            "actual": 30,
+            "known": 30,
+            "upper": 30
+          },
+          "input_tokens": {
+            "actual": 78,
+            "known": 78,
+            "upper": 78
+          },
+          "operator_ms": {
+            "actual": 3,
+            "known": 3,
+            "upper": 3
+          },
+          "output_tokens": {
+            "actual": 3,
+            "known": 3,
+            "upper": 3
+          },
+          "tests": {
+            "actual": 0,
+            "known": 0,
+            "upper": 0
+          }
+        },
+        "shared": {
+          "calls": {
+            "actual": 0,
+            "known": 0,
+            "upper": 0
+          },
+          "elapsed_ms": {
+            "actual": 140,
+            "known": 140,
+            "upper": 140
+          },
+          "input_tokens": {
+            "actual": 0,
+            "known": 0,
+            "upper": 0
+          },
+          "operator_ms": {
+            "actual": 14,
+            "known": 14,
+            "upper": 14
+          },
+          "output_tokens": {
+            "actual": 0,
+            "known": 0,
+            "upper": 0
+          },
+          "tests": {
+            "actual": 12,
+            "known": 12,
+            "upper": 12
+          }
+        },
+        "solo": {
+          "calls": {
+            "actual": 3,
+            "known": 3,
+            "upper": 3
+          },
+          "elapsed_ms": {
+            "actual": 30,
+            "known": 30,
+            "upper": 30
+          },
+          "input_tokens": {
+            "actual": 101,
+            "known": 101,
+            "upper": 101
+          },
+          "operator_ms": {
+            "actual": 3,
+            "known": 3,
+            "upper": 3
+          },
+          "output_tokens": {
+            "actual": 3,
+            "known": 3,
+            "upper": 3
+          },
+          "tests": {
+            "actual": 0,
+            "known": 0,
+            "upper": 0
+          }
+        },
+        "team": {
+          "calls": {
+            "actual": 3,
+            "known": 3,
+            "upper": 3
+          },
+          "elapsed_ms": {
+            "actual": 30,
+            "known": 30,
+            "upper": 30
+          },
+          "input_tokens": {
+            "actual": null,
+            "known": 68,
+            "upper": 102
+          },
+          "operator_ms": {
+            "actual": 3,
+            "known": 3,
+            "upper": 3
+          },
+          "output_tokens": {
+            "actual": null,
+            "known": 2,
+            "upper": 3
+          },
+          "tests": {
+            "actual": 0,
+            "known": 0,
+            "upper": 0
+          }
+        }
+      }
+    },
+    "failures": [
+      "explicit"
+    ],
+    "result": "accept",
+    "status": "detectable"
+  },
+  "readers": [
+    "Python",
+    "Node"
+  ],
+  "schema": "52895ad34f699054d22756f746a2e059b310d6af6e3526597fcd5d353696b5ea",
+  "scope": "synthetic Writer records only",
+  "tests": [
+    {
+      "detail": "bounded",
+      "result": "accept",
+      "test": "complete"
+    },
+    {
+      "detail": "exact",
+      "result": "accept",
+      "test": "exact meter kept despite suppression"
+    },
+    {
+      "detail": "bounded",
+      "result": "accept",
+      "test": "unknown delivery stays unknown"
+    },
+    {
+      "detail": "bounded",
+      "result": "accept",
+      "test": "early hold stays in assigned slot"
+    },
+    {
+      "detail": "bounded",
+      "result": "accept",
+      "test": "operator_ms with guard"
+    },
+    {
+      "detail": "bounded",
+      "result": "accept",
+      "test": "elapsed_ms with guard"
+    },
+    {
+      "detail": "bounded",
+      "result": "accept",
+      "test": "calls with guard"
+    },
+    {
+      "detail": "stable",
+      "result": "accept",
+      "test": "stable proposal"
+    },
+    {
+      "detail": "unresolved",
+      "result": "accept",
+      "test": "failure plus mixed repeats"
+    },
+    {
+      "detail": "invalid_base",
+      "result": "accept",
+      "test": "invalid base still reports failure"
+    },
+    {
+      "detail": "bounded",
+      "result": "accept",
+      "test": "one order alone cannot catch"
+    },
+    {
+      "detail": "bounded",
+      "result": "accept",
+      "test": "unicode scalar text"
+    },
+    {
+      "detail": "over",
+      "result": "exclude",
+      "test": "105 needed but 104 allowed"
+    },
+    {
+      "detail": "over",
+      "result": "exclude",
+      "test": "too few shared use tests"
+    },
+    {
+      "detail": "over",
+      "result": "exclude",
+      "test": "fractional use time cannot round down"
+    },
+    {
+      "detail": "over",
+      "result": "exclude",
+      "test": "fractional operator time cannot round down"
+    },
+    {
+      "detail": "over",
+      "result": "exclude",
+      "test": "preparation tests charged once"
+    },
+    {
+      "detail": "over",
+      "result": "exclude",
+      "test": "filing included in preparation"
+    },
+    {
+      "detail": "over",
+      "result": "exclude",
+      "test": "shared preparation labor"
+    },
+    {
+      "detail": "over",
+      "result": "exclude",
+      "test": "no spare pass transfer"
+    },
+    {
+      "detail": "over",
+      "result": "exclude",
+      "test": "odd pass time"
+    },
+    {
+      "detail": "over",
+      "result": "exclude",
+      "test": "inadequate remaining headroom"
+    },
+    {
+      "detail": "over",
+      "result": "exclude",
+      "test": "known failure still consumes budget"
+    },
+    {
+      "detail": "over",
+      "result": "exclude",
+      "test": "one pass borrows from other"
+    },
+    {
+      "detail": "over",
+      "result": "exclude",
+      "test": "shared token indivisible"
+    },
+    {
+      "detail": "unbounded",
+      "result": "exclude",
+      "test": "absent held proof"
+    },
+    {
+      "detail": "unbounded",
+      "result": "exclude",
+      "test": "both token guards absent"
+    },
+    {
+      "detail": "unbounded",
+      "result": "exclude",
+      "test": "only input bounded"
+    },
+    {
+      "detail": "unbounded",
+      "result": "exclude",
+      "test": "unbounded shared tests"
+    },
+    {
+      "detail": "unbounded",
+      "result": "exclude",
+      "test": "unbounded shared elapsed_ms"
+    },
+    {
+      "detail": "unbounded",
+      "result": "exclude",
+      "test": "unbounded shared operator_ms"
+    },
+    {
+      "detail": "unbounded",
+      "result": "exclude",
+      "test": "unbounded shared calls"
+    },
+    {
+      "detail": "unbounded",
+      "result": "exclude",
+      "test": "unbounded preparation"
+    },
+    {
+      "detail": "unbounded",
+      "result": "exclude",
+      "test": "unbounded suppressed failure"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "altered seal bytes"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "new score bytes without new pin"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "absent anchor"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "missing member"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "unlisted file"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "alias of a sealed file"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "changed control file"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "duplicate top key"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "escaped duplicate key"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "duplicate nested key"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "unsupported decimal token"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "exponent"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "minus zero"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "unpaired surrogate"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "bad UTF-8"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "BOM"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "missing final LF"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "blank JSONL row"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "CRLF"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "two JSON values"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "invalid syntax"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "reissued seal drops parent"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "wrong previous seal"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "backward closure"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "missing bound member"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "noncanonical path"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "resubmitted digest"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "wrong version"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "invalid version type"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "nonexistent calendar day"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "wrong timestamp zone"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "missing retention class"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "nonpositive cap"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "separate per-arm budgets"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "alias commit"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "unsupported menu"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "wrong field type"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "unknown amount encoded as string"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "boolean is not a count"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "negative counter"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "out of range"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "wrong forecast ordering"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "no second pass"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "previous study reused"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "unverified pass"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "unknown signal field"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "same attempt twice"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "different binary in one stage"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "wrong probe"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "incomplete controls"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "historical switch"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "broken report binding"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "wrong ledger"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "different facts"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "false cause"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "date drift"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "target in blinded input"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "excluded and included"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "wrong base"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "eight decisions"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "different rotation"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "wrong condition"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "late log"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "same attempt id"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "different expected lesson"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "different delivered lesson"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "evidence on no-record turn"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "unconfirmed selection"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "released after suppression"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "choice after failure"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "missing failure reason"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "inference without dispatch"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "unmatched parent permit"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "permit for another turn"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "permit from unplanned controller"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "ceiling from a different enforcement policy"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "same charge counted as both personal and shared"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "missing upper bound on a required field"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "control labels swapped"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "suppression does not erase a known call"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "post hoc permit"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "unbacked guard"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "invalid enforced zero input"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "guard below known calls"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "altered raw outcome"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "missing repeat"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "late measurement"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "uncertain actual forged as zero"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "ceiling passed as actual"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "shared expense double counted"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "failed attempt dropped"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "missing exclusion"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "reported nonexistent gain"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "wrong catch"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "invented confirmation time"
+    },
+    {
+      "detail": "reject",
+      "result": "reject",
+      "test": "stale measured seal"
+    }
+  ],
+  "total": 130
+}

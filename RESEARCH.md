@@ -30,9 +30,11 @@ For an interactive version, open [lessons/lesson_lab.html](lessons/lesson_lab.ht
 3. **Compare explanations in a short review.** Reproduce the failure and restoration. Give a fresh [a0lite](https://github.com/agent0ai/a0lite) reader the evidence without the teacher. Keep the counterexample as a regression test.
 4. **Review before reuse.** After a stop, a new measurement and explicit approval are required. One trusted operator can conduct the local pilot. Shared deployment requires independent authenticated review. No model weights, agent defaults or shared permissions change automatically.
 
-The [operator guide](lessons/operator.md) covers the implemented local companion. The [design](docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) also describes work still to build and evaluate. The review has closed R01–R06, covering 20 of 41 findings in the [fresh review](review-fresh/traceability.csv). R07–R14 remain open.
+The [operator guide](lessons/operator.md) covers the implemented local companion. The [design](docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) also describes work still to build and evaluate. The review has closed R01–R07, covering 22 of 41 findings in the [fresh review](review-fresh/traceability.csv). R08–R14 remain open.
 
 In the [R06 rehearsal](review-r06/checks/README.md), all 156 changes to external evidence or assignments left the ledger response unchanged. The additional checks withheld 104 simulated sends and suppressed 52 simulated answers. The design now requires verification of both assigned observations, including the historical failure. Implementation and shared deployment remain separate decisions.
+
+In the [R07 diagnostic](review-r07/checks/README.md), one of four local model calls deliberately lost its usage counts. The approved study records preserve the unknown amount. A comparison can count only if verified ceilings put all conditions within their limits. Python and Node readers agreed on 130 synthetic record cases. The [offline example](review-r07/index.html) lets you change the limit or remove the evidence. With Node 20 or newer on the path, `tools/verify.py` also runs both readers. The [record guide](review-r07/checks/contract.md) describes the study protocol.
 
 ## How far the evidence goes
 
@@ -53,7 +55,7 @@ The four extra successes came on questions about the past. In a separate [six-ed
 | When should a team teach a change? | [Research report](research/field_report.pdf) and [evidence ledger](research/evidence.md) | [Peer comparisons](research/peer_explorer.html) · [Recompute](research/reproduction/README.md) |
 | How should an agent retrieve, compress and retire dated evidence? | [Memory field note](tree-ring/field_note.pdf) and [measurements](tree-ring/measurements.md) | [Memory lab](tree-ring/memory_lab.html) · [Recompute](tree-ring/REPRODUCE.md) |
 | Can the team tell when its own advice has gone stale? | [Workload](lessons/README.md) and [operator guide](lessons/operator.md) | [Lesson lab](lessons/lesson_lab.html) · [Inspect the Rust companion](Tree-Ring-Memory/crates/tree-ring-memory-cli/src/lessons/main.rs) |
-| Which issues changed the design? | [First review](consolidated_review_report.md), [fresh review](review-fresh/consolidated_review_report.md), [R01–R02](review-r/README.md), [R03–R05](review-r345/README.md) and [R06](review-r06/README.md) | [Review explorer](review-fresh/index.html) · [Archive guide](archives/README.md) |
+| Which issues changed the design? | [First review](consolidated_review_report.md), [fresh review](review-fresh/consolidated_review_report.md), [R01–R02](review-r/README.md), [R03–R05](review-r345/README.md), [R06](review-r06/README.md) and [R07](review-r07/README.md) | [Review explorer](review-fresh/index.html) · [Archive guide](archives/README.md) |
 
 ### Source and scope
 

@@ -2,7 +2,7 @@ Status: resolved
 
 # Goldfish Annotated Review Report
 
-**Target:** [Tree Ring Memory · Which team lessons still apply?](../docs/designs/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–438 after application)
+**Target:** [Tree Ring Memory · Which team lessons still apply?](../review-evidence/after-r06/2026-12-21-tree-ring-repository-lessons-design.md) (full file, lines 1–438 after application)
 
 **R06 resolved on 22 December 2026** · All 18 edits accepted and applied
 
@@ -310,4 +310,4 @@ Before [408](../review-evidence/after-r05/2026-12-21-tree-ring-repository-lesson
 
 ## Remaining scope
 
-The [fresh review](../review-fresh/consolidated_review_report.md#priorities) now has 20 of 41 observations resolved. Eight actions remain open, covering 21 observations. [R07](../review-fresh/consolidated_review_report.md#r07-specify-immutable-files-and-budget-accounting) concerns immutable records and budget accounting. This decision approves a design change only. It grants no deployment authority, establishes no transfer benefit and changes no production code.
+The [fresh review](../review-fresh/consolidated_review_report.md#priorities) had 20 of 41 findings resolved at the close of R06. [R07](../review-fresh/consolidated_review_report.md#r07-specify-immutable-files-and-budget-accounting) subsequently closed two more. The earlier decision grants no new deployment authority and establishes no transfer benefit.

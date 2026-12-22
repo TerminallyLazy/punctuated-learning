@@ -2,6 +2,7 @@
 """Offline checks for the research archive. Use a clean Git clone with Python 3.12."""
 from hashlib import sha256
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -59,7 +60,13 @@ def main():
             run(f"lessons/experiments/{script}.py", "--out", str(output))
             require(output.read_bytes() == (ROOT / "lessons/results" / output.name).read_bytes(),
                     f"Schedule replay differed in {script}.")
-    run("review-r06/verify_packet.py")
+    node = shutil.which("node")
+    if node and int(subprocess.check_output([node, "-p", "process.versions.node.split('.')[0]"])) >= 20:
+        run("review-r07/verify_packet.py")
+    else:
+        verify_files(".", "review-r07/packet.sha256")
+        run("review-r06/verify_packet.py")
+        print("R07 digests verified. Running both study readers also requires Node 20 or newer.")
     print("Offline checks passed. These checks reuse saved observations and run no model.")
 
 

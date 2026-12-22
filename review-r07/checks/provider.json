@@ -1,0 +1,57 @@
+{
+  "actual_teaching": 0,
+  "adapter": "e9339242552f8ecc176ea01f71deddcd86a857aecbd1ca10157e8464e014e2f2",
+  "host": "aa2de23cd864334f21992e3c3800eb288ee7d34a",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "new_proposals": 0,
+  "trials": [
+    {
+      "calls": 1,
+      "confirmed": true,
+      "enforced_entries": 1,
+      "enforced_input": 34,
+      "enforced_output": 1,
+      "failed": false,
+      "input_tokens": 34,
+      "mode": "success",
+      "output_tokens": 1,
+      "token_upper": 35
+    },
+    {
+      "calls": 1,
+      "confirmed": true,
+      "enforced_entries": 1,
+      "enforced_input": 34,
+      "enforced_output": 1,
+      "failed": true,
+      "input_tokens": null,
+      "mode": "lose_meter",
+      "output_tokens": null,
+      "token_upper": 35
+    },
+    {
+      "calls": 1,
+      "confirmed": true,
+      "enforced_entries": 1,
+      "enforced_input": 34,
+      "enforced_output": 1,
+      "failed": true,
+      "input_tokens": 34,
+      "mode": "after_usage",
+      "output_tokens": 1,
+      "token_upper": 35
+    },
+    {
+      "calls": 1,
+      "confirmed": true,
+      "enforced_entries": 1,
+      "enforced_input": 34,
+      "enforced_output": 1,
+      "failed": false,
+      "input_tokens": 34,
+      "mode": "success",
+      "output_tokens": 1,
+      "token_upper": 35
+    }
+  ]
+}
