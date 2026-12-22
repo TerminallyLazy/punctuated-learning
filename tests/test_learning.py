@@ -2,6 +2,8 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import UTC, datetime, timedelta
+import multiprocessing
+import os
 from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
@@ -10,6 +12,7 @@ from unittest.mock import patch
 
 from punctuated import learning
 from punctuated.contracts import Blocked, decode, encode, fingerprint
+from punctuated.journal import Transaction
 from punctuated.mcp import call
 from punctuated.pilot import Pilot
 from punctuated.worker import Worker
@@ -17,6 +20,20 @@ from punctuated.worker import Worker
 
 def card(i, signal="fragile"):
     return dict(id=f"case{i}", summary=f"Handle a {signal} item", signals=["queue", signal])
+
+
+def interrupt_release(directory, clock, candidate, review_id):
+    """Crash an isolated writer between its last INSERT and its COMMIT."""
+    append = Transaction.add
+
+    def interrupted(tx, kind, **data):
+        record = append(tx, kind, **data)
+        if kind == "release":
+            os._exit(71)
+        return record
+
+    with patch.object(Transaction, "add", interrupted):
+        Pilot(directory, clock=lambda: clock).approve(candidate, review_id, by="interrupted")
 
 
 class SystemTest(unittest.TestCase):
@@ -84,6 +101,93 @@ class SystemTest(unittest.TestCase):
             p.freeze()
         with self.assertRaises(Blocked):
             p.predict(card(4), {"builder": "new"})
+
+    def check_hold(self, pilot):
+        """Every live read must agree with a held status, even after reopening."""
+        self.assertEqual(pilot.status()["phase"], "withheld")
+        self.assertEqual(call(pilot, "status", {})["phase"], "withheld")
+        size = len(pilot.timeline())
+        task = card(99)
+        with self.assertRaises(Blocked):
+            pilot.recommend(task)
+        with self.assertRaises(Blocked):
+            pilot.predict(task)
+        with self.assertRaises(Blocked):
+            call(pilot, "recommend", dict(summary=task["summary"], signals=task["signals"]))
+        with self.assertRaises(Blocked):
+            pilot.recall("fragile")
+        ran = []
+        worker = Worker(pilot, {"old": ran.append, "new": ran.append})
+        self.assertEqual(worker.run(task, "test"), dict(status="withheld", dispatched=False,
+                                                       calls=0, output=None))
+        self.assertFalse(ran)
+        self.assertEqual(len(pilot.timeline()), size)
+
+    def test_withdrawal_during_shadow_blocks_dispatch_until_explicit_dismissal(self):
+        for name in ("case1", "case6"):
+            with self.subTest(withdrawn=name):
+                original = self.make("pilot-" + name)
+                r = self.evaluate(pilot=original)
+                original.withdraw(name, by="owner")
+                p = Pilot(original.store.root, clock=lambda: self.t)
+                self.check_hold(p)
+                self.assertEqual(p.status()["candidate"], r["candidate"])
+                self.assertNotIn("candidate", call(p, "status", {}))
+                self.assertEqual(p.inspect("case0", history=True)["use"], "history_only")
+                with self.assertRaises(Blocked):
+                    p.approve(r["candidate"], r["review_id"], by="owner")
+                with self.assertRaises(Blocked):
+                    p.dismiss("other-candidate", by="owner")
+                self.check_hold(p)
+                p.dismiss(r["candidate"], by="owner")
+                self.assertEqual(p.status()["phase"], "stasis")
+                self.assertEqual(p.recommend(card(100))["version"], r["parent"])
+                with self.assertRaises(Blocked):
+                    p.approve(r["candidate"], r["review_id"], by="owner")
+
+    def test_pending_evidence_due_at_deadline_withholds_parent(self):
+        r = self.evaluate()
+        self.t = datetime.fromisoformat(r["due"])
+        self.check_hold(self.pilot)
+        self.pilot.stop("review due", by="owner")
+        with self.assertRaises(Blocked):
+            self.pilot.dismiss(r["candidate"], by="owner")
+        self.check_hold(self.pilot)
+        self.pilot.reset(by="owner")
+        self.assertEqual(self.pilot.status()["training"], 0)
+
+    def test_withdrawal_during_dispatch_suppresses_the_return_value(self):
+        self.evaluate()
+
+        def revoke(value):
+            self.pilot.withdraw("case4", by="owner")
+            return value
+
+        outcome = Worker(self.pilot, {"old": revoke}).run(card(9), "do not return")
+        self.assertEqual(outcome["status"], "suppressed")
+        self.assertIsNone(outcome["output"])
+        self.assertEqual(outcome["calls"], 1)
+        self.check_hold(self.pilot)
+
+    def test_missing_current_measurement_holds_reads_until_withdrawal(self):
+        self.record(0)
+        proof = self.pilot.inspect("case0")["proof"]
+        with closing(sqlite3.connect(self.pilot.store.path)) as db, db:
+            db.execute("DELETE FROM artifacts WHERE digest=?", (proof,))
+        self.check_hold(self.pilot)
+        self.pilot.withdraw("case0", by="owner")
+        self.assertEqual(self.pilot.status()["phase"], "stasis")
+
+    def test_empty_journal_never_dispatches_or_accepts_operator_writes(self):
+        p = self.pilot
+        with closing(sqlite3.connect(p.store.path)) as db, db:
+            db.execute("DELETE FROM events")
+        self.assertEqual(Worker(p, {"old": str}).run(card(1), "private")["calls"], 0)
+        for action in (p.status, p.prune, lambda: p.stop("failed initialization", by="owner")):
+            with self.assertRaisesRegex(Blocked, "initialization"):
+                action()
+        with closing(sqlite3.connect(p.store.path)) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM events").fetchone()[0], 0)
 
     def test_no_teaching_on_one_miss_or_without_an_affordable_boundary(self):
         for i in range(3):
@@ -161,6 +265,30 @@ class SystemTest(unittest.TestCase):
 
         with ThreadPoolExecutor(max_workers=2) as pool:
             self.assertCountEqual(pool.map(decide, (1, 2)), ["won", "rejected"])
+
+    def test_crash_before_commit_never_exposes_a_partial_release(self):
+        r = self.evaluate()
+        root = self.pilot.store.root
+        before = self.pilot.timeline()
+        writer = multiprocessing.get_context("spawn").Process(
+            target=interrupt_release, args=(root, self.t, r["candidate"], r["review_id"]))
+        writer.start()
+        try:
+            writer.join(20)
+            self.assertEqual(writer.exitcode, 71)
+        finally:
+            if writer.is_alive():
+                writer.kill()
+                writer.join()
+            writer.close()
+        reopened = Pilot(root, clock=lambda: self.t)
+        self.assertEqual(reopened.timeline(), before)
+        self.assertEqual(reopened.status()["phase"], "shadow")
+        self.assertEqual(reopened.recommend(card(8))["version"], r["parent"])
+        self.assertEqual(reopened.review(r["candidate"])["review_id"], r["review_id"])
+        reopened.approve(r["candidate"], r["review_id"], by="owner")
+        self.assertEqual(reopened.recommend(card(8))["version"], r["candidate"])
+        self.assertEqual(sum(e["kind"] == "release" for e in reopened.timeline()), 1)
 
     def test_peer_must_have_a_verified_example(self):
         p = self.make("team", require_peer=True)

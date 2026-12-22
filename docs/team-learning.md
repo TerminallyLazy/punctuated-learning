@@ -57,11 +57,15 @@ A release affects which **registered action** the [worker](../punctuated/worker.
 | `step` raised `TeachingError` | The observation is saved. Check the cause and current status. Call `advance()` only when appropriate. Refiling the same result cannot add another vote. |
 | A second task arrived during teaching | Stale cards cannot authorize a proposal. Resolve open tasks before trying a new round. |
 | A rule failed review | Keep the active policy. Dismiss the candidate explicitly and collect new observations. |
+| A teaching or validation case was withdrawn or became due during shadow testing | Delivery pauses. Inspect the candidate ID in the operator’s `status`. If only the pending rule is affected, use `dismiss CANDIDATE --by OPERATOR`. Check status again. Dismissal cannot clear an operator stop or repair the active policy. |
+| A journal has no initialization record | Keep delivery paused. Check the original private store and backups. Never create replacement events to simulate a valid history. |
 
 ## When the code changes
 
 The runtime, configured dependencies and evidence are part of the approval. If a watched source changes, advice is withheld. Passive recall and history never extend a deadline. Use `inspect ID --history` to understand the earlier attempt while its evidence is retained. [Review the retention rules](bring-your-own-task.md#memory-and-retirement).
 
-**Upgrading from 0.1.0 to 0.2.0 changes the runtime fingerprint.** Preserve the original directory. For a fresh pilot, initialize a new private path with the reviewed configuration. To continue in the existing directory, have the authorized operator stop the pilot and reset it after verifying the new code and dependencies. Reset starts a new measurement epoch. Earlier evidence cannot qualify the new policy.
+**Upgrading from 0.1.0 or 0.2.0 to 0.2.1 changes the runtime fingerprint.** Preserve the original directory. For a fresh pilot, initialize a new private path with the reviewed configuration. To continue in the existing directory, have the authorized operator stop the pilot and reset it after verifying the new code and dependencies. Reset starts a new measurement epoch. Earlier evidence cannot qualify the new policy.
+
+In 0.2.0 a worker could still dispatch the parent action when a withdrawn shadow case made `status` report `withheld`. Version 0.2.1 uses one evidence check for status, live recommendations, observations and predictions. The worker suppresses a result if it sees the hold when the action returns. Historical inspection remains possible while the relevant evidence is retained. An action that already ran may have had effects. Keep handlers pure or read-only.
 
 This is a single-operator experiment. Independent authenticated review remains a prerequisite for shared deployment.

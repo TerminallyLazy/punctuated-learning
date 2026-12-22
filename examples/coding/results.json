@@ -41,7 +41,7 @@
         "summary": "Pair up fragments as they arrive."
       }
     ],
-    "version": "f4ef4db3234f1ed2a640a493ab0c93676f37807bfd71e283b7e47a8430993d2b"
+    "version": "61cf288ae3bd2da8ae8b6fdfa437c86e14366969121c0d221494b53fe4db6956"
   },
   "certificate": {
     "axioms": 0,
@@ -510,25 +510,25 @@
       "c01": {
         "builder": {
           "choice": "parse",
-          "elapsed_ms": 1286,
+          "elapsed_ms": 1579,
           "input": 102,
           "output": 1
         },
         "challenger": {
           "choice": "parse",
-          "elapsed_ms": 1199,
+          "elapsed_ms": 1342,
           "input": 104,
           "output": 1
         },
         "retry": {
           "choice": "encoding",
-          "elapsed_ms": 1291,
+          "elapsed_ms": 1899,
           "input": 108,
           "output": 1
         },
         "solo": {
           "choice": "parse",
-          "elapsed_ms": 1218,
+          "elapsed_ms": 1510,
           "input": 97,
           "output": 1
         }
@@ -536,25 +536,25 @@
       "c02": {
         "builder": {
           "choice": "parse",
-          "elapsed_ms": 1304,
+          "elapsed_ms": 1465,
           "input": 104,
           "output": 1
         },
         "challenger": {
           "choice": "stream",
-          "elapsed_ms": 1344,
+          "elapsed_ms": 1376,
           "input": 106,
           "output": 1
         },
         "retry": {
           "choice": "stream",
-          "elapsed_ms": 1451,
+          "elapsed_ms": 1174,
           "input": 110,
           "output": 1
         },
         "solo": {
           "choice": "parse",
-          "elapsed_ms": 1251,
+          "elapsed_ms": 1126,
           "input": 99,
           "output": 1
         }
@@ -562,25 +562,25 @@
       "c03": {
         "builder": {
           "choice": "parse",
-          "elapsed_ms": 1221,
+          "elapsed_ms": 1438,
           "input": 107,
           "output": 1
         },
         "challenger": {
           "choice": "parse",
-          "elapsed_ms": 1367,
+          "elapsed_ms": 1644,
           "input": 109,
           "output": 1
         },
         "retry": {
           "choice": "stream",
-          "elapsed_ms": 1317,
+          "elapsed_ms": 1908,
           "input": 113,
           "output": 1
         },
         "solo": {
           "choice": "parse",
-          "elapsed_ms": 1196,
+          "elapsed_ms": 1417,
           "input": 102,
           "output": 1
         }
@@ -588,31 +588,31 @@
       "c04": {
         "builder": {
           "choice": "parse",
-          "elapsed_ms": 1356,
+          "elapsed_ms": 1538,
           "input": 103,
           "output": 1
         },
         "challenger": {
           "choice": "encoding",
-          "elapsed_ms": 1185,
+          "elapsed_ms": 1528,
           "input": 105,
           "output": 1
         },
         "retry": {
           "choice": "encoding",
-          "elapsed_ms": 1540,
+          "elapsed_ms": 1428,
           "input": 109,
           "output": 1
         },
         "solo": {
           "choice": "parse",
-          "elapsed_ms": 1056,
+          "elapsed_ms": 1430,
           "input": 98,
           "output": 1
         }
       }
     },
-    "cards": "b2f1660f2c0ebd445699dd4a8fef5f3d2ef3de463a71f63a16f6754226ac671c",
+    "cards": "06ad0e8a38b61e623793e5e9129e4ffacb8189e052b0d1cb1ec9d421dd1425a4",
     "source": "a0lite-0.19.0-qwen2.5-1.5b"
   },
   "test_executions": 144,

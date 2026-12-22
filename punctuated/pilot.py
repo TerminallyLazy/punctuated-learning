@@ -1,6 +1,7 @@
 """The local learning loop. Signals can come from any task domain."""
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import timedelta
 from importlib.resources import files
 from pathlib import Path
@@ -24,6 +25,15 @@ def settings_for(settings, folder):
     cfg = config(settings) if settings is not None else dict(watch=[], concepts={}, retain_days=365)
     folder = Path(folder or ".").resolve(strict=True)
     return cfg, folder, fingerprint([cfg, dependencies(cfg, folder), runtime()])
+
+
+@dataclass(frozen=True)
+class CheckedBatch:
+    """One transaction's verified evidence, shared by status and live decisions."""
+
+    training: list[dict]
+    trial: dict | None
+    validation: list[dict]
 
 
 class View:
@@ -129,7 +139,8 @@ class View:
             yield branch
             version = branch["parent"]
 
-    def ready(self):
+    def ready(self) -> CheckedBatch:
+        """Check the same dependencies on every live path, even while the parent serves."""
         self.check_scope()
         require("actions" in self.cfg, "Collect notes or configure a measurable decision first")
         for branch in self.lineage():
@@ -149,6 +160,15 @@ class View:
                         "Changed certification program")
             else:
                 require(not self.cfg["require_antt"], "Required AnTT evidence absent")
+        training = self.rows()
+        if not self.pending:
+            return CheckedBatch(training, None, [])
+        trial = self.tx.get(self.pending["candidate"])
+        require(trial["parent"] == self.active and trial["scope"] == self.scope, "Stale parent")
+        # Training skips revoked and due rows. A frozen candidate must keep every original one.
+        require(trial["training"] == [dict(id=r["id"], proof=r["proof"]) for r in training],
+                "Changed, withdrawn or due teaching evidence. Check the frozen candidate")
+        return CheckedBatch(training, trial, self.rows(validation=True))
 
     def unclosed(self):
         return [name for name, p in self.predicted.items() if p["epoch"] == self.epoch
@@ -168,29 +188,19 @@ class View:
             selected.append(self.row(name))
         return selected
 
-    def frozen(self):
-        require(self.pending is not None, "No frozen candidate")
-        record = self.tx.get(self.pending["candidate"])
-        require(record["parent"] == self.active and record["scope"] == self.scope, "Stale parent")
-        for trial in record["training"]:
-            require(self.row(trial["id"])["proof"] == trial["proof"], "Changed teaching source")
-        return record
-
     def state(self):
         if "actions" not in self.cfg:
             self.check_scope()
             count = sum(1 for _ in notes.visible(self, stamp(self.tx.time)))
             return dict(phase="observing", active=self.active, notes=count, events=len(self.tx.events))
-        self.ready()
-        rows = self.rows()
+        batch = self.ready()
+        rows = batch.training
         repeated = learning.opportunity(self.cfg, rows)
-        if self.pending:
-            self.frozen()
         return dict(phase="shadow" if self.pending else "burst" if repeated else "stasis",
                     active=self.active, rules=self.rules, opportunities=repeated,
                     training=len(rows), open_tasks=self.unclosed(),
                     candidate=self.pending["candidate"] if self.pending else None,
-                    validation=len(self.rows(True)) if self.pending else 0,
+                    validation=len(batch.validation),
                     events=len(self.tx.events))
 
 
@@ -202,7 +212,7 @@ class Pilot:
     def init(cls, directory, settings=None, *, folder=None, clock=now):
         cfg, folder, scope = settings_for(settings, folder)
         store = Journal(Path(directory), create=True)
-        with store.open(clock, write=True) as tx:
+        with store.open(clock, write=True, initialize=True) as tx:
             epoch = fingerprint([scope, stamp(tx.time), "initial"])
             tx.add("init", config=cfg, folder=str(folder), scope=scope, epoch=epoch)
         return cls(directory, clock=clock)
@@ -234,7 +244,8 @@ class Pilot:
             try:
                 return v.state()
             except (Blocked, OSError) as exc:
-                return dict(phase="withheld", active=v.active, reason=str(exc), events=len(tx.events))
+                return dict(phase="withheld", active=v.active, reason=str(exc), events=len(tx.events),
+                            candidate=v.pending["candidate"] if v.pending else None)
 
     def recommend(self, request):
         """A fresh read does not create a training event or extend retention."""
@@ -252,7 +263,7 @@ class Pilot:
         t = task(request)
         with self.store.open(self.clock, write=True) as tx:
             v = View(tx)
-            v.ready()
+            trial = v.ready().trial
             require(expected_version is None or expected_version == v.active, "Release changed")
             require(t["id"] not in v.predicted and t["id"] not in v.notes, "Task ID already used")
             votes = {} if votes is None else votes
@@ -265,7 +276,6 @@ class Pilot:
                         and all(type(x) is int and x >= 0 for x in cost.values()), "Invalid cost receipt")
             pick = learning.choose(v.cfg, v.rules, t)
             require(pick, "Conflicting lessons. Ask the operator")
-            trial = v.frozen() if v.pending else None
             candidate = v.pending["candidate"] if trial else None
             shadow = learning.predictions(v.cfg, v.rules, trial["plan"], t) if trial else {}
             expires = stamp(tx.time + timedelta(days=v.cfg["retain_days"]))
@@ -315,8 +325,7 @@ class Pilot:
         """Return blinded tasks. For automatic teaching, wait for a viable comparison."""
         with self.store.open(self.clock) as tx:
             v = View(tx)
-            v.ready()
-            rows = v.rows()
+            rows = v.ready().training
             options = learning.opportunity(v.cfg, rows)
             available = not v.pending and not v.unclosed() and options
             if when_ready:
@@ -357,10 +366,9 @@ class Pilot:
     def freeze(self, session=None):
         with self.store.open(self.clock, write=True) as tx:
             v = View(tx)
-            v.ready()
+            rows = v.ready().training
             require(not v.pending and not v.unclosed(), "Finish pending work before a burst")
             require(len(v.rules) < 32, "Review and consolidate this local policy")
-            rows = v.rows()
             plan = learning.burst(v.cfg, v.rules, self._teach(v, rows, session))
             training = [dict(id=r["id"], proof=r["proof"]) for r in rows]
             frozen = dict(parent=v.active, plan=plan, scope=v.scope, training=training,
@@ -370,13 +378,14 @@ class Pilot:
             return dict(candidate=candidate, **plan)
 
     def _review(self, v, candidate):
-        v.ready()
-        trial = v.frozen()
+        batch = v.ready()
+        trial = batch.trial
+        require(trial is not None, "No frozen candidate")
         require(v.pending["candidate"] == candidate, "Candidate changed")
         require(not v.unclosed(), "Finish every pending task first")
-        validation = v.rows(True)
+        validation = batch.validation
         require(0 < len(validation) <= 100, "Need 1 to 100 fresh shadow trials")
-        training = [v.row(x["id"]) for x in trial["training"]]
+        training = batch.training
         taught = self._teach(v, training, trial["session"])
         require(learning.burst(v.cfg, v.rules, taught) == trial["plan"], "Candidate is not reproducible")
         for r in validation:

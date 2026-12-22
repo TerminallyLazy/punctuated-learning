@@ -50,7 +50,7 @@ class Journal:
                 file.st_uid == folder.st_uid == os.getuid(), "Missing or unsafe pilot database")
 
     @contextlib.contextmanager
-    def open(self, clock, *, write=False):
+    def open(self, clock, *, write=False, initialize=False):
         self.check_path()
         mode = "rw" if write else "ro"
         with contextlib.closing(sqlite3.connect(
@@ -61,6 +61,11 @@ class Journal:
             db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
             try:
                 transaction = Transaction(db, clock())
+                if initialize:
+                    require(write and not transaction.events, "Pilot already initialized")
+                else:
+                    require(transaction.events and transaction.events[0]["kind"] == "init",
+                            "Missing pilot initialization. Keep delivery stopped")
                 yield transaction
                 db.commit()
             except BaseException:

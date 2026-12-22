@@ -122,13 +122,13 @@
       "costs": {
         "solo": {
           "calls": 8,
-          "elapsed_ms": 10004,
+          "elapsed_ms": 10327,
           "input": 880,
           "output": 8
         },
         "team": {
           "calls": 8,
-          "elapsed_ms": 10256,
+          "elapsed_ms": 10881,
           "input": 884,
           "output": 8
         }
@@ -186,25 +186,25 @@
             "p01": {
               "builder": {
                 "choice": "invert",
-                "elapsed_ms": 1340,
+                "elapsed_ms": 1374,
                 "input": 106,
                 "output": 1
               },
               "challenger": {
                 "choice": "invert",
-                "elapsed_ms": 1382,
+                "elapsed_ms": 1292,
                 "input": 108,
                 "output": 1
               },
               "retry": {
                 "choice": "lift",
-                "elapsed_ms": 1210,
+                "elapsed_ms": 1360,
                 "input": 112,
                 "output": 1
               },
               "solo": {
                 "choice": "invert",
-                "elapsed_ms": 1184,
+                "elapsed_ms": 1369,
                 "input": 101,
                 "output": 1
               }
@@ -212,25 +212,25 @@
             "p02": {
               "builder": {
                 "choice": "lift",
-                "elapsed_ms": 1195,
+                "elapsed_ms": 1317,
                 "input": 106,
                 "output": 1
               },
               "challenger": {
                 "choice": "lift",
-                "elapsed_ms": 1207,
+                "elapsed_ms": 1223,
                 "input": 108,
                 "output": 1
               },
               "retry": {
                 "choice": "lift",
-                "elapsed_ms": 1182,
+                "elapsed_ms": 1364,
                 "input": 112,
                 "output": 1
               },
               "solo": {
                 "choice": "invert",
-                "elapsed_ms": 1230,
+                "elapsed_ms": 1147,
                 "input": 101,
                 "output": 1
               }
@@ -238,25 +238,25 @@
             "p03": {
               "builder": {
                 "choice": "invert",
-                "elapsed_ms": 1322,
+                "elapsed_ms": 1632,
                 "input": 111,
                 "output": 1
               },
               "challenger": {
                 "choice": "invert",
-                "elapsed_ms": 1266,
+                "elapsed_ms": 1444,
                 "input": 113,
                 "output": 1
               },
               "retry": {
                 "choice": "lift",
-                "elapsed_ms": 1218,
+                "elapsed_ms": 1327,
                 "input": 117,
                 "output": 1
               },
               "solo": {
                 "choice": "invert",
-                "elapsed_ms": 1233,
+                "elapsed_ms": 1164,
                 "input": 106,
                 "output": 1
               }
@@ -264,34 +264,34 @@
             "p04": {
               "builder": {
                 "choice": "lift",
-                "elapsed_ms": 1238,
+                "elapsed_ms": 1377,
                 "input": 115,
                 "output": 1
               },
               "challenger": {
                 "choice": "lift",
-                "elapsed_ms": 1306,
+                "elapsed_ms": 1222,
                 "input": 117,
                 "output": 1
               },
               "retry": {
                 "choice": "invert",
-                "elapsed_ms": 1485,
+                "elapsed_ms": 1294,
                 "input": 121,
                 "output": 1
               },
               "solo": {
                 "choice": "lift",
-                "elapsed_ms": 1262,
+                "elapsed_ms": 1302,
                 "input": 110,
                 "output": 1
               }
             }
           },
-          "cards": "cab712f3b46ae3c846a267fe9a492061f375c372711e4e160cae655d75dec71a",
+          "cards": "39539ca1dd220e54637162a5217e56b4cd0efc2a310d0a89e3dfb74536627136",
           "source": "a0lite-0.19.0-qwen2.5-1.5b"
         },
-        "version": "8d033821945f019661b58abdfb0b459a5fc4feef706c8b560c90b2afffbee186"
+        "version": "f82916f49354e2f645f230d3f92d8c32a07056f6855542b1e08e2f6b2e71f5bf"
       },
       "train": [
         {

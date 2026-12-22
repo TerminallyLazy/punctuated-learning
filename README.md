@@ -113,6 +113,6 @@ python3 -B tools/verify.py
 
 One trusted operator controls a private local pilot. The operator supplies the action menu and owns the measurements. A receipt checks consistency. It cannot establish whether someone told the truth, or whether a new situation resembles the measured ones. The formal proof covers the supplied verdicts and rule semantics. Shared deployment requires independent authenticated review, which this prototype does not implement. Keep it local and use read-only actions.
 
-**Upgrading to 0.2.0.** The pilot fingerprints its runtime. Earlier state will withhold live recommendations after the upgrade. Preserve its history and [start a fresh measurement epoch](docs/team-learning.md#when-the-code-changes) before resuming.
+**Upgrading to 0.2.1.** The pilot fingerprints its runtime. This release fixes a mismatch between a hold and worker dispatch. State from earlier versions, including 0.2.0, withholds live recommendations. Preserve its history and [start a fresh measurement epoch](docs/team-learning.md#when-the-code-changes) before resuming.
 
 The bundled [Tree Ring source](evidence/Tree-Ring-Memory/) retains its [license](evidence/Tree-Ring-Memory/LICENSE). Upstream tools and model weights have their own terms.
